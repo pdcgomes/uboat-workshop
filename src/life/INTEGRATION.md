@@ -1,0 +1,91 @@
+# Sea life: how it is hooked in
+
+Everything lives in `src/life/`. Viewer: `tools/life.html` (`?s=greatWhite&light=day&sea=moderate&q=high`).
+
+## Hooks
+
+`src/seascene.js`
+```js
+import { Life } from './life/life.js';
+// build(L), after the water and caustics exist
+this.life?.dispose(); this.life = new Life({ water: this.water, ocean: this.ocean, level: L, renderer: this.r, target: () => this.pipe.a }); this.scene.add(this.life.ghosts);
+// leave(scene)
+this.life.clear(); this.life.group.removeFromParent();
+// update(), before drawing; scene is the main scene
+if (this.life.group.parent !== scene) scene.add(this.life.group);
+this.life.step(dt, { level, flow: s.speed * .5144, camera, light: this.opts.light, weather: this.opts.weather, depth: s.depth, boat: b, open: o.open, off: s.inside || !s.sea, under: this.under });
+this.life.view(camera, this.under);
+```
+`src/render.js`: the edge fade of the light shafts, `sh/24.*5.5` becomes `sh/24.*M/46.*5.5`.
+
+`s` in `step`: level: height of the calm sea in the boat's space; flow: speed of the water past the boat, m/s; light: day, overcast, dusk, night; weather: calm, moderate, rough, storm; depth: metres; boat: `{ id, L, beam }`; open: the hull is cut open; off: nothing of the sea is shown; under: the camera is under water.
+
+## Options
+
+| | |
+|---|---|
+| `life.summon(name, { soon: true })` | lets a visit begin, in view within seconds. Also count, seed, stay (s), near (whales: on the camera's side). Returns the visit |
+| `life.auto = false` | the director stays quiet; summoned animals still come |
+| `life.on = false; life.clear()` | sea life off. `life.on = true` turns it on again |
+| `life.waters = ['warm']` | other waters than those of the boat: north, atlantic, warm, norway |
+| `new Life({ director: false })` | as `auto = false` from the start |
+
+Names: blueShark, greatWhite, scallopedHammerhead, smoothHammerhead, mackerel, bluefin, pelagia, compass (dived); dolphin, porpoise, pilotWhale, finWhale, spermWhale (surfaced; whales also dived); fulmar, shearwater, petrel (above water).
+
+A camera that follows a visit can use `v.name`, `v.all[0].body.pos` and `.len` (shoal: the middle of it), `v.leaving`, `v.gone`, and `v.wait` (set while the shader programs are being built).
+
+## The director (`director.js`)
+
+One table: how often each species is met in each of the waters, up to which sea state, boat speed and depth, and by night. Birds run on a clock of their own, everything else comes one visit at a time. After each visit there are minutes with nothing, and about three times in ten the next one does not come at all. Wrong surroundings (diving, surfacing) end a visit. A summoned animal sends the others away. Waters by boat: iid north; viic atlantic; ixc40 atlantic and warm; xxi norway and north.
+
+## Drawing
+
+- `life.group` goes into the main scene: opaque bodies, and at renderOrder -8 a full-screen backdrop in the colour of the sea below the horizon. Without it the smoothed edges of a body mix with the bright sky dome behind the sea and show a dotted white rim. It is hidden when the hull is open.
+- `life.ghosts` goes into the water scene: jellyfish 1.1 to 1.3, foam .5, drops and breath 2.2.
+- All bodies share the sea's uniforms by reference (`sharedUniforms` in `skin.js`): sky, sun, scatter, caustics, waves, noise, level, time.
+- Texture units: 9 at most for bodies, 5 for fish, 3 for drops.
+- Each shark kind paints one pair of skin textures the first time it is seen and keeps it.
+- Sizes on screen pick one of the levels of detail; shoals have a near and a far model.
+- Programs are built in the background before an animal shows (`target` must return the main render target).
+
+| level | bodies | shoal | drops, foam |
+|---|---|---|---|
+| high | finest model first | 315 to 460 mackerel, 7 to 10 tuna | 1500, 160 |
+| medium | as high | 225 to 330 | 1500, 160 |
+| light | a coarser model from the start | 105 to 155 | 600, 60; visits half as often |
+
+`life.dispose()` frees everything of one build. Shoal models stay for the life of the page (four small geometries). `step` never catches up more than .12 s, so a stalled tab causes no jump.
+
+## Useful elsewhere
+
+- Glowing wake at night: animals stir light too. Positions and speeds: `life.visits[].all[].body.pos`, `.vel`; for shoals `v.P`, `v.W` (three numbers a fish), and `v.A[i]` is how frightened a fish is: a good brightness.
+- Sound: `S.breath > 0` marks a breath (dolphins, whales) at `S.point(at, y, out)`; `v.name` tells who could be heard. Sperm whales click about once or twice a second, fin whales give 20 Hz pulses roughly every 10 to 20 s, pilot whales and dolphins whistle. Those figures are from general knowledge, not checked.
+- Water: a slot for a few contact points (place, radius, strength) in the water shader would let a back push real ripples; at present foam and drops stand in for that.
+
+## Where a U-boat could meet them
+
+Figures come from the abstracts and summaries of the pages linked, not from reading the papers in full.
+
+- **Blue shark**: open Atlantic. Tail beat about .34 Hz, bursts 1.8 m/s. https://darchive.mblwhoilibrary.org/entities/publication/8418e49c-6247-5353-9e14-9eb045effe44
+- **Great white**: rare in mid-ocean, but grown animals roam it from autumn to spring as far east as the Azores and dive below 1100 m; in summer on the North American shelf. https://darchive.mblwhoilibrary.org/handle/1912/9507 , https://int-res.com/abstracts/meps/v580/p1-16 ; late summer and autumn off Atlantic Canada: https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/white-shark-2021.html
+- **Scalloped hammerhead**: warm water, southern routes of the Type IX; mostly the top 200 m off North Carolina, at night far deeper. https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1688202/pdf , https://aquila.usm.edu/fac_pubs/7752 ; swims on its side at times: https://link.springer.com/10.1186/s40317-020-00196-x
+- **Smooth hammerhead**: ranges into cooler water than the others; tropical north-east Atlantic, and the American coast from New York to Cape Hatteras. https://pmc.ncbi.nlm.nih.gov/articles/PMC5991395/ , https://www.frontiersin.org/articles/10.3389/fmars.2020.566364/full
+
+How often each species is met (the table in `director.js`) is a judgement from general knowledge of their range, not taken from counts.
+
+### Other sharks that would belong here, not built
+
+Temperatures and depths from the pages linked; the places named for U-boats are drawn from them by judgement.
+
+- Shortfin mako: open Atlantic, 17 to 22 °C, surface to 500 m; cruises at .9 m/s. The most likely next one. https://www.cms.int/sites/default/files/document/cms_sharks-mos3_inf.15d_mako%20sharks.pdf
+- Porbeagle: cool Atlantic, 2 to 23 °C: Western Approaches, Norway, Newfoundland. https://www.frontiersin.org/articles/10.3389/fmars.2021.624158
+- Oceanic whitetip: warmer than 20 °C, about 30° N to 35° S, near the surface: Type IX off Freetown and in the Caribbean. https://www.fisheries.noaa.gov/species/oceanic-whitetip-shark
+- Common thresher: 12 to 18 °C for the most part. https://repository.library.noaa.gov/view/noaa/24375
+- Basking shark: follows the seasons, Cape Cod to the tropics; in summer also off Britain and Ireland, at the surface. https://link.springer.com/article/10.1007/s10641-021-01202-8
+
+## How the bodies move
+
+- `swim.js`: besides the wave that runs down the spine, a swimmer can have strokes that differ from beat to beat (`vary`, with its own random stream `rnd`), a tail blade that feathers against the water (`feather`), glides slowed by the water alone (`coast`), and bends laid over the stroke: `tailUp`, `headUp`, `neck` (radians at the end of the body). `follow` is the slowest pace, in lengths a second, at which a change of heading runs down the body. All default to the old behaviour.
+- `cetacean.js`: `law(h, t, m)` gives the swing along the body (snout, flukes, least); `gait()` deals out runs of strokes and glides; `fins(dt, E)` works the flippers, lolls the body, turns the head and now and then rolls an eye towards the boat.
+- `pod.js`: whales stroke at the surface as far as the flukes fit under it; the sperm whale's long dive is a roll (head down, back out, tail stock, flukes); `HABIT[..].nearby` is how close a summoned whale (`near: true`) passes, and about one visit in three of its own accord.
+- Figures used (sweep of the flukes about a fifth of the length, Strouhal .2 to .35, beat rates by size) are from memory of the tagging and film studies, not looked up again.

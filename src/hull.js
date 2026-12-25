@@ -1,6 +1,7 @@
 // Parametric boat: the same line tables produce the 3D shell and the drawing-office sheet.
 import { buildExterior, materials } from './ixc.js';
-import { boatUniforms, hullPaint, towerPaint, deckPaint, redLead } from './surface.js';
+import { anchor, pressRecess } from './anchor.js';
+import { boatUniforms, hullPaint, towerPaint, deckPaint, redLead, darkSteel } from './surface.js';
 import { THREE, M, Kit, kitGroup, mesh, latheX, propeller, canvasTex, clamp, lerp, rng, TAU } from './kit.js';
 
 // monotone cubic interpolation through table column c
@@ -54,7 +55,7 @@ function loft(b, xs, inset = 0, closeTop = true) {
   const n = rows[0].length, pos = [], uv = [], idx = [], L = b.L, y0 = -5, H = 9.5;
   rows.forEach((s, i) => { const full = [...s.map(([z, y]) => [z, y])]; const left = s.slice().reverse().map(([z, y]) => [-z, y]); for (const [z, y] of [...full, ...left]) { pos.push(xs[i], y, z); uv.push(xs[i] / L, (y - y0) / H); } });
   const w = n * 2; for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j, c = a + w; idx.push(a, c, a + 1, a + 1, c, c + 1); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); g.userData.w = w; return g;
 }
 const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => lerp(a, b, i / n));
 
@@ -86,7 +87,7 @@ export function buildBoat(b) {
   const shells = new THREE.Group(), pressure = new THREE.Group(), fittings = new THREE.Group(); root.add(shells, pressure, fittings); Object.assign(out, { shells, pressure, fittings });
   // --- outer hull
   u.cut = u.uCut; u.side = u.uSide; u.uWl.value = b.wl; u.uBoatL.value = b.L; { const N = 512, d = new Uint16Array(N); for (let i = 0; i < N; i++) d[i] = THREE.DataUtils.toHalfFloat(L.D(i / (N - 1) * b.L)); const t = new THREE.DataTexture(d, N, 1, THREE.RedFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; u.uDeckY.value = t; }
-  const skinM = b.form ? materials(u).hull : hullPaint(u, { slots: 'plain', fin: !!b.tower.fin }); out.skinM = skinM; const outer = mesh(loft(b, range(.0, b.L, b.form ? 380 : 190)), skinM); shells.add(outer); if (!b.form) { const d = deckMesh(b, u); d.material = deckPaint(u, !!b.tower.fin); shells.add(d); }
+  const skinM = b.form ? materials(u).hull : hullPaint(u, { slots: 'plain', fin: !!b.tower.fin }); out.skinM = skinM; const plating = loft(b, range(.0, b.L, b.form ? 380 : 190)), outer = mesh(pressRecess(plating, b, plating.userData.w), skinM); shells.add(outer); if (!b.form) { const d = deckMesh(b, u); d.material = deckPaint(u, !!b.tower.fin); shells.add(d); }
   if (b.saddle) { const [x0, x1, zc, w, h] = b.saddle, xs = range(0, 1, 60); for (const s of [1, -1]) { const pos = [], uv = [], idx = [], N = 24; xs.forEach(t => { const x = lerp(x0, x1, t), e = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(t * 2 - 1), 3)), .6) + .002; for (let j = 0; j <= N; j++) { const a = j / N * TAU, y = -.25 + Math.sin(a) * h * e, z = s * (zc - w * (1 - e) * .8 + Math.cos(a) * w * e); pos.push(x, y, z); uv.push(x / b.L, (y + 5) / 9.5); } });
     for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, c = a + N + 1; idx.push(a, c, a + 1, a + 1, c, c + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); shells.add(mesh(g, skinM)); } }
   // --- pressure hull with ring frames
@@ -104,11 +105,12 @@ export function buildBoat(b) {
   const addTank = (x0, x1, kind = 'main', name = '') => { const fill = { value: -9 }, m = cuttable(new THREE.MeshPhysicalMaterial({ color: TC[kind], roughness: .15, transparent: true, opacity: kind === 'main' ? .62 : .7, side: THREE.DoubleSide, depthWrite: false }), { cut: u.cut, side: u.side, fill }); const o = new THREE.Mesh(loft(b, range(x0 + .04, x1 - .04, 24), .07), m); o.renderOrder = 2;
     let lo = 9, hi = -9; for (const x of [x0, x1, (x0 + x1) / 2]) { lo = Math.min(lo, L.k(x)); hi = Math.max(hi, L.D(x)); } out.tanks.push({ mesh: o, fill, lo, hi: Math.min(hi - .3, b.form ? 2.1 : 2.4), x0, x1, level: 0, kind, name }); root.add(o); };
   for (const [x0, x1, kind, name] of b.ballast) addTank(x0, x1, kind, name); for (const [x0, x1, kind, name] of b.fixed || []) addTank(x0, x1, kind, name);
-  { const N = 256, R = 84, d = new Uint16Array(N * R); for (let j = 0; j < R; j++) for (let i = 0; i < N; i++) d[j * N + i] = THREE.DataUtils.toHalfFloat(beamAt(b, i / (N - 1) * b.L, j / (R - 1) * 10.5 - 6)); const t = new THREE.DataTexture(d, N, R, THREE.RedFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; out.hullTex = t; }
+  { const N = 256, R = 84, d = new Uint16Array(N * R * 2), LD = linesOf(b).D; for (let j = 0; j < R; j++) for (let i = 0; i < N; i++) { d[(j * N + i) * 2] = THREE.DataUtils.toHalfFloat(beamAt(b, i / (N - 1) * b.L, j / (R - 1) * 10.5 - 6)); d[(j * N + i) * 2 + 1] = THREE.DataUtils.toHalfFloat(LD(i / (N - 1) * b.L)); } /* r: half breadth at this height, g: deck height at this station */ const t = new THREE.DataTexture(d, N, R, THREE.RGFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; out.hullTex = t; }
   root.position.x = -b.L / 2;
   if (b.form === 'ixc') { buildExterior(b, out, root, shells, fittings); return out; }
   // --- appendages
   const k = new Kit(), t = b.tower, tx = (t.x[0] + t.x[1]) / 2, tl = t.x[1] - t.x[0], dY = L.D(tx);
+  anchor(k, b, { hull: skinM, dark: darkSteel(u), u }, beamAt);
   // propellers, shafts, brackets, rudders
   out.anim.props = []; for (const s of b.props.z ? [-1, 1] : [0]) { const p = propeller(b.props.R, b.props.blades, M.bronze, s || 1), pv = new THREE.Group(); pv.add(p); pv.position.set(b.props.x, b.props.y, s * b.props.z); p.userData.hand = s; fittings.add(pv); out.anim.props.push(p);
     k.rod(M.steel, .09, [b.props.x, b.props.y, s * b.props.z], [L.phx[0] + 7, -.55, s * b.props.z * .75]); k.rod(M.iron, .07, [b.props.x + .7, b.props.y, s * b.props.z], [b.props.x + .5, .6, s * .4]); k.rod(M.iron, .07, [b.props.x + .7, b.props.y, s * b.props.z], [b.props.x + .5, -.2, 0]); }

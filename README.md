@@ -9,7 +9,8 @@ An interactive 3D workshop of German U-boats, from blueprints to working machine
 - **Four boats**, generated from their real dimensions: Type IID, VIIC, IXC/40 and XXI. Each has a blueprint drawn from its own 3D model.
 - **The Type IXC/40 fitted out room by room:** control room, diesel and motor rooms, torpedo rooms, radio and sound rooms, galley, captain's quarters and wardroom.
 - **Working stations:** diving and trim, diesel engines, electric motors and battery, torpedo loading, firing and attack calculator, hydrophones that compute what they hear, radar, Enigma and radio.
-- **The sea around it:** waves computed on the graphics card, from calm to rough, with wake, foam, spray and water pouring from the hull, by day, at dusk and at night.
+- **The sea around it:** waves computed on the graphics card, from calm to storm, with wake, foam, spray and water pouring from the hull, by day, at dusk and at night.
+- **Clouds and sea life:** clouds with real volume; sharks, whales, dolphins, jellyfish, shoals and seabirds that visit the boat.
 - **A research collection:** sourced data on 1,173 boats, 62 types and 73 pieces of equipment, meant for a later encyclopaedia.
 
 ## Run it
@@ -35,6 +36,7 @@ It needs a browser with WebGL 2. Add `?detail=light`, `?detail=medium` or `?deta
 | `research/` | Boat, type and equipment data with sources, see its [README](research/README.md) |
 | `vendor/` | three.js, bundled |
 | `tools/` | Tests and picture tools |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | What each source file does |
 | [`ROADMAP.md`](ROADMAP.md) | What is done and what comes next |
 | [`PATROL_PLAN.md`](PATROL_PLAN.md) | A plan for simulating a whole patrol |
 
@@ -47,6 +49,7 @@ This began as a companion to reading *Shadow Divers* by Robert Kurson. Some reco
 ## Credits and licences
 
 - three.js, MIT, see `vendor/THREE-LICENSE.txt`.
+- Cloud shape maps and density model from [@takram/three-clouds](https://github.com/takram-design-engineering/three-geospatial), MIT, see `assets/clouds/LICENSE.txt`.
 - The research data has its own licences and sources, see `research/README.md`.
 - No licence has been chosen yet for the rest of the project.
 

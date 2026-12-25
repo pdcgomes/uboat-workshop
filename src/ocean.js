@@ -4,10 +4,11 @@ import * as THREE from '../vendor/three.module.min.js';
 
 const G = 9.81, TAU = Math.PI * 2;
 export const PATCH = [233, 51, 11.7];             // metres
-export const SEAS = {                             // wind speed m/s, fetch km, peak sharpness, choppiness
+export const SEAS = {                             // wind speed m/s, fetch km, peak sharpness, choppiness; span stretches every patch, for seas too long for them
   calm: { wind: 3.6, fetch: 60, gamma: 3.3, chop: .9, label: 'Calm' },
   moderate: { wind: 9, fetch: 130, gamma: 3.3, chop: 1.1, label: 'Moderate' },
-  rough: { wind: 14.5, fetch: 260, gamma: 3.0, chop: 1.2, label: 'Rough' },
+  rough: { wind: 14.5, fetch: 260, gamma: 3.0, chop: 1.2, foam: .17, label: 'Rough' },
+  storm: { wind: 25, fetch: 350, gamma: 2.4, chop: 1.5, span: 3.6, foam: .24, keep: .3, label: 'Storm' }, // foam: crests break sooner; keep: how fast their foam goes (1/s)
 };
 
 /** JONSWAP energy density at angular frequency w. */
@@ -19,7 +20,7 @@ function gaussians(seed) { let s = seed >>> 0; const r = () => ((s = (s * 166452
 
 /** Starting amplitudes h0(k) for one patch: Float32Array of [re, im] pairs in FFT order. */
 export function initialSpectrum(N, L, kMin, kMax, sea, dir, seed) {
-  const h = new Float32Array(N * N * 2), g = gaussians(seed), dk = TAU / L, cd = Math.cos(dir), sd = Math.sin(dir);
+  const z = sea.span || 1; L *= z; kMin /= z; kMax /= z; const h = new Float32Array(N * N * 2), g = gaussians(seed), dk = TAU / L, cd = Math.cos(dir), sd = Math.sin(dir);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const a = g(), b = g(), n = i < N / 2 ? i : i - N, m = j < N / 2 ? j : j - N, kx = n * dk, kz = m * dk, k = Math.hypot(kx, kz);
     if (k < 1e-6 || k < kMin || k >= kMax || n === -N / 2 || m === -N / 2) continue;
@@ -48,10 +49,11 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); int i=horiz?p.x:p.y; int half_=sub/
  vec4 A=texelFetch(src,horiz?ivec2(e,p.y):ivec2(p.x,e),0), B=texelFetch(src,horiz?ivec2(d,p.y):ivec2(p.x,d),0);
  float a=6.28318530718*float(i%sub)/float(sub); vec2 w=vec2(cos(a),sin(a)); o=vec4(A.xy+mul(w,B.xy),A.zw+mul(w,B.zw)); }`;
 const PACK = `uniform sampler2D src; uniform float chop; void main(){ vec4 s=texelFetch(src,ivec2(gl_FragCoord.xy),0); o=vec4(-s.y*chop,s.x,-s.z*chop,1.); }`;
-const SLOPE = `uniform sampler2D disp, prev; uniform float L, dt, foamAt; uniform int N;
+// Foam is born where the surface folds. While the face under it stays steep it runs on with the crest, tumbling down the front; the rest is left behind to fade.
+const SLOPE = `uniform sampler2D disp, prev; uniform float L, dt, foamAt, keep; uniform vec2 adv; uniform int N;
 vec3 D(ivec2 p){ return texelFetch(disp,(p+N)%N,0).xyz; }
 void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float e=2.*L/float(N); vec3 x=(D(p+ivec2(1,0))-D(p-ivec2(1,0)))/e, z=(D(p+ivec2(0,1))-D(p-ivec2(0,1)))/e;
- float J=(1.+x.x)*(1.+z.z)-x.z*z.x; vec2 s=vec2(x.y/max(.25,1.+x.x), z.y/max(.25,1.+z.z)); float f=texelFetch(prev,p,0).w; f=max(f*exp(-dt*.42), clamp((foamAt-J)*1.6,0.,1.)); o=vec4(s,J,f); }`;
+ float J=(1.+x.x)*(1.+z.z)-x.z*z.x; vec2 s=vec2(x.y/max(.25,1.+x.x), z.y/max(.25,1.+z.z)); float f=texelFetch(prev,p,0).w; if(dt<9.) f=max(f,texture(prev,(gl_FragCoord.xy-adv*dt)/float(N)).w*smoothstep(foamAt+.1,foamAt-.02,J)); f=max(f*exp(-dt*keep), clamp((foamAt-J)*5.,0.,1.)); o=vec4(s,J,f); }`;
 
 export class Ocean {
   constructor(renderer, N = 256) {
@@ -59,18 +61,18 @@ export class Ocean {
     const full = renderer.extensions.has('EXT_color_buffer_float'), work = full ? THREE.FloatType : THREE.HalfFloatType;
     const rt = (type, mip) => { const t = new THREE.WebGLRenderTarget(N, N, { type, format: THREE.RGBAFormat, depthBuffer: false, generateMipmaps: mip, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter, magFilter: mip ? THREE.LinearFilter : THREE.NearestFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, colorSpace: THREE.NoColorSpace }); if (mip) t.texture.anisotropy = 8; return t; };
     this.ping = rt(work, false); this.pong = rt(work, false);
-    this.c = PATCH.map(L => ({ L, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)], h0: null }));
-    this.m = { evolve: raw(EVOLVE, { h0: { value: null }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, N: { value: N } }) };
+    this.c = PATCH.map((L, i) => ({ L, i, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)], h0: null }));
+    this.m = { evolve: raw(EVOLVE, { h0: { value: null }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, keep: { value: .42 }, adv: { value: new THREE.Vector2() }, N: { value: N } }) };
     this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() } };
     this.time = 40; this.flip = 0; this.swellDir = 2.75;
   }
   /** Choose a sea state; rebuilds the spectrum. */
   set(name) {
-    if (this.name === name) return; this.name = name; this.sea = SEAS[name]; const N = this.N, B = bands(N), specs = [];
-    this.c.forEach((c, i) => { const h = initialSpectrum(N, c.L, B[i][0], Math.min(B[i][1], Math.PI * N / c.L), this.sea, this.swellDir + (i ? .25 * i : 0), 71 + i * 13); specs.push(h); const d = new Float32Array(N * N * 4); for (let q = 0; q < N * N; q++) { d[q * 4] = h[q * 2]; d[q * 4 + 1] = h[q * 2 + 1]; } c.h0?.dispose(); c.h0 = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.FloatType); c.h0.needsUpdate = true; });
+    if (this.name === name) return; this.name = name; this.sea = SEAS[name]; const N = this.N, B = bands(N), specs = [], z = this.span = this.sea.span || 1; this.uniforms.uPatch.value.set(...PATCH).multiplyScalar(z);
+    this.c.forEach((c, i) => { c.L = PATCH[i] * z; const h = initialSpectrum(N, PATCH[i], B[i][0], Math.min(B[i][1], Math.PI * N / PATCH[i]), this.sea, this.swellDir + (i ? .25 * i : 0), 71 + i * 13); specs.push(h); const d = new Float32Array(N * N * 4); for (let q = 0; q < N * N; q++) { d[q * 4] = h[q * 2]; d[q * 4 + 1] = h[q * 2 + 1]; } c.h0?.dispose(); c.h0 = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.FloatType); c.h0.needsUpdate = true; });
     this.Hs = significantHeight(specs);
     // the strongest long waves, kept on the processor so the boat can ride them
-    const w = []; for (let i = 0; i < 2; i++) { const h = specs[i], dk = TAU / PATCH[i]; for (let j = 0; j < N; j++) for (let n = 0; n < N; n++) { const o = (j * N + n) * 2, a = Math.hypot(h[o], h[o + 1]); if (a > 1e-4) { const kx = (n < N / 2 ? n : n - N) * dk, kz = (j < N / 2 ? j : j - N) * dk; w.push([a * 2, kx, kz, Math.sqrt(G * Math.hypot(kx, kz)), Math.atan2(h[o + 1], h[o])]); } } }
+    const w = []; for (let i = 0; i < 2; i++) { const h = specs[i], dk = TAU / this.c[i].L; for (let j = 0; j < N; j++) for (let n = 0; n < N; n++) { const o = (j * N + n) * 2, a = Math.hypot(h[o], h[o + 1]); if (a > 1e-4) { const kx = (n < N / 2 ? n : n - N) * dk, kz = (j < N / 2 ? j : j - N) * dk; w.push([a * 2, kx, kz, Math.sqrt(G * Math.hypot(kx, kz)), Math.atan2(h[o + 1], h[o])]); } } }
     this.waves = w.sort((a, b) => b[0] - a[0]).slice(0, 70);
   }
   /** Water height at a point, from the strongest waves only. */
@@ -82,7 +84,7 @@ export class Ocean {
       evolve.uniforms.h0.value = c.h0; evolve.uniforms.t.value = this.time; evolve.uniforms.L.value = c.L; let a = this.ping, b = this.pong; this.pass(evolve, a);
       for (const horiz of [true, false]) for (let s = 2; s <= this.N; s *= 2) { fft.uniforms.src.value = a.texture; fft.uniforms.sub.value = s; fft.uniforms.horiz.value = horiz; this.pass(fft, b); [a, b] = [b, a]; }
       pack.uniforms.src.value = a.texture; pack.uniforms.chop.value = this.sea.chop; this.pass(pack, c.disp);
-      const w = c.slope[(this.flip + 1) % 2], p = c.slope[this.flip % 2]; Object.assign(slope.uniforms, { disp: { value: c.disp.texture }, prev: { value: p.texture }, L: { value: c.L }, dt: { value: first ? 99 : dt }, foamAt: { value: c.L > 100 ? .62 : .42 } }); this.pass(slope, w);
+      const w = c.slope[(this.flip + 1) % 2], p = c.slope[this.flip % 2]; Object.assign(slope.uniforms, { disp: { value: c.disp.texture }, prev: { value: p.texture }, L: { value: c.L }, dt: { value: first ? 99 : dt }, foamAt: { value: (c.i ? .42 : .62) + (this.sea.foam || 0) }, keep: { value: this.sea.keep || .42 } }); { const v = .8 * Math.sqrt(G * c.L / (c.i ? 6 : 8) / TAU) * this.N / c.L; slope.uniforms.adv.value.set(Math.cos(this.swellDir) * v, Math.sin(this.swellDir) * v); } this.pass(slope, w);
     }
     this.flip++; this.uniforms.uSlope.value = this.c.map(c => c.slope[this.flip % 2].texture); r.setRenderTarget(old); r.autoClear = ac; r.shadowMap.autoUpdate = sh;
   }
