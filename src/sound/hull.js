@@ -1,7 +1,7 @@
 // The sea against the plating, driven by the stations along the hull (wake.js meet): the wash by her speed, laps, blows of single seas,
 // water over the casing and pouring back out of the flood slots. Wide sources: every station adds its share to each ear by where it is.
 // Bubbles are synthesised (clouds of single ringing bubbles); the body of a splash and of the wash is real water where the recordings are loaded.
-import { to, clamp, db, ears, bubble, band, TAU } from './core.js';
+import { to, clamp, db, ears, bubble, band, TAU, smooth } from './core.js';
 
 const E = [0, 0], GRAINS = 12;
 // the textures are made at rms 0.1; these bring a station sum of 1 to a pressure of 1 (70 dB(A)). Order: fizz, gurgle, glug, rush
@@ -31,7 +31,7 @@ export class HullSea {
       // falling back: 0.4 to 1.5 s after a hard blow a patter of drops, tiny broad ticks of 1 to 6 kHz, wider and later the harder
       if (h > .3) { const nd = Math.round(160 * (h - .25) * (.6 + R())), t0 = .3 + .5 * h, w = .25 + .5 * h; for (let k = 0; k < nd; k++) { const t = t0 + Math.abs(R.n()) * w, f = 1000 * Math.pow(6, R()), r = 3.26 / f; if (t < sec - .05) bubble(d, sr, t, r, (.05 + .12 * R() * R()) * (1 + h), .15); } }
       for (let i = 0, m = Math.round(sr * .03); i < m; i++) d[n - 1 - i] *= i / m; let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] *= .9 / pk;
-      this.grains.push({ b, last: -99 }); if (tick && v % 3 === 2) await tick();
+      this.grains.push({ b, last: -99 }); if (tick) await tick();
     }
   }
   /** One splash: how hard (0..1), how loud (pressure at the ear), where. */
@@ -50,10 +50,12 @@ export class HullSea {
       // which side the listener is on: the far side lies behind the hull
       const lat = (c.x - b.mid[0]) * b.axis[0] + (c.z - b.mid[2]) * b.axis[2], high = clamp((c.y - b.mid[1] - 3) / 6);
       const big = Math.pow(Math.max(1, sc.sea.Hs / 2.2), 1.2); /* green water: what comes over in a big sea has many times the weight */
+      const depth = b.depth || 0, gap = b.gap && b.gap.length === n ? b.gap : null, wd = smooth(.6, 1.6, depth), tw = .6 * (1 - smooth(3, 6.5, depth)); /* going under: each stretch of the hull falls silent as its deck goes under its own sea, gone at 1.5 m; the tower stands out longer */
       let ev = null;
       for (let i = 0; i < n; i++) {
         const k = i * 9, dx = d[k] - c.x, dy = d[k + 1] - c.y, dz = d[k + 2] - c.z, r = Math.hypot(dx, dy, dz), dist = Math.max(2.5, r), side = d[k + 3], rise = d[k + 4], over = d[k + 6], jet = d[k + 8], f = (i % half) / half; /* f: 0 stern .. 1 bow */
-        const shade = side * lat < 0 ? .3 + .7 * Math.max(high, clamp(1 - Math.abs(lat) / (b.beam + 1))) : 1, g = 5 / dist * shade, gw = 5 / Math.max(2, r);
+        const und = gap ? -gap[i] - .25 : depth - 2; let dry = 1 - wd * clamp(und / 1.5); if (Math.abs(f - .52) < .07 && tw > dry) dry = tw; if (dry <= 0) { pk[i] = 0; ov[i] = d[k + 6]; continue; }
+        const shade = side * lat < 0 ? .3 + .7 * Math.max(high, clamp(1 - Math.abs(lat) / (b.beam + 1))) : 1, g = 5 / dist * shade * dry, gw = 5 / Math.max(2, r) * dry;
         // steady parts: the stem's curling sheet, the long hiss down the side, the churn over the screws; laps by how fast the sea moves on the plating; water over the casing; the slots pouring
         const stem = Math.exp(-Math.pow((f - .95) / .07, 2)), stern = Math.exp(-Math.pow((f - .04) / .06, 2)) * (b.shaft > 20 ? 1 : 0), dig = .15 + 1.15 * clamp(rise / 1.4, 0, 1.6) + .7 * over, /* the wash breathes: loud where the hull digs into a sea, nearly still where the sea falls away from it */ wash = vk * (1.1 * stem + .22 + .5 * stern) * dig, lap = Math.pow(Math.min(2.5, Math.abs(rise)) / 1.2, 1.4) * .09;
         const ob = over * big, lb = lap * Math.sqrt(big), aF = wash * .5 + lb * .5 + ob * .5 + jet * .16, aG = wash * .28 + lb + ob * .4 + jet * .3, aL = wash * .25 * stem + lb * .5 + ob * .5 + jet * .2 + vk * .4 * stern, aR = wash * .5 + ob * .5 + jet * .1;

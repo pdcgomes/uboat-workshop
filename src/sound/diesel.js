@@ -19,17 +19,20 @@ export class Diesels {
       for (const [f, q, v] of [[92 + 7 * i, 4, 1], [245 + 20 * i, 3.2, 1.7], [410 - 15 * i, 3, 1.1]]) { const bp = K.filt('bandpass', f, q), g = K.gain(v); pIn.connect(bp).connect(g).connect(sum); }
       { const lp = K.filt('lowpass', 150, .7), g = K.gain(.6); pIn.connect(lp).connect(g).connect(sum); }
       // gas noise 250 to 1800 Hz, falling above 600
-      const nb = K.filt('bandpass', 380, .6), nl = K.filt('lowpass', 950, .5), nt = K.gain(.1), ng = K.gain(1), am = K.gain(0); (i ? this.nz2 : this.nz).connect(am); nIn.connect(am.gain); /* the second channel is not sound but the opening of the gas noise: the noise itself is fresh all the time */ am.connect(nb).connect(nl).connect(ng).connect(sum); nb.connect(nt).connect(ng); /* 250 to 1000 Hz, a thin rest above */
+      const nb = K.filt('bandpass', 380, .6), nl = K.filt('lowpass', 950, .5), nt = K.gain(.1), ng = K.gain(1), am = K.gain(0); (i ? this.nz2 : this.nz).connect(am); nIn.connect(am.gain); /* the second channel is not sound but the opening of the gas noise: the noise itself is fresh all the time */ am.connect(nb).connect(nl).connect(ng).connect(sum); nb.connect(nt).connect(ng); const ns = K.filt('lowpass', 1100, .5), nu = K.gain(.55); am.connect(ns).connect(nu).connect(ng); /* 250 to 1000 Hz, and above it a part of the puff as it is: the top falls off gently, no wall */
       const choke = K.filt('bandpass', 230, 1.2), cg = K.gain(0); this.gl.connect(choke).connect(cg).connect(shade); /* bubbles in the outlet */
       K.chain(sum, shade, out, pan, air); pIn.connect(this.wIn[i]); wob.connect(wg); drift.connect(dg);
       return { sp, out, pan, shade, ng, cg, wg, dg, v: null, band: -1 };
     });
   }
-  async build(tick) { const e = this.S.o.engine || { cyl: 9, rpmMax: 470 }; this.bank = this.make(e.cyl, e.rpmMax); this.kind = e.cyl + ' ' + e.rpmMax; }
+  async build(tick) { const e = this.S.o.engine || { cyl: 9, rpmMax: 470 }, f = this.fix(e.cyl), bank = []; for (const k of ANCHOR) { bank.push(this.one(e.cyl, e.rpmMax, k, f)); if (tick) await tick(); } this.bank = bank; this.kind = e.cyl + ' ' + e.rpmMax; }
+  fix(cyl) { const R = this.S.R; return Array.from({ length: cyl }, () => [db(R.n() * 1.5), R.n() * .013]); } /* each cylinder: its own strength and its own lateness */
   /** The buffers for one kind of engine: for each of three speeds some tens of cycles. Channel 0: pressure pulses. Channel 1: the gas noise they open. */
   make(cyl, rpmMax) {
-    const S = this.S, c = S.ctx, R = S.R, fix = Array.from({ length: cyl }, () => [db(R.n() * 1.5), R.n() * .013]); /* each cylinder: its own strength and its own lateness */
-    return ANCHOR.map(k => {
+    const fix = this.fix(cyl); return ANCHOR.map(k => this.one(cyl, rpmMax, k, fix));
+  }
+  one(cyl, rpmMax, k, fix) {
+    const S = this.S, c = S.ctx, R = S.R; {
       const rpm = rpmMax * k, T = 120 / rpm / cyl, cycles = Math.ceil(9 / (120 / rpm)), n = Math.round(SR * cycles * cyl * T), b = c.createBuffer(2, n, SR), p = b.getChannelData(0), g = b.getChannelData(1), env = new Float32Array(n);
       const rise = .003, fall = .011, gfall = .012 + .004 * (1 - k), len = Math.round(SR * .12);
       for (let q = 0; q < cycles * cyl; q++) {
@@ -39,7 +42,7 @@ export class Diesels {
       }
       let m = 0; for (let i = 0; i < n; i++) m += p[i]; m /= n; for (let i = 0; i < n; i++) { p[i] -= m; g[i] = .2 + .8 * env[i]; } /* never quite shut */
       return { b, rpm };
-    });
+    }
   }
   /** Starts the buffer of one speed band on an engine and lets the old one go. */
   swap(e, i, band, t) {
@@ -55,7 +58,7 @@ export class Diesels {
       const band = x < .47 ? 0 : x < .8 ? 1 : 2, hy = e.band === 0 ? x < .5 : e.band === 2 ? x > .76 : e.band === 1 ? x > .44 && x < .83 : false; if (e.band < 0 || (band !== e.band && !hy)) this.swap(e, i, band, t);
       to(e.v.s.playbackRate, rpm / e.v.rpm, t, .08);
       // where the listener is: distance to this side's outlet, the hull between for the far side, the tower and hull between from ahead
-      const o = b.exhaust[i], dx = o[0] - c.x, dy = o[1] - c.y, dz = o[2] - c.z, r = Math.hypot(dx, dy, dz), d = Math.max(3, r), lat = (c.x - b.mid[0]) * b.axis[0] + (c.z - b.mid[2]) * b.axis[2], side = i ? 1 : -1, high = clamp((c.y - b.mid[1] - 3) / 6), far = side * lat < 0 ? 1 - Math.max(high, clamp(1 - Math.abs(lat) / (b.beam + 1))) : 0, ahead = smooth(.5, .95, (-dx * bowx - dz * bowz) / (r || 1));
+      const o = b.exhaust[i], dx = o[0] - c.x, dy = o[1] - c.y, dz = o[2] - c.z, r = Math.hypot(dx, dy, dz), d = Math.max(3, r), lat = (c.x - b.mid[0]) * b.axis[0] + (c.z - b.mid[2]) * b.axis[2], side = i ? 1 : -1, high = clamp((c.y - b.mid[1] - 3) / 6), far = side * lat < 0 ? 1 - Math.max(high, clamp(1 - Math.abs(lat) / (b.beam + 1))) : 0, ahead = smooth(.88, .985, (-dx * bowx - dz * bowz) / (r || 1)); /* only from close to the line of her bow do tower and hull stand between; from abeam of the fore part the outlet is in plain sight */
       const sh = db(-7 * far - 7 * ahead), dBA = 68 + 14 * clamp((x - .35) / .65, -.6, 1), dr = b.drown ? b.drown[i] : 0, amp = db(dBA - 70) * 5 / d * sh * run * (1 - .7 * dr);
       to(e.out.gain, amp * NORM, t, .08); to(e.pan.pan, clamp((dx * c.rx + dz * c.rz) / (r || 1) * .85, -1, 1), t, .1); to(e.shade.frequency, clamp(11000 / (1 + d / 70), 900, 9000) * (1 - .6 * Math.max(far, ahead)) * (1 - .75 * dr), t, .1);
       to(e.ng.gain, 2.2 + 3 * x, t, .2); /* the noise share rises with the load */ to(e.cg.gain, dr * amp * NORM * 14 * (.6 + .4 * x), t, .08);
@@ -66,4 +69,4 @@ export class Diesels {
     S.heard((1 - ear.u) * pa + ear.u * pw);
   }
 }
-const NORM = 4.4; /* brings the chain to pressure 1 at gain 1; measured with the render tool */
+const NORM = 2.6; /* brings the chain to pressure 1 at gain 1; measured with the render tool */

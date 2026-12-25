@@ -51,11 +51,12 @@ export function bubble(d, sr, t0, r, amp, xi = 0, wrap = false) {
  * A cloud of bubbles as a texture that loops without a seam.
  * o: sec, rate (bubbles a second), r0..r1 (radius, m), slope (number law r^-slope), clump (0..1: share that comes in bursts), bursts (a second), xi (pitch climb), level (rms).
  */
-export function bubbles(ctx, o, R) {
+export async function bubbles(ctx, o, R, pace) {
   const sr = ctx.sampleRate, n = Math.round(sr * o.sec), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
   const count = Math.round(o.rate * o.sec), e = 1 - (o.slope ?? 2.2), A = Math.pow(o.r0, e), B = Math.pow(o.r1, e);
   const nb = Math.max(1, Math.round(o.sec * (o.bursts ?? 1.3))), bt = [], bw = [], ba = []; for (let i = 0; i < nb; i++) { bt.push(R() * o.sec); bw.push(.04 + R() * R() * .45); ba.push(.3 + R() * 1.4); }
   for (let q = 0; q < count; q++) {
+    if (pace && (q & 63) === 63) await pace();
     const r = Math.pow(A + (B - A) * R(), 1 / e); let t0 = R() * o.sec, a = 1; if (R() < (o.clump || 0)) { const j = (R() * nb) | 0; t0 = bt[j] + Math.abs(R.n()) * bw[j]; t0 = ((t0 % o.sec) + o.sec) % o.sec; a = ba[j]; }
     bubble(d, sr, t0, r, a * Math.pow(r / o.r1, o.pow ?? 1.2) * (.2 + R() * R() * 1.6) * (R() < .5 ? -1 : 1), (o.xi ?? .1) * R() * 2, true);
   }

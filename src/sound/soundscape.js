@@ -52,21 +52,28 @@ export class Soundscape {
     this.ready = this.build();
   }
   async build() {
-    const c = this.ctx, R = this.R, B = this.buf = {}, slow = !this.o.fast, T = this.times = {}, now = () => typeof performance !== 'undefined' ? performance.now() : 0; let t0 = now(); const lap = async k => { T[k] = Math.round(now() - t0); if (slow) await tick(); t0 = now(); };
-    B.white = noise(c, 7.3, R); B.white2 = noise(c, 5.9, R); B.slow = wander(c, 47, .03, .5, R); await lap('noise');
-    // the voices of water: fine bubbles (the hiss of foam and wash), middling ones (laps, gurgle, pouring), big ones (glug, the casing gulping)
-    B.fizz = bubbles(c, { sec: 6.1, rate: 3000, r0: .0003, r1: .003, slope: 2.6, pow: .9, clump: .25, bursts: 2, level: .1 }, R); await lap('fizz');
-    B.gurgle = bubbles(c, { sec: 13.7, rate: 700, r0: .0009, r1: .007, slope: 2.5, pow: .9, clump: .6, bursts: 2.2, level: .1 }, R); await lap('gurgle');
-    B.glug = bubbles(c, { sec: 17.3, rate: 60, r0: .004, r1: .016, slope: 2, clump: .75, bursts: 1.1, level: .1, xi: .05 }, R); await lap('glug');
-    if (this.o.assets) { await this.load(this.o.assets).catch(e => { this.rec = null; console.warn('sound: recordings not loaded, synthesis alone', e); }); await lap('recordings'); }
-    for (const L of [OpenSea, HullSea, Diesels, Deep]) { const l = new L(this); this.layers.push(l); this[l.name] = l; if (l.build) await l.build(slow ? tick : null); await lap(l.name); }
-    this.built = true;
+    // In slices: no piece of work holds the page for more than a few milliseconds (more only where the picture itself is slow), and the sea sounds as soon as its own two buffers stand; the rest joins as it is ready.
+    const c = this.ctx, R = this.R, B = this.buf = {}, slow = !this.o.fast, T = this.times = {}, now = () => typeof performance !== 'undefined' ? performance.now() : 0; let t0 = now(), tl = t0, budget = 6, waits = 0; this.t00 = t0;
+    const pace = this.pace = slow ? async () => { if (now() - t0 < budget) return; const a = now(); await tick(); waits++; budget = clamp((now() - a) * .25, 6, 60); t0 = now(); } : null, lap = async k => { T[k] = Math.round(now() - tl); if (pace) await pace(); tl = now(); };
+    const add = async L => { const l = new L(this); if (l.build) await l.build(pace); this.layers.push(l); this[l.name] = l; this.built = true; await lap(l.name); };
+    const rec = this.o.assets ? this.load(this.o.assets, pace).catch(e => { this.rec = null; console.warn('sound: recordings not loaded, synthesis alone', e); }) : null; /* fetched and decoded meanwhile */
+    B.white = noise(c, 7.3, R); if (pace) await pace(); B.white2 = noise(c, 5.9, R); if (pace) await pace(); B.slow = wander(c, 47, .03, .5, R); await lap('noise');
+    // the voices of water: fine bubbles (the hiss of foam and wash), middling ones (laps, gurgle, pouring), big ones (glug, the casing gulping), drops
+    B.fizz = await bubbles(c, { sec: 6.1, rate: 3000, r0: .0003, r1: .003, slope: 2.6, pow: .9, clump: .25, bursts: 2, level: .1 }, R, pace); await lap('fizz');
+    await add(OpenSea); T.first = Math.round(now() - this.t00);
+    B.glug = await bubbles(c, { sec: 17.3, rate: 60, r0: .004, r1: .016, slope: 2, clump: .75, bursts: 1.1, level: .1, xi: .05 }, R, pace); await lap('glug');
+    await add(Diesels);
+    B.gurgle = await bubbles(c, { sec: 13.7, rate: 700, r0: .0009, r1: .007, slope: 2.5, pow: .9, clump: .6, bursts: 2.2, level: .1 }, R, pace); await lap('gurgle');
+    B.patter = await bubbles(c, { sec: 9.7, rate: 240, r0: .0005, r1: .0024, slope: 2.2, pow: .8, clump: .1, bursts: 1.3, level: .1 }, R, pace); await lap('patter'); /* drops falling into water, one by one */
+    if (rec) { await rec; await lap('recordings'); }
+    for (const L of [HullSea, Deep]) await add(L);
+    T.waits = waits; T.all = Math.round(now() - this.t00);
   }
   /** The recorded water (assets/sound/water.mp3: pieces cut from one free recording of surf, see CREDITS.txt): single breaking waves and quieter washes. */
-  async load(base) {
+  async load(base, pace) {
     const c = this.ctx, raw = await (await fetch(base + 'water.mp3')).arrayBuffer(), all = await c.decodeAudioData(raw), d = all.getChannelData(0), sr = all.sampleRate, cut = ([t, len]) => { const i0 = Math.max(0, Math.round((t - .01) * sr)), n = Math.min(d.length - i0, Math.round((len + .08) * sr)), b = c.createBuffer(1, n, sr), o = b.getChannelData(0); o.set(d.subarray(i0, i0 + n)); for (let i = 0, m = Math.round(sr * .03); i < m; i++) { o[i] *= i / m; o[n - 1 - i] *= i / m; }
       let s = 0, best = 0, at = 0, a = 0; const w = Math.round(sr * .05); for (let i = 0; i < n; i++) { s += o[i] * o[i]; a += o[i] * o[i]; if (i >= w) s -= o[i - w] * o[i - w]; if (s > best) { best = s; at = i; } } return { b, peak: at / sr, rms: Math.sqrt(a / n), last: -99 }; };
-    this.rec = { wave: WATER.slice(0, 18).map(cut), quiet: WATER.slice(18).map(cut) };
+    const P = []; for (const w of WATER) { P.push(cut(w)); if (pace) await pace(); } this.rec = { wave: P.slice(0, 18), quiet: P.slice(18) };
   }
   /** A recorded piece not heard in the last 8 s, or null. */
   piece(list) { const ok = list.filter(p => this.t - p.last > 8); if (!ok.length) return null; const p = ok[(this.R() * ok.length) | 0]; p.last = this.t; return p; }
@@ -97,7 +104,7 @@ export class Soundscape {
     to(this.waterG.gain, out * Math.sin(u * Math.PI / 2) * (opn ? 0 : 1), t, .035); to(this.waterHP.frequency, clamp(375 / Math.max(.3, this.ear.depth), 30, 500), t, .15);
     this.loud = 0; for (const l of this.layers) l.step(dt, sc, t, this.ear); this.fresh = false; /* fresh: the first step after a silence: things take their state at once instead of gliding to it */
     // loudness: the master follows the level of the mix half way (in dB), slowly, as the ear does: calm is not mute, a storm does not clip. Measured on the mix itself, before the master
-    { const A = this.an, d = this.anD; A.getFloatTimeDomainData(d); let p = 0; for (let i = 0; i < d.length; i++) p += d[i] * d[i]; p /= d.length; if (this.fresh && !(this.P > 0)) this.P = this.loud * 1.5; else { const rt = Math.min(1, Math.max(dt, t - (this.tLast ?? t))); /* by the clock of the sound, not of the picture: slow frames must not slow the master */ this.P += (p - this.P) * (1 - Math.exp(-rt / (p > this.P ? 4 : 8))); } this.tLast = t; this.trim = REF / Math.sqrt(Math.sqrt(clamp(this.P, .004, 400))); this.dBA = 70 + 10 * Math.log10(Math.max(this.loud, 1e-6)); if (this.o.trimLog) this.o.trimLog.push(this.trim); if (this.o.trimPlay) this.trim = this.o.trimPlay[this.nstep] ?? this.trim; /* for tests: a stem is rendered with the master of the whole mix */ this.nstep = (this.nstep || 0) + 1; to(this.trimG.gain, this.trim, t, .15); }
+    { const A = this.an, d = this.anD; A.getFloatTimeDomainData(d); let p = 0; for (let i = 0; i < d.length; i++) p += d[i] * d[i]; p /= d.length; if (this.fresh && !(this.P > 0)) this.P = this.loud * 1.5; else { const rt = Math.min(1, Math.max(dt, t - (this.tLast ?? t))); /* by the clock of the sound, not of the picture: slow frames must not slow the master */ this.P += (p - this.P) * (1 - Math.exp(-rt / (p > this.P ? 4 : 8))); } this.tLast = t; this.trim = REF / Math.sqrt(Math.sqrt(clamp(this.P, .0004, 400))); this.dBA = 70 + 10 * Math.log10(Math.max(this.loud, 1e-6)); if (this.o.trimLog) this.o.trimLog.push(this.trim); if (this.o.trimPlay) this.trim = this.o.trimPlay[this.nstep] ?? this.trim; /* for tests: a stem is rendered with the master of the whole mix */ this.nstep = (this.nstep || 0) + 1; to(this.trimG.gain, this.trim, t, .15); }
     if (t0) { const d = (performance.now() - t0) * 1000; this.cost += (d - this.cost) * .05; if (d > this.costMax) this.costMax = d; }
   }
   /** Layers tell how loud they are now (power, 1 = 70 dB(A)) so that the master can follow. */
