@@ -89,3 +89,32 @@ Temperatures and depths from the pages linked; the places named for U-boats are 
 - `cetacean.js`: `law(h, t, m)` gives the swing along the body (snout, flukes, least); `gait()` deals out runs of strokes and glides; `fins(dt, E)` works the flippers, lolls the body, turns the head and now and then rolls an eye towards the boat.
 - `pod.js`: whales stroke at the surface as far as the flukes fit under it; the sperm whale's long dive is a roll (head down, back out, tail stock, flukes); `HABIT[..].nearby` is how close a summoned whale (`near: true`) passes, and about one visit in three of its own accord.
 - Figures used (sweep of the flukes about a fifth of the length, Strouhal .2 to .35, beat rates by size) are from memory of the tagging and film studies, not looked up again.
+
+## Humpback and the whales' camera (changes outside src/life, made in this tree; compare with the app before merging)
+
+- `src/boatview.js` line 58, list `GUESTS`: two new entries, `humpback` (surface) and `humpbackBelow` (boat submerged and silent).
+  Lines 61 and 118: `/Whale/.test(...)` became `/Whale|humpback/.test(...)` (fly-to at a meeting, and `near` at the summons).
+- `src/main.js`, function `watch`:
+  line 115: the watched visit is found by `(v.as || v.name) === o.watch` (the under-water humpback visit calls itself `humpbackBelow`).
+  lines 118 to 122: a new branch for whales in front of the old one, which now serves the birds alone. Whales are watched from abeam or
+  three-quarters behind, 1.25 lengths away, 2.4 m plus .06 lengths above the water (under water: a little above the animal), and the
+  camera is only moved when it is nearer than .95 or farther than 1.6 lengths, steeper than 18 degrees, or ahead of the animal;
+  inside those bounds dragging is left alone. It no longer stays at the boat: it goes with the whale until the visit leaves.
+- Not done, wanted: a button for the porpoise in `GUESTS` (it only comes by the director; the expert's meeting run for it failed
+  because the button `b-life-porpoise` does not exist).
+- Not done, wanted in the water shader: the humpback's footprint (a smooth slick .5 to .8 lengths across, 40 to 90 s) where the flukes
+  went down; today only foam marks the place. The place and time are known in `pod.js` where `S.over` ends.
+- Sound: the humpback has no entry in `listen.js`; a blow like the fin whale's, shorter and breathier, would fit.
+- `tools/life.html` lists `humpbackBelow` as a second species; it is the same animal.
+
+## Wanted from the water shader (not in src/life)
+- Footprint of a sounding whale: up to four at a time, each with position (x, z in the sea's own frame, so that it stays behind when
+  the boat moves or turns), radius (.25 to .4 body lengths, growing by a quarter over its life) and age (0 to 90 s; full after 3 s,
+  fading from 40 s). Inside it: small waves damped to nothing, so that the sky is mirrored smooth, with a slightly raised rim.
+  `HumpbackVisit.pour` in hump.js knows place and moment (where it now lays a foam ring, `S.downF`).
+- The white flipper seen through the surface is a flat turquoise cut-out today. What it needs is in the water's refraction pass, not in
+  the body: more of the water's own depth colour with the length of the path under water (it is about 2 to 5 m down), the light net on it,
+  and its outline broken by the waves' refraction (offset of the lookup by the surface normal, growing with depth). The body shader
+  can only darken it: tell me if the body should fade its white by depth itself.
+- `src/main.js` `watch`, whale branch: for the last dive (`best.over`) the camera now drifts almost astern (about 162 degrees) and
+  stays 2.2 m over the water, so that the flukes are seen from behind.

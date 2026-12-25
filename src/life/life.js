@@ -1,4 +1,5 @@
 // Sea life: which animals there are, when they appear, and the hooks the sea scene calls. See INTEGRATION.md.
+import { HumpbackVisit } from './hump.js';
 import * as THREE from '../../vendor/three.module.min.js';
 import { sharedUniforms } from './skin.js';
 import { SKY_GLSL } from '../sky.js';
@@ -27,6 +28,7 @@ export const SPECIES = {
   dolphin: { label: 'Common dolphin', make: (l, n, o) => new DolphinVisit(l, n, o) },
   pilotWhale: { label: 'Pilot whale', make: (l, n, o) => new WhaleVisit(l, n, o) },
   spermWhale: { label: 'Sperm whale', make: (l, n, o) => new WhaleVisit(l, n, o) },
+  humpback: { label: 'Humpback whale', make: (l, n, o) => new HumpbackVisit(l, 'humpback', o) }, humpbackBelow: { label: 'Humpback whale, under water', make: (l, n, o) => new HumpbackVisit(l, 'humpback', o) },
   finWhale: { label: 'Fin whale', make: (l, n, o) => new WhaleVisit(l, n, o) },
   fulmar: { label: 'Fulmar', make: (l, n, o) => new BirdVisit(l, n, o) },
   shearwater: { label: 'Great shearwater', make: (l, n, o) => new BirdVisit(l, n, o) },

@@ -14,6 +14,7 @@ const TABLE = {
   porpoise: { where: 'top', north: 5, atlantic: .3, warm: 0, norway: 3, night: 0, sea: 1, fast: 5 },
   pilotWhale: { where: 'top', north: .1, atlantic: 1.6, warm: 1, norway: 1.2, night: .15, sea: 2 },
   finWhale: { where: 'top', north: 0, atlantic: 1.4, warm: .7, norway: 1.2, night: .1, sea: 2 },
+  humpback: { where: 'top', north: 0, atlantic: .5, warm: .5, norway: .5, night: .1, sea: 2 },
   spermWhale: { where: 'top', north: 0, atlantic: 1, warm: 1.2, norway: .8, night: .1, sea: 2 },
   blueShark: { where: 'deep', north: .3, atlantic: 4, warm: 4, norway: 0, night: .5, fast: 3, to: 120 },
   greatWhite: { where: 'deep', north: 0, atlantic: .15, warm: .2, norway: 0, night: .3, fast: 3, to: 120 },
@@ -25,6 +26,7 @@ const TABLE = {
   compass: { where: 'deep', north: 4, atlantic: .7, warm: 0, norway: 1.5, night: 1, fast: 2.5, to: 45 },
   'pilotWhale ': { where: 'deep', north: 0, atlantic: .6, warm: .5, norway: .4, night: .5, fast: 5 },
   'spermWhale ': { where: 'deep', north: 0, atlantic: .4, warm: .5, norway: .3, night: .5, fast: 4 },
+  'humpback ': { where: 'deep', north: 0, atlantic: .25, warm: .25, norway: .2, night: .4, fast: 3.5, to: 60 },
   'finWhale ': { where: 'deep', north: 0, atlantic: .3, warm: .2, norway: .3, night: .3, fast: 5 },
 };
 export class Director {

@@ -40,13 +40,14 @@ export const sharedUniforms = water => { const U = water.uniforms, o = {}; for (
 /** Material for a body with a spine and up to eight fins.
  *  fins: [[x, y, z, spine place], ...] hinge points of the paired fins, right side; parts 2k+1 (right) and 2k+2 (left) turn about hinge k.
  *  vary, move, after: more vertex declarations, code before and after the spine is applied; extra: more uniforms.
+ *  finMove: other code for turning a fin about its hinge (q: place from the hinge, n: normal, f: its four numbers, u: span, sd: side).
  *  skin: GLSL body filling alb, rough, sil, thin, occ, bump from vP (rest place), vB, vS (side). */
-export function bodyMaterial(shared, { fins, skin, head = '', vary = '', move = '', after = '', extra = {}, side = THREE.FrontSide }) {
+export function bodyMaterial(shared, { fins, skin, head = '', vary = '', move = '', after = '', extra = {}, side = THREE.FrontSide, finMove = '' }) {
   const n = Math.max(1, fins.length), glf = v => Number(v).toFixed(5);
   const vert = `precision highp float; precision highp sampler2D; attribute vec4 aB; ${OCEAN_GLSL} ${SPINE_GLSL} uniform float uLevel, uSea, uLap; varying float vSea; uniform vec4 uF[${n * 2}]; uniform vec4 uTip; varying vec3 vP, vW, vN, vR; varying vec4 vB; ${vary} const vec4 HG[${n}]=vec4[${n}](${(fins.length ? fins : [[0, 0, 0, 0]]).map(f => `vec4(${f.map(glf)})`)});
-mat2 r2(float a){ float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }
+mat2 r2(float a){ float c=cos(a), s=sin(a); return mat2(c,s,-s,c); } vec3 rod(vec3 v, vec3 k, float a){ float c=cos(a), s=sin(a); return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c); }
 void main(){ vec3 p=position, n=normal; float s=aB.x; int part=int(aB.y+.5); vP=p; vR=normal; vB=aB; vec3 l=p+vec3(s,0.,0.);
- if(part>0&&part<=${fins.length * 2}){ int k=(part-1)/2; vec4 h=HG[k], f=uF[part-1]; float sd=part%2==1?1.:-1.; s=h.w; vec3 q=p-vec3(h.x,h.y,h.z*sd); float u=aB.z, fl=(f.x+f.w*u*u)*sd, blend=smoothstep(0.,.18,u); q.xy=r2(-f.y*blend)*q.xy; n.xy=r2(-f.y*blend)*n.xy; q.xz=r2(f.z*sd*blend)*q.xz; n.xz=r2(f.z*sd*blend)*n.xz; q.zy=r2(fl*blend)*q.zy; n.zy=r2(fl*blend)*n.zy; l=q+vec3(h.x+s,h.y,h.z*sd); }
+ if(part>0&&part<=${fins.length * 2}){ int k=(part-1)/2; vec4 h=HG[k], f=uF[part-1]; float sd=part%2==1?1.:-1.; s=h.w; vec3 q=p-vec3(h.x,h.y,h.z*sd); float u=aB.z; ${finMove || `float fl=(f.x+f.w*u*u)*sd, blend=smoothstep(0.,.18,u); q.xy=r2(-f.y*blend)*q.xy; n.xy=r2(-f.y*blend)*n.xy; q.xz=r2(f.z*sd*blend)*q.xz; n.xz=r2(f.z*sd*blend)*n.xz; q.zy=r2(fl*blend)*q.zy; n.zy=r2(fl*blend)*n.zy;`} l=q+vec3(h.x+s,h.y,h.z*sd); }
  else if(part>=20&&part<30){ int m=part-20; float b=m==0?uTip.x:m==1?uTip.y:uTip.z; if(m==2) l.y+=b*aB.z*aB.z*(.3+.7*aB.w); else l.z+=b*aB.z*aB.z*(.3+.7*aB.w); }
  ${move} vec3 w; spine(s,l,n,w); vW=w; vN=n; vSea=uLap>0.?uLevel+oceanHeight(w.xz):uSea; ${after} gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
   const frag = LIFE_HEAD + ` varying float vSea; varying vec3 vP, vW, vN, vR; varying vec4 vB; uniform float uLen; uniform vec4 uVar; ${vary.replace(/attribute[^;]*;|uniform[^;]*;/g, '')} ${head}

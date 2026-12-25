@@ -34,7 +34,7 @@ function geometry(S, q) { // q: 0 fine, 1 middle, 2 far
 // ---- the skin: relief and paint are worked out once, on the graphics card, into two pictures of one flank ----
 const f = v => Number(v).toFixed(5);
 export const f5 = f;
-const CHART = (K, body) => `precision highp float; precision highp sampler2D; varying vec2 vUv; uniform sampler2D uLoft, uNoise; uniform vec2 uPx; uniform float uPass;
+export const CHART = (K, body) => `precision highp float; precision highp sampler2D; varying vec2 vUv; uniform sampler2D uLoft, uNoise; uniform vec2 uPx; uniform float uPass;
 const float END=${f(body.end)}, POW=${f(POW)};
 vec4 row(float u, int r){ float x=clamp(u,0.,1.)*255.; int i=int(min(floor(x),254.)); float t=x-float(i); vec4 a=texelFetch(uLoft,ivec2(max(i-1,0),r),0), b=texelFetch(uLoft,ivec2(i,r),0), c=texelFetch(uLoft,ivec2(i+1,r),0), d=texelFetch(uLoft,ivec2(min(i+2,255),r),0); return .5*(2.*b+(c-a)*t+(2.*a-5.*b+4.*c-d)*t*t+(3.*b-a-3.*c+d)*t*t*t); }
 vec3 at(vec2 c){ vec4 a=row(c.x,0), b=row(c.x,1); float g=(c.y-.5)*3.14159265, q=sin(g), w=max(cos(g),0.), e=q>0.?b.x:b.y, k=pow(pow(abs(q),e)+pow(w,e),-1./e); float yc=mix(a.y,a.x,b.z); return vec3(END*pow(max(c.x,1e-5),POW),yc+(q>0.?a.x-yc:yc-a.y)*q*k,a.z*w*k); }
@@ -65,7 +65,7 @@ float relief(vec2 c, vec3 p, float cut){
  float b=smoothstep(.02,.12,p.x)*smoothstep(.9,.7,p.x); h+=b*((n.r-.5)*.0009+(n2.g-.5)*.00004);
  { float w=smoothstep(.17,.24,p.x)*smoothstep(.62,.4,p.x)*smoothstep(.72,.5,c.y); float a=p.x*92.+c.y*5.+n.g*3.2; h+=w*.000016*sin(a*6.2832)*smoothstep(.35,.65,n2.r); } // soft folds of a bending flank
  return h; }`;
-const SHAPE = `
+export const SHAPE = `
 void main(){
  vec2 c=vUv; vec3 p=at(c); vec2 e=uPx*.75; vec2 a=clamp(c-e,vec2(.004,0.),vec2(1.)), b=clamp(c+e,vec2(.008,0.),vec2(1.));
  vec3 pu0=at(vec2(a.x,c.y)), pu1=at(vec2(b.x,c.y)), pv0=at(vec2(max(c.x,.004),a.y)), pv1=at(vec2(max(c.x,.004),b.y)); float h=relief(c,p,1.);
@@ -94,7 +94,7 @@ const BLUE_PAINT = K => `
  { float y=v-(.60+.04*smoothstep(.2,.5,s)-.10*smoothstep(.5,.75,s)); al*=1.-.12*G(y,.0032)*smoothstep(.16,.2,s)*smoothstep(.78,.7,s)*(.6+.4*sin(s*1500.)); }        // side line
  sheen=smoothstep(-.03,.10,k)*smoothstep(.40,.16,k)*(.75+.5*(n1.r-.5));`;
 /** Paints the pictures once and keeps them for the life of the page. */
-function bake(r, noise, W, S) {
+export function bake(r, noise, W, S) {
   if (!r) return {}; if (S.baked?.r === r) return S.baked.o; const { K, G, body } = S, BAKE = CHART(K, body) + G.form(K) + SHAPE + G.paint(K) + ' gl_FragColor=vec4(sqrt(clamp(al,0.,1.)),sheen); }'; const H = W / 4, mk = type => { const t = new THREE.WebGLRenderTarget(W, H, { type, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); t.texture.anisotropy = 4; return t; }, A = mk(THREE.UnsignedByteType), B = mk(THREE.HalfFloatType), loft = new THREE.DataTexture(body.data(256), 256, 2, THREE.RGBAFormat, THREE.FloatType); loft.needsUpdate = true;
   const m = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: BAKE, uniforms: { uLoft: { value: loft }, uNoise: noise, uPx: { value: new THREE.Vector2(1 / W, 1 / H) }, uPass: { value: 0 } }, depthTest: false, depthWrite: false }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), sc = new THREE.Scene(), cam = new THREE.Camera(), old = r.getRenderTarget(), sh = r.shadowMap.autoUpdate; q.frustumCulled = false; sc.add(q); r.shadowMap.autoUpdate = false;
   for (const [t, p] of [[A, 0], [B, 1]]) { m.uniforms.uPass.value = p; r.setRenderTarget(t); r.render(sc, cam); } r.setRenderTarget(old); r.shadowMap.autoUpdate = sh; loft.dispose(); m.dispose(); q.geometry.dispose(); S.baked = { r, o: { uSkA: { value: A.texture }, uSkB: { value: B.texture } }, A, B }; return S.baked.o;
@@ -118,7 +118,7 @@ const BLUE_SKIN = `
  else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), g=atan(e.y,e.x); vec3 ir=mix(vec3(.06,.08,.10),vec3(.20,.25,.28),smoothstep(.66,.86,r)*(.8+.2*sin(g*37.+n2.r*4.))); { vec3 R=reflect(-V,N); glint=vec3(.75,1.,1.)*(.35*smoothstep(.70,.95,R.y)+.9*smoothstep(.955,.985,dot(R,normalize(vec3(uSunDir.x,2.,uSunDir.z))))); } alb=mix(ir,vec3(.0012),smoothstep(.76,.70,r)); alb=mix(alb,vec3(.01),smoothstep(.90,.95,r)); rough=.05; sil=.0; occ=mix(1.,.55,smoothstep(.6,1.,r)*step(0.,e.y)+.3*smoothstep(.8,1.,r)); }
  alb+=glint*.6;
  bump+=(n3.g-.5)*.00003*near*step(part,30.); `;
-const VARY = 'attribute vec4 aT; varying vec4 vT, vQ; uniform sampler2D uSkB;', MOVE = 'vT=aT; if(part==0) l+=normal*((textureLod(uSkB,aT.xy,2.).b-.5)*.02);', BLUE_HEAD = `
+export const VARY = 'attribute vec4 aT; varying vec4 vT, vQ; uniform sampler2D uSkB;', MOVE = 'vT=aT; if(part==0) l+=normal*((textureLod(uSkB,aT.xy,2.).b-.5)*.02);', BLUE_HEAD = `
 vec3 tailPaint(vec3 P, float s){ float a=(P.y-.012)*.80-(s-.775)*.60, up=smoothstep(-.012,.012,P.y); vec3 c=mix(vec3(.21,.265,.33),mix(vec3(.155,.195,.260),vec3(.068,.100,.170),smoothstep(-.014,.008,a)),up); return mix(c,vec3(.018,.028,.055),clamp(smoothstep(.945,.99,s)*.6+.7*smoothstep(-.06,-.085,P.y),0.,1.)); }`;
 
 /** Moves points of the body and the fins along it by w(s, z), for heads whose front edge is not straight. */
