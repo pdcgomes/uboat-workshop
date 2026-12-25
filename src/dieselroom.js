@@ -9,7 +9,7 @@ import { fitout } from './fitout.js';
 const N = 9, PITCH = .58, RC = .23, ROD = 1.0, BORE = .2, YC = -1.05, ZC = 1.02, ORDER = [1, 3, 5, 7, 9, 8, 6, 4, 2], fire = i => ORDER.indexOf(i + 1) * 80;
 // crank degrees after firing top dead centre; intake opens 75 before and closes 35 after, exhaust opens 45 before and closes 55 after (S41-5)
 const lift = (a, s, e) => { a = ((a % 720) + 720) % 720; return a < s || a > e ? 0 : Math.sin((a - s) / (e - s) * Math.PI) ** 1.2; };
-export const INTAKE = [285, 575], EXHAUST = [135, 415], RPM = [0, 295, 383, 470]; // quarter, half and full rated power
+export const INTAKE = [285, 575], EXHAUST = [135, 415], RPM = [0, 165, 291, 470]; // direct drive: the shaft turns as fast as the engine, about 26 a minute for each knot (manual of the VII C: 180 at 7.2 kn, 340 at 12.4, 471 at 17.7)
 
 export function buildDieselRoom(b, out, parent) {
   const [, , X0, X1] = b.rooms.find(r => r[0] === 'diesel'), T = fitout(out, parent, X0, X1), { P, R0, g, k, lining, wallZ, label, gauge, wheel, flange, band, pipe, cage, prism, sector, tex, lampMat, redMat, iv, ivD, steel, iron, brass, alu, black, red, green, blue, brown, violet, grey, yellow, leather, copper } = T;
