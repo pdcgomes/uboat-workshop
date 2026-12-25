@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>U-boat workshop</title>
+<meta name="claude:search" content="Interactive 3D explorer of four German Second World War U-boat types, with zoomable blueprints drawn from the 3D models, a wave-simulated ocean, a full Type IXC/40 control room and running diesel room, cutaway hulls and working machinery. Viewers dive the boat, tour compartments and run diesels, motors, torpedoes, hydrophones, radar, periscope, snorkel and an Enigma M4. Overcast-sea colours with red oxide accents; a submarine cutaway simulator and museum exhibit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>U-boat workshop</h1><nav id="types" aria-label="Boat type"></nav></header>
+<nav id="views" aria-label="View"></nav>
+<main><section id="stage"><canvas id="gl"></canvas><div id="labels"></div><div id="sheet" hidden></div><div id="load">Laying down the hull</div>
+<div id="tools"><button id="pause" type="button">Pause</button><button id="home" type="button">Reset view</button><button id="names" type="button" aria-pressed="true">Labels</button></div>
+<div id="zoom" hidden><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zfit" type="button">Whole sheet</button></div></section>
+<aside id="panel"></aside></main>
+<script type="module" src="src/main.js"></script></body></html>

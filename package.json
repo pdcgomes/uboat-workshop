@@ -1,0 +1,14 @@
+{
+  "name": "uboat-workshop",
+  "version": "2.1.0",
+  "description": "Interactive 3D U-boat models",
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "private": true,
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "type": "module"
+}

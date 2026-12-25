@@ -1,0 +1,2090 @@
+{
+ "meta": {
+  "schemaVersion": 1,
+  "generated": "2026-12-23",
+  "sourceAccess": "URLs were read through a web-search tool that returns excerpts and summaries. The pages themselves could not be opened, so treat values as needing a check against the page.",
+  "licence": "Facts compiled in own words; see README",
+  "confidenceLevels": {
+   "cross-checked": "Core facts agree across two or more independent-looking sources",
+   "search-summary": "From web-search summaries of the listed pages, page not opened",
+   "secondary-single-source": "From the Wikipedia-derived dataset only",
+   "unverified-memory": "Background knowledge, needs a source. In fieldConfidence, applies to that field path; \"*\" means every field"
+  },
+  "carriedByNote": "Type ids from types.json; \"*\" means general issue. Lists show typical, not guaranteed, fits.",
+  "count": 73
+ },
+ "equipment": [
+  {
+   "id": "eng-mwm-rs127s",
+   "category": "diesel-engine",
+   "name": "MWM RS 127 S",
+   "introduced": "1935",
+   "carriedBy": [
+    "iia",
+    "iib",
+    "iic",
+    "iid"
+   ],
+   "specs": {
+    "hpEach": 350,
+    "cylinders": 6
+   },
+   "summary": "Six-cylinder four-stroke diesel for the coastal boats.",
+   "sources": [
+    "https://uboat.net/types/iia.htm"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "eng-man-m6v4046",
+   "category": "diesel-engine",
+   "name": "MAN M6V 40/46",
+   "introduced": "1936",
+   "carriedBy": [
+    "viia",
+    "viib",
+    "viic"
+   ],
+   "specs": {
+    "hpEach": 1400,
+    "cylinders": 6
+   },
+   "summary": "Six-cylinder diesel of the Type VII. Supercharging raised the pair to 2,800 hp.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": [
+    "Ratings of a pair: 2,310 hp unsupercharged in the VIIA (memory), 2,800 hp supercharged."
+   ]
+  },
+  {
+   "id": "eng-gw-f46",
+   "category": "diesel-engine",
+   "name": "Germaniawerft F46",
+   "introduced": "about 1939-1940",
+   "carriedBy": [
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "xiv"
+   ],
+   "specs": {
+    "hpEach": 1600,
+    "cylinders": 6
+   },
+   "summary": "Supercharged six-cylinder four-stroke with a mechanically driven Roots-type blower. The usual engine of later Type VIIs and of the Type XIV.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://en.wikipedia.org/wiki/Type_XIV_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "eng-man-m9v4046",
+   "category": "diesel-engine",
+   "name": "MAN M9V 40/46",
+   "introduced": "1938",
+   "carriedBy": [
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "hpEach": 2200,
+    "cylinders": 9
+   },
+   "summary": "Nine-cylinder engine with exhaust turbocharger, standard for the Type IX.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://naval-encyclopedia.com/ww2/germany/type-ix-u-boats.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "eng-mwm-rs34s",
+   "category": "diesel-engine",
+   "name": "MWM RS 34 S cruising diesel",
+   "introduced": "1942",
+   "carriedBy": [
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "hpEach": 500,
+    "cylinders": 6
+   },
+   "summary": "Auxiliary diesel-generator pair for economical cruising, giving about 1,000 hp together.",
+   "sources": [
+    "https://naval-encyclopedia.com/ww2/germany/type-ixd.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "eng-man-m6v4046kbb",
+   "category": "diesel-engine",
+   "name": "MAN M6V 40/46 KBB",
+   "introduced": "1944",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {
+    "hpEach": 2000,
+    "cylinders": 6
+   },
+   "summary": "Exhaust-turbocharged engine of the Type XXI. The turbocharger was dropped in service because back pressure on the snorkel made it useless.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_XXI_submarine"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "eng-walter",
+   "category": "closed-cycle-turbine",
+   "name": "Walter hydrogen peroxide turbine",
+   "introduced": "1940 (V 80)",
+   "carriedBy": [
+    "v80",
+    "xviia-wa201",
+    "xviia-wk202",
+    "xviib",
+    "xviig",
+    "xviii",
+    "type-xxii",
+    "type-xxiv",
+    "type-xxvi"
+   ],
+   "specs": {
+    "hp": "2,500 per turbine (XVIIB)"
+   },
+   "summary": "High-test peroxide was catalysed into steam and oxygen, fuel was burned in the oxygen and the gas drove a turbine. Very fast, very thirsty.",
+   "sources": [
+    "https://uboat.net/types/walter.htm",
+    "https://uboat.net/types/walter_hist.htm",
+    "https://en.wikipedia.org/wiki/Type_XVII_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "mot-aeg-gu460",
+   "category": "electric-motor",
+   "name": "AEG GU 460/8-276",
+   "introduced": "about 1939",
+   "carriedBy": [
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "xiv"
+   ],
+   "specs": {
+    "hpEach": 375
+   },
+   "summary": "Double-ended motor-generator, the usual Type VII fit.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "mot-ssw-gu343",
+   "category": "electric-motor",
+   "name": "SSW GU 343/38-8",
+   "introduced": "about 1941",
+   "carriedBy": [
+    "viic"
+   ],
+   "specs": {
+    "hpEach": 375
+   },
+   "summary": "Equivalent alternative to the AEG motor with the same output.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "mot-ssw-gu345",
+   "category": "electric-motor",
+   "name": "SSW GU 345/34",
+   "introduced": "1938",
+   "carriedBy": [
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "hpEach": 500
+   },
+   "summary": "Type IX motor-generator.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": [
+    "Designated 1 GU 345/34 in one search result and 2 GU 345/34 in others."
+   ]
+  },
+  {
+   "id": "mot-ssw-gu365",
+   "category": "electric-motor",
+   "name": "SSW 2 GU 365/30",
+   "introduced": "1944",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {
+    "hpEach": 2500,
+    "creepHpEach": 113
+   },
+   "summary": "High-power Type XXI motor, supplemented by belt-driven GV 323/28 creep motors.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_XXI_submarine"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "battery-main",
+   "category": "battery",
+   "name": "AFA lead-acid main battery",
+   "introduced": "1935",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "cells": {
+     "viic": 124,
+     "ixc40": 124,
+     "xxi": 372,
+     "iid": 62
+    }
+   },
+   "summary": "Two half-batteries of 62 cells were normal in the VII and IX. The XXI carried three groups with roughly three times the capacity.",
+   "sources": [
+    "https://uboat.net/technical/batteries.htm"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "snorkel",
+   "category": "snorkel",
+   "name": "Schnorchel",
+   "introduced": "trials 1943, service early 1944",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc",
+    "ixc40",
+    "ixd2",
+    "xb",
+    "xxi",
+    "xxiii"
+   ],
+   "specs": {
+    "trialBoats": [
+     "u-58",
+     "u-57",
+     "u-448"
+    ],
+    "earlyFits": [
+     "u-211 (Nov 1943)",
+     "u-264 (Dec 1943)"
+    ]
+   },
+   "summary": "Air mast that let the diesels run at periscope depth. On the Type VII it folded forward into a recess to port, on the Type IX to starboard; Elektroboote had telescopic masts. More than 200 older boats were converted.",
+   "sources": [
+    "https://uboat.net/technical/schnorchel_fitted.htm",
+    "https://en.wikipedia.org/wiki/Submarine_snorkel",
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-3.html"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "First snorkel patrol: many books say U-264; uboat.net says U-539 left on 2 January 1944, a month before U-264."
+   ]
+  },
+  {
+   "id": "torp-g7a",
+   "category": "torpedo",
+   "name": "G7a (T I)",
+   "introduced": "1934",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "warheadKg": 280,
+    "settings": [
+     "44 kn/6,000 m",
+     "40 kn/8,000 m",
+     "30 kn/12,500 m"
+    ],
+    "propulsion": "wet heater"
+   },
+   "summary": "Wet-heater steam torpedo burning Decalin. Fast and long-legged, but its bubble track gave it away, so it was mostly used at night.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7a_torpedo"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "specs": "unverified-memory"
+   },
+   "conflicts": [
+    "The 44 kn setting is described as used only by S-boats."
+   ]
+  },
+  {
+   "id": "torp-g7e-t2",
+   "category": "torpedo",
+   "name": "G7e (T II)",
+   "introduced": "1936 (service use from 1939)",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "warheadKg": 280,
+    "settings": [
+     "30 kn/5,000 m"
+    ],
+    "propulsion": "electric"
+   },
+   "summary": "Wakeless battery torpedo. Range was short and the battery had to be preheated to 30 °C to reach it.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7e_torpedo"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": [
+    "Warhead: 280 kg per NavWeaps (which notes figures up to 430 kg elsewhere), 300 kg in the Wikipedia table."
+   ]
+  },
+  {
+   "id": "torp-g7e-t3",
+   "category": "torpedo",
+   "name": "G7e (T III)",
+   "introduced": "about 1942",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "warheadKg": 280,
+    "settings": [
+     "30 kn/5,000 m"
+    ],
+    "propulsion": "electric"
+   },
+   "summary": "T II with a new influence and contact pistol, ending the early-war pistol troubles.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7e_torpedo"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "torp-g7e-t3a",
+   "category": "torpedo",
+   "name": "G7e (T IIIa)",
+   "introduced": "about 1943",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "warheadKg": 280,
+    "settings": [
+     "30 kn/7,500 m"
+    ],
+    "propulsion": "electric"
+   },
+   "summary": "T III with a larger 125 Ah battery.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "torp-g7e-t3c",
+   "category": "torpedo",
+   "name": "G7e (T IIIc)",
+   "introduced": "1944",
+   "carriedBy": [
+    "biber",
+    "xxviib-seehund",
+    "molch",
+    "marder"
+   ],
+   "specs": {
+    "propulsion": "electric"
+   },
+   "summary": "Lightened short-range version for midget craft.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Seehund",
+    "https://en.wikipedia.org/wiki/Biber_(submarine)"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "torp-t4",
+   "category": "torpedo",
+   "name": "G7es (T IV) Falke",
+   "introduced": "early 1943",
+   "carriedBy": [
+    "viic",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "settings": [
+     "20 kn/7,500 m"
+    ],
+    "propulsion": "electric",
+    "homing": "passive acoustic"
+   },
+   "summary": "First operational acoustic homer, aimed at merchant ships. Quickly replaced by the T V.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7es_torpedo"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "Introduction: January 1943 or March 1943."
+   ]
+  },
+  {
+   "id": "torp-t5",
+   "category": "torpedo",
+   "name": "G7es (T V) Zaunkönig (GNAT)",
+   "introduced": "September 1943",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc",
+    "ixc40",
+    "ixd2",
+    "xxi"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "warheadKg": 274,
+    "settings": [
+     "24-25 kn/5,700 m"
+    ],
+    "propulsion": "electric",
+    "homing": "passive acoustic"
+   },
+   "summary": "Homed on the propeller noise of fast escorts. Countered by towed noisemakers.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7es_torpedo",
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-4.html"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "Speed 24 or 25 kn."
+   ]
+  },
+  {
+   "id": "torp-t11",
+   "category": "torpedo",
+   "name": "G7es (T XI) Zaunkönig II",
+   "introduced": "1944-1945, barely used",
+   "carriedBy": [
+    "viic-41",
+    "xxi"
+   ],
+   "specs": {
+    "diameterMm": 533,
+    "lengthM": 7.2,
+    "settings": [
+     "24 kn/5,700 m"
+    ],
+    "propulsion": "electric",
+    "homing": "passive acoustic"
+   },
+   "summary": "T V reworked to ignore decoys.",
+   "sources": [
+    "https://www.navweaps.com/Weapons/WTGER_WWII.php",
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://en.wikipedia.org/wiki/G7es_torpedo"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "torp-fat",
+   "category": "torpedo-guidance",
+   "name": "FAT (Federapparat)",
+   "introduced": "late 1942",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "fittedTo": [
+     "torp-g7a",
+     "torp-g7e-t3"
+    ]
+   },
+   "summary": "Pattern-running gear: after a preset straight run the torpedo swept back and forth in long or short legs through a convoy. Prominent in the March 1943 battles.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://uboatarchive.net/KTB/KTBNotesArmament.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": [
+    "The abbreviation is explained as Federapparat or as Flächenabsuchender Torpedo."
+   ]
+  },
+  {
+   "id": "torp-lut",
+   "category": "torpedo-guidance",
+   "name": "LUT (Lageunabhängiger Torpedo)",
+   "introduced": "1944",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc40",
+    "xxi"
+   ],
+   "specs": {},
+   "summary": "Improved pattern gear that let the captain choose the ladder course independently of the target angle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_World_War_II_torpedoes_of_Germany",
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-4.html"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "March 1944 in one source; not in extensive use until mid-1944 according to the Ultra history."
+   ]
+  },
+  {
+   "id": "fire-control",
+   "category": "fire-control",
+   "name": "Siemens Vorhaltrechner (T.Vh.Re.S3)",
+   "introduced": "about 1938-1939",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Electromechanical deflection calculator in the conning tower. It took bearings from the periscope or the UZO bridge sight and sent gyro angles to the tube settings.",
+   "sources": [
+    "https://weaponsandwarfare.com/?p=9231",
+    "https://uboatarchive.net/U-570/U-570INT.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "name": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "uzo",
+   "category": "optics",
+   "name": "UZO bridge sight",
+   "introduced": "1939",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Pressure-tight binoculars clipped to a bearing transmitter on the bridge for night surface attacks.",
+   "sources": [
+    "https://weaponsandwarfare.com/?p=9231"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "periscopes",
+   "category": "optics",
+   "name": "Zeiss sky and attack periscopes",
+   "introduced": "1935",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {},
+   "summary": "Boats normally had a wide-angle sky periscope worked from the control room and a slim-headed attack periscope worked from the tower.",
+   "sources": [],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "mine-tma",
+   "category": "mine",
+   "name": "TMA",
+   "introduced": "1930s, late into service",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "chargeKg": 215,
+    "maxDepthM": 270
+   },
+   "summary": "Moored influence mine launched from a tube, two per tube.",
+   "sources": [
+    "https://www.uboataces.com/weapon-mines.shtml",
+    "https://www.navweaps.com/Weapons/WAMGER_Mines.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": [
+    "Charge 215 kg or 270 kg."
+   ]
+  },
+  {
+   "id": "mine-tmb",
+   "category": "mine",
+   "name": "TMB",
+   "introduced": "1939",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "chargeKg": 580,
+    "maxDepthM": 20
+   },
+   "summary": "Ground mine, three per tube, for shallow water of about 20 m. Early U-boat minefields used it.",
+   "sources": [
+    "https://www.uboataces.com/weapon-mines.shtml",
+    "https://www.navweaps.com/Weapons/WAMGER_Mines.php",
+    "https://en.wikipedia.org/wiki/TMB_and_TMSB_series_mines"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": [
+    "Charge 500, 550 or 580 kg."
+   ]
+  },
+  {
+   "id": "mine-tmc",
+   "category": "mine",
+   "name": "TMC",
+   "introduced": "about 1940",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "chargeKg": 1000
+   },
+   "summary": "TMB with roughly double the charge.",
+   "sources": [
+    "https://www.uboataces.com/weapon-mines.shtml",
+    "https://www.navweaps.com/Weapons/WAMGER_Mines.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": [
+    "Depth limit 20 m or up to 100 m."
+   ]
+  },
+  {
+   "id": "mine-sma",
+   "category": "mine",
+   "name": "SMA",
+   "introduced": "1941-1942",
+   "carriedBy": [
+    "viid",
+    "xb"
+   ],
+   "specs": {
+    "chargeKg": 350,
+    "maxDepthM": 250
+   },
+   "summary": "Moored shaft mine for the dedicated minelayers. Premature explosions delayed it.",
+   "sources": [
+    "https://www.uboataces.com/weapon-mines.shtml",
+    "https://www.navweaps.com/Weapons/WAMGER_Mines.php",
+    "https://en.wikipedia.org/wiki/Type_X_U-boat"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "mine-ems",
+   "category": "mine",
+   "name": "EMS",
+   "introduced": "about 1943",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "chargeKg": 14
+   },
+   "summary": "Drifting contact mine with a dummy periscope look, set to sink itself after 72 hours.",
+   "sources": [
+    "https://www.uboataces.com/weapon-mines.shtml",
+    "https://www.navweaps.com/Weapons/WAMGER_Mines.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "ghg",
+   "category": "hydrophone",
+   "name": "GHG (Gruppenhorchgerät)",
+   "introduced": "1935 onwards",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "receivers": 48,
+    "rangeKm": {
+     "single ship": 20,
+     "convoy": 100
+    },
+    "deadZoneDeg": "40 fore and aft"
+   },
+   "summary": "Two flank arrays of 24 crystal receivers. Electrical delays swung the listening beam. Unusable on the surface and weak at periscope depth.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gruppenhorchgerät",
+    "https://www.cdvandt.org/sonar-ghg.htm",
+    "https://uboataces.com/hydrophones.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "kdb",
+   "category": "hydrophone",
+   "name": "KDB (Kristalldrehbasis)",
+   "introduced": "about 1940-1941",
+   "carriedBy": [
+    "viic",
+    "ixb",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {
+    "receivers": 6
+   },
+   "summary": "Rotatable T-shaped hydrophone bar on the foredeck, more precise in bearing than the GHG but fragile.",
+   "sources": [
+    "https://uboataces.com/hydrophones.shtml"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "balkon",
+   "category": "hydrophone",
+   "name": "Balkongerät",
+   "introduced": "trials January 1943 (U-194)",
+   "carriedBy": [
+    "viic-41",
+    "ixc40",
+    "xxi",
+    "viic"
+   ],
+   "specs": {
+    "receivers": 60
+   },
+   "summary": "Chin-mounted array with more receivers and lower self-noise, usable at periscope depth. Standard in the Type XXI.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gruppenhorchgerät",
+    "https://www.cdvandt.org/sonar-ghg.htm",
+    "https://uboataces.com/hydrophones.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "s-geraet",
+   "category": "active-sonar",
+   "name": "S-Gerät",
+   "introduced": "about 1938-1942",
+   "carriedBy": [
+    "viic",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {},
+   "summary": "Active echo-ranger. Commanders avoided it because each ping advertised the boat.",
+   "sources": [
+    "https://uboataces.com/hydrophones.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "su-nibelung",
+   "category": "active-sonar",
+   "name": "SU-Apparat Nibelung",
+   "introduced": "1944",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {
+    "rangeM": 4000
+   },
+   "summary": "Combined active/passive set for the Type XXI: a few pings gave data for a blind attack from depth.",
+   "sources": [
+    "https://uboataces.com/hydrophones.shtml",
+    "https://uboatarchive.net/Design/DesignStudiesTypeXXI-S68.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumo29",
+   "category": "radar",
+   "name": "FuMO 29",
+   "introduced": "1942",
+   "carriedBy": [
+    "viic",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {
+    "wavelengthCm": 82,
+    "rangeM": {
+     "surface": 7500,
+     "aircraft": 15000
+    }
+   },
+   "summary": "First U-boat radar, a cut-down Seetakt with fixed dipoles on the tower face, so the boat had to turn to search.",
+   "sources": [
+    "https://uboataces.com/radar.shtml",
+    "https://www.navweaps.com/Weapons/WRGER_03.htm",
+    "https://en.wikipedia.org/wiki/German_Luftwaffe_and_Kriegsmarine_Radar_Equipment_of_World_War_II"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumo30",
+   "category": "radar",
+   "name": "FuMO 30",
+   "introduced": "1942-1943",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {
+    "wavelengthCm": 82
+   },
+   "summary": "FuMO 29 electronics with a rotatable frame aerial that folded into the bridge casing.",
+   "sources": [
+    "https://uboataces.com/radar.shtml",
+    "https://www.navweaps.com/Weapons/WRGER_03.htm",
+    "https://en.wikipedia.org/wiki/German_Luftwaffe_and_Kriegsmarine_Radar_Equipment_of_World_War_II"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumo61",
+   "category": "radar",
+   "name": "FuMO 61 Hohentwiel U",
+   "introduced": "March 1944",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc40",
+    "ixd2"
+   ],
+   "specs": {
+    "wavelengthCm": 56,
+    "frequencyMHz": 556,
+    "powerKw": 30
+   },
+   "summary": "Adapted Luftwaffe FuG 200 sea-search set, the best U-boat radar in wide use.",
+   "sources": [
+    "https://uboataces.com/radar.shtml",
+    "https://www.navweaps.com/Weapons/WRGER_03.htm",
+    "https://en.wikipedia.org/wiki/German_Luftwaffe_and_Kriegsmarine_Radar_Equipment_of_World_War_II",
+    "https://en.wikipedia.org/wiki/FuG_200_Hohentwiel"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "One source dates the first installation to 1942 instead of March 1944."
+   ]
+  },
+  {
+   "id": "fumo65",
+   "category": "radar",
+   "name": "FuMO 65 Hohentwiel U1",
+   "introduced": "1944-1945",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {
+    "wavelengthCm": 56
+   },
+   "summary": "Hohentwiel with a plan-position display called Drauf, for the Type XXI.",
+   "sources": [
+    "https://uboataces.com/radar.shtml",
+    "https://www.navweaps.com/Weapons/WRGER_03.htm",
+    "https://en.wikipedia.org/wiki/German_Luftwaffe_and_Kriegsmarine_Radar_Equipment_of_World_War_II",
+    "https://en.wikipedia.org/wiki/FuG_200_Hohentwiel"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumo391",
+   "category": "radar",
+   "name": "FuMO 391 Lessing",
+   "introduced": "planned 1945",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {},
+   "summary": "Omnidirectional air-warning set usable at periscope depth.",
+   "sources": [
+    "https://uboataces.com/radar.shtml",
+    "https://www.navweaps.com/Weapons/WRGER_03.htm",
+    "https://en.wikipedia.org/wiki/German_Luftwaffe_and_Kriegsmarine_Radar_Equipment_of_World_War_II"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumb1-metox",
+   "category": "radar-warning",
+   "name": "FuMB 1 Metox with FuMB 2 \"Biscay cross\"",
+   "introduced": "August 1942",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42",
+    "xb",
+    "xiv"
+   ],
+   "specs": {},
+   "summary": "French-built receiver that warned of metric airborne radar. Suspected in 1943 of betraying boats by its own radiation; the true cause was mostly centimetric radar and codebreaking.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metox_radar_detector",
+    "https://www.navweaps.com/Weapons/WRGER_09.htm",
+    "https://www.scribd.com/document/503238429/U-boat-Radar-Detectors"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumb9-wanze",
+   "category": "radar-warning",
+   "name": "FuMB 9 Wanze",
+   "introduced": "August-September 1943",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "wavelengthCm": "about 120-180 (memory)"
+   },
+   "summary": "Hagenuk replacement with automatic scanning. G1 still radiated and was banned on 5 November 1943, giving way to G2.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metox_radar_detector",
+    "https://www.navweaps.com/Weapons/WRGER_09.htm",
+    "https://www.scribd.com/document/503238429/U-boat-Radar-Detectors"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory",
+    "specs": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumb10-borkum",
+   "category": "radar-warning",
+   "name": "FuMB 10 Borkum",
+   "introduced": "late 1943",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "wavelengthCm": "75-300"
+   },
+   "summary": "Simple broad-band crystal receiver.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metox_radar_detector",
+    "https://www.navweaps.com/Weapons/WRGER_09.htm",
+    "https://www.scribd.com/document/503238429/U-boat-Radar-Detectors"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "fumb7-naxos",
+   "category": "radar-warning",
+   "name": "FuMB 7 Naxos",
+   "introduced": "September-October 1943",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "wavelengthCm": "8-12"
+   },
+   "summary": "First effective warning of 10 cm radar.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metox_radar_detector",
+    "https://www.navweaps.com/Weapons/WRGER_09.htm",
+    "https://www.scribd.com/document/503238429/U-boat-Radar-Detectors",
+    "https://en.wikipedia.org/wiki/Naxos_radar_detector"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "September 1943 or October 1943."
+   ]
+  },
+  {
+   "id": "fumb26-tunis",
+   "category": "radar-warning",
+   "name": "FuMB 26 Tunis (Fliege + Mücke)",
+   "introduced": "mid-1944",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc40",
+    "ixd2",
+    "xxi"
+   ],
+   "specs": {
+    "wavelengthCm": "8-12 and 2-4"
+   },
+   "summary": "Paired antennas for 9 cm and 3 cm radar inside the direction-finder loop.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metox_radar_detector",
+    "https://www.navweaps.com/Weapons/WRGER_09.htm",
+    "https://www.scribd.com/document/503238429/U-boat-Radar-Detectors"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "Components came in February (Fliege) and May 1944 (Mücke); the combined Tunis is dated June 1944 here, May 1944 elsewhere."
+   ]
+  },
+  {
+   "id": "bold",
+   "category": "decoy",
+   "name": "Bold (launched by the Pillenwerfer)",
+   "introduced": "1942",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {},
+   "summary": "Calcium hydride canister that fizzed in seawater and gave Asdic a false echo.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bold_(decoy)"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "sieglinde",
+   "category": "decoy",
+   "name": "Sieglinde",
+   "introduced": "1944",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "xxi"
+   ],
+   "specs": {},
+   "summary": "Self-propelled 6 kn sonar decoy that rose and dived like a boat, used with Bold.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sieglinde_(decoy)"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "One source treats Sieglinde as a cover name for Bold."
+   ]
+  },
+  {
+   "id": "siegmund",
+   "category": "decoy",
+   "name": "Siegmund",
+   "introduced": "1944-1945",
+   "carriedBy": [
+    "viic",
+    "xxi"
+   ],
+   "specs": {},
+   "summary": "Noise and explosion decoy meant to deafen listening operators.",
+   "sources": [
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-2.html",
+    "https://uboataces.com/radar-decoys.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "aphrodite",
+   "category": "decoy",
+   "name": "Aphrodite",
+   "introduced": "mid-1943",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Tethered hydrogen balloon with foil strips that imitated a tower on radar.",
+   "sources": [
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-2.html",
+    "https://uboataces.com/radar-decoys.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "thetis",
+   "category": "decoy",
+   "name": "Thetis",
+   "introduced": "January 1944",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Floating spar with dipoles, scattered in numbers to clutter radar.",
+   "sources": [
+    "https://ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-2.html",
+    "https://uboataces.com/radar-decoys.shtml"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "alberich",
+   "category": "coating",
+   "name": "Alberich anechoic coating",
+   "introduced": "trials 1940 (U-11), service 1944",
+   "carriedBy": [
+    "iib",
+    "ixc",
+    "viic",
+    "viic-41",
+    "xxiii"
+   ],
+   "specs": {
+    "bandKHz": "10-18",
+    "boats": [
+     "u-11",
+     "u-67",
+     "u-480",
+     "u-485",
+     "u-486",
+     "u-1105",
+     "u-1106",
+     "u-1107",
+     "u-1304",
+     "u-1306",
+     "u-1308",
+     "u-4709"
+    ]
+   },
+   "summary": "Perforated Oppanol rubber sheet that absorbed sonar pings. Adhesion was the weak point, and only around a dozen boats received it.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anechoic_tile",
+    "https://en.wikipedia.org/wiki/German_submarine_U-480",
+    "https://www.uboataces.com/sonar-coating.shtml"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {},
+   "conflicts": [
+    "Fitting date for U-67: April 1940 or April 1941.",
+    "Thickness 4 mm in most sources, 8 cm in one (clearly wrong)."
+   ]
+  },
+  {
+   "id": "fa330",
+   "category": "reconnaissance",
+   "name": "Focke-Achgelis Fa 330 Bachstelze",
+   "introduced": "about 1943",
+   "carriedBy": [
+    "ixd2"
+   ],
+   "specs": {
+    "knownBoats": [
+     "u-177",
+     "u-181",
+     "u-852",
+     "u-862"
+    ]
+   },
+   "summary": "Towed rotor kite that raised a lookout above the boat. Too slow to recover for the Atlantic.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Focke-Achgelis_Fa_330"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "radio-t200",
+   "category": "radio",
+   "name": "Telefunken 200 W HF transmitter (S 406 S / T 200 FK 39)",
+   "introduced": "late 1930s",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "powerW": 200,
+    "bandMHz": "3.75-15 (S 406 S), 3-24 (T 200 FK 39)"
+   },
+   "summary": "Main transmitter for contact with U-boat Command.",
+   "sources": [
+    "https://uboatarchive.net/KTB/KTBNotesCommunicationsCumulativeEdition.htm",
+    "https://www.cdvandt.org/t_200_fk_39.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "radio-lo40",
+   "category": "radio",
+   "name": "Lorenz 40 W transmitter (Lo 40 K 39)",
+   "introduced": "late 1930s",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "powerW": 40
+   },
+   "summary": "Backup short-wave transmitter.",
+   "sources": [
+    "https://uboatarchive.net/KTB/KTBNotesCommunicationsCumulativeEdition.htm",
+    "https://www.cdvandt.org/t_200_fk_39.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "radio-mf150",
+   "category": "radio",
+   "name": "Telefunken 150 W medium-wave transmitter",
+   "introduced": "late 1930s",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "powerW": 150,
+    "bandKHz": "300-600"
+   },
+   "summary": "Used for homing beacons and talk within a pack.",
+   "sources": [
+    "https://uboatarchive.net/KTB/KTBNotesCommunicationsCumulativeEdition.htm",
+    "https://www.cdvandt.org/t_200_fk_39.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "radio-e437",
+   "category": "radio",
+   "name": "Telefunken E 437 S short-wave receiver",
+   "introduced": "late 1930s",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Main receiver for convoy traffic from home.",
+   "sources": [
+    "https://uboatarchive.net/KTB/KTBNotesCommunicationsCumulativeEdition.htm",
+    "https://www.cdvandt.org/t_200_fk_39.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "radio-e381",
+   "category": "radio",
+   "name": "Telefunken E 381 S all-wave receiver",
+   "introduced": "1930s",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {},
+   "summary": "Covered long wave too, so it could pick up VLF while submerged.",
+   "sources": [
+    "https://uboatarchive.net/KTB/KTBNotesCommunicationsCumulativeEdition.htm",
+    "https://www.cdvandt.org/t_200_fk_39.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "goliath",
+   "category": "radio",
+   "name": "Goliath VLF station, Kalbe an der Milde",
+   "introduced": "1943",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "powerKw": "100-1,000",
+    "bandKHz": "15-25",
+    "shoreBased": true
+   },
+   "summary": "Shore transmitter powerful enough to reach shallowly submerged boats across the Atlantic. Norwegian fjords were blind spots.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Goliath_transmitter"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "kurier",
+   "category": "radio",
+   "name": "Kurier burst transmission",
+   "introduced": "sea trials 1943-1944, never fully operational",
+   "carriedBy": [
+    "xxi",
+    "viic"
+   ],
+   "specs": {},
+   "summary": "Compressed a short signal into under half a second to defeat direction finding.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kurier_system",
+    "https://en.wikipedia.org/wiki/Kurzsignale",
+    "https://www.ibiblio.org/hyperwar/ETO/Ultra/SRH-025/SRH025-8.html"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "Duration: about 250 ms (max 450 ms) or up to 460 ms.",
+    "First trials 1943 or August 1944."
+   ]
+  },
+  {
+   "id": "enigma-m1",
+   "category": "enigma",
+   "name": "Enigma M1",
+   "introduced": "1934",
+   "carriedBy": [
+    "iia",
+    "iib",
+    "iic",
+    "iid",
+    "ia"
+   ],
+   "specs": {
+    "rotorsInUse": 3,
+    "rotorSet": 7
+   },
+   "summary": "First naval service machine with plugboard.",
+   "sources": [
+    "https://cryptomuseum.com/crypto/enigma/m3",
+    "https://cryptomuseum.com/crypto/enigma/m4",
+    "https://uboat.net/technical/enigma_ciphers.htm",
+    "https://ciphermachinesandcryptology.com/en/enigmauboats.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "enigma-m2",
+   "category": "enigma",
+   "name": "Enigma M2",
+   "introduced": "1938",
+   "carriedBy": [
+    "iia",
+    "iib",
+    "iic",
+    "iid",
+    "viia",
+    "viib"
+   ],
+   "specs": {
+    "rotorsInUse": 3,
+    "rotorSet": 8
+   },
+   "summary": "Detail revision of the M1.",
+   "sources": [
+    "https://cryptomuseum.com/crypto/enigma/m3",
+    "https://cryptomuseum.com/crypto/enigma/m4",
+    "https://uboat.net/technical/enigma_ciphers.htm",
+    "https://ciphermachinesandcryptology.com/en/enigmauboats.htm"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "enigma-m3",
+   "category": "enigma",
+   "name": "Enigma M3",
+   "introduced": "1940",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "rotorsInUse": 3,
+    "rotorSet": 8
+   },
+   "summary": "Three rotors from a set of eight. Used for the U-boat key until February 1942 and by other naval users afterwards.",
+   "sources": [
+    "https://cryptomuseum.com/crypto/enigma/m3",
+    "https://cryptomuseum.com/crypto/enigma/m4",
+    "https://uboat.net/technical/enigma_ciphers.htm",
+    "https://ciphermachinesandcryptology.com/en/enigmauboats.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "specs": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "enigma-m4",
+   "category": "enigma",
+   "name": "Enigma M4",
+   "introduced": "1 February 1942",
+   "carriedBy": [
+    "ia",
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42",
+    "xb",
+    "xiv",
+    "xxi",
+    "xxiii"
+   ],
+   "specs": {
+    "rotorsInUse": 4
+   },
+   "summary": "Added a thin fourth wheel (Beta, later Gamma) and thin reflector. It opened the Triton (\"Shark\") network and blinded Bletchley Park until December 1942, when papers from U-559 helped restore access.",
+   "sources": [
+    "https://cryptomuseum.com/crypto/enigma/m3",
+    "https://cryptomuseum.com/crypto/enigma/m4",
+    "https://uboat.net/technical/enigma_ciphers.htm",
+    "https://ciphermachinesandcryptology.com/en/enigmauboats.htm",
+    "https://www.codesandciphers.org.uk/virtualbp/navenigma/navenig7.htm"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": [
+    "Changeover: 1 February in most sources, 2 February in one."
+   ]
+  },
+  {
+   "id": "gun-88",
+   "category": "deck-gun",
+   "name": "8.8 cm SK C/35",
+   "introduced": "1936",
+   "carriedBy": [
+    "viia",
+    "viib",
+    "viic",
+    "viic-41",
+    "viid",
+    "viif"
+   ],
+   "specs": {
+    "calibreMm": 88,
+    "maxElevationDeg": 30
+   },
+   "summary": "Type VII deck gun. Maximum elevation of 30 degrees ruled out anti-aircraft fire. Taken off most boats in 1943-44, except in the Mediterranean, Arctic and Indian Ocean.",
+   "sources": [
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "gun-105",
+   "category": "deck-gun",
+   "name": "10.5 cm SK C/32",
+   "introduced": "1936",
+   "carriedBy": [
+    "ia",
+    "xb",
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42"
+   ],
+   "specs": {
+    "calibreMm": 105,
+    "barrelCalibres": 45
+   },
+   "summary": "Larger gun of the I, IX and X types with 110 rounds in the IX and 150 in the IA and IXD.",
+   "sources": [
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-20c30",
+   "category": "aa-gun",
+   "name": "2 cm C/30",
+   "introduced": "1935",
+   "carriedBy": [
+    "*"
+   ],
+   "specs": {
+    "calibreMm": 20
+   },
+   "summary": "Standard single early-war gun on the bridge platform.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-37sk",
+   "category": "aa-gun",
+   "name": "3.7 cm SK C/30U",
+   "introduced": "1941",
+   "carriedBy": [
+    "ixa",
+    "ixb",
+    "ixc",
+    "ixc40",
+    "ixd1",
+    "ixd2",
+    "ixd-42",
+    "xb"
+   ],
+   "specs": {
+    "calibreMm": 37
+   },
+   "summary": "Hand-loaded semi-automatic gun on the after deck of the larger boats.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-20c38",
+   "category": "aa-gun",
+   "name": "2 cm C/38",
+   "introduced": "November 1942 (paired, Turmumbau II)",
+   "carriedBy": [
+    "viic",
+    "ixc",
+    "ixc40"
+   ],
+   "specs": {
+    "calibreMm": 20
+   },
+   "summary": "Faster-firing single guns, two of them on the first Wintergarten platform.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "flak-vierling",
+   "category": "aa-gun",
+   "name": "2 cm Flakvierling 38/43 U",
+   "introduced": "1943",
+   "carriedBy": [
+    "viic",
+    "ixc40",
+    "xiv"
+   ],
+   "specs": {
+    "calibreMm": 20,
+    "barrels": 4
+   },
+   "summary": "Four-barrel mount on the lower platform and the main weapon of the flak-trap boats.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm",
+    "https://uboat.net/types/u-flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-20zwilling",
+   "category": "aa-gun",
+   "name": "Twin 2 cm 38 M II",
+   "introduced": "mid-1943",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc40",
+    "ixd2",
+    "xxi"
+   ],
+   "specs": {
+    "calibreMm": 20,
+    "barrels": 2
+   },
+   "summary": "Two twin mounts on the upper platform became standard in 1944. Early Type XXI turrets used 2 cm guns too.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-37m42",
+   "category": "aa-gun",
+   "name": "3.7 cm Flak M42U",
+   "introduced": "late 1943",
+   "carriedBy": [
+    "viic",
+    "viic-41",
+    "ixc",
+    "ixc40",
+    "ixd2"
+   ],
+   "specs": {
+    "calibreMm": 37
+   },
+   "summary": "Automatic 3.7 cm gun for the lower platform, normal by 1944.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "carriedBy": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "flak-30",
+   "category": "aa-gun",
+   "name": "Twin 3 cm turret gun (3 cm Flak 103/38 or M44)",
+   "introduced": "planned 1945",
+   "carriedBy": [
+    "xxi"
+   ],
+   "specs": {
+    "calibreMm": 30,
+    "barrels": 2
+   },
+   "summary": "Intended Type XXI turret armament, not ready in time.",
+   "sources": [
+    "https://uboat.net/technical/flak.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "introduced": "unverified-memory",
+    "name": "unverified-memory"
+   },
+   "conflicts": [
+    "Designation: uboat.net writes 3 cm C/38; other references use M44 or 103/38."
+   ]
+  }
+ ]
+}

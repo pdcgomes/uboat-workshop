@@ -1,0 +1,94 @@
+// Ocean: a wind-sea spectrum turned into moving water by an inverse FFT on the graphics card (after Tessendorf).
+// Three patches of different size are added together so the pattern never visibly repeats.
+import * as THREE from '../vendor/three.module.min.js';
+
+const G = 9.81, TAU = Math.PI * 2;
+export const PATCH = [233, 51, 11.7];             // metres
+export const SEAS = {                             // wind speed m/s, fetch km, peak sharpness, choppiness
+  calm: { wind: 3.6, fetch: 60, gamma: 3.3, chop: .9, label: 'Calm' },
+  moderate: { wind: 9, fetch: 130, gamma: 3.3, chop: 1.1, label: 'Moderate' },
+  rough: { wind: 14.5, fetch: 260, gamma: 3.0, chop: 1.2, label: 'Rough' },
+};
+
+/** JONSWAP energy density at angular frequency w. */
+export function jonswap(w, { wind, fetch, gamma }) {
+  const F = fetch * 1000, a = .076 * Math.pow(wind * wind / (F * G), .22), wp = 22 * Math.pow(G * G / (wind * F), 1 / 3), s = w <= wp ? .07 : .09;
+  return a * G * G / Math.pow(w, 5) * Math.exp(-1.25 * Math.pow(wp / w, 4)) * Math.pow(gamma, Math.exp(-((w - wp) ** 2) / (2 * s * s * wp * wp)));
+}
+function gaussians(seed) { let s = seed >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) + 1) / 4294967297; return () => Math.sqrt(-2 * Math.log(r())) * Math.cos(TAU * r()); }
+
+/** Starting amplitudes h0(k) for one patch: Float32Array of [re, im] pairs in FFT order. */
+export function initialSpectrum(N, L, kMin, kMax, sea, dir, seed) {
+  const h = new Float32Array(N * N * 2), g = gaussians(seed), dk = TAU / L, cd = Math.cos(dir), sd = Math.sin(dir);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const a = g(), b = g(), n = i < N / 2 ? i : i - N, m = j < N / 2 ? j : j - N, kx = n * dk, kz = m * dk, k = Math.hypot(kx, kz);
+    if (k < 1e-6 || k < kMin || k >= kMax || n === -N / 2 || m === -N / 2) continue;
+    const w = Math.sqrt(G * k), dw = G / (2 * w), c = (kx * cd + kz * sd) / k;
+    const spread = c > 0 ? c * c * 2 / Math.PI : 0, swell = Math.exp(-k * k * 1e-5), S = jonswap(w, sea) * spread * dw / k * dk * dk * swell;
+    const amp = Math.sqrt(S) * .5, o = (j * N + i) * 2; h[o] = a * amp; h[o + 1] = b * amp;
+  }
+  return h;
+}
+export const bands = N => { const b1 = TAU / PATCH[1] * 6, b2 = TAU / PATCH[2] * 6; return [[0, b1], [b1, b2], [b2, 1e4]]; };
+/** Significant wave height, four times the standard deviation of the surface. */
+export function significantHeight(specs) { let v = 0; for (const h of specs) for (const x of h) v += x * x * 2; return 4 * Math.sqrt(v); }
+
+const quadV = 'out vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }';
+const raw = (fs, uniforms) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms, vertexShader: 'precision highp float; in vec3 position; ' + quadV, fragmentShader: 'precision highp float; precision highp sampler2D; in vec2 vUv; out vec4 o; ' + fs });
+
+const EVOLVE = `uniform sampler2D h0; uniform float t, L; uniform int N;
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); ivec2 n=ivec2(p.x<N/2?p.x:p.x-N,p.y<N/2?p.y:p.y-N); vec2 k=vec2(n)*6.28318530718/L; float K=length(k); if(K<1e-6){o=vec4(0.);return;}
+ ivec2 q=ivec2((N-p.x)%N,(N-p.y)%N); vec2 a=texelFetch(h0,p,0).xy, b=texelFetch(h0,q,0).xy; float w=sqrt(9.81*K)*t, c=cos(w), s=sin(w);
+ vec2 H=vec2(a.x*c+a.y*s, a.y*c-a.x*s)+vec2(b.x*c+b.y*s, -(b.y*c-b.x*s));
+ vec2 iH=vec2(-H.y,H.x); vec2 dx=-iH*k.x/K, dz=-iH*k.y/K;
+ o=vec4(H+vec2(-dx.y,dx.x), dz); }`;
+const FFT = `uniform sampler2D src; uniform int N, sub; uniform bool horiz;
+vec2 mul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); int i=horiz?p.x:p.y; int half_=sub/2; int e=(i/sub)*half_+i%half_; int d=e+N/2;
+ vec4 A=texelFetch(src,horiz?ivec2(e,p.y):ivec2(p.x,e),0), B=texelFetch(src,horiz?ivec2(d,p.y):ivec2(p.x,d),0);
+ float a=6.28318530718*float(i%sub)/float(sub); vec2 w=vec2(cos(a),sin(a)); o=vec4(A.xy+mul(w,B.xy),A.zw+mul(w,B.zw)); }`;
+const PACK = `uniform sampler2D src; uniform float chop; void main(){ vec4 s=texelFetch(src,ivec2(gl_FragCoord.xy),0); o=vec4(-s.y*chop,s.x,-s.z*chop,1.); }`;
+const SLOPE = `uniform sampler2D disp, prev; uniform float L, dt, foamAt; uniform int N;
+vec3 D(ivec2 p){ return texelFetch(disp,(p+N)%N,0).xyz; }
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float e=2.*L/float(N); vec3 x=(D(p+ivec2(1,0))-D(p-ivec2(1,0)))/e, z=(D(p+ivec2(0,1))-D(p-ivec2(0,1)))/e;
+ float J=(1.+x.x)*(1.+z.z)-x.z*z.x; vec2 s=vec2(x.y/max(.25,1.+x.x), z.y/max(.25,1.+z.z)); float f=texelFetch(prev,p,0).w; f=max(f*exp(-dt*.42), clamp((foamAt-J)*1.6,0.,1.)); o=vec4(s,J,f); }`;
+
+export class Ocean {
+  constructor(renderer, N = 256) {
+    this.r = renderer; this.N = N; this.scene = new THREE.Scene(); this.cam = new THREE.Camera(); this.quad = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), null); this.quad.frustumCulled = false; this.scene.add(this.quad);
+    const full = renderer.extensions.has('EXT_color_buffer_float'), work = full ? THREE.FloatType : THREE.HalfFloatType;
+    const rt = (type, mip) => { const t = new THREE.WebGLRenderTarget(N, N, { type, format: THREE.RGBAFormat, depthBuffer: false, generateMipmaps: mip, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter, magFilter: mip ? THREE.LinearFilter : THREE.NearestFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, colorSpace: THREE.NoColorSpace }); if (mip) t.texture.anisotropy = 8; return t; };
+    this.ping = rt(work, false); this.pong = rt(work, false);
+    this.c = PATCH.map(L => ({ L, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)], h0: null }));
+    this.m = { evolve: raw(EVOLVE, { h0: { value: null }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, N: { value: N } }) };
+    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() } };
+    this.time = 40; this.flip = 0; this.swellDir = 2.75;
+  }
+  /** Choose a sea state; rebuilds the spectrum. */
+  set(name) {
+    if (this.name === name) return; this.name = name; this.sea = SEAS[name]; const N = this.N, B = bands(N), specs = [];
+    this.c.forEach((c, i) => { const h = initialSpectrum(N, c.L, B[i][0], Math.min(B[i][1], Math.PI * N / c.L), this.sea, this.swellDir + (i ? .25 * i : 0), 71 + i * 13); specs.push(h); const d = new Float32Array(N * N * 4); for (let q = 0; q < N * N; q++) { d[q * 4] = h[q * 2]; d[q * 4 + 1] = h[q * 2 + 1]; } c.h0?.dispose(); c.h0 = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.FloatType); c.h0.needsUpdate = true; });
+    this.Hs = significantHeight(specs);
+    // the strongest long waves, kept on the processor so the boat can ride them
+    const w = []; for (let i = 0; i < 2; i++) { const h = specs[i], dk = TAU / PATCH[i]; for (let j = 0; j < N; j++) for (let n = 0; n < N; n++) { const o = (j * N + n) * 2, a = Math.hypot(h[o], h[o + 1]); if (a > 1e-4) { const kx = (n < N / 2 ? n : n - N) * dk, kz = (j < N / 2 ? j : j - N) * dk; w.push([a * 2, kx, kz, Math.sqrt(G * Math.hypot(kx, kz)), Math.atan2(h[o + 1], h[o])]); } } }
+    this.waves = w.sort((a, b) => b[0] - a[0]).slice(0, 70);
+  }
+  /** Water height at a point, from the strongest waves only. */
+  height(x, z, depth = 0) { let y = 0; const X = x + this.uniforms.uScroll.value.x, Z = z + this.uniforms.uScroll.value.y; for (const [a, kx, kz, w, p] of this.waves) y += a * Math.cos(kx * X + kz * Z - w * this.time + p) * (depth > 0 ? Math.exp(-depth * Math.hypot(kx, kz)) : 1); return y; }
+  pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.scene, this.cam); }
+  update(dt) {
+    this.time += dt; const r = this.r, old = r.getRenderTarget(), ac = r.autoClear, { evolve, fft, pack, slope } = this.m, first = this.flip === 0; r.autoClear = false; const sh = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
+    for (const c of this.c) {
+      evolve.uniforms.h0.value = c.h0; evolve.uniforms.t.value = this.time; evolve.uniforms.L.value = c.L; let a = this.ping, b = this.pong; this.pass(evolve, a);
+      for (const horiz of [true, false]) for (let s = 2; s <= this.N; s *= 2) { fft.uniforms.src.value = a.texture; fft.uniforms.sub.value = s; fft.uniforms.horiz.value = horiz; this.pass(fft, b); [a, b] = [b, a]; }
+      pack.uniforms.src.value = a.texture; pack.uniforms.chop.value = this.sea.chop; this.pass(pack, c.disp);
+      const w = c.slope[(this.flip + 1) % 2], p = c.slope[this.flip % 2]; Object.assign(slope.uniforms, { disp: { value: c.disp.texture }, prev: { value: p.texture }, L: { value: c.L }, dt: { value: first ? 99 : dt }, foamAt: { value: c.L > 100 ? .62 : .42 } }); this.pass(slope, w);
+    }
+    this.flip++; this.uniforms.uSlope.value = this.c.map(c => c.slope[this.flip % 2].texture); r.setRenderTarget(old); r.autoClear = ac; r.shadowMap.autoUpdate = sh;
+  }
+  dispose() { this.ping.dispose(); this.pong.dispose(); this.c.forEach(c => { c.disp.dispose(); c.slope.forEach(s => s.dispose()); c.h0?.dispose(); }); }
+}
+/** Shader code shared by everything that needs to know where the water surface is. */
+export const OCEAN_GLSL = `uniform sampler2D uDisp[3]; uniform sampler2D uSlope[3]; uniform vec3 uPatch; uniform vec2 uScroll;
+vec3 oceanDisp(vec2 p, float d){ vec2 q=p+uScroll; vec3 r=textureLod(uDisp[0],q/uPatch.x,0.).xyz; r+=textureLod(uDisp[1],q/uPatch.y,0.).xyz*smoothstep(700.,60.,d); r+=textureLod(uDisp[2],q/uPatch.z,0.).xyz*smoothstep(90.,8.,d); return r; }
+float oceanHeight(vec2 p){ vec2 q=p; for(int i=0;i<3;i++){ q=p-oceanDisp(q,0.).xz; } return oceanDisp(q,0.).y; }`;

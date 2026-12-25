@@ -1,0 +1,4688 @@
+{
+ "meta": {
+  "schemaVersion": 1,
+  "generated": "2026-12-23",
+  "sourceAccess": "URLs were read through a web-search tool that returns excerpts and summaries. The pages themselves could not be opened, so treat values as needing a check against the page.",
+  "licence": "Facts compiled in own words; see README",
+  "units": "metric tonnes, metres, knots, nautical miles",
+  "confidenceLevels": {
+   "cross-checked": "Core facts agree across two or more independent-looking sources",
+   "search-summary": "From web-search summaries of the listed pages, page not opened",
+   "secondary-single-source": "From the Wikipedia-derived dataset only",
+   "unverified-memory": "Background knowledge, needs a source. In fieldConfidence, applies to that field path; \"*\" means every field"
+  },
+  "builders": [
+   {
+    "id": "ag-weser",
+    "name": "Deschimag AG Weser",
+    "city": "Bremen",
+    "boatsInDataset": 162,
+    "publishedTotal": 162
+   },
+   {
+    "id": "blohm-voss",
+    "name": "Blohm & Voss",
+    "city": "Hamburg",
+    "boatsInDataset": 224,
+    "publishedTotal": 224
+   },
+   {
+    "id": "germaniawerft",
+    "name": "F. Krupp Germaniawerft",
+    "city": "Kiel",
+    "boatsInDataset": 131,
+    "publishedTotal": 131
+   },
+   {
+    "id": "deutsche-werft",
+    "name": "Deutsche Werft",
+    "city": "Hamburg",
+    "boatsInDataset": 113,
+    "publishedTotal": null
+   },
+   {
+    "id": "schichau",
+    "name": "F. Schichau",
+    "city": "Danzig",
+    "boatsInDataset": 94,
+    "publishedTotal": 94
+   },
+   {
+    "id": "vegesack",
+    "name": "Bremer Vulkan-Vegesacker Werft",
+    "city": "Bremen-Vegesack",
+    "boatsInDataset": 74,
+    "publishedTotal": null
+   },
+   {
+    "id": "deutsche-werke",
+    "name": "Deutsche Werke",
+    "city": "Kiel",
+    "boatsInDataset": 69,
+    "publishedTotal": null
+   },
+   {
+    "id": "flender",
+    "name": "Flender Werke",
+    "city": "Lübeck",
+    "boatsInDataset": 42,
+    "publishedTotal": 42
+   },
+   {
+    "id": "danzig",
+    "name": "Danziger Werft",
+    "city": "Danzig",
+    "boatsInDataset": 42,
+    "publishedTotal": 42
+   },
+   {
+    "id": "howaldt-hamburg",
+    "name": "Howaldtswerke Hamburg",
+    "city": "Hamburg",
+    "boatsInDataset": 33,
+    "publishedTotal": 33
+   },
+   {
+    "id": "howaldt-kiel",
+    "name": "Howaldtswerke Kiel",
+    "city": "Kiel",
+    "boatsInDataset": 31,
+    "publishedTotal": 31
+   },
+   {
+    "id": "nordseewerke",
+    "name": "Nordseewerke",
+    "city": "Emden",
+    "boatsInDataset": 30,
+    "publishedTotal": 30
+   },
+   {
+    "id": "flensburg",
+    "name": "Flensburger Schiffbau-Gesellschaft",
+    "city": "Flensburg",
+    "boatsInDataset": 28,
+    "publishedTotal": 28
+   },
+   {
+    "id": "kmw-wilhelmshaven",
+    "name": "Kriegsmarinewerft",
+    "city": "Wilhelmshaven",
+    "boatsInDataset": 27,
+    "publishedTotal": 27
+   },
+   {
+    "id": "stuelcken",
+    "name": "H. C. Stülcken Sohn",
+    "city": "Hamburg",
+    "boatsInDataset": 24,
+    "publishedTotal": null
+   },
+   {
+    "id": "seebeck",
+    "name": "Deschimag Seebeck",
+    "city": "Wesermünde (Bremerhaven)",
+    "boatsInDataset": 16,
+    "publishedTotal": null
+   },
+   {
+    "id": "neptun",
+    "name": "Neptun Werft",
+    "city": "Rostock",
+    "boatsInDataset": 10,
+    "publishedTotal": 10
+   },
+   {
+    "id": "oderwerke",
+    "name": "Oderwerke",
+    "city": "Stettin",
+    "boatsInDataset": 2,
+    "publishedTotal": null
+   },
+   {
+    "id": "vulcan-stettin",
+    "name": "Stettiner Vulcan",
+    "city": "Stettin",
+    "boatsInDataset": 1,
+    "publishedTotal": null
+   },
+   {
+    "id": "kw-danzig",
+    "name": "Kaiserliche Werft",
+    "city": "Danzig",
+    "boatsInDataset": 0,
+    "publishedTotal": null
+   },
+   {
+    "id": "vulcan-hamburg",
+    "name": "AG Vulcan",
+    "city": "Hamburg",
+    "boatsInDataset": 0,
+    "publishedTotal": null
+   },
+   {
+    "id": "reiherstieg",
+    "name": "Reiherstieg Schiffswerfte",
+    "city": "Hamburg",
+    "boatsInDataset": 0,
+    "publishedTotal": null
+   }
+  ],
+  "count": 62
+ },
+ "types": [
+  {
+   "id": "ia",
+   "name": "Type IA",
+   "era": "WWII",
+   "role": "Ocean-going attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 862,
+    "submerged": 983,
+    "total": 1200
+   },
+   "dimensionsM": {
+    "length": 72.39,
+    "beam": 6.21,
+    "draught": 4.3,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 50.2,
+    "diameter": 4.28
+   },
+   "engines": {
+    "model": "MAN M8V 40/46",
+    "count": 2,
+    "totalHp": 3080
+   },
+   "motors": {
+    "model": "BBC GG UB 720/8",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 18.6,
+    "submerged": 8.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 7900,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 78,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 14,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    },
+    "mines": "28"
+   },
+   "guns": [
+    "10.5 cm/45 deck gun, 150 rounds",
+    "2 cm flak"
+   ],
+   "crew": "44-46",
+   "depthM": {
+    "quotedMax": 200,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 2,
+   "years": "1936",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "Two early ocean boats, U-25 and U-26. The layout was not repeated, but it fed experience into the later large types.",
+   "sources": [
+    "https://uboat.net/types/ia.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "guns[1]": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "iia",
+   "name": "Type IIA",
+   "era": "WWII",
+   "role": "Coastal boat / training",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 254,
+    "submerged": 303,
+    "total": 381
+   },
+   "dimensionsM": {
+    "length": 40.9,
+    "beam": 4.08,
+    "draught": 3.83,
+    "height": 8.6
+   },
+   "pressureHullM": {
+    "length": 27.8,
+    "diameter": 4.0
+   },
+   "engines": {
+    "model": "MWM RS 127 S",
+    "count": 2,
+    "totalHp": 700
+   },
+   "motors": {
+    "model": "SSW PG VV 322/36",
+    "count": 2,
+    "totalHp": 360
+   },
+   "speedsKn": {
+    "surfaced": 13.0,
+    "submerged": 6.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 1600,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 35,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 5,
+    "tubes": {
+     "bow": 3,
+     "stern": 0
+    },
+    "mines": "12 (TMB)"
+   },
+   "guns": [
+    "1 x 2 cm flak (more fitted later)"
+   ],
+   "crew": "22-24",
+   "depthM": {
+    "quotedMax": 150,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 6,
+   "years": "1935",
+   "builders": [
+    "deutsche-werke"
+   ],
+   "summary": "First U-boats commissioned after the Anglo-German Naval Agreement. Derived from the Finnish Vesikko and used mostly for training.",
+   "sources": [
+    "https://uboat.net/types/iia.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "speedsKn.submerged": "unverified-memory",
+    "ranges": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory",
+    "depthM": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "iib",
+   "name": "Type IIB",
+   "era": "WWII",
+   "role": "Coastal boat / training",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 279,
+    "submerged": 328,
+    "total": 414
+   },
+   "dimensionsM": {
+    "length": 42.7,
+    "beam": 4.08,
+    "draught": 3.9,
+    "height": 8.6
+   },
+   "pressureHullM": {
+    "length": 28.2,
+    "diameter": 4.0
+   },
+   "engines": {
+    "model": "MWM RS 127 S",
+    "count": 2,
+    "totalHp": 700
+   },
+   "motors": {
+    "model": "SSW PG VV 322/36",
+    "count": 2,
+    "totalHp": 360
+   },
+   "speedsKn": {
+    "surfaced": 13.0,
+    "submerged": 7.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 3100,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 43,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 5,
+    "tubes": {
+     "bow": 3,
+     "stern": 0
+    },
+    "mines": "12 (TMB)"
+   },
+   "guns": [
+    "1 x 2 cm flak (more fitted later)"
+   ],
+   "crew": "22-24",
+   "depthM": {
+    "quotedMax": 150,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 20,
+   "years": "1935-1940",
+   "builders": [
+    "germaniawerft",
+    "deutsche-werke",
+    "flender"
+   ],
+   "summary": "Lengthened IIA with more fuel. Six were later moved overland and by river to the Black Sea.",
+   "sources": [
+    "https://uboat.net/types/iib.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "displacementTonnes.submerged": "unverified-memory",
+    "pressureHullM.diameter": "unverified-memory",
+    "speedsKn.submerged": "unverified-memory",
+    "ranges": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory",
+    "depthM": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "iic",
+   "name": "Type IIC",
+   "era": "WWII",
+   "role": "Coastal boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 291,
+    "submerged": 341,
+    "total": 435
+   },
+   "dimensionsM": {
+    "length": 43.9,
+    "beam": 4.08,
+    "draught": 3.82,
+    "height": 8.4
+   },
+   "pressureHullM": {
+    "length": 29.6,
+    "diameter": 4.0
+   },
+   "engines": {
+    "model": "MWM RS 127 S",
+    "count": 2,
+    "totalHp": 700
+   },
+   "motors": {
+    "model": "SSW PG VV 322/36",
+    "count": 2,
+    "totalHp": 410
+   },
+   "speedsKn": {
+    "surfaced": 12.0,
+    "submerged": 7.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 3800,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 42,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 5,
+    "tubes": {
+     "bow": 3,
+     "stern": 0
+    },
+    "mines": "12 (TMB)"
+   },
+   "guns": [
+    "1 x 2 cm flak (more fitted later)"
+   ],
+   "crew": "22-24",
+   "depthM": {
+    "quotedMax": 150,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 8,
+   "years": "1938-1940",
+   "builders": [
+    "deutsche-werke"
+   ],
+   "summary": "Another small stretch of the Type II with more fuel and stronger motors. U-57 and U-58 later tested snorkel gear.",
+   "sources": [
+    "https://uboat.net/types/iic.htm",
+    "https://uboat.net/technical/schnorchel_fitted.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "iid",
+   "name": "Type IID",
+   "era": "WWII",
+   "role": "Coastal boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 314,
+    "submerged": 364,
+    "total": 460
+   },
+   "dimensionsM": {
+    "length": 43.97,
+    "beam": 4.92,
+    "draught": 3.93,
+    "height": 8.4
+   },
+   "pressureHullM": {
+    "length": 29.8,
+    "diameter": 4.0
+   },
+   "engines": {
+    "model": "MWM RS 127 S",
+    "count": 2,
+    "totalHp": 700
+   },
+   "motors": {
+    "model": "SSW PG VV 322/36",
+    "count": 2,
+    "totalHp": 410
+   },
+   "speedsKn": {
+    "surfaced": 12.7,
+    "submerged": 7.4
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 5650,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 56,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 5,
+    "tubes": {
+     "bow": 3,
+     "stern": 0
+    },
+    "mines": "12 (TMB)"
+   },
+   "guns": [
+    "1 x 2 cm flak (more fitted later)"
+   ],
+   "crew": "22-24",
+   "depthM": {
+    "quotedMax": 150,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 16,
+   "years": "1940-1941",
+   "builders": [
+    "deutsche-werke"
+   ],
+   "summary": "Final Type II. Saddle tanks gave it enough range to work west of Britain before it went to training flotillas.",
+   "sources": [
+    "https://uboat.net/types/iid.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory",
+    "depthM": "unverified-memory"
+   },
+   "conflicts": [],
+   "visualiserId": "iid"
+  },
+  {
+   "id": "viia",
+   "name": "Type VIIA",
+   "era": "WWII",
+   "role": "Atlantic attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 626,
+    "submerged": 745,
+    "total": 915
+   },
+   "dimensionsM": {
+    "length": 64.51,
+    "beam": 5.85,
+    "draught": 4.37,
+    "height": 9.5
+   },
+   "pressureHullM": {
+    "length": 45.5,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "MAN M6V 40/46",
+    "count": 2,
+    "totalHp": 2310
+   },
+   "motors": {
+    "model": "BBC GG UB 720/8",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 17.0,
+    "submerged": 8.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 6200,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 94,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 11,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    },
+    "mines": "22 TMA"
+   },
+   "guns": [
+    "8.8 cm SK C/35 (most removed 1943-44)",
+    "2 cm flak"
+   ],
+   "crew": "42-46",
+   "depthM": {
+    "quotedMax": 220,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 10,
+   "years": "1936-1937",
+   "builders": [
+    "ag-weser",
+    "germaniawerft"
+   ],
+   "summary": "First of the Type VII family. The single stern tube sat outside the pressure hull, so it could not be reloaded submerged.",
+   "sources": [
+    "https://uboat.net/types/viia.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines": "unverified-memory",
+    "motors": "unverified-memory",
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "viib",
+   "name": "Type VIIB",
+   "era": "WWII",
+   "role": "Atlantic attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 753,
+    "submerged": 857,
+    "total": 1040
+   },
+   "dimensionsM": {
+    "length": 66.5,
+    "beam": 6.2,
+    "draught": 4.74,
+    "height": 9.5
+   },
+   "pressureHullM": {
+    "length": 48.8,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "MAN M6V 40/46 or Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200,
+    "note": "2,800-3,200 hp depending on engine"
+   },
+   "motors": {
+    "model": "AEG GU 460/8-276 or BBC GG UB 720/8",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 17.9,
+    "submerged": 8.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 8700,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 90,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 14,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    },
+    "mines": "26 TMA"
+   },
+   "guns": [
+    "8.8 cm SK C/35 (most removed 1943-44)",
+    "2 cm flak"
+   ],
+   "crew": "44-48",
+   "depthM": {
+    "quotedMax": 220,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 24,
+   "years": "1938-1941",
+   "builders": [
+    "germaniawerft",
+    "vegesack",
+    "flender"
+   ],
+   "summary": "More fuel, supercharged diesels and twin rudders. Many of the best-known early commanders sailed in this type, including those of U-47, U-48, U-99 and U-100.",
+   "sources": [
+    "https://uboat.net/types/viib.htm",
+    "https://en.wikipedia.org/wiki/Type_VII_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM.diameter": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "torpedoes.mines": "unverified-memory",
+    "guns": "unverified-memory",
+    "depthM": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "viic",
+   "name": "Type VIIC",
+   "era": "WWII",
+   "role": "Atlantic attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 769,
+    "submerged": 871,
+    "total": 1070
+   },
+   "dimensionsM": {
+    "length": 67.1,
+    "beam": 6.2,
+    "draught": 4.74,
+    "height": 9.6
+   },
+   "pressureHullM": {
+    "length": 50.5,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "MAN M6V 40/46 or Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200,
+    "note": "MAN 2,800 hp / GW F46 3,200 hp"
+   },
+   "motors": {
+    "model": "AEG GU 460/8-276 (alternatives: SSW GU 343/38-8, BBC, GL)",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 17.7,
+    "submerged": 7.6
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 8500,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 80,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 14,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    },
+    "mines": "26"
+   },
+   "guns": [
+    "8.8 cm SK C/35 (most removed 1943-44)",
+    "2 cm C/30 early; by 1944 typically 1 x 3.7 cm M42U and 2 x twin 2 cm 38 M II"
+   ],
+   "crew": "44-52",
+   "depthM": {
+    "quotedMax": 220,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 568,
+   "years": "1940-1945",
+   "builders": [
+    "blohm-voss",
+    "germaniawerft",
+    "vegesack",
+    "danzig",
+    "schichau",
+    "howaldt-hamburg",
+    "howaldt-kiel",
+    "deutsche-werke",
+    "nordseewerke",
+    "flensburg",
+    "flender",
+    "stuelcken",
+    "kmw-wilhelmshaven",
+    "neptun",
+    "oderwerke",
+    "vulcan-stettin"
+   ],
+   "summary": "The most numerous submarine type ever built and the core of the Atlantic campaign.",
+   "sources": [
+    "https://uboat.net/types/viic.htm",
+    "https://en.wikipedia.org/wiki/Type_VII_submarine",
+    "https://uboat.net/technical/flak.htm",
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {},
+   "conflicts": [
+    "Depth: uboat.net quotes about 220 m on the VIIC page, while its VIIC/41 page gives the VIIC 100 m operational and 200 m crush. boats.js in the visualiser uses about 230 m with a 250-295 m crush depth.",
+    "Surface power: 2,800 hp (MAN) or 3,200 hp (Germaniawerft F46), depending on the engine fitted."
+   ],
+   "visualiserId": "viic"
+  },
+  {
+   "id": "viic-41",
+   "name": "Type VIIC/41",
+   "era": "WWII",
+   "role": "Atlantic attack boat, stronger hull",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 759,
+    "submerged": 860,
+    "total": 1070
+   },
+   "dimensionsM": {
+    "length": 67.23,
+    "beam": 6.2,
+    "draught": 4.74,
+    "height": 9.6
+   },
+   "pressureHullM": {
+    "length": 50.5,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200
+   },
+   "motors": {
+    "model": "As VIIC",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 17.7,
+    "submerged": 7.6
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 8500,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 80,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 14,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    },
+    "mines": "26; mine fittings dropped from U-1271 on"
+   },
+   "guns": [
+    "No deck gun in most boats",
+    "3.7 cm and twin 2 cm flak"
+   ],
+   "crew": "44-52",
+   "depthM": {
+    "quotedMax": 250,
+    "test": 120,
+    "note": "Operational 120 m, crush about 250 m per uboat.net"
+   },
+   "numberCommissioned": 91,
+   "years": "1943-1945",
+   "builders": [
+    "vegesack",
+    "flender",
+    "blohm-voss",
+    "danzig",
+    "nordseewerke",
+    "flensburg",
+    "germaniawerft"
+   ],
+   "summary": "VIIC with a thicker pressure hull (21 mm against 18.5 mm), the extra weight offset by lighter machinery. U-995 at Laboe is the surviving example.",
+   "sources": [
+    "https://uboat.net/types/viic-41.htm",
+    "https://uboat.net/forums/read.php?3,83370,83374",
+    "https://en.wikipedia.org/wiki/German_submarine_U-995"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "guns": "unverified-memory",
+    "engines.model": "unverified-memory"
+   },
+   "conflicts": [
+    "Number built depends on where VIIC ends and VIIC/41 begins; the boat dataset here gives 91."
+   ]
+  },
+  {
+   "id": "viic-42",
+   "name": "Type VIIC/42",
+   "era": "WWII",
+   "role": "Atlantic attack boat, planned",
+   "status": "cancelled",
+   "displacementTonnes": {
+    "surfaced": 999,
+    "submerged": 1099,
+    "total": 1369
+   },
+   "dimensionsM": {
+    "length": 68.7,
+    "beam": 6.85,
+    "draught": 5.0,
+    "height": 10.0
+   },
+   "pressureHullM": {
+    "length": 50.9,
+    "diameter": 5.0
+   },
+   "engines": {
+    "model": "Supercharged diesels",
+    "count": 2,
+    "totalHp": 4400
+   },
+   "motors": {
+    "model": null,
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 18.6,
+    "submerged": 7.6
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 12600,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 80,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 16,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    }
+   },
+   "guns": [],
+   "crew": "about 45",
+   "depthM": {
+    "quotedMax": 270,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "contracts cancelled 1943",
+   "builders": [],
+   "summary": "Much stronger hull with plating up to 28 mm. Dropped in favour of the Elektroboote.",
+   "sources": [
+    "https://uboat.net/types/viic-42.htm",
+    "https://uboat.net/forums/read.php?3,83370,83374"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM.length": "unverified-memory",
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM.length": "unverified-memory",
+    "engines": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "ranges": "unverified-memory",
+    "crew": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "viid",
+   "name": "Type VIID",
+   "era": "WWII",
+   "role": "Minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 965,
+    "submerged": 1080,
+    "total": 1285
+   },
+   "dimensionsM": {
+    "length": 76.9,
+    "beam": 6.38,
+    "draught": 5.01,
+    "height": 9.7
+   },
+   "pressureHullM": {
+    "length": 59.8,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200
+   },
+   "motors": {
+    "model": "AEG GU 460/8-276",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 16.7,
+    "submerged": 7.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 11200,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 69,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 14,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    },
+    "mines": "15 SMA in five vertical shafts"
+   },
+   "guns": [
+    "8.8 cm SK C/35 (most removed 1943-44)",
+    "2 cm flak"
+   ],
+   "crew": "46-52",
+   "depthM": {
+    "quotedMax": 200,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 6,
+   "years": "1941-1942",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "VIIC lengthened behind the tower to take five vertical mine shafts. Five of the six were lost; U-218 survived.",
+   "sources": [
+    "https://uboat.net/types/viid.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "guns": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "viif",
+   "name": "Type VIIF",
+   "era": "WWII",
+   "role": "Torpedo transport",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1084,
+    "submerged": 1181,
+    "total": 1345
+   },
+   "dimensionsM": {
+    "length": 77.63,
+    "beam": 7.3,
+    "draught": 4.91,
+    "height": 9.6
+   },
+   "pressureHullM": {
+    "length": 60.4,
+    "diameter": 4.7
+   },
+   "engines": {
+    "model": "Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200
+   },
+   "motors": {
+    "model": "AEG GU 460/8-276",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 17.6,
+    "submerged": 7.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 14700,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 75,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": "14, up to 39 as transport",
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    }
+   },
+   "guns": [
+    "No deck gun",
+    "Flak"
+   ],
+   "crew": "46-52",
+   "depthM": {
+    "quotedMax": 200,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 4,
+   "years": "1943",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "Stretched Type VII meant to rearm other boats at sea or carry torpedoes to distant bases.",
+   "sources": [
+    "https://uboat.net/types/viif.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "depthM": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "ixa",
+   "name": "Type IXA",
+   "era": "WWII",
+   "role": "Long-range attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1032,
+    "submerged": 1152,
+    "total": 1408
+   },
+   "dimensionsM": {
+    "length": 76.5,
+    "beam": 6.51,
+    "draught": 4.7,
+    "height": 9.4
+   },
+   "pressureHullM": {
+    "length": 58.75,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "MAN M9V 40/46, supercharged",
+    "count": 2,
+    "totalHp": 4400
+   },
+   "motors": {
+    "model": "SSW 2 GU 345/34",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 18.2,
+    "submerged": 7.7
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 10500,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 78,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 22,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm SK C/30U",
+    "2 cm flak"
+   ],
+   "crew": "48-56",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 8,
+   "years": "1938-1939",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "First of the big double-hulled ocean boats. Ten of the 22 torpedoes were stowed in containers outside the pressure hull.",
+   "sources": [
+    "https://uboat.net/types/ix.htm",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": [
+    "Length: uboat.net type page reads 76.60 m; other references and a uboat.net forum post give 76.5 m."
+   ]
+  },
+  {
+   "id": "ixb",
+   "name": "Type IXB",
+   "era": "WWII",
+   "role": "Long-range attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1051,
+    "submerged": 1178,
+    "total": 1430
+   },
+   "dimensionsM": {
+    "length": 76.5,
+    "beam": 6.76,
+    "draught": 4.7,
+    "height": 9.6
+   },
+   "pressureHullM": {
+    "length": 58.75,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "MAN M9V 40/46, supercharged",
+    "count": 2,
+    "totalHp": 4400
+   },
+   "motors": {
+    "model": "SSW 2 GU 345/34",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 18.2,
+    "submerged": 7.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 12000,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 64,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 22,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm SK C/30U",
+    "2 cm flak"
+   ],
+   "crew": "48-56",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 14,
+   "years": "1939-1940",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "IXA with 1,500 nm more range. As a class it was exceptionally successful: U-103, U-107, U-123 and U-124 each rank among the top-scoring boats.",
+   "sources": [
+    "https://uboat.net/types/ixb.htm",
+    "https://uboat.net/boats/successes/",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "pressureHullM": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "ixc",
+   "name": "Type IXC",
+   "era": "WWII",
+   "role": "Long-range attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1120,
+    "submerged": 1232,
+    "total": 1540
+   },
+   "dimensionsM": {
+    "length": 76.76,
+    "beam": 6.76,
+    "draught": 4.7,
+    "height": 9.4
+   },
+   "pressureHullM": {
+    "length": 58.75,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "MAN M9V 40/46, supercharged",
+    "count": 2,
+    "totalHp": 4400
+   },
+   "motors": {
+    "model": "SSW 2 GU 345/34",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 18.3,
+    "submerged": 7.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 13450,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 63,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 22,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm SK C/30U",
+    "2 cm flak"
+   ],
+   "crew": "48-56",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 54,
+   "years": "1941-1942",
+   "builders": [
+    "ag-weser",
+    "deutsche-werft",
+    "seebeck"
+   ],
+   "summary": "43 tons more fuel than the IXB. It carried the war to the American coast, the Caribbean and West Africa. U-505 in Chicago is the surviving example.",
+   "sources": [
+    "https://uboat.net/types/ixc.htm",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "speedsKn": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": [
+    "Surfaced range is given as 13,400 nm in the search summary and 13,450 nm in other references."
+   ]
+  },
+  {
+   "id": "ixc40",
+   "name": "Type IXC/40",
+   "era": "WWII",
+   "role": "Long-range attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1120,
+    "submerged": 1232,
+    "total": 1545
+   },
+   "dimensionsM": {
+    "length": 76.76,
+    "beam": 6.86,
+    "draught": 4.67,
+    "height": 9.6
+   },
+   "pressureHullM": {
+    "length": 58.75,
+    "diameter": 4.44
+   },
+   "engines": {
+    "model": "MAN M9V 40/46, supercharged",
+    "count": 2,
+    "totalHp": 4400
+   },
+   "motors": {
+    "model": "SSW 2 GU 345/34",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 18.3,
+    "submerged": 7.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 13850,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 63,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 22,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm M42U and twin 2 cm late war"
+   ],
+   "crew": "48-56",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 87,
+   "years": "1942-1944",
+   "builders": [
+    "ag-weser",
+    "deutsche-werft",
+    "seebeck"
+   ],
+   "summary": "Slightly wider IXC with a little more range. U-534 at Birkenhead is the surviving example.",
+   "sources": [
+    "https://uboat.net/types/ixc40.htm",
+    "https://naval-encyclopedia.com/ww2/germany/type-ixc40-uboat.php",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://uboat.net/technical/guns.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "ranges": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": [
+    "Displacement: the uboat.net type page lists 1,120/1,232 t (identical to the IXC); 1,144/1,257 t is the figure commonly used elsewhere and in boats.js.",
+    "Number built: 87 in the boat dataset and naval-encyclopedia; a uboat.net article on U-190 mentions 144, apparently covering IXC and IXC/40 together (54 + 87 = 141)."
+   ],
+   "visualiserId": "ixc40"
+  },
+  {
+   "id": "ixd1",
+   "name": "Type IXD1",
+   "era": "WWII",
+   "role": "Fast long-range boat, later transport",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1610,
+    "submerged": 1799,
+    "total": 2150
+   },
+   "dimensionsM": {
+    "length": 87.58,
+    "beam": 7.5,
+    "draught": 5.35,
+    "height": 10.2
+   },
+   "pressureHullM": {
+    "length": 68.5,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "6 x Mercedes-Benz MB 501 (as built)",
+    "count": 6,
+    "totalHp": 9000,
+    "note": "Smoky, unreliable high-speed engines; later replaced"
+   },
+   "motors": {
+    "model": "SSW",
+    "count": 2,
+    "totalHp": 1100
+   },
+   "speedsKn": {
+    "surfaced": 20.8,
+    "submerged": 6.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 9900,
+     "knots": 12
+    },
+    "submerged": {
+     "nm": 115,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 24,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    },
+    "mines": "as built; tubes removed on conversion to transport"
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm and 2 cm flak"
+   ],
+   "crew": "55-64",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 2,
+   "years": "1942",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "U-180 and U-195 only. Built for speed, then rebuilt as cargo carriers for the Far East route.",
+   "sources": [
+    "https://uboat.net/types/ixd.htm",
+    "https://en.wikipedia.org/wiki/German_submarine_U-180"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {
+    "*": "unverified-memory"
+   },
+   "conflicts": [
+    "Displacement and engine data vary between the as-built and converted state."
+   ]
+  },
+  {
+   "id": "ixd2",
+   "name": "Type IXD2",
+   "era": "WWII",
+   "role": "Very long-range attack boat (\"Monsun\")",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1616,
+    "submerged": 1804,
+    "total": 2150
+   },
+   "dimensionsM": {
+    "length": 87.6,
+    "beam": 7.5,
+    "draught": 5.35,
+    "height": 10.2
+   },
+   "pressureHullM": {
+    "length": 68.5,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "MAN M9V 40/46 plus 2 x MWM RS 34 S cruising diesel-generators",
+    "count": 2,
+    "totalHp": 4400,
+    "note": "MWM sets add about 1,000 hp"
+   },
+   "motors": {
+    "model": "SSW 2 GU 345/34",
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 19.2,
+    "submerged": 6.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 23700,
+     "knots": 12
+    },
+    "submerged": {
+     "nm": 57,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 24,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "10.5 cm SK C/32 (most removed 1943-44)",
+    "3.7 cm and 2 cm flak",
+    "Fa 330 rotor kite in some boats"
+   ],
+   "crew": "55-63",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 28,
+   "years": "1942-1944",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "The Indian Ocean boat. Separate cruising diesels gave it enough range to reach Penang, Java and even New Zealand.",
+   "sources": [
+    "https://uboat.net/types/ixd.htm",
+    "https://en.wikipedia.org/wiki/Type_IX_submarine",
+    "https://naval-encyclopedia.com/ww2/germany/type-ixd.php",
+    "https://en.wikipedia.org/wiki/Focke-Achgelis_Fa_330"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "dimensionsM.draught": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM.diameter": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "guns": "unverified-memory"
+   },
+   "conflicts": [
+    "Range is quoted at both 23,700 nm/12 kn (uboat.net) and 31,500 nm/10 kn (memory, unverified)."
+   ]
+  },
+  {
+   "id": "ixd-42",
+   "name": "Type IXD/42",
+   "era": "WWII",
+   "role": "Very long-range attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1616,
+    "submerged": 1804,
+    "total": 2150
+   },
+   "dimensionsM": {
+    "length": 87.58,
+    "beam": 7.5,
+    "draught": 5.35,
+    "height": 10.2
+   },
+   "pressureHullM": {
+    "length": 68.5,
+    "diameter": 4.4
+   },
+   "engines": {
+    "model": "MAN M9V 40/46 plus cruising sets",
+    "count": 2,
+    "totalHp": 5400,
+    "note": "Quoted total including cruising diesels"
+   },
+   "motors": {
+    "model": null,
+    "count": 2,
+    "totalHp": 1000
+   },
+   "speedsKn": {
+    "surfaced": 19.2,
+    "submerged": 6.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 23700,
+     "knots": 12
+    },
+    "submerged": {
+     "nm": 57,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 24,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "Flak"
+   ],
+   "crew": "55-63",
+   "depthM": {
+    "quotedMax": 230,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 1,
+   "years": "1945",
+   "builders": [
+    "ag-weser"
+   ],
+   "summary": "IXD2 with more engine power. Only U-883 was commissioned, in March 1945.",
+   "sources": [
+    "https://uboat.net/types/ixd-42.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.draught": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "guns": "unverified-memory"
+   },
+   "conflicts": [
+    "5,400 hp for the IXD/42 against 4,400 hp for the IXD2 may partly be a matter of whether the cruising diesels are counted."
+   ]
+  },
+  {
+   "id": "xb",
+   "name": "Type XB",
+   "era": "WWII",
+   "role": "Ocean minelayer, later supply and cargo boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1763,
+    "submerged": 2177,
+    "total": 2710
+   },
+   "dimensionsM": {
+    "length": 89.8,
+    "beam": 9.2,
+    "draught": 4.71,
+    "height": 10.2
+   },
+   "pressureHullM": {
+    "length": 70.9,
+    "diameter": 4.75
+   },
+   "engines": {
+    "model": "Germaniawerft F46a 9 pu, supercharged",
+    "count": 2,
+    "totalHp": 4800,
+    "note": "4,200-4,800 hp"
+   },
+   "motors": {
+    "model": "AEG GU 720/8-287",
+    "count": 2,
+    "totalHp": 1100
+   },
+   "speedsKn": {
+    "surfaced": 17.0,
+    "submerged": 7.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 18450,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 93,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 15,
+    "tubes": {
+     "bow": 0,
+     "stern": 2
+    },
+    "mines": "66 SMA in 30 shafts"
+   },
+   "guns": [
+    "10.5 cm deck gun",
+    "3.7 cm and 2 cm flak"
+   ],
+   "crew": "52",
+   "depthM": {
+    "quotedMax": 220,
+    "test": 100,
+    "note": "Navypedia 100 m; naval-encyclopedia calculated crush 220 m"
+   },
+   "numberCommissioned": 8,
+   "years": "1941-1944",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "The largest U-boats of the war. Late mines meant they served mainly as stand-in tankers and cargo carriers. U-234 surrendered with uranium oxide aboard.",
+   "sources": [
+    "https://uboat.net/types/xb.htm",
+    "https://www.navypedia.org/ships/germany/ger_ss_xb.htm",
+    "https://en.wikipedia.org/wiki/Type_X_U-boat",
+    "https://naval-encyclopedia.com/ww2/germany/type-xb-u-boats.php"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM.diameter": "unverified-memory",
+    "engines.model": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "ranges.submerged": "unverified-memory",
+    "torpedoes.load": "unverified-memory"
+   },
+   "conflicts": [
+    "Surface speed 16.4 kn or 17 kn depending on source.",
+    "Depth 100 m (navypedia) against 220 m calculated crush (naval-encyclopedia)."
+   ]
+  },
+  {
+   "id": "xiv",
+   "name": "Type XIV \"Milchkuh\"",
+   "era": "WWII",
+   "role": "Supply tanker",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1668,
+    "submerged": 1932,
+    "total": 2300
+   },
+   "dimensionsM": {
+    "length": 67.1,
+    "beam": 9.35,
+    "draught": 6.51,
+    "height": 11.7
+   },
+   "pressureHullM": {
+    "length": 48.51,
+    "diameter": 4.9
+   },
+   "engines": {
+    "model": "Germaniawerft F46, supercharged",
+    "count": 2,
+    "totalHp": 3200
+   },
+   "motors": {
+    "model": "AEG GU 460/8-276",
+    "count": 2,
+    "totalHp": 750
+   },
+   "speedsKn": {
+    "surfaced": 14.9,
+    "submerged": 6.2
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 12350,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 55,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 0,
+    "tubes": {
+     "bow": 0,
+     "stern": 0
+    },
+    "note": "Carried torpedoes only as cargo"
+   },
+   "guns": [
+    "No deck gun",
+    "3.7 cm and 2 cm flak"
+   ],
+   "crew": "53-60",
+   "depthM": {
+    "quotedMax": 240,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 10,
+   "years": "1941-1943",
+   "builders": [
+    "deutsche-werke",
+    "germaniawerft"
+   ],
+   "summary": "Short, fat fuel carriers that kept attack boats on station. All ten were hunted down, largely through signals intelligence.",
+   "sources": [
+    "https://uboat.net/types/xiv.htm",
+    "https://uboat.net/types/milkcows.htm",
+    "https://www.navypedia.org/ships/germany/ger_ss_xiv.htm",
+    "https://en.wikipedia.org/wiki/Type_XIV_submarine"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM": "unverified-memory",
+    "depthM": "unverified-memory",
+    "motors.model": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": [
+    "Surface speed 14.4 kn or 14.9 kn."
+   ]
+  },
+  {
+   "id": "v80",
+   "name": "V 80",
+   "era": "WWII",
+   "role": "Experimental Walter turbine boat",
+   "status": "experimental",
+   "displacementTonnes": {
+    "surfaced": 73,
+    "submerged": 76,
+    "total": 85.5
+   },
+   "dimensionsM": {
+    "length": 22.05,
+    "beam": 2.1,
+    "draught": 3.2,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "Walter turbine (hydrogen peroxide)",
+    "count": 1,
+    "totalHp": 2000
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": null,
+    "submerged": 28.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": {
+     "nm": 50,
+     "knots": 28
+    }
+   },
+   "torpedoes": {
+    "load": 0,
+    "tubes": {
+     "bow": 0,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "4",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 1,
+   "years": "1940",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "Tiny unarmed test boat that proved the Walter closed-cycle turbine. Never commissioned with a U-number.",
+   "sources": [
+    "https://uboat.net/types/v80.htm",
+    "https://en.wikipedia.org/wiki/German_submarine_V-80"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM": "unverified-memory",
+    "engines.totalHp": "unverified-memory",
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": [
+    "Top speed is given as 28 kn on one uboat.net page and 26 kn on another."
+   ]
+  },
+  {
+   "id": "xviia-wa201",
+   "name": "Type XVIIA (Wa 201)",
+   "era": "WWII",
+   "role": "Experimental coastal Walter boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 277,
+    "submerged": 309,
+    "total": 373
+   },
+   "dimensionsM": {
+    "length": 39.05,
+    "beam": 4.5,
+    "draught": 4.3,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "1 diesel plus Walter turbines",
+    "count": 1,
+    "totalHp": null,
+    "note": "2 turbines, 5,000 hp in total (figure cited for Wk 202)"
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 9.0,
+    "submerged": 26.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 2910,
+     "knots": 8.5
+    },
+    "submerged": {
+     "nm": 127,
+     "knots": 20
+    }
+   },
+   "torpedoes": {
+    "load": 4,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "12",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 2,
+   "years": "1943-1944",
+   "builders": [
+    "blohm-voss"
+   ],
+   "summary": "U-792 and U-793, the Blohm & Voss variant of the first Walter submarines with U-numbers. Used for trials.",
+   "sources": [
+    "https://uboat.net/types/xviia.htm",
+    "https://en.wikipedia.org/wiki/Type_XVII_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "ranges": "unverified-memory",
+    "torpedoes": "unverified-memory"
+   },
+   "conflicts": [
+    "The uboat.net Wk 202 figures were attributed to U-792 in one search summary; U-792 is the Wa 201 variant."
+   ]
+  },
+  {
+   "id": "xviia-wk202",
+   "name": "Type XVIIA (Wk 202)",
+   "era": "WWII",
+   "role": "Experimental coastal Walter boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 236,
+    "submerged": 259,
+    "total": 312
+   },
+   "dimensionsM": {
+    "length": 36.6,
+    "beam": 4.5,
+    "draught": 4.55,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "1 diesel plus Walter turbines",
+    "count": 1,
+    "totalHp": null,
+    "note": "2 turbines, 5,000 hp in total"
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 9.0,
+    "submerged": 25.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 1840,
+     "knots": 9
+    },
+    "submerged": {
+     "nm": 117,
+     "knots": 20
+    }
+   },
+   "torpedoes": {
+    "load": 4,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "12",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 2,
+   "years": "1944",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "U-794 and U-795, the Germaniawerft variant. Submerged range drops from 117 nm at 20 kn on the turbine; on the motor the boats crept at about 5 kn.",
+   "sources": [
+    "https://uboat.net/types/xviia.htm",
+    "https://en.wikipedia.org/wiki/Type_XVII_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "torpedoes": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "xviib",
+   "name": "Type XVIIB",
+   "era": "WWII",
+   "role": "Coastal Walter boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 312,
+    "submerged": 337,
+    "total": 415
+   },
+   "dimensionsM": {
+    "length": 41.45,
+    "beam": 4.5,
+    "draught": 4.3,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "1 Deutz diesel plus Walter turbine",
+    "count": 1,
+    "totalHp": null,
+    "note": "1 turbine, 2,500 hp"
+   },
+   "motors": {
+    "model": null,
+    "count": 1,
+    "totalHp": 77
+   },
+   "speedsKn": {
+    "surfaced": 8.8,
+    "submerged": 25.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 3000,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 123,
+     "knots": 25
+    }
+   },
+   "torpedoes": {
+    "load": 4,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "19",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 3,
+   "years": "1944-1945",
+   "builders": [
+    "blohm-voss"
+   ],
+   "summary": "Intended operational version with a single turbine. U-1407 was raised after the war and ran as HMS Meteorite.",
+   "sources": [
+    "https://uboat.net/types/xviib.htm",
+    "https://en.wikipedia.org/wiki/Type_XVII_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "speedsKn.surfaced": "unverified-memory",
+    "engines.model": "unverified-memory",
+    "motors": "unverified-memory",
+    "torpedoes": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "xviig",
+   "name": "Type XVIIG",
+   "era": "WWII",
+   "role": "Coastal Walter boat, planned",
+   "status": "cancelled",
+   "displacementTonnes": {
+    "surfaced": 314,
+    "submerged": 345,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 39.51,
+    "beam": 4.5,
+    "draught": 4.7,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "Walter turbine",
+    "count": 1,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 8.5,
+    "submerged": 25.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 4,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "19",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "ordered, not completed",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "Slightly improved XVIIB ordered as U-1081 to U-1092. None was completed.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_XVII_submarine",
+    "https://uboat.net/boats/index_nonstart.html"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "crew": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "xviii",
+   "name": "Type XVIII",
+   "era": "WWII",
+   "role": "Ocean Walter boat, planned",
+   "status": "cancelled",
+   "displacementTonnes": {
+    "surfaced": 1485,
+    "submerged": 1652,
+    "total": 1887
+   },
+   "dimensionsM": {
+    "length": 71.5,
+    "beam": 8.0,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "Walter turbines plus diesels",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": null,
+    "submerged": 24.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 23,
+    "tubes": {
+     "bow": 6,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": "52",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "laid down 1943, cancelled March 1944",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "Large Walter boat ordered as U-796 and U-797. Its hull form, refilled with batteries, became the starting point for the Type XXI.",
+   "sources": [
+    "https://uboat.net/types/xviii.htm",
+    "https://www.navypedia.org/ships/germany/ger_ss_xviii.htm",
+    "https://uboat.net/technical/electroboats2.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "speedsKn": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "crew": "unverified-memory"
+   },
+   "conflicts": [
+    "Submerged displacement: 1,887 t (uboat.net panel, probably total), 1,652 t (navypedia), about 1,800 t (third source).",
+    "Submerged speed 24 kn (memory) or 27 kn (search result)."
+   ]
+  },
+  {
+   "id": "xxi",
+   "name": "Type XXI",
+   "era": "WWII",
+   "role": "Ocean Elektroboot",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1621,
+    "submerged": 1819,
+    "total": 2100
+   },
+   "dimensionsM": {
+    "length": 76.7,
+    "beam": 8.0,
+    "draught": 6.32,
+    "height": 11.3
+   },
+   "pressureHullM": {
+    "length": 60.5,
+    "diameter": 5.3
+   },
+   "engines": {
+    "model": "MAN M6V 40/46 KBB",
+    "count": 2,
+    "totalHp": 4000
+   },
+   "motors": {
+    "model": "SSW 2 GU 365/30",
+    "count": 2,
+    "totalHp": 5000,
+    "creep": {
+     "model": "SSW GV 323/28",
+     "count": 2,
+     "totalHp": 226
+    }
+   },
+   "speedsKn": {
+    "surfaced": 15.6,
+    "submerged": 17.2
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 15500,
+     "knots": 10
+    },
+    "submerged": {
+     "nm": 340,
+     "knots": 5
+    }
+   },
+   "torpedoes": {
+    "load": 23,
+    "tubes": {
+     "bow": 6,
+     "stern": 0
+    },
+    "mines": "12 TMC",
+    "note": "Hydraulic rapid reload"
+   },
+   "guns": [
+    "No deck gun",
+    "2 twin 2 cm turrets (twin 3 cm planned)"
+   ],
+   "crew": "57-60",
+   "depthM": {
+    "quotedMax": 280,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 118,
+   "years": "1944-1945",
+   "builders": [
+    "blohm-voss",
+    "ag-weser",
+    "schichau"
+   ],
+   "summary": "First submarine designed to spend a whole patrol submerged: big battery, streamlined hull, snorkel and quiet creep motors. Built in sections at scattered works. Only a handful were ready by the surrender.",
+   "sources": [
+    "https://uboat.net/types/xxi.htm",
+    "https://uboat.net/technical/electroboats2.htm",
+    "https://uboat.net/technical/flak.htm",
+    "https://en.wikipedia.org/wiki/Type_XXI_submarine"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "dimensionsM.height": "unverified-memory",
+    "engines": "unverified-memory",
+    "motors": "unverified-memory",
+    "torpedoes.note": "unverified-memory"
+   },
+   "conflicts": [
+    "Commissioned: 118 (type page and dataset) against 119 on a uboat.net development page.",
+    "Submerged range 340 nm or 365 nm at 5 kn; speeds 15.6/17.2 kn or 15.5/17.0 kn.",
+    "Depth: uboat.net gives about 280 m, boats.js about 240 m."
+   ],
+   "visualiserId": "xxi"
+  },
+  {
+   "id": "xxiii",
+   "name": "Type XXIII",
+   "era": "WWII",
+   "role": "Coastal Elektroboot",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 234,
+    "submerged": 258,
+    "total": 275
+   },
+   "dimensionsM": {
+    "length": 34.68,
+    "beam": 3.02,
+    "draught": 3.66,
+    "height": 7.7
+   },
+   "pressureHullM": {
+    "length": 26.0,
+    "diameter": 3.0
+   },
+   "engines": {
+    "model": "MWM RS 134 S",
+    "count": 1,
+    "totalHp": 580
+   },
+   "motors": {
+    "model": "AEG GU 4463-8",
+    "count": 1,
+    "totalHp": 580,
+    "creep": {
+     "model": "BBC CCR 188",
+     "count": 1,
+     "totalHp": 35
+    }
+   },
+   "speedsKn": {
+    "surfaced": 9.7,
+    "submerged": 12.5
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 2600,
+     "knots": 8
+    },
+    "submerged": {
+     "nm": 194,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 2,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    },
+    "note": "Loaded from outside in harbour, no reloads"
+   },
+   "guns": [],
+   "crew": "14-18",
+   "depthM": {
+    "quotedMax": 180,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 61,
+   "years": "1944-1945",
+   "builders": [
+    "deutsche-werft",
+    "germaniawerft"
+   ],
+   "summary": "Small single-shaft companion to the XXI. Six boats made war patrols and none of those was lost; U-2336 sank the last ships of the European war.",
+   "sources": [
+    "https://uboat.net/types/xxiii.htm",
+    "https://uboat.net/technical/electroboats2.htm",
+    "https://en.wikipedia.org/wiki/Type_XXIII_submarine",
+    "https://www.pbs.org/wgbh/nova/lostsub/map_u2336.html"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "engines": "unverified-memory",
+    "motors": "unverified-memory",
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "dimensionsM.height": "unverified-memory",
+    "pressureHullM.diameter": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "depthM": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": [
+    "Displacement 234/258 t (type page) or 232/256 t (comparison table); length 34.68 m or 34.1 m."
+   ]
+  },
+  {
+   "id": "xxviib-seehund",
+   "name": "Type XXVIIB Seehund (Type 127)",
+   "era": "WWII",
+   "role": "Two-man midget",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 14.9,
+    "submerged": 17.0,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 12.0,
+    "beam": 1.7,
+    "draught": 1.5,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "Büssing truck diesel",
+    "count": 1,
+    "totalHp": 60
+   },
+   "motors": {
+    "model": "AEG",
+    "count": 1,
+    "totalHp": 25
+   },
+   "speedsKn": {
+    "surfaced": 7.7,
+    "submerged": 6.9
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 270,
+     "knots": 7
+    },
+    "submerged": {
+     "nm": 63,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 2,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "2",
+   "depthM": {
+    "quotedMax": 50,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 285,
+   "years": "1944-1945",
+   "builders": [],
+   "summary": "The one midget that behaved like a real submarine, with diesel, battery and a two-man crew. Worked the Thames and Scheldt approaches in 1945.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Seehund",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.surfaced": "unverified-memory",
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "speedsKn.surfaced": "unverified-memory",
+    "summary": "unverified-memory",
+    "engines": "unverified-memory",
+    "motors": "unverified-memory",
+    "depthM": "unverified-memory"
+   },
+   "conflicts": [
+    "Completed: 285 is the usual figure, but counts vary with how unfinished boats are treated. U-numbers from U-5501 were allotted."
+   ],
+   "midget": true
+  },
+  {
+   "id": "xxviia-hecht",
+   "name": "Type XXVIIA Hecht",
+   "era": "WWII",
+   "role": "Two-man electric midget",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": 12.0,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 10.4,
+    "beam": 1.7,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 5.7,
+    "submerged": 6.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": {
+     "nm": 69,
+     "knots": 4
+    }
+   },
+   "torpedoes": {
+    "load": 1,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "2",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 53,
+   "years": "1944",
+   "builders": [],
+   "summary": "Meant to creep up to anchored ships with a mine or torpedo. Judged unsuitable for action and used to train Seehund crews.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hecht_(submarine)",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "speedsKn.surfaced": "unverified-memory",
+    "ranges": "unverified-memory"
+   },
+   "conflicts": [],
+   "midget": true
+  },
+  {
+   "id": "biber",
+   "name": "Biber",
+   "era": "WWII",
+   "role": "One-man midget",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": 5.7,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 8.9,
+    "beam": 1.57,
+    "draught": 1.37,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": {
+    "model": "Opel petrol engine",
+    "count": 1,
+    "totalHp": 32
+   },
+   "motors": {
+    "model": null,
+    "count": 1,
+    "totalHp": 13
+   },
+   "speedsKn": {
+    "surfaced": 6.5,
+    "submerged": 5.3
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 100,
+     "knots": 6.5
+    },
+    "submerged": {
+     "nm": 8.5,
+     "knots": 5
+    }
+   },
+   "torpedoes": {
+    "load": 2,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "1",
+   "depthM": {
+    "quotedMax": 20,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 324,
+   "years": "1944",
+   "builders": [],
+   "summary": "Hastily designed, with a petrol engine that endangered its own pilot through carbon monoxide.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Biber_(submarine)",
+    "https://german-navy.de/kriegsmarine/ships/uboats/minisubs/biber/index.html",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "ranges": "unverified-memory",
+    "engines": "unverified-memory",
+    "summary": "unverified-memory",
+    "motors": "unverified-memory",
+    "depthM": "unverified-memory"
+   },
+   "conflicts": [
+    "Displacement and length: 5.7 t and 8.9 m (Wikipedia) against 3.645 t and 9.03 m (another listing)."
+   ],
+   "midget": true
+  },
+  {
+   "id": "molch",
+   "name": "Molch",
+   "era": "WWII",
+   "role": "One-man electric midget",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": 11.0,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 10.8,
+    "beam": 1.8,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 4.3,
+    "submerged": 5.0
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 50,
+     "knots": 4
+    },
+    "submerged": {
+     "nm": 50,
+     "knots": 5
+    }
+   },
+   "torpedoes": {
+    "load": 2,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "1",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 393,
+   "years": "1944-1945",
+   "builders": [],
+   "summary": "Battery-only craft built largely from torpedo parts. Poor results sent most to training.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Molch",
+    "https://www.navypedia.org/ships/germany/ger_ss_molch.htm",
+    "https://german-navy.de/kriegsmarine/ships/uboats/minisubs/molch/index.html",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": [
+    "Range: 50 nm at 2.9 kn plus 50 nm at 4.3 kn (german-navy.de) or 40 nm at 5 kn (Wikipedia).",
+    "Displacement 10.75 or 11 t."
+   ],
+   "midget": true
+  },
+  {
+   "id": "neger",
+   "name": "Neger",
+   "era": "WWII",
+   "role": "One-man torpedo carrier",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 2.7,
+    "submerged": null,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 7.6,
+    "beam": 0.53,
+    "draught": 0.53,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 4.0,
+    "submerged": null
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 48,
+     "knots": 4
+    },
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 1,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "1",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 200,
+   "years": "1944",
+   "builders": [],
+   "summary": "A torpedo with a cockpit carrying a second, live torpedo beneath. It could not submerge.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Neger_(torpedo)",
+    "https://german-navy.de/kriegsmarine/ships/uboats/minisubs/neger/index.html",
+    "https://speyer.technik-museum.de/en/one-man-torpedo",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory"
+   },
+   "conflicts": [],
+   "midget": true
+  },
+  {
+   "id": "marder",
+   "name": "Marder",
+   "era": "WWII",
+   "role": "One-man torpedo carrier, submersible",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": 5.0,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 8.3,
+    "beam": 0.53,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 4.2,
+    "submerged": 3.2
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 48,
+     "knots": 4
+    },
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 1,
+    "tubes": null,
+    "external": true
+   },
+   "guns": [],
+   "crew": "1",
+   "depthM": {
+    "quotedMax": 30,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 300,
+   "years": "1944",
+   "builders": [],
+   "summary": "Neger with a diving tank, able to reach about 30 m.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Marder_(submarine)",
+    "https://german-navy.de/kriegsmarine/ships/uboats/minisubs/marder/index.html",
+    "https://uboat.net/ops/midget.htm",
+    "https://en.wikipedia.org/wiki/Midget_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "ranges": "unverified-memory"
+   },
+   "conflicts": [
+    "Number built: about 300 in one Wikipedia table, about 500 in the Marder article.",
+    "Displacement of 5 t may include the slung torpedo."
+   ],
+   "midget": true
+  },
+  {
+   "id": "type-iii",
+   "name": "Type III",
+   "era": "WWII",
+   "role": "Minelayer project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": null,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": null,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "not built",
+   "builders": [],
+   "summary": "1930s minelaying study derived from the Type I. A variant with a hangar for small fast attack craft was also sketched.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {
+    "*": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "type-xi",
+   "name": "Type XI",
+   "era": "WWII",
+   "role": "U-cruiser project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 3140,
+    "submerged": 4650,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 115.0,
+    "beam": 9.5,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 23.0,
+    "submerged": 7.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 12,
+    "tubes": {
+     "bow": 4,
+     "stern": 2
+    }
+   },
+   "guns": [
+    "4 x 12.8 cm in two twin turrets"
+   ],
+   "crew": "about 110",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "ordered 1939, cancelled",
+   "builders": [],
+   "summary": "Huge artillery cruiser with two twin 12.8 cm turrets and an Arado Ar 231 folding floatplane. Ordered before the war and dropped when it began.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.surfaced": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "crew": "unverified-memory",
+    "years": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": [
+    "4,650 t may be the full-load submerged figure."
+   ]
+  },
+  {
+   "id": "type-xii",
+   "name": "Type XII",
+   "era": "WWII",
+   "role": "Fleet boat project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 1600,
+    "submerged": 2041,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": null,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 22.0,
+    "submerged": 10.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 20,
+    "tubes": {
+     "bow": 6,
+     "stern": 2
+    }
+   },
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "not built",
+   "builders": [],
+   "summary": "Pre-war fast fleet submarine design. No orders.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects"
+   ],
+   "confidence": "unverified-memory",
+   "fieldConfidence": {
+    "*": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "type-xx",
+   "name": "Type XX",
+   "era": "WWII",
+   "role": "Transport boat project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 2708,
+    "submerged": 2962,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 77.1,
+    "beam": 9.15,
+    "draught": 6.6,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 12.7,
+    "submerged": 5.8
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 0,
+    "tubes": {
+     "bow": 0,
+     "stern": 0
+    }
+   },
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "not built",
+   "builders": [],
+   "summary": "Dry and liquid cargo carrier for the Far East route. Listed by uboat.net among boats cancelled before laying down.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects",
+    "https://uboat.net/boats/index_nonstart.html"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "speedsKn": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "type-xxii",
+   "name": "Type XXII",
+   "era": "WWII",
+   "role": "Coastal Walter boat project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 155,
+    "submerged": null,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 27.1,
+    "beam": 3.0,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 7.0,
+    "submerged": 20.1
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 3,
+    "tubes": {
+     "bow": 2,
+     "stern": 1
+    }
+   },
+   "guns": [],
+   "crew": "12",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "cancelled autumn 1943",
+   "builders": [
+    "howaldt-kiel"
+   ],
+   "summary": "Small Walter boat with 72 ordered from Howaldtswerke. Only U-1153 and U-1154 were begun before cancellation in autumn 1943.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects",
+    "https://www.navypedia.org/ships/germany/ger_ss_xxii.htm"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "speedsKn": "unverified-memory",
+    "torpedoes": "unverified-memory",
+    "crew": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "type-xxiv",
+   "name": "Type XXIV",
+   "era": "WWII",
+   "role": "Ocean Walter boat project",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 1800,
+    "submerged": null,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 71.7,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": null,
+    "submerged": 22.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": null,
+    "tubes": {
+     "total": 14
+    }
+   },
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "not built",
+   "builders": [],
+   "summary": "1943 ocean Walter design with 14 tubes. No contracts.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM": "unverified-memory",
+    "speedsKn": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "type-xxvi",
+   "name": "Type XXVI (XXVIW)",
+   "era": "WWII",
+   "role": "High-seas Walter boat",
+   "status": "project",
+   "displacementTonnes": {
+    "surfaced": 842,
+    "submerged": 926,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 56.2,
+    "beam": 5.45,
+    "draught": 5.9,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 11.0,
+    "submerged": 24.0
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 10,
+    "tubes": {
+     "bow": 4,
+     "side": 6
+    }
+   },
+   "guns": [],
+   "crew": "33",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 0,
+   "years": "ordered 1944",
+   "builders": [
+    "blohm-voss"
+   ],
+   "summary": "The Walter boat meant to follow the XXI. Six of its ten tubes pointed aft from the hull sides. 100 ordered as U-4501 to U-4600; sections for the first four existed in 1945.",
+   "sources": [
+    "https://uboat.net/types/projects.htm",
+    "https://en.wikipedia.org/wiki/Uncompleted_U-boat_projects",
+    "https://en.wikipedia.org/wiki/Type_XXVI_submarine",
+    "https://www.navypedia.org/ships/germany/ger_ss_xxviw.htm"
+   ],
+   "confidence": "cross-checked",
+   "fieldConfidence": {
+    "dimensionsM.beam": "unverified-memory",
+    "dimensionsM.draught": "unverified-memory",
+    "speedsKn.surfaced": "unverified-memory"
+   },
+   "conflicts": [
+    "Submerged speed 24 kn or 24-25 kn."
+   ]
+  },
+  {
+   "id": "foreign",
+   "name": "Captured foreign boats (UA, UB, UC, UD, UF, UIT)",
+   "era": "WWII",
+   "role": "Taken over by the Kriegsmarine",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": null,
+    "submerged": null,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": null,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 14,
+   "years": "1939-1945",
+   "builders": [],
+   "summary": "Bucket type for the 14 foreign-built boats commissioned by the Kriegsmarine: one Turkish order, one British, two Norwegian, five Dutch, one French and four Italian.",
+   "sources": [
+    "https://uboat.net/boats/index_foreign.html"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": [],
+   "bucket": true
+  },
+  {
+   "id": "wwi-u1",
+   "name": "Type U 1",
+   "era": "WWI",
+   "role": "Experimental coastal boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 238,
+    "submerged": 283,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 42.39,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 32.5,
+    "diameter": null
+   },
+   "engines": {
+    "model": "Körting kerosene engines",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 1,
+   "years": "1906",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "First submarine of the Imperial Navy, preserved at the Deutsches Museum in Munich.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+1",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/SM_U-1_(Germany)"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {},
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u3",
+   "name": "Type U 3",
+   "era": "WWI",
+   "role": "Early patrol boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 421,
+    "submerged": 510,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 51.28,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 45.0,
+    "diameter": null
+   },
+   "engines": {
+    "model": "Körting kerosene engines",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 2,
+   "years": "1909",
+   "builders": [
+    "kw-danzig"
+   ],
+   "summary": "U 3 and U 4, enlarged kerosene boats.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+3",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u5",
+   "name": "Type U 5",
+   "era": "WWI",
+   "role": "Early patrol boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 505,
+    "submerged": 636,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 57.3,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 43.1,
+    "diameter": null
+   },
+   "engines": {
+    "model": "Körting kerosene engines",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 4,
+   "years": "1910-1911",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "U 5 to U 8.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+5",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u9",
+   "name": "Type U 9",
+   "era": "WWI",
+   "role": "Early patrol boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 493,
+    "submerged": 611,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 57.38,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 48.0,
+    "diameter": null
+   },
+   "engines": {
+    "model": "Körting kerosene engines",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 4,
+   "years": "1910-1911",
+   "builders": [
+    "kw-danzig"
+   ],
+   "summary": "U 9 to U 12. U 9 sank three British cruisers in about an hour on 22 September 1914.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+9",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/Action_of_22_September_1914"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u13",
+   "name": "Type U 13",
+   "era": "WWI",
+   "role": "Early patrol boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 516,
+    "submerged": 644,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 57.88,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 48.5,
+    "diameter": null
+   },
+   "engines": {
+    "model": "Körting kerosene engines",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 3,
+   "years": "1912",
+   "builders": [
+    "kw-danzig"
+   ],
+   "summary": "U 13 to U 15, among the last kerosene boats (single boats U 16 and U 17 followed).",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+13",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u19",
+   "name": "Type U 19 and U 23/U 27 groups",
+   "era": "WWI",
+   "role": "Ocean diesel boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 650,
+    "submerged": 837,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 64.15,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 50.5,
+    "diameter": null
+   },
+   "engines": {
+    "model": "2 x MAN diesels (U 19 group)",
+    "count": null,
+    "totalHp": null
+   },
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 15.4,
+    "submerged": 9.5
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 12,
+   "years": "1913-1914",
+   "builders": [
+    "kw-danzig",
+    "germaniawerft"
+   ],
+   "summary": "First German diesel submarines. Figures are for U 19 to U 22; the record also stands for the similar U 23 and U 27 groups. U 20 sank the Lusitania.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+19",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://dubm.de/type-u/?lang=en"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "numberCommissioned": "unverified-memory",
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u31",
+   "name": "Type U 31",
+   "era": "WWI",
+   "role": "Ocean attack boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 685,
+    "submerged": 878,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 64.7,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 16.4,
+    "submerged": 9.7
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 11,
+   "years": "1914-1915",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "U 31 to U 41. Includes U 35, the most successful submarine of any navy or war.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+31",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://dubm.de/type-u/?lang=en",
+    "https://en.wikipedia.org/wiki/SM_U-35_(Germany)"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.submerged": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-mittel-u",
+   "name": "Mittel-U group (U 43 to U 93 types)",
+   "era": "WWI",
+   "role": "Ocean attack boats",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 838,
+    "submerged": 1000,
+    "total": 1270
+   },
+   "dimensionsM": {
+    "length": 71.55,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 16.8,
+    "submerged": 8.6
+   },
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 46,
+   "years": "1915-1919",
+   "builders": [
+    "germaniawerft",
+    "kw-danzig",
+    "ag-weser",
+    "vulcan-hamburg"
+   ],
+   "summary": "The mobilisation-era fleet boats. Headline figures are for the U 93 type.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+43",
+    "https://uboat.net/wwi/types/?type=U+51",
+    "https://uboat.net/wwi/types/?type=U+63",
+    "https://uboat.net/wwi/types/?type=U+81",
+    "https://uboat.net/wwi/types/?type=U+87",
+    "https://uboat.net/wwi/types/?type=U+93",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/German_Type_Mittel_U_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.submerged": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": [
+    "The count of 46 comes from Wikipedia for \"Mittel U\" and does not obviously cover all six subtypes listed in variants."
+   ],
+   "variants": [
+    {
+     "name": "U 43",
+     "boats": "U 43-U 50",
+     "surfacedT": 725,
+     "totalT": 1059,
+     "lengthM": 65.0,
+     "surfacedKn": 17.1,
+     "submergedKn": 9.1,
+     "count": 8
+    },
+    {
+     "name": "U 51",
+     "boats": "U 51-U 56",
+     "surfacedT": 715,
+     "totalT": 1060,
+     "lengthM": 62.2,
+     "surfacedKn": 17.1,
+     "submergedKn": 9.1,
+     "count": 6
+    },
+    {
+     "name": "U 63",
+     "boats": "U 63-U 65",
+     "surfacedT": 810,
+     "totalT": 1160,
+     "lengthM": 68.36,
+     "surfacedKn": 16.5,
+     "submergedKn": 9.0,
+     "count": 3
+    },
+    {
+     "name": "U 81",
+     "boats": "U 81-U 86",
+     "surfacedT": 808,
+     "totalT": 1160,
+     "lengthM": 70.06,
+     "surfacedKn": 16.8,
+     "submergedKn": 9.1,
+     "count": 6
+    },
+    {
+     "name": "U 87",
+     "boats": "U 87-U 92",
+     "surfacedT": 757,
+     "totalT": 1165,
+     "lengthM": 65.8,
+     "surfacedKn": 15.6,
+     "submergedKn": 8.6,
+     "count": 6
+    },
+    {
+     "name": "U 93",
+     "boats": "U 93 onwards",
+     "surfacedT": 838,
+     "totalT": 1270,
+     "lengthM": 71.55,
+     "surfacedKn": 16.8,
+     "submergedKn": 8.6,
+     "count": null
+    }
+   ]
+  },
+  {
+   "id": "wwi-ue1",
+   "name": "Type UE I",
+   "era": "WWI",
+   "role": "Ocean minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 755,
+    "submerged": 830,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 56.8,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": "32",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 10,
+   "years": "1915-1916",
+   "builders": [
+    "vulcan-hamburg",
+    "kw-danzig"
+   ],
+   "summary": "U 71 to U 80. Seven of ten were lost.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UE+1",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/German_Type_UE_I_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes": "unverified-memory",
+    "dimensionsM.length": "unverified-memory",
+    "years": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-ue2",
+   "name": "Type UE II",
+   "era": "WWI",
+   "role": "Long-range minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1164,
+    "submerged": 1512,
+    "total": 1880
+   },
+   "dimensionsM": {
+    "length": 81.52,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 61.2,
+    "diameter": null
+   },
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 9,
+   "years": "1918",
+   "builders": [
+    "vulcan-hamburg",
+    "blohm-voss"
+   ],
+   "summary": "U 117 to U 126, less U 121. U 117 mined and raided off the US coast in 1918.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UE+2",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "summary": "unverified-memory",
+    "years": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u139",
+   "name": "Type U 139",
+   "era": "WWI",
+   "role": "U-cruiser",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1930,
+    "submerged": 2483,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 92.0,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 15.8,
+    "submerged": null
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 12630,
+     "knots": 8
+    },
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [
+    "2 x 15 cm"
+   ],
+   "crew": "62 plus prize crew of about 21",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 3,
+   "years": "1918",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "U 139 to U 141, purpose-built cruisers with two 15 cm guns.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+139",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/German_Type_U_139_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.submerged": "unverified-memory",
+    "years": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u142",
+   "name": "Type U 142",
+   "era": "WWI",
+   "role": "U-cruiser",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 2158,
+    "submerged": 2785,
+    "total": 3350
+   },
+   "dimensionsM": {
+    "length": 97.5,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 77.0,
+    "diameter": null
+   },
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 1,
+   "years": "1918",
+   "builders": [
+    "germaniawerft"
+   ],
+   "summary": "Largest German submarine of the war. Completed too late to matter.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+142",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "builders": "unverified-memory",
+    "years": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-u151",
+   "name": "Type U 151",
+   "era": "WWI",
+   "role": "Merchant submarine turned cruiser",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 1512,
+    "submerged": 1875,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 65.0,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": {
+    "surfaced": 12.4,
+    "submerged": null
+   },
+   "ranges": {
+    "surfaced": {
+     "nm": 25000,
+     "knots": 6
+    },
+    "submerged": null
+   },
+   "torpedoes": null,
+   "guns": [
+    "2 x 10.5 cm or 2 x 15 cm depending on source and boat"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 7,
+   "years": "1916-1917",
+   "builders": [
+    "reiherstieg",
+    "flensburg",
+    "germaniawerft"
+   ],
+   "summary": "Unarmed blockade-running freighters taken over in December 1916 and armed. The former Deutschland served as U 155.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=U+151",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/Type_U_151_submarine"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "displacementTonnes.submerged": "unverified-memory"
+   },
+   "conflicts": [
+    "Guns: 2 x 10.5 cm (uboat.net type page) or 2 x 15 cm (Wikipedia).",
+    "Seven built; one Wikipedia passage says six were commissioned."
+   ]
+  },
+  {
+   "id": "wwi-ub1",
+   "name": "Type UB I",
+   "era": "WWI",
+   "role": "Small coastal boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 127,
+    "submerged": 142,
+    "total": 166
+   },
+   "dimensionsM": {
+    "length": 28.1,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 23.62,
+    "diameter": null
+   },
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 2,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [
+    "Machine gun"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 17,
+   "years": "1915",
+   "builders": [
+    "germaniawerft",
+    "ag-weser"
+   ],
+   "summary": "Tiny railway-portable boats sent in sections to Flanders and the Adriatic.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UB+I",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-ub2",
+   "name": "Type UB II",
+   "era": "WWI",
+   "role": "Coastal attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 263,
+    "submerged": 292,
+    "total": 324
+   },
+   "dimensionsM": {
+    "length": 36.13,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 6,
+    "tubes": {
+     "bow": 2,
+     "stern": 0
+    }
+   },
+   "guns": [
+    "8.8 cm deck gun"
+   ],
+   "crew": "23",
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 30,
+   "years": "1915-1916",
+   "builders": [
+    "blohm-voss",
+    "ag-weser"
+   ],
+   "summary": "Doubled-up UB I with twin shafts and useful endurance.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UB+II",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory",
+    "summary": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-ub3",
+   "name": "Type UB III",
+   "era": "WWI",
+   "role": "Coastal attack boat",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 516,
+    "submerged": 651,
+    "total": 730
+   },
+   "dimensionsM": {
+    "length": 55.3,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 10,
+    "tubes": {
+     "bow": 4,
+     "stern": 1
+    }
+   },
+   "guns": [
+    "8.8 cm deck gun"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 89,
+   "years": "1917-1918",
+   "builders": [
+    "blohm-voss",
+    "ag-weser",
+    "vulcan-hamburg",
+    "germaniawerft"
+   ],
+   "summary": "Handy, well-armed boat whose layout strongly influenced the later Type VII.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UB+III",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory",
+    "summary": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory"
+   },
+   "conflicts": [
+    "Count: 89 in the uboat.net type listing, 96 on its UB III page (probably including boats finished after the Armistice)."
+   ]
+  },
+  {
+   "id": "wwi-uc1",
+   "name": "Type UC I",
+   "era": "WWI",
+   "role": "Coastal minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 168,
+    "submerged": 183,
+    "total": 225
+   },
+   "dimensionsM": {
+    "length": 33.99,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": {
+    "length": 29.62,
+    "diameter": null
+   },
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 0,
+    "tubes": {
+     "bow": 0,
+     "stern": 0
+    },
+    "mines": "12"
+   },
+   "guns": [
+    "Machine gun"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 15,
+   "years": "1915",
+   "builders": [
+    "vulcan-hamburg",
+    "ag-weser"
+   ],
+   "summary": "Pure minelayer: 12 mines, no tubes.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UC+I",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-uc2",
+   "name": "Type UC II",
+   "era": "WWI",
+   "role": "Coastal minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 417,
+    "submerged": 493,
+    "total": null
+   },
+   "dimensionsM": {
+    "length": 49.35,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 7,
+    "tubes": {
+     "bow": 2,
+     "stern": 1
+    },
+    "mines": "18"
+   },
+   "guns": [
+    "8.8 cm or 10.5 cm deck gun"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 64,
+   "years": "1916-1917",
+   "builders": [
+    "blohm-voss",
+    "vulcan-hamburg",
+    "ag-weser",
+    "germaniawerft",
+    "kw-danzig"
+   ],
+   "summary": "Mines and torpedoes in one hull. By tonnage sunk one of the most destructive designs of the war; 46 were lost.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UC+II",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/",
+    "https://en.wikipedia.org/wiki/Type_UC_II_submarine",
+    "https://naval-encyclopedia.com/ww1/germany/uc-ii-class.php"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "dimensionsM.length": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "builders": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  },
+  {
+   "id": "wwi-uc3",
+   "name": "Type UC III",
+   "era": "WWI",
+   "role": "Coastal minelayer",
+   "status": "commissioned",
+   "displacementTonnes": {
+    "surfaced": 474,
+    "submerged": 560,
+    "total": 730
+   },
+   "dimensionsM": {
+    "length": 56.1,
+    "beam": null,
+    "draught": null,
+    "height": null
+   },
+   "pressureHullM": null,
+   "engines": null,
+   "motors": null,
+   "speedsKn": null,
+   "ranges": {
+    "surfaced": null,
+    "submerged": null
+   },
+   "torpedoes": {
+    "load": 7,
+    "tubes": {
+     "bow": 2,
+     "stern": 1
+    },
+    "mines": "14"
+   },
+   "guns": [
+    "8.8 cm deck gun"
+   ],
+   "crew": null,
+   "depthM": {
+    "quotedMax": null,
+    "test": null,
+    "note": null
+   },
+   "numberCommissioned": 16,
+   "years": "1918",
+   "builders": [
+    "blohm-voss"
+   ],
+   "summary": "Improved UC II that arrived too late for much service.",
+   "sources": [
+    "https://uboat.net/wwi/types/?type=UC+III",
+    "https://en.wikipedia.org/wiki/List_of_U-boat_types",
+    "https://uboat.net/wwi/types/"
+   ],
+   "confidence": "search-summary",
+   "fieldConfidence": {
+    "years": "unverified-memory",
+    "builders": "unverified-memory",
+    "torpedoes.tubes": "unverified-memory",
+    "summary": "unverified-memory"
+   },
+   "conflicts": []
+  }
+ ]
+}
