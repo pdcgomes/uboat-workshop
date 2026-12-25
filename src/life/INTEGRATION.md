@@ -118,3 +118,21 @@ Temperatures and depths from the pages linked; the places named for U-boats are 
   can only darken it: tell me if the body should fade its white by depth itself.
 - `src/main.js` `watch`, whale branch: for the last dive (`best.over`) the camera now drifts almost astern (about 162 degrees) and
   stays 2.2 m over the water, so that the flukes are seen from behind.
+
+## For the later pass "animals and the water" (what can be read today, nothing new built)
+
+All places are in the boat's frame, as everything in `life`; the sea's own frame is that plus `ocean.uniforms.uScroll.value` (x, y → x, z), as `Life.surf` does it. Each animal of a visit is `life.visits[].all[]` (`S`), its swimmer `S.body` (`B`).
+
+- **Outline at the waterline.** `lap(E, S, dt)` in `pod.js` already works it out for whales and dolphins, station by station: `curve(S.K.body)(s)` gives `[top, bottom, half width]` of the body at s (shares of the length), `S.point(s, up, out)` the place of the axis (after `B.pose()`), `E.surf(x, z)` the height of the sea there. Height of the axis above the sea `d = S.point(s,0).y - E.surf(..)`; the body cuts the surface where `|d| < (top - bottom) / 2 * B.len`, and its half width there is `sqrt(1 - (d / h)^2) * hw * B.len` (an ellipse, as `lap` takes it). Five to eight stations between s = .04 and .95 are enough. Sharks: `S.S.body` (a `Loft`) holds the same stations; they do not come to the surface today.
+- **Speed.** `B.vel` is the speed through the picture (the boat's way already taken off); over the ground it is `B.vel.x + E.flow, B.vel.y, B.vel.z`. `B.v` is the speed through the water, `B.yaw`, `B.pitch`, `B.roll` the attitude.
+- **Breaking out and entering.** Every such moment today ends in a call of `splash(E, x, z, size, hard, vx, vz, out)` (`pod.js`): leaving the water in `Pod.leaping` (`out = true`), snout back in and body back in in `Pod.flying`. `S.air` is true while a body is clear of the water, `S.mode` is one of swim, rise, roll (back showing), dip, jump, air, sound (the long dive), `S.over` marks the last dive. A hook at the top of `splash` would give all of them with place, size and speed.
+- **Breath.** `S.breath > 0` while it blows; the place is in `blow()` (`S.point(at, up)`).
+- **Tail strokes.** `B.phase` (one stroke per 2π), `B.amp` (0 glide to about 1), `B.tailSpeed()` (speed of the flukes across the path, -1..1; zero at the turning points, where a footprint is made), flukes at `S.point(.97, 0)`.
+- **Flukes going down, footprint.** `HumpbackVisit.pour` in `hump.js` knows place and moment (`S.downF`); `WhaleVisit.wash` (`pod.js`) is where water runs off lifted flukes (`S.over`, `S.t0` seconds into the dive).
+- **Birds** touching the water (petrels pattering): `mode !== 'fly'` in `birds.js`, place `pos`.
+
+## Added in the last round
+- `summon('humpback', { breach: seconds })` forces a breach of the last animal that many seconds into a surface visit (tests, pictures). While it lasts `S.br` is set: `S.br.ph` 0 run-up, 1 rise, 2 in the air, 3 under again; `S.br.out` from the moment the snout shows. The moments of leaving and falling are the `splash()` calls in `HumpbackVisit.breach`.
+- `apart(all, S, u)` in swim.js eases the course of one animal away from its companions' bodies; any new group should call it before `aim`.
+- Breath, waterline and wash need the body laid out (`S.body.pose()`) in the same step; pod.js does it at both call sites, outside the picture too.
+- wet.js: breath puffs drift with the wind (`uWind`, set in `Wet.step` from `ocean.sea.wind` and `ocean.swellDir`); kind `COLUMN` is breath that stays slim.

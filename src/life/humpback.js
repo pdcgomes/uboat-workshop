@@ -110,7 +110,7 @@ const FIN = `vec4 g=uG[part-1]; vec3 ax=vec3(${AX.ax.map(f)})*vec3(1.,1.,sd), nf
 const hinge = [...span(1).place((PEC.le[0][0] + PEC.te[0][0]) / 2, Y0, 0), PEC.hinge];
 
 export const HUMPBACK = {
-  label: 'Humpback whale', len: [11.5, 14.5], cruise: 1.8, stride: .85, k: .55, turn: 1.4, soft: 1.6, blow: 2.8, gait: [4, 1.3], feather: .5, neck: 0, loll: .12, peek: 1.3, pecs: 1,
+  label: 'Humpback whale', len: [11.5, 14.5], cruise: 1.8, stride: .85, k: .55, turn: 1.4, soft: 1.6, blow: 2.8, gait: [4, 1.3], feather: 1.0, flat: .8, neck: 0, loll: .12, peek: 1.3, pecs: 1,
   wave: (W => s => W(s)[0])(curve([[0, .025], [.21, .015], [.3, .01], [.4, .011], [.5, .015], [.65, .03], [.75, .0475], [.85, .07], [.93, .09], [1, .1]])),
   body: BODY, dorsal: [DORSAL.le, DORSAL.te, DORSAL.thick], pec: { at: PEC.at, hinge: PEC.hinge }, eye: EYE, wet: .3, flukes: flukes(),
   build: geometry,
