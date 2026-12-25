@@ -69,7 +69,7 @@ You command one boat on one patrol. You get orders, choose what to load, leave h
 
 **A hunt, minute by minute:** the pings get shorter, the escort speeds up, and right before the attack it runs over you and loses contact. The charges need time to sink. In those seconds you turn, change depth or speed. Then the noise of the explosions hides you both. Repeat for hours, while the battery drains and the air goes bad.
 
-**Damage** uses the compartments that already exist in the cutaway: leaks by depth, a heavy stern, broken gauges, failing light, chlorine from the battery, a jammed plane. Repairs make noise. You see it in the rooms already built.
+**Damage** (its own milestone, "Destruction" in [`ROADMAP.md`](ROADMAP.md)) uses the compartments that already exist in the cutaway: leaks by depth, a heavy stern, broken gauges, failing light, chlorine from the battery, a jammed plane. Repairs make noise. You see it in the rooms already built.
 
 **Escorts** move between clear states: keep station, investigate, hunt, attack, search, give up and return to the convoy. Their skill and equipment depend on the year.
 
