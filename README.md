@@ -34,6 +34,9 @@ Sharks, whales, dolphins, jellyfish, shoals and seabirds come and go, depending 
 |---|---|
 | ![](docs/img/blue-shark.jpg) **A blue shark** inspects the submerged boat, with sunlight playing over the hull. | ![](docs/img/dolphins.jpg) **Common dolphins** at the bow. |
 
+![](docs/img/breach.jpg)
+**A humpback breaches.** It does so on about one visit in eight; more often it dives with its flukes in the air.
+
 ## Inside the boat
 
 The rooms of the Type IXC/40 are modelled from drawings, photographs and measurements, and their machinery works: valves, gauges, engines and tubes follow what the boat is doing.
