@@ -17,6 +17,9 @@ An interactive 3D workshop of German U-boats, from blueprints to working machine
 
 Most of the work goes into the water, and above all into the place where it meets the steel. Nothing here is filmed or painted: every wave, streak of foam and falling sheet of water is computed while you watch.
 
+![](docs/img/waterline.jpg)
+**At the waterline.** The camera floats beside the boat, half under water, and the sea washes up and down across the lens. It stays there when the boat dives, and sees it sink away.
+
 | | |
 |---|---|
 | ![](docs/img/sea-along-hull.jpg) **The sea against the hull.** Each side has its own water level at every moment. Waves are thrown back by the plating, and foam is carried in coordinates that follow the steel, so it stays with the water instead of sliding over it. | ![](docs/img/water-running-off.jpg) **Water leaving the hull.** As the boat lifts, a film runs down the plating and the flood slots empty. The slots are real openings with their own water level behind them. |
