@@ -13,12 +13,12 @@ this.life?.dispose(); this.life = new Life({ water: this.water, ocean: this.ocea
 this.life.clear(); this.life.group.removeFromParent();
 // update(), before drawing; scene is the main scene
 if (this.life.group.parent !== scene) scene.add(this.life.group);
-this.life.step(dt, { level, flow: s.speed * .5144, camera, light: this.opts.light, weather: this.opts.weather, depth: s.depth, boat: b, open: o.open, off: s.inside || !s.sea, under: this.under });
+this.life.step(dt, { level, flow: s.speed * .5144, way: s.way, head: s.head, camera, light: this.opts.light, weather: this.opts.weather, depth: s.depth, boat: b, open: o.open, off: s.inside || !s.sea, under: this.under });
 this.life.view(camera, this.under);
 ```
 `src/render.js`: the edge fade of the light shafts, `sh/24.*5.5` becomes `sh/24.*M/46.*5.5`.
 
-`s` in `step`: level: height of the calm sea in the boat's space; flow: speed of the water past the boat, m/s; light: day, overcast, dusk, night; weather: calm, moderate, rough, storm; depth: metres; boat: `{ id, L, beam }`; open: the hull is cut open; off: nothing of the sea is shown; under: the camera is under water.
+`s` in `step`: level: height of the calm sea in the boat's space; flow: speed of the water past the boat along her bow, m/s; way `{ x, z }`: the speed of her middle through the water in the world's axes, m/s, and head: her heading (radians about +y, bow = (cos head, 0, -sin head)); without them she runs straight along +x; light: day, overcast, dusk, night; weather: calm, moderate, rough, storm; depth: metres; boat: `{ id, L, beam }`; open: the hull is cut open; off: nothing of the sea is shown; under: the camera is under water.
 
 ## Options
 
@@ -136,3 +136,15 @@ All places are in the boat's frame, as everything in `life`; the sea's own frame
 - `apart(all, S, u)` in swim.js eases the course of one animal away from its companions' bodies; any new group should call it before `aim`.
 - Breath, waterline and wash need the body laid out (`S.body.pose()`) in the same step; pod.js does it at both call sites, outside the picture too.
 - wet.js: breath puffs drift with the wind (`uWind`, set in `Wet.step` from `ocean.sea.wind` and `ocean.swellDir`); kind `COLUMN` is breath that stays slim.
+
+## The boat turns
+
+The world stands with the sea; the boat lies at its origin and turns about it, and the water runs past at `-way`.
+
+- Everything of the animals that is drawn and everything kept between frames is in the world's axes.
+- A visit's `step` (and `begin`) is worked out in the boat's own axes, exactly as when she ran straight along +x: `Life.step` turns what the visit keeps in the water (places, headings, speeds: `Visit.swing(a)`) into her axes before the step and back afterwards, adds her sideways slip (`Visit.shift`), and turns `E.cam`, `E.fwd`, `E.sun` for that time. So a place in the water stays where it is in the world while she swings, and a place of hers (a slot at the bow, a lane abeam) swings away and has to be swum after: company follows late, passers-by do not follow at all. A new visit that keeps more than the bodies of `all` in the water (arrays of places, a course, a direction) must add them to `swing` and `shift`; a new visit that writes what is drawn inside `step` either turns that too (birds) or declares `get world() { return true; }` and reckons in the world's axes itself with `E.way` (jellyfish).
+- `E.hull` takes places in the frame that is current: the boat's inside a step, the world's outside (`view`). `E.hull.yaw`, `sx`, `sz` are her rate of turn and her slip; `avoid` and `clear` count the plating swinging towards an animal as a closing speed, `E.hull.carry(x, z, o)` gives how fast a place of hers goes through the water beyond her way ahead, for those that keep station (pilot whales).
+- `E.wet.drop` and `foam` take places in the current frame and keep them by their place in the water (`uRun` is the water run past, two numbers now).
+- `E.spin` is her heading while in her axes (0 otherwise), for directions that belong to the world (the wind for the birds).
+- With head 0 and no slip nothing is turned and every number is as before.
+

@@ -2,11 +2,16 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { rng, clamp, lerp } from './geo.js';
 import { drift } from './swim.js';
+const rotY = (v, a) => { const c = Math.cos(a), s = Math.sin(a), x = v.x; v.x = x * c + v.z * s; v.z = -x * s + v.z * c; return v; };
 
 export const SIGHT = 85; // metres under water beyond which nothing can be made out
 const a = new THREE.Vector3(), b = new THREE.Vector3();
 export class Visit {
   constructor(life, name, o = {}) { this.life = life; this.name = name; this.o = o; this.seed = o.seed ?? (Math.random() * 1e6 | 0); this.r = rng(this.seed + 1); this.all = []; this.age = 0; this.stay = o.stay ?? 70 + this.r() * 80; this.gone = false; this.leaving = false; this.sign = this.r() < .5 ? -1 : 1; }
+  /** Everything the visit keeps in the water (places, headings, speeds) turned about the vertical by a: between the world's axes and the boat's. What belongs to the boat (a place beside her, a slot at the bow) is left alone. */
+  swing(a) { for (const m of this.all) { const B = m.body; if (m.swing) m.swing(a); else if (B?.swing) B.swing(a); else if (B) { rotY(B.pos, a); if (B.yaw != null) B.yaw += a; } else if (m.pos) rotY(m.pos, a); if (typeof m.out === 'number') m.out -= a; /* the way it has chosen to leave by */ } if (this.course != null) this.course += a; }
+  /** Carried sideways by the water. */
+  shift(dx, dz) { for (const m of this.all) { const p = m.body ? m.body.pos : m.pos; p.x += dx; p.z += dz; } }
   centre(v) { v.set(0, 0, 0); for (const m of this.all) v.add(m.body ? m.body.pos : m.pos); return v.multiplyScalar(1 / Math.max(1, this.all.length)); }
   size() { return this.all[0]?.body?.len || 1; }
   /** Everything of this visit that is drawn, for building its shader programs ahead of time. */

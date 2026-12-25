@@ -63,8 +63,8 @@ export class Ocean {
     this.ping = rt(work, false); this.pong = rt(work, false);
     this.c = PATCH.map((L, i) => ({ L, i, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)], h0: null }));
     this.m = { evolve: raw(EVOLVE, { h0: { value: null }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, keep: { value: .42 }, adv: { value: new THREE.Vector2() }, N: { value: N } }) };
-    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() } };
-    this.time = 40; this.flip = 0; this.swellDir = 2.75;
+    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() }, uHd: { value: new THREE.Vector4() } };
+    this.time = 40; this.flip = 0; this.swellDir = 2.75; this.run = 0; /* run: metres made good along the bow; with uScroll (the boat's place on the sea, both axes) all there is of her track */
   }
   /** Choose a sea state; rebuilds the spectrum. */
   set(name) {
@@ -96,6 +96,15 @@ export class Ocean {
   }
   dispose() { this.ping.dispose(); this.pong.dispose(); this.c.forEach(c => { c.disp.dispose(); c.slope.forEach(s => s.dispose()); c.h0?.dispose(); }); }
 }
+/** The one place where the boat's heading enters the shaders. uHd.xy = (cos h - 1, sin h), h the yaw of the boat about +y (bow towards (cos h, 0, -sin h)): zero on a course along +x, so a shader that was never handed it reckons with that course.
+ *  uHd.zw: how far she moves sideways through the water at the bow and at the stern, as a part of her speed ahead, + to starboard; both zero on a straight course.
+ *  toBoat: a point or direction on the sea (world x, z; the boat's middle is the origin) in the boat's axes (x forward, z to starboard); toSea: back. */
+export const HEAD_GLSL = `
+#ifndef HEAD_GLSL
+#define HEAD_GLSL
+uniform vec4 uHd; vec2 toBoat(vec2 p){ return vec2(p.x+p.x*uHd.x-p.y*uHd.y,p.y+p.x*uHd.y+p.y*uHd.x); } vec2 toSea(vec2 v){ return vec2(v.x+v.x*uHd.x+v.y*uHd.y,v.y-v.x*uHd.y+v.y*uHd.x); }
+#endif
+`;
 /** Shader code shared by everything that needs to know where the water surface is. */
 export const OCEAN_GLSL = `uniform sampler2D uDisp[3]; uniform sampler2D uSlope[3]; uniform vec3 uPatch; uniform vec2 uScroll;
 vec3 oceanDisp(vec2 p, float d){ vec2 q=p+uScroll; vec3 r=textureLod(uDisp[0],q/uPatch.x,0.).xyz; r+=textureLod(uDisp[1],q/uPatch.y,0.).xyz*smoothstep(700.,60.,d); r+=textureLod(uDisp[2],q/uPatch.z,0.).xyz*smoothstep(90.,8.,d); return r; }
