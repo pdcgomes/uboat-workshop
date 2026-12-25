@@ -26,6 +26,14 @@ Most of the work goes into the water, and above all into the place where it meet
 
 How it works, in short: the waves come from an ocean spectrum computed on the graphics card. The boat's own waves are added from its hull lines. Foam, wall water, spray and the water on deck are separate small simulations that share one description of where the sea stands at the hull. It is built to run on a phone.
 
+## Visitors
+
+Sharks, whales, dolphins, jellyfish, shoals and seabirds come and go, depending on waters, depth, weather and time of day. Their swimming follows published measurements of how each kind moves.
+
+| | |
+|---|---|
+| ![](docs/img/blue-shark.jpg) **A blue shark** inspects the submerged boat, with sunlight playing over the hull. | ![](docs/img/dolphins.jpg) **Common dolphins** at the bow. |
+
 ## Inside the boat
 
 The rooms of the Type IXC/40 are modelled from drawings, photographs and measurements, and their machinery works: valves, gauges, engines and tubes follow what the boat is doing.
