@@ -41,7 +41,7 @@ void main(){ vec3 V=normalize(cameraPosition-vW), N=normalize(vN), P=vP, alb=vec
  if(part<.5){ ${K.skin} } else { ${K.finSkin} } gl_FragColor=vec4(max(lifeLight(vW,N,V,alb,rough,sil,thin,occ),0.),1.); }`;
 const GEO = {};
 /** Two models of each kind, for near and far; kept for as long as the page lives. */
-function model(name) { if (GEO[name]) return GEO[name]; const K = KINDS[name], big = K.near > 10; return GEO[name] = [0, 1].map(q => { const b = new Build(); b.body(K.rows, ...(q ? [12, 8] : big ? [44, 28] : [22, 14])); K.fins(b); return b.geometry(); }); }
+function model(name) { if (GEO[name]) return GEO[name]; const K = KINDS[name], big = K.near > 10; return GEO[name] = [0, 1].map(q => { const b = new Build(); b.body(K.rows, ...(q ? big ? [22, 14] /* a big fish keeps its thin tail stock at a distance */ : [12, 8] : big ? [44, 28] : [22, 14])); K.fins(b); return b.geometry(); }); }
 
 export class ShoalVisit extends Visit {
   begin(E) {

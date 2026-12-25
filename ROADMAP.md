@@ -13,7 +13,7 @@ Target device: a phone at high picture detail, often held close to the hull. Pub
   - Leaps and fluke-up dives leave an entry splash, a hole that closes, rings and drifting foam.
   - A whale just under the surface bulges it, and each tail stroke leaves a smooth round "footprint".
   - Bodies seen through the surface fade with depth and are broken up by the waves.
-  - The animals follow the sea that is drawn. Today they steer by its 70 largest waves (`life.surf()`), so in a moderate sea small animals sit a little too high or too low.
+  - One sea height for the animals and the picture, first of all. Today they steer by the 70 largest waves (`life.surf()`), which is off from the drawn sea by 11 cm on average in a calm sea and 18 cm in a moderate one. Reading the height from the wave textures should bring that to about 1.5 cm. `ocean.height()`, which the boat rides on, has the same gap.
 - **A storm:** seas of 7 to 9 m that break over the boat. Breaking crests with streaks of foam behind them are still being worked on.
 - **Clouds** with real volume, after published work and with the density model of three-clouds.
 - **Sea life:** sharks, whales, dolphins, jellyfish, shoals and seabirds. A second pass refines models and movement and adds a humpback whale.
