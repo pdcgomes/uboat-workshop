@@ -8,7 +8,7 @@ Target device: a phone at high picture detail, often held close to the hull. Pub
 - **The sea seen from below:** sky and boat through the round window overhead, a mirror of hull and depths around it, plumes where water falls in from the slots.
 - **One sea height for the boat and the picture** (done): the boat, its waterline and the camera ride on the sea as drawn, read back from the graphics card (`src/drawn.js`); 5 cm off on average in a calm sea, 7 cm in a moderate one, 17 cm in a storm.
 - **Turning:** rudder orders, turning circle, loss of speed and lean after the Type VII C manual; a wake that curves along her track, animals that follow or give way.
-- **Sound:** sea, hull, engines, the muffled world under water and the animals, in work.
+- **Sound** (first version in, behind the "Sound" button): waves at the hull, open sea, diesels, screws and motors, the muffled world under water. To come: wind, storm, the air of the tanks when she dives, drops from the slots, animals, rooms.
 - **Animals and the water they break** (after the main water, turning and animal work): whales, dolphins and leaping fish should disturb the sea the way the boat does.
   - The sea meets the body along its real outline, with a wet edge, foam and a bow wave that depend on speed, instead of a clean cut through the surface.
   - Water is lifted by a rising back and runs off it in sheets; the skin stays wet and shines.
