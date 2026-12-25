@@ -77,6 +77,12 @@ export class Ocean {
   }
   /** Water height at a point, from the strongest waves only. */
   height(x, z, depth = 0) { let y = 0; const X = x + this.uniforms.uScroll.value.x, Z = z + this.uniforms.uScroll.value.y; for (const [a, kx, kz, w, p] of this.waves) y += a * Math.cos(kx * X + kz * Z - w * this.time + p) * (depth > 0 ? Math.exp(-depth * Math.hypot(kx, kz)) : 1); return y; }
+  /** Water height at a point as the sea is drawn there, boat's waves and ripples included: the reckoned height, corrected by what was read back from the picture a frame or two ago (drawn.js). x, z as for height(). */
+  drawn(x, z) { return this.height(x, z) + (this.probe ? this.probe.near(x, z) : 0); }
+  /** For a standing point with its own slot in drawn.js: the correction alone (see Probe.at). */
+  fix(i, x, z, extra, sea) { return this.probe ? this.probe.at(i, x, z, extra, sea) : 0; }
+  /** For a body with n points that follow it (an animal): h(i, x, z) says where point i is now and returns the drawn height there; free() gives the points back. */
+  points(n) { const P = this.probe, s = P && P.take(n); return { h: (i, x, z) => this.height(x, z) + (s ? P.at(s[i], x, z) : 0), free: () => { if (s) P.give(s); } }; }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.scene, this.cam); }
   update(dt) {
     this.time += dt; const r = this.r, old = r.getRenderTarget(), ac = r.autoClear, { evolve, fft, pack, slope } = this.m, first = this.flip === 0; r.autoClear = false; const sh = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;

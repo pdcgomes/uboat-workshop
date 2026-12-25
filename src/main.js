@@ -151,7 +151,7 @@ function paced(now, real) { pace.t.push(now); pace.d.push(real * 1000); while (p
 // the camera afloat beside the boat, half under water: it follows the sea with a little lag, so that the waterline wanders through the picture
 const float = { on: false, y: 0, to: 3, set(on) { const o = app.cur; if (on === float.on || on && !o?.isBoat) return; float.on = on; $('float').setAttribute('aria-pressed', String(on)); if (!on) return void home();
   o.unwatch?.(); o.surface?.(); const L = o.boat.L; float.y = float.sea(o, L * .24, o.halfBeam + 13); float.to = o.boat.wl + 1.6; flyTo([L * .24, float.y, o.halfBeam + 13], [L * .06, float.to, 0], false, true); if (fly) fly.s = 2.5; },
-  sea: (o, x, z) => o.boat.wl + o.state.depth + (o.ocean ? o.ocean.height(x, z) : 0) };
+  sea: (o, x, z) => o.boat.wl + o.state.depth + (o.ocean ? o.ocean.drawn(x, z) : 0) };
 $('float').onclick = () => float.set(!float.on);
 function ride(o, dt) { if (!float.on) return; if (!o.isBoat || o.watch || o.state.inside || o.state.room || o.state.mode !== 'whole' || app.view !== 'boat') { float.on = false; $('float').setAttribute('aria-pressed', 'false'); return; }
   const c = camera.position, t = orbit.target, e = float.sea(o, c.x, c.z) - float.y; float.y += e * (1 - Math.exp(-(1.5 + 12 * Math.abs(e)) * dt)); if (fly) { fly.p.y = float.y; return; }
