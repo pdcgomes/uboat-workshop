@@ -6,6 +6,13 @@ Target device: a phone at high picture detail, often held close to the hull. Pub
 
 - **The sea at the hull:** foam that follows the plating, flood slots as real openings with water pouring out, bow spray, water draining off the deck after a sea.
 - **The sea seen from below:** sky and boat through the round window overhead, a mirror of hull and depths around it, plumes where water falls in from the slots.
+- **The camera at the waterline** (diving, surfacing): the sea ends in a hard edge there with an empty area below it; it needs a real waterline across the lens.
+- **Animals and the water they break** (after the main water, turning and animal work): whales, dolphins and leaping fish should disturb the sea the way the boat does.
+  - The sea meets the body along its real outline, with a wet edge, foam and a bow wave that depend on speed, instead of a clean cut through the surface.
+  - Water is lifted by a rising back and runs off it in sheets; the skin stays wet and shines.
+  - Leaps and fluke-up dives leave an entry splash, a hole that closes, rings and drifting foam.
+  - A whale just under the surface bulges it, and each tail stroke leaves a smooth round "footprint".
+  - Bodies seen through the surface fade with depth and are broken up by the waves.
 - **A storm:** seas of 7 to 9 m that break over the boat. Breaking crests with streaks of foam behind them are still being worked on.
 - **Clouds** with real volume, after published work and with the density model of three-clouds.
 - **Sea life:** sharks, whales, dolphins, jellyfish, shoals and seabirds. A second pass refines models and movement and adds a humpback whale.
