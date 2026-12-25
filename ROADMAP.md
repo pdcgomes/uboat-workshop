@@ -6,7 +6,8 @@ Target device: a phone at high picture detail, often held close to the hull. Pub
 
 - **The sea at the hull:** foam that follows the plating, flood slots as real openings with water pouring out, bow spray, water draining off the deck after a sea.
 - **The sea seen from below:** sky and boat through the round window overhead, a mirror of hull and depths around it, plumes where water falls in from the slots.
-- **The camera at the waterline** (diving, surfacing): the sea ends in a hard edge there with an empty area below it; it needs a real waterline across the lens.
+- **Bubbles after a dive** look like round dandelion heads; they should be loose, uneven clouds.
+- **One sea height for the boat and the picture**: see the first point of the animals' pass; the hull may sit that much off the drawn water.
 - **Animals and the water they break** (after the main water, turning and animal work): whales, dolphins and leaping fish should disturb the sea the way the boat does.
   - The sea meets the body along its real outline, with a wet edge, foam and a bow wave that depend on speed, instead of a clean cut through the surface.
   - Water is lifted by a rising back and runs off it in sheets; the skin stays wet and shines.
