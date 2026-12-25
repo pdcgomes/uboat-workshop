@@ -34,7 +34,7 @@ export class Deep {
     { const a = db(38 + 24 * Math.log10(Math.max(U, 2) / 3.6) / Math.log10(25 / 3.6) - 70 + (U < 5 ? -8 : 0)), deep = Math.exp(-ear.depth / 200); for (const g of this.bed) to(g.gain, a * 1.7 * deep, t, .3); pw += a * a * .3; }
     // screws
     { const rpm = b.shaft || 0, dx = b.screws[0] - c.x, dy = b.screws[1] - c.y, dz = b.screws[2] - c.z, r = Math.hypot(dx, dy, dz), d = Math.max(3, r), h = Math.max(.3, (sc.sea.level - b.screws[1])), vt = Math.PI * 2 * (b.screwR || .9) * rpm / 60, vi = Math.sqrt(2 * (101000 + 10050 * h) / (1025 * 1.5)), cav = smooth(.95, 1.2, vt / vi), turn = smooth(15, 50, rpm);
-      const a = turn * db(Math.min(74, 61 + 30 * Math.log10(Math.max(rpm, 20) / 100)) + 9 * cav - 70) * 10 / d * (r > 200 ? Math.sqrt(200 / r) : 1), depth = .58 + .3 * cav; /* without cavitation the swish grows steeply with the turns; cavitation sets a hiss on top */ this.cavNow = cav;
+      const a = turn * db(Math.min(74, 61 + 30 * Math.log10(Math.max(rpm, 20) / 100)) + 9 * cav - 70) * 10 / d * (r > 200 ? Math.sqrt(200 / r) : 1), depth = .58 + .1 * cav; /* without cavitation the swish grows steeply with the turns; cavitation sets a hiss on top */ this.cavNow = cav;
       this.sh.forEach((s, i) => { to(s.env.playbackRate, rpm * (i ? 1.013 : 1) / this.bladeRpm, t, .1); to(s.dp.gain, depth * 1.6, t, .2); to(s.am.gain, 1 - depth, t, .2); to(s.g.gain, a * 2.6, t, .1); to(s.hump.frequency, 700 - 300 * cav, t, .3);
         const ra = Math.max(3, r), aa = turn * (b.depth < 1.5 ? 1 : 0) * db(60 + 8 * clamp(rpm / 470) - 70) * 5 / ra; to(s.ga.gain, aa * 2, t, .15); }); pw += a * a * 2;
       // motors and the singing screw

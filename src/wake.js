@@ -27,6 +27,7 @@ const raw = (fs, uniforms) => new THREE.RawShaderMaterial({ glslVersion: THREE.G
 // Kelvin wake, with its true angle, wavelength and bow and stern systems, from nothing but the hull's shape and speed.
 const WAVES = `uniform sampler2D tab; uniform float k0, hl; uniform vec3 box; uniform vec2 src[${NS}], bow;
 float stem(float x, float y){ float s=hl-x, d=y-s*bow.y; return s<0.?0.:bow.x*(1.-exp(-s/1.5))*exp(-s/10.)*exp(-pow(d/(d>0.?.4+.06*s:.65+.13*s),2.)); }
+float crest(float x, float y){ float s=hl-x, d=y-(.35*s+(bow.y-.35)*8.*(1.-exp(-s/8.))); return s<0.?0.:bow.x*smoothstep(2.,9.,s)*exp(-s/26.)*exp(-pow(d/(d>0.?.5+.05*s:.8+.1*s),2.)); }
 void main(){ float x=box.x+vUv.x*box.y, y=vUv.y*box.z, s=hl-x; vec3 w=vec3(0.);
  if(s>0.){ float col=clamp(s/(2.*hl),0.,1.)*${NX - 1}.; int i=int(col); float fr=col-float(i);
   for(int j=0;j<${NT};j++){ float th=(float(j)+.5)*${DT.toFixed(6)}, c=cos(th), sn=sin(th), sc=1./c, tn=sn*sc, k=k0*sc*sc; vec4 P=mix(texelFetch(tab,ivec2(i,j),0),texelFetch(tab,ivec2(min(i+1,${NX - 1}),j),0),fr);
@@ -35,11 +36,12 @@ void main(){ float x=box.x+vUv.x*box.y, y=vUv.y*box.z, s=hl-x; vec3 w=vec3(0.);
  // the hump of water pushed up ahead of the stem and the hollow along the side, which travel with the boat
  for(int j=0;j<${NS};j++){ float dx=x-src[j].x, r2=dx*dx+y*y+6.5, r=sqrt(r2), r3=1./(r2*r), m=src[j].y/k0; w.x+=m*dx*r3; w.y+=m*(r3-3.*dx*dx*r3/r2); w.z-=m*3.*dx*y*r3/r2; }
  // thin-ship theory leaves out what the stem itself does: water climbs the plating just behind it, then leaves the hull as a steep crest running out and aft
- { float h=stem(x,y); w.x+=h; w.y+=(stem(x+.2,y)-h)/.2; w.z+=(stem(x,y+.2)-h)/.2; }
+ // and that crest does not end beside the bow: it goes on out and aft as one ridge, bending into the line of the diverging waves (19.5 degrees), and sinks slowly. Its height at the hull is left as it was
+ { float h=stem(x,y)+crest(x,y); w.x+=h; w.y+=(stem(x+.2,y)+crest(x+.2,y)-h)/.2; w.z+=(stem(x,y+.2)+crest(x,y+.2)-h)/.2; }
  float fade=smoothstep(0.,.12,vUv.x)*smoothstep(1.,.97,vUv.x)*smoothstep(1.,.86,vUv.y); o=vec4(w*fade,1.); }`;
 
 // Foam in the boat's own frame. r: fresh white water, g: old foam spread thin, b: air carried under the surface, which also marks churned water.
-const FOAM = `uniform float uFk, uFh; uniform sampler2D uPrev, uNoise, uHullTex, uSta; uniform vec4 uFoamBox; uniform float dt, uU, uHalfL, uTime, uSea, uProp, uYaw; uniform vec2 uScroll, px, uWayB; ${WAKE_GLSL}${FIT_GLSL} uniform sampler2D uLine, uRipT; uniform vec4 uRip;
+const FOAM = `uniform float uFk, uFh; uniform sampler2D uPrev, uNoise, uHullTex, uSta; uniform vec4 uFoamBox; uniform float dt, uU, uHalfL, uTime, uSea, uProp, uYaw, uBowS; uniform vec2 uScroll, px, uWayB; ${WAKE_GLSL}${FIT_GLSL} uniform sampler2D uLine, uRipT; uniform vec4 uRip;
 vec4 lineAt(float s, float sd, float row){ return textureLod(uLine,vec2((clamp(s,.002,.998)+(sd<0.?1.:0.))*.5,(row+.5)/4.),0.); }
 float hull(float s, float y){ return texture(uHullTex,vec2(s,(y+6.)/10.5)).r; }
 vec4 sta(float s, float side){ float c=clamp(s*${STATIONS}.-.5,0.,${STATIONS - 1}.); int i=int(c), r=side<0.?1:0; return mix(texelFetch(uSta,ivec2(i,r),0),texelFetch(uSta,ivec2(min(i+1,${STATIONS - 1}),r),0),c-float(i)); }
@@ -71,10 +73,12 @@ void main(){ if(gl_FragCoord.y>uFh){ fine(); return; } vec2 vUv=vec2(vUv.x,vUv.y
  if(ep>14.||a>45.){ o=vec4(min(k,vec3(1.25,1.,1.3)),ka); return; }
  float n1=texture(uNoise,q*.055).r, n2=texture(uNoise,q*.21+uTime*.01).g, n3=texture(uNoise,q*.6).g, gate=smoothstep(.36,.72,n1*.45+n2*.35+n3*.2), vv=clamp(uU/8.6,0.,1.3), v2=vv*vv; vec3 w=wakeB(p,0.);
  float belt=exp(-pow(ep/.5,1.4))*step(-.35,e)*on, S=belt*(smoothstep(.5,2.2,st.y+(n3-.5)*.9)*(.25+gate)*.9+.75*v2*(.14+gate)*(.4+n3));                          // lapping, water off the deck, friction
- S+=on*exp(-pow((s-3.5-ep*1.6)/4.6,2.))*exp(-ep*.75)*step(-.3,e)*(v2*1.5+st.y*.6*vv)*(.3+gate);                                       // the bow wave turning over
- S+=smoothstep(.2,.44,length(w.yz)+(n2-.5)*.16)*exp(-s*s/330.)*step(0.,s)*gate*v2*1.1*smoothstep(-.2,.3,e);                       // its crest breaking further out
- S+=smoothstep(.4,.9,w.x+(n2-.5)*.3)*step(0.,s)*exp(-s/16.)*v2*(.35+gate)*1.5;                                                        // the heap beside the bow is broken water, not a glassy hill
- { vec2 rt=(p-uRip.xy)*uRip.zw; vec4 rp=rt.x>0.&&rt.x<1.&&rt.y>0.&&rt.y<1.?textureLod(uRipT,rt,0.):vec4(0.); S+=rp.w*exp(-ep*.28)*smoothstep(.0,.3,e)*gate*1.5; float land=.25+lf.x*lf.y*.17; S+=lf.w*exp(-pow((ep-land)/(.35+land*.5),2.))*step(-.2,e)*(.25+gate)*2.6; S+=clamp((la.z-la.x)*1.5,0.,1.)*step(.05,la.z-max(la.x,.2))*exp(-pow((ep-.3)/.4,2.))*(.3+n3)*1.5; }                       // reflected waves breaking, sheets falling back, slots pouring
+ float front=smoothstep(-.6,.9,(s-1.2)*uBowS-ep+(n1-.5)*1.6); /* in quiet water the bow wave is steady: glassy where it climbs the stem, white only from where its crest turns over, and nothing ahead of the line on which that crest leaves the hull */
+ S+=on*exp(-pow((s-3.5-ep*1.6)/4.6,2.))*exp(-ep*.75)*step(-.3,e)*(v2*1.5*smoothstep(1.,4.5,s)*front+st.y*.6*vv)*(.3+gate);                                       // the bow wave turning over
+ S+=smoothstep(.2,.44,length(w.yz)+(n2-.5)*.16)*exp(-s*s/330.)*step(0.,s)*gate*v2*1.1*smoothstep(-.2,.3,e)*front;                       // its crest breaking further out
+ S+=smoothstep(.4,.9,w.x+(n2-.5)*.3)*step(0.,s)*exp(-s/16.)*v2*(.35+gate)*1.5*front;                                                        // the heap beside the bow is broken water, not a glassy hill
+ { vec2 rt=(p-uRip.xy)*uRip.zw; vec4 rp=rt.x>0.&&rt.x<1.&&rt.y>0.&&rt.y<1.?textureLod(uRipT,rt,0.):vec4(0.); S+=rp.w*exp(-ep*.28)*smoothstep(.0,.3,e)*gate*1.5; float ld=0.; for(int i=0;i<5;i++){ float d=(float(i)+.2+.6*n3)*1.3; vec4 L=lineAt(min(sx+d/(2.*uHalfL),1.),side,1.); float T=L.x*.204, fr=d/max(uU*.62*T,.3), el=.2+L.y*T*.85*min(fr,1.); ld+=L.w*exp(-pow((ep-el)/(.3+.35*el),2.))*smoothstep(1.25,.8,fr); } /* a sheet thrown here was thrown d metres further forward: the hull has gone on under it while it flew (T, from its speed upwards), the slow near water down first and close in, the fastest last and furthest out. So it lands along a slanted line, not across */
+  S+=ld*.45*on*step(-.2,e)*(.25+gate)*2.6*(.55+.9*n2); S+=clamp((la.z-la.x)*1.5,0.,1.)*step(.05,la.z-max(la.x,.2))*exp(-pow((ep-.3)/.4,2.))*(.3+n3)*1.5; }                       // reflected waves breaking, sheets falling back, slots pouring
  float sw=smoothstep(-7.,-1.,a)*exp(-max(a,0.)/7.); S+=sw*exp(-pow(max(z-hb*.6,0.)/1.35,2.))*(uProp*vv*1.5+v2*.6)*(.25+gate);            // screws and the closing water at the stern
  S+=st.z*on*(.3+gate)*1.6*exp(-ep*.7);                                                                                                  // seas breaking over the casing
  S+=smoothstep(.62,.8,n1)*smoothstep(.25,.9,churn)*.22*vv*gate*exp(-max(a,0.)/28.);
@@ -97,7 +101,7 @@ export class Wake {
     this.tab = tex(new Float32Array(NX * NT * 4), NX, NT); this.sta = tex(new Float32Array(STATIONS * 2 * 4), STATIONS, 2);
     Object.assign(U, { uWkA: F(this.w[0].texture), uWkB: F(this.w[1].texture), uWk: { value: new THREE.Vector4(0, 1, 1, 0) }, uFoamPat: F(this.pat.texture), uFoamMap: F(this.f[0].texture), uFoamG: F(.5 / foam[1]) });
     this.mw = raw(WAVES, { tab: F(this.tab), k0: F(1), hl: F(38), box: { value: new THREE.Vector3() }, src: { value: Array.from({ length: NS }, () => new THREE.Vector2()) }, bow: { value: new THREE.Vector2() } });
-    this.mf = raw(FOAM, { uPrev: F(null), uNoise: F(noiseTexture()), uHullTex: U.uHullTex, uSta: F(this.sta), uFoamBox: U.uFoamBox, dt: F(0), uU: F(0), uHalfL: U.uHalfL, uTime: U.uTime, uSea: U.uRough, uProp: F(1), uWayB: { value: new THREE.Vector2() }, uYaw: F(0), uHd: U.uHd, uScroll: U.uScroll, uFoamG: U.uFoamG, px: { value: new THREE.Vector2(1 / foam[0], 1 / foam[1]) }, uWkA: U.uWkA, uWkB: U.uWkB, uWk: U.uWk, uWakeOn: U.uWakeOn, uBowK: U.uBowK, uLine: F(null), uRipT: F(null), uRip: F(null), uDisp: U.uDisp, uPatch: U.uPatch, uFBox: { value: this.fbox }, uFWas: { value: this.fwas }, uFSea: { value: new THREE.Vector3(.7, .3, 9) }, uFAdv: { value: new THREE.Vector4() }, uFk: F(foam[1] / (foam[1] + 256)), uFh: F(foam[1]), uTBox: U.uTBox, uTWas: { value: this.twas }, uTGate: F(0) });
+    this.mf = raw(FOAM, { uPrev: F(null), uNoise: F(noiseTexture()), uHullTex: U.uHullTex, uSta: F(this.sta), uFoamBox: U.uFoamBox, dt: F(0), uU: F(0), uHalfL: U.uHalfL, uTime: U.uTime, uSea: U.uRough, uProp: F(1), uWayB: { value: new THREE.Vector2() }, uYaw: F(0), uBowS: F(.45), uHd: U.uHd, uScroll: U.uScroll, uFoamG: U.uFoamG, px: { value: new THREE.Vector2(1 / foam[0], 1 / foam[1]) }, uWkA: U.uWkA, uWkB: U.uWkB, uWk: U.uWk, uWakeOn: U.uWakeOn, uBowK: U.uBowK, uLine: F(null), uRipT: F(null), uRip: F(null), uDisp: U.uDisp, uPatch: U.uPatch, uFBox: { value: this.fbox }, uFWas: { value: this.fwas }, uFSea: { value: new THREE.Vector3(.7, .3, 9) }, uFAdv: { value: new THREE.Vector4() }, uFk: F(foam[1] / (foam[1] + 256)), uFh: F(foam[1]), uTBox: U.uTBox, uTWas: { value: this.twas }, uTGate: F(0) });
     this.pass(raw(PATTERN, { uNoise: F(noiseTexture()) }), this.pat);
   }
   pass(m, t) { const r = this.r, old = r.getRenderTarget(), ac = r.autoClear; r.autoClear = false; this.quad.material = m; r.setRenderTarget(t); r.render(this.scene, this.cam); r.setRenderTarget(old); r.autoClear = ac; }
@@ -114,7 +118,7 @@ export class Wake {
     const b = this.b, k0 = G / (V * V), hl = b.L / 2, dz = b.draught / NZ, t = this.tab.image.data, x = i => hl - i / (NX - 1) * b.L;
     for (let j = 0; j < NT; j++) { const th = (j + .5) * DT, c = Math.cos(th), k = k0 / (c * c), amp = 2 / Math.PI * k0 / (c * c * c) * Math.exp(-((k / 2.1) ** 2)) * DT, e = Array.from({ length: NZ }, (_, z) => Math.exp(-k * (z + .5) * dz) * dz); let A = 0, B = 0, C = 0, D = 0; for (let i = 0; i < NX; i++) { let m = 0; for (let z = 0; z < NZ; z++) m += this.push[i][z] * e[z]; m *= amp; const aft = i > NX * .55, ph = k * c * (x(i) - (aft ? -hl : hl)), co = Math.cos(ph) * m, si = Math.sin(ph) * m; if (aft) { C += co; D += si; } else { A += co; B += si; } t.set([A, B, C, D], (j * NX + i) * 4); } }
     this.tab.needsUpdate = true; const per = NX / NS; this.mw.uniforms.src.value.forEach((v, j) => { let m = 0; for (let i = j * per; i < (j + 1) * per; i++) for (let z = 0; z < NZ; z++) m += this.push[i][z] * dz; v.set(x((j + .5) * per - .5), m / Math.PI); });
-    const u = this.mw.uniforms; u.bow.value.set(.17 * V * V / (2 * G), this.entry + .3); u.k0.value = k0; u.hl.value = hl; u.box.value.set(-hl - 190, b.L + 214, 112); this.U.uWk.value.set(-hl - 190, 1 / (b.L + 214), 1 / 112, this.U.uWk.value.w); this.job = { V, row: 0 }; // drawn into the map that is not showing, a strip a frame
+    const u = this.mw.uniforms; u.bow.value.set(.17 * V * V / (2 * G), this.entry + .3); this.mf.uniforms.uBowS.value = this.entry + .3; u.k0.value = k0; u.hl.value = hl; u.box.value.set(-hl - 190, b.L + 214, 112); this.U.uWk.value.set(-hl - 190, 1 / (b.L + 214), 1 / 112, this.U.uWk.value.w); this.job = { V, row: 0 }; // drawn into the map that is not showing, a strip a frame
   }
   /** Carries a new pattern forward by one strip; when it is whole it is faded in, and its profile along the hull (for the splashes) is asked for without waiting. */
   work() {

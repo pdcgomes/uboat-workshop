@@ -32,8 +32,8 @@ export function sceneOf(o, sea, camera, into) {
       B.gap[i] = drop; /* how far the sea stands under the flood slots of the casing (m) */ d[k] = p[0]; d[k + 1] = q.wy ?? p[1]; d[k + 2] = p[2]; d[k + 3] = q.side; d[k + 4] = q.rise; d[k + 5] = q.hit; d[k + 6] = q.over; d[k + 7] = q.wet; d[k + 8] = drop > .1 && x > b.L * .1 && x < b.L * .93 ? q.wet * Math.min(1, drop) : 0; }
   }
   if (live) for (let r = 0; r < 2; r++) { const q = st[r * (st.length / 2) + Math.min(st.length / 2 - 1, Math.floor(B.xe / b.L * st.length / 2))], v = (q.y - B.ye + .15) / .4; B.drown[r ? 0 : 1] = v < 0 ? 0 : v > 1 ? 1 : v; } else B.drown[0] = B.drown[1] = 0; /* the sea over an outlet chokes it */
-  // animals: filled by the later steps (blow, leap, calls)
-  sc.animals.length = 0;
+  // animals: the whales and dolphins about (life.visits), each with place, length, whether it blows and whether it is clear of the water
+  { const A = sc.animals, L = sea.life; let n = 0; if (L && L.visits) for (const v of L.visits) { if (v.wait || !v.all) continue; for (const q of v.all) { const B = q.body; if (!B || !B.pos || q.breath === undefined) continue; q.sid ||= ++ids; const a = A[n] ||= {}; n++; a.id = q.sid; a.kind = q.name || v.name; a.x = B.pos.x; a.y = B.pos.y; a.z = B.pos.z; a.len = B.len || 2; a.breath = q.breath > 0 ? 1 : 0; a.air = !!q.air || !!(q.br && q.br.ph === 2); a.mode = q.mode || ''; } } A.length = n; }
   return sc;
 }
 

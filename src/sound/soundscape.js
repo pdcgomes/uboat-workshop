@@ -17,7 +17,7 @@
 //               shaft (rpm of the screws), blades, motors (bool), screwR (m), screws [x,y,z], exhaust [[x,y,z] port, [x,y,z] starboard], drown [port, starboard] (0..1: sea over the outlet),
 //               venting, blowing (0 | 1), live (stations valid), n, st: Float32Array(n * 9) per station x, y, z, side (+1 starboard), rise (m/s), hit, over (0..1), wet (0..1), jet (0..1) }
 //   inside    null or the name of the room the listener stands in
-//   animals   [] (later)
+//   animals   [{ id, kind (the visit's name: spermWhale, humpback, ...), x, y, z, len, breath (> 0 while it blows), air (clear of the water), mode }]
 //
 // Two media, two mixes (not one mix with a filter): every source feeds the air bus, the water bus or both with what would arrive by that path.
 // The ear's own state (sub) cross-fades the buses; under water the picture narrows to a quarter of its width and loses its top.
@@ -27,6 +27,9 @@ import { OpenSea } from './sea.js';
 import { HullSea } from './hull.js';
 import { Diesels } from './diesel.js';
 import { Deep } from './deep.js';
+import { Wind } from './wind.js';
+import { Tanks } from './tanks.js';
+import { Animals } from './animals.js';
 
 const GROUPS = ['air', 'water', 'boat', 'animals'];
 const REF = .057; /* a mix of level 1 leaves at this rms; four times the level leaves at twice */
@@ -44,7 +47,7 @@ export class Soundscape {
     this.air = K.gain(1); this.airLP = K.filt('lowpass', 20000, .5); this.airG = K.gain(1); { const sp = ctx.createChannelSplitter(2), mg = ctx.createChannelMerger(2); this.air.channelCount = 2; this.air.channelCountMode = 'explicit'; this.air.connect(sp); for (const [i, j, v] of [[0, 0, .97], [0, 1, .24], [1, 0, .24], [1, 1, .97]]) { const g = K.gain(v); sp.connect(g, i); g.connect(mg, 0, j); } K.chain(mg, this.airLP, this.airG, this.sum); } /* a quarter of each ear in the other: two ears in one air never hear wholly unlike things */
     // water bus: what reaches the ear through water: narrowed (sound is 4.4 times faster there, the head casts no shadow), soft at the top, thin at the bottom close under the surface (pressure release)
     this.water = K.gain(1); { const sp = ctx.createChannelSplitter(2), mg = ctx.createChannelMerger(2), w = .25, a = (1 + w) / 2, b = (1 - w) / 2; this.water.channelCount = 2; this.water.channelCountMode = 'explicit'; this.water.connect(sp); for (const [i, j, v] of [[0, 0, a], [0, 1, b], [1, 0, b], [1, 1, a]]) { const g = K.gain(v); sp.connect(g, i); g.connect(mg, 0, j); }
-      this.waterHP = K.filt('highpass', 80, .6); this.waterLP = K.filt('lowpass', 4200, .5); this.waterSh = K.filt('highshelf', 1100, .7, -6); this.waterG = K.gain(0); this.waterSh2 = K.filt('highshelf', 2400, .7, -3); K.chain(mg, this.waterHP, this.waterSh, this.waterSh2, this.waterLP, this.waterG, this.sum); this.waterNear = K.gain(1); this.waterNear.connect(this.waterSh); /* for what sounds AT the ear (the gulp of going under): past the thinning of the low end */ }
+      this.waterHP = K.filt('highpass', 80, .6); this.waterLP = K.filt('lowpass', 4200, .5); this.waterSh = K.filt('highshelf', 1100, .7, -6); this.waterG = K.gain(0); this.waterSh2 = K.filt('highshelf', 2400, .7, -3); K.chain(mg, this.waterHP, this.waterSh, this.waterSh2, this.waterLP, this.waterG, this.sum); this.waterNear = K.gain(1); this.waterNear.connect(this.waterSh); this.waterClear = K.filt('lowpass', 9000, .5); this.waterClear.connect(this.waterG); /* for what sounds AT the ear (the gulp of going under): past the thinning of the low end */ }
     // groups: each with a way into both media
     this.grp = {}; for (const n of GROUPS) { const a = K.gain(1), w = K.gain(1); a.connect(this.air); w.connect(this.water); this.grp[n] = { air: a, water: w, v: 1 }; }
     // the rooms' own sounds (diesel room, motor room, receiver, gramophone, firing): not part of either medium, but under the same switch and limiter
@@ -60,13 +63,13 @@ export class Soundscape {
     B.white = noise(c, 7.3, R); if (pace) await pace(); B.white2 = noise(c, 5.9, R); if (pace) await pace(); B.slow = wander(c, 47, .03, .5, R); await lap('noise');
     // the voices of water: fine bubbles (the hiss of foam and wash), middling ones (laps, gurgle, pouring), big ones (glug, the casing gulping), drops
     B.fizz = await bubbles(c, { sec: 6.1, rate: 3000, r0: .0003, r1: .003, slope: 2.6, pow: .9, clump: .25, bursts: 2, level: .1 }, R, pace); await lap('fizz');
-    await add(OpenSea); T.first = Math.round(now() - this.t00);
+    await add(Wind); await add(OpenSea); T.first = Math.round(now() - this.t00);
     B.glug = await bubbles(c, { sec: 17.3, rate: 60, r0: .004, r1: .016, slope: 2, clump: .75, bursts: 1.1, level: .1, xi: .05 }, R, pace); await lap('glug');
     await add(Diesels);
     B.gurgle = await bubbles(c, { sec: 13.7, rate: 700, r0: .0009, r1: .007, slope: 2.5, pow: .9, clump: .6, bursts: 2.2, level: .1 }, R, pace); await lap('gurgle');
     B.patter = await bubbles(c, { sec: 9.7, rate: 240, r0: .0005, r1: .0024, slope: 2.2, pow: .8, clump: .1, bursts: 1.3, level: .1 }, R, pace); await lap('patter'); /* drops falling into water, one by one */
     if (rec) { await rec; await lap('recordings'); }
-    for (const L of [HullSea, Deep]) await add(L);
+    for (const L of [HullSea, Deep, Tanks, Animals]) await add(L);
     T.waits = waits; T.all = Math.round(now() - this.t00);
   }
   /** The recorded water (assets/sound/water.mp3: pieces cut from one free recording of surf, see CREDITS.txt): single breaking waves and quieter washes. */
@@ -102,9 +105,9 @@ export class Soundscape {
     const out = inside ? .0 : 1; /* inside the rooms the outside is left to the room step (later): silent for now */
     to(this.airG.gain, out * Math.cos(u * Math.PI / 2) * (1 - .97 * u) + out * .03 * u, t, .035); to(this.airLP.frequency, u > .5 ? 500 : 20000, t, .04);
     to(this.waterG.gain, out * Math.sin(u * Math.PI / 2) * (opn ? 0 : 1), t, .035); to(this.waterHP.frequency, clamp(375 / Math.max(.3, this.ear.depth), 30, 500), t, .15);
-    this.loud = 0; for (const l of this.layers) l.step(dt, sc, t, this.ear); this.fresh = false; /* fresh: the first step after a silence: things take their state at once instead of gliding to it */
+    this.loud = 0; for (const l of this.layers) if (!this.o.solo || this.o.solo.includes(l.name)) l.step(dt, sc, t, this.ear); /* solo: for tests, only these layers sound */ this.fresh = false; /* fresh: the first step after a silence: things take their state at once instead of gliding to it */
     // loudness: the master follows the level of the mix half way (in dB), slowly, as the ear does: calm is not mute, a storm does not clip. Measured on the mix itself, before the master
-    { const A = this.an, d = this.anD; A.getFloatTimeDomainData(d); let p = 0; for (let i = 0; i < d.length; i++) p += d[i] * d[i]; p /= d.length; if (this.fresh && !(this.P > 0)) this.P = this.loud * 1.5; else { const rt = Math.min(1, Math.max(dt, t - (this.tLast ?? t))); /* by the clock of the sound, not of the picture: slow frames must not slow the master */ this.P += (p - this.P) * (1 - Math.exp(-rt / (p > this.P ? 4 : 8))); } this.tLast = t; this.trim = REF / Math.sqrt(Math.sqrt(clamp(this.P, .0004, 400))); this.dBA = 70 + 10 * Math.log10(Math.max(this.loud, 1e-6)); if (this.o.trimLog) this.o.trimLog.push(this.trim); if (this.o.trimPlay) this.trim = this.o.trimPlay[this.nstep] ?? this.trim; /* for tests: a stem is rendered with the master of the whole mix */ this.nstep = (this.nstep || 0) + 1; to(this.trimG.gain, this.trim, t, .15); }
+    { const A = this.an, d = this.anD; A.getFloatTimeDomainData(d); let p = 0; for (let i = 0; i < d.length; i++) p += d[i] * d[i]; p /= d.length; if (this.fresh && !(this.P > 0)) this.P = this.loud * 1.5; else { const rt = Math.min(1, Math.max(dt, t - (this.tLast ?? t))); /* by the clock of the sound, not of the picture: slow frames must not slow the master */ const c = sc.cam, mv = this.cx === undefined ? 0 : Math.hypot(c.x - this.cx, c.y - this.cy, c.z - this.cz); this.cx = c.x; this.cy = c.y; this.cz = c.z; if (mv > 6 || mv > 40 * rt || this.fresh) this.quick = 1.1; /* a jump of the ear or the first moment after silence: the master settles on the new place within half a second, else a quiet place would start mute */ this.quick = Math.max(0, (this.quick || 0) - rt); const q = this.quick > 0 && this.quick < .85; this.P += (p - this.P) * (1 - Math.exp(-rt / (q ? .2 : p > this.P ? 4 : 8))); } this.tLast = t; this.trim = REF / Math.sqrt(Math.sqrt(clamp(this.P, .0004, 400))); this.dBA = 70 + 10 * Math.log10(Math.max(this.loud, 1e-6)); if (this.o.trimLog) this.o.trimLog.push(this.trim); if (this.o.trimPlay) this.trim = this.o.trimPlay[this.nstep] ?? this.trim; /* for tests: a stem is rendered with the master of the whole mix */ this.nstep = (this.nstep || 0) + 1; to(this.trimG.gain, this.trim, t, .15); }
     if (t0) { const d = (performance.now() - t0) * 1000; this.cost += (d - this.cost) * .05; if (d > this.costMax) this.costMax = d; }
   }
   /** Layers tell how loud they are now (power, 1 = 70 dB(A)) so that the master can follow. */
