@@ -89,6 +89,7 @@ This began as a companion to reading *Shadow Divers* by Robert Kurson. Some reco
 
 - three.js, MIT, see `vendor/THREE-LICENSE.txt`.
 - Cloud shape maps and density model from [@takram/three-clouds](https://github.com/takram-design-engineering/three-geospatial), MIT, see `assets/clouds/LICENSE.txt`.
+- Water in the soundscape: cut from ["Oceanwavescrushing.ogg"](https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg) by Luftrum, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), changed as described in `assets/sound/CREDITS.txt`.
 - The research data has its own licences and sources, see `research/README.md`.
 - No licence has been chosen yet for the rest of the project.
 
