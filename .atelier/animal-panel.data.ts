@@ -2,19 +2,19 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T18:26:17+00:00",
+ "updated": "2026-12-26T19:15:35+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the swimming of the big whales."
+   "now": "Waits for the humpback's new body and its last dive."
   },
   {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Waits for the pilot whale, the dolphin and the new water."
+   "now": "Waits for the dolphin and one last picture of the pilot whale."
   },
   {
    "n": 3,
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Skin from close by: nearly there; the wet patches are too dark",
+   "now": "One picture short of the camera operator's yes; then the blind test",
    "parts": {
     "shape": {
      "passed": 2,
@@ -50,11 +50,11 @@ export const data = {
     },
     "skin": {
      "passed": 1,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "Within 3 m: the lines are gone, but the wet patches are too dark and look like camouflage"
+      "The fine net of light from very close under water still has to be seen"
      ],
-     "good": "mouth line, eye and blowhole can now be found from close by"
+     "good": "wet and shining as it comes up, satin a second later"
     },
     "move": {
      "passed": 2,
@@ -87,44 +87,35 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Surfacing passed the biologist; body and skin in progress",
+   "now": "New body and skin wait for the judge; tail in the last dive being corrected",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Flukes are flat planks on a round post",
-      "Knobs on the head hardly show at the surface"
-     ],
+     "state": "judging",
+     "left": [],
      "good": "body and flippers under water, the best large animal so far"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Black gloss in air; should be slate grey, satin, scratched",
-      "Pale flipper was too bright; corrected, still to be seen",
-      "No white water where the body parts the sea"
-     ],
+     "state": "judging",
+     "left": [],
      "good": "light under water, passed by the biologist"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "doing",
      "left": [
-      "Slow stroke is too large",
-      "Keeps up with a fast boat; should fall behind"
+      "Passed by numbers; still to be seen in a picture"
      ],
      "good": "wide turns, each one different"
     },
     "surface": {
-     "passed": 1,
-     "state": "doing",
+     "passed": 0,
+     "state": "back",
      "left": [
-      "Blow too thin; should be bushy and about 3 m high",
-      "The arch looks pointed for a second in the last dive"
+      "Last dive: the tail rises as a stiff plank, half a second too early"
      ],
-     "good": "the breath, and the flukes: they stand up 2.6 m and slip under"
+     "good": "the breath and the blow, passed by two reviewers"
     }
    }
   },
@@ -139,7 +130,7 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Surfacing passed the biologist; new swimming waits for the judge",
+   "now": "Swimming passed two reviewers; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -158,12 +149,10 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
-     "left": [
-      "Works too hard for its speed",
-      "Never turns or rolls"
-     ]
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "slow, heavy stroke and one wide rolling turn"
     },
     "surface": {
      "passed": 1,
@@ -187,7 +176,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "New swimming waits for the judge; body and skin still to come",
+   "now": "Swimming passed two reviewers; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -206,12 +195,10 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
-     "left": [
-      "Glides too short for its size",
-      "Two animals come too close to each other"
-     ]
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "long glides between strokes"
     },
     "surface": {
      "passed": 1,
@@ -235,23 +222,19 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Passed the biologist on every point; last corrections for the camera operator",
+   "now": "Corrected for the camera operator; waits for the second look",
    "parts": {
     "shape": {
      "passed": 1,
-     "state": "back",
-     "left": [
-      "Flippers hang too steeply"
-     ],
+     "state": "judging",
+     "left": [],
      "good": "body, beak, forehead, fin and flukes"
     },
     "skin": {
      "passed": 1,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "The ochre patch turns olive at the surface",
-      "Flukes look like glass from 3 m under water",
-      "Edge of the grey on the forehead too hard"
+      "Light net on the back: loose curls instead of fine lines"
      ],
      "good": "the hourglass; under water at 8 m it passed the camera operator"
     },
@@ -266,10 +249,9 @@ export const data = {
     },
     "surface": {
      "passed": 1,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "Comes a little too high: belly and flippers leave the water",
-      "Foam looks painted on the face; the breath looks like cotton balls"
+      "Splash looks lumpy from above"
      ],
      "good": "back, fin and breath now clear the sea beside the moving boat"
     }
@@ -1024,6 +1006,34 @@ export const data = {
    "title": "Pilot whale: skin from close by, second look",
    "ok": false,
    "text": "The lines are gone; the wet patches are too dark."
+  },
+  {
+   "at": "2026-12-26T19:15:35+00:00",
+   "who": "Camera operator",
+   "title": "Pilot whale: skin from close by, third look",
+   "ok": true,
+   "text": "Wet, then satin; the dark patches are gone."
+  },
+  {
+   "at": "2026-12-26T19:15:35+00:00",
+   "who": "Biologist",
+   "title": "Sperm, fin and humpback whale: swimming",
+   "ok": true,
+   "text": "Stroke, glide and turns are right; humpback by measurement."
+  },
+  {
+   "at": "2026-12-26T19:15:35+00:00",
+   "who": "Camera operator",
+   "title": "Sperm and fin whale: swimming",
+   "ok": true,
+   "text": "One stroke of each seen."
+  },
+  {
+   "at": "2026-12-26T19:15:35+00:00",
+   "who": "Biologist",
+   "title": "Humpback: last dive, now seen in pictures",
+   "ok": false,
+   "text": "The tail comes up stiff while the back fin is still out."
   }
  ]
 };

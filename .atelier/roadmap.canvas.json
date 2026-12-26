@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T18:26:17+00:00",
+ "updated": "2026-12-26T19:15:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -34,8 +34,8 @@
   }
  ],
  "now": {
-  "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The common dolphin's new body, colours and breath have passed the biologist; the camera operator asks for a few last corrections. The pilot whale is one point short with two reviewers: the wet patches on its side are too dark from close by. Sperm whale, humpback and porpoise now come up as they should, by measurement. The humpback's body and skin are in progress, and so is the water on and around all of them: the film on the skin, the breath, the edge where skin meets sea. Seabirds, fish and jellyfish pause until the whales are further.",
+  "doing": "A new version for the workshop, and every animal once more: shape, skin, swimming, coming up and going down.",
+  "detail": "A new version with everything that is ready is being tested on all four boats. The pilot whale is one picture short of its second reviewer; sperm and fin whale swim as they should. The humpback has a new body and skin that wait for the judge; its tail in the last dive is being corrected. In progress too: the sea from close by, whose pale outlines looked like lines on a map, and buttons that ask an animal for something rare, such as a leap.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -287,6 +287,11 @@
      "name": "Steps",
      "items": [
       {
+       "title": "Buttons for rare behaviour: humpback leap, tail-up dive, dolphin leap; more kinds after that",
+       "state": "doing",
+       "note": "show only while such an animal is near"
+      },
+      {
        "title": "Skin that dries after an animal has come up",
        "state": "todo"
       },
@@ -466,14 +471,14 @@
    "role": "Whale modeller",
    "owns": "Bodies and skin of whales and dolphins",
    "reviewer": "Biologist",
-   "now": "Humpback: body and skin; dolphin: last corrections",
+   "now": "Humpback and dolphin handed in, wait for the judge",
    "active": true
   },
   {
    "role": "Whale animator",
    "owns": "Swimming, coming up, going down",
    "reviewer": "Biologist",
-   "now": "Swimming of the big whales waits for the judge",
+   "now": "Rare behaviour on request; the humpback's last dive",
    "active": true
   },
   {
@@ -505,7 +510,7 @@
   {
    "role": "Water",
    "owns": "Sea, foam, spray, blows",
-   "now": "Water where animals break the surface, and their blows",
+   "now": "The sea from close by, without pale outlines",
    "active": true
   },
   {
@@ -652,6 +657,10 @@
   {
    "at": "2026-12-26T18:26:17+00:00",
    "text": "Common dolphin passed the biologist on every point; tail flukes of five whales were inside out and are corrected"
+  },
+  {
+   "at": "2026-12-26T19:15:35+00:00",
+   "text": "New on the roadmap, asked for by you: buttons for rare behaviour, such as the humpback's leap; started"
   }
  ]
 }
