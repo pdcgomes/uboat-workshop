@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:32:37+00:00",
+ "updated": "2026-12-26T16:33:51+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -232,8 +232,8 @@
       },
       {
        "title": "Swimming corrected: tuna, sharks and jellyfish",
-       "state": "doing",
-       "note": "seven of eight kinds passed the biologist; the hammerhead school swims too close together"
+       "state": "done",
+       "note": "all eight kinds passed the biologist"
       },
       {
        "title": "Swimming corrected: whales, dolphins, porpoise",
@@ -488,7 +488,7 @@
   {
    "role": "Biologist",
    "owns": "First review, facts and measurements",
-   "now": "Waits for corrected whales, birds and hammerheads",
+   "now": "Waits for corrected whales and birds",
    "active": false
   },
   {
@@ -617,6 +617,10 @@
   {
    "at": "2026-12-26T16:32:37+00:00",
    "text": "Hammerheads swim farther apart, tuna pass at 4 to 12 m. Work starts on body and skin of mackerel and compass jellyfish"
+  },
+  {
+   "at": "2026-12-26T16:33:51+00:00",
+   "text": "All sharks, fish and jellyfish have passed the biologist for swimming"
   }
  ]
 }

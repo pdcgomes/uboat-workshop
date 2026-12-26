@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:32:37+00:00",
+ "updated": "2026-12-26T16:33:51+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the corrected whales, birds and hammerheads."
+   "now": "Waits for the corrected whales and birds."
   },
   {
    "n": 2,
@@ -417,7 +417,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New spacing of the school is being judged",
+   "now": "Swimming passed the biologist; light on the back being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -437,12 +437,13 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "School swims farther apart now; being judged"
+      "Waits for the camera operator",
+      "Spacing passed on measurements; the whole school still to be watched"
      ],
-     "good": "head swings once for each beat"
+     "good": "head swings once for each beat; room between the sharks"
     }
    }
   },
@@ -945,6 +946,13 @@ export const data = {
    "title": "Pilot whale: no for skin within 3 m",
    "ok": false,
    "text": "Close up the head looks like dry rubber. The blow and the still sea around the head are faults of the water, not of the whale."
+  },
+  {
+   "at": "2026-12-26T16:33:51+00:00",
+   "who": "Biologist",
+   "title": "Swimming: yes for the scalloped hammerhead, and for both repairs to the tuna",
+   "ok": true,
+   "text": "All sharks, fish and jellyfish have now passed the first review for swimming."
   }
  ]
 };
