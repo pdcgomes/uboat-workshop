@@ -18,18 +18,18 @@ The same roadmap as a board, with states and a log: `.atelier/roadmap.canvas.jso
 
 ## Now: every animal once more
 
-Each animal passes three reviewers, each harder to please than the one before: a biologist, a wildlife camera operator and a creature effects supervisor. Judged one by one: shape, skin, swimming under water, and coming up and going down. Where each animal stands: `.atelier/animal-panel.canvas.tsx`.
+Each animal passes three reviewers, each harder to please than the one before: a biologist, a wildlife camera operator and a creature effects supervisor. Judged one by one: shape, skin, swimming under water, and coming up and going down. Where each animal stands: `.atelier/animal-panel.canvas.tsx`. On 26 December all earlier passes were withdrawn, because plain faults had got through; what counts now is written in [docs/animal-standard.md](docs/animal-standard.md).
 
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
 | 2 | Pilot whale: new body and skin | to be judged again under the new standard |
-| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; five of six kinds passed the biologist; the humpback's movement is being rebuilt, its leap and dive jerked |
-| 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | paused; petrel's shape and feathers and fulmar's flight passed the biologist |
-| 5 | Swimming under water: measured against the real animals, then corrected | in progress; 13 of the 14 swimming kinds passed the biologist |
-| 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress; passed for four kinds |
-| 7 | Common dolphin | new body, skin and breath passed the biologist; last corrections for the camera operator |
-| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | surfacing passed the biologist; humpback skin, white water and blows in progress |
+| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress, to be judged again under the new standard; the humpback's movement is being rebuilt, its leap and dive jerked |
+| 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | paused |
+| 5 | Swimming under water: measured against the real animals, then corrected | in progress; to be rebuilt on a skeleton |
+| 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress |
+| 7 | Common dolphin | new body and skin are in; to be judged again under the new standard |
+| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | in progress |
 | 9 | Mackerel, blue shark, compass jellyfish | after the whales |
 | 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
 | 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |
