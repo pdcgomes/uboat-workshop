@@ -44,10 +44,10 @@ export class HullSea {
   /** One splash: how hard (0..1), how loud (pressure at the ear), where. */
   fire(t, h, amp, pan, dist, far) {
     if (this.voices > 14 || amp < .008) return; const S = this.S, R = S.R, lp = clamp(16000 / (1 + dist / 35), 1500, 16000) * (far ? .35 : 1), near = Math.min(1, 8 / Math.max(2, dist)), done = () => this.voices--;
-    let gi = clamp(Math.round(h * GRAINS - .5 + R.n() * 1.2), 0, GRAINS - 1); for (let k = 0; k < GRAINS && S.t - this.grains[gi].last < 8; k++) gi = (gi + 1 + (R() * 3 | 0)) % GRAINS; const g = this.grains[gi]; g.last = S.t; const at = t + .004 + R() * .016;
+    let gi = clamp(Math.round(h * GRAINS - .5 + R.n() * 1.2), 0, GRAINS - 1); for (let k = 0; k < GRAINS && S.t - this.grains[gi].last < 8; k++) gi = (gi + 1 + (R() * 3 | 0)) % GRAINS; const g = this.grains[gi]; g.last = S.t; const at = t + .035 + R() * .016;
     this.voices++; S.shot(g.b, { t: at, rate: .8 + R() * .45, gain: amp * 1.3, pan, lp, wgain: amp * 1.2 * near, done });
     // the body: a real small wave, taken from just before its top, played faster the smaller the blow
-    const p = S.rec && amp > .05 && h > .12 ? S.piece(S.rec.wave) : null; if (p) { const rate = 1.4 - .55 * h + R() * .15; this.voices++; S.shot(p.b, { t: at, rate, off: Math.max(0, p.peak - .1 - R() * .1), fade: .035 + .05 * h, gain: amp * (.07 / p.rms) * (.6 + .5 * h), pan, lp, wgain: amp * .3 * near, wlp: 500, hold: .35 + .9 * h, tail: .25 + .3 * h, done }); }
+    const p = S.rec && amp > .05 && h > .12 ? S.piece(S.rec.wave) : null; if (p) (this.late ||= []).push(() => { const rate = 1.4 - .55 * h + R() * .15; this.voices++; S.shot(p.b, { t: at, rate, off: Math.max(0, p.peak - .1 - R() * .1), fade: .035 + .05 * h, gain: amp * (.07 / p.rms) * (.6 + .5 * h), pan, lp, wgain: amp * .3 * near, wlp: 500, hold: .35 + .9 * h, tail: .25 + .3 * h, done }); }); /* the body is made in the next step, for the same moment */
   }
   step(dt, sc, t, ear) {
     const S = this.S, b = sc.boat, c = sc.cam, tex = [this.fizz, this.gurgle, this.glug, this.rush]; let P = this.P ||= new Float64Array(16), pa = 0, pw = 0; P.fill(0); let dn = 0, dw = 0, small = null;
@@ -60,7 +60,7 @@ export class HullSea {
       const depth = b.depth || 0, gap = b.gap && b.gap.length === n ? b.gap : null, wd = smooth(.6, 1.6, depth), tw = .6 * (1 - smooth(3, 6.5, depth)); /* going under: each stretch of the hull falls silent as its deck goes under its own sea, gone at 1.5 m; the tower stands out longer */
       // the picture's own wave now and then arrives in a step: in one frame the climb jumps at dozens of stations at once. No sea does that; such a frame is not believed and the last one stands
       const rs = this.rs && this.rs.length === n ? this.rs : (this.rs = new Float32Array(n)); { let jumps = 0; for (let i = 0; i < n; i++) if (d[i * 9 + 4] - rs[i] > 2) jumps++; if (jumps < 8 || S.fresh) for (let i = 0; i < n; i++) rs[i] = d[i * 9 + 4]; }
-      const dr = this.dr && this.dr.length === n ? this.dr : (this.dr = new Float32Array(n)), calm = .45 + 1.35 * clamp(2 - sc.sea.Hs); /* small life leads in a calm; in a seaway it stays under the seas */
+      const dr = this.dr && this.dr.length === n ? this.dr : (this.dr = new Float32Array(n)), calm = .45 + 2.3 * clamp(2 - sc.sea.Hs); /* small life leads in a calm; in a seaway it stays under the seas */
       let ev = null;
       for (let i = 0; i < n; i++) {
         const k = i * 9, dx = d[k] - c.x, dy = d[k + 1] - c.y, dz = d[k + 2] - c.z, r = Math.hypot(dx, dy, dz), dist = Math.max(2.5, r), side = d[k + 3], rise = rs[i], over = d[k + 6], jet = d[k + 8], f = (i % half) / half; /* f: 0 stern .. 1 bow */
@@ -84,9 +84,9 @@ export class HullSea {
           if (ev && ev.side === side && i - ev.i <= 5) { ev.n++; ev.i = i; if (a > ev.a) { ev.a = a; ev.h = hit; ev.pan = px; ev.d = dist; } } else { if (ev) this.fireEv(t, ev); ev = { side, i, n: 1, a, h: hit, pan: px, d: dist, far: shade < .6 }; } }
       }
       if (ev) this.fireEv(t, ev);
-      if (small && S.t >= (this.lapNext || 0) && small.a > .004 && this.voices < 12) { const R = S.R; this.lapNext = S.t + (R() < .12 ? 1 + R() * 2 : Math.max(.06, R.exp() * .5)); /* the wait to the next is drawn by chance each time, now and then a longer hush: no pulse */ const L = small.clop ? this.clops : this.laps; let gi = (R() * L.length) | 0; for (let q = 0; q < L.length && S.t - L[gi].last < 3; q++) gi = (gi + 1) % L.length; L[gi].last = S.t; this.voices++; S.shot(L[gi].b, { t: t + .004 + R() * .02, rate: .75 + R() * .6, gain: small.a, pan: small.pan, lp: clamp(16000 / (1 + small.d / 35), 1500, 16000), wgain: small.a * .5 * Math.min(1, 8 / Math.max(2, small.d)), done: () => this.voices-- }); S.heard(small.a * small.a * .2); }
+      this.madeNow = false; if (small && S.t >= (this.lapNext || 0) && small.a > .004 && this.voices < 12) { this.madeNow = true; const R = S.R; this.lapNext = S.t + (R() < .12 ? 1 + R() * 2 : Math.max(.06, R.exp() * .5)); /* the wait to the next is drawn by chance each time, now and then a longer hush: no pulse */ const L = small.clop ? this.clops : this.laps; let gi = (R() * L.length) | 0; for (let q = 0; q < L.length && S.t - L[gi].last < 3; q++) gi = (gi + 1) % L.length; L[gi].last = S.t; this.voices++; S.shot(L[gi].b, { t: t + .004 + R() * .02, rate: .75 + R() * .6, gain: small.a, pan: small.pan, lp: clamp(16000 / (1 + small.d / 35), 1500, 16000), wgain: small.a * .5 * Math.min(1, 8 / Math.max(2, small.d)), done: () => this.voices-- }); S.heard(small.a * small.a * .2); }
     }
-    this.fireOne(t);
+    if (this.madeNow) { } else if (this.late && this.late.length) this.late.shift()(); else this.fireOne(t); /* making voices is the dearest thing in a step: never two blows' worth in one */
     const md = dw > 0 ? dn / dw : 30, lpf = clamp(18000 / (1 + md / 30), 3000, 16000);
     tex.forEach((x, i) => { const l = Math.sqrt(P[i * 2]), r = Math.sqrt(P[i * 2 + 1]), w = Math.sqrt(P[8 + i]); to(x.l.gain, l * GAIN[i], t, .06); to(x.r.gain, r * GAIN[i], t, .06); to(x.lp.frequency, lpf, t, .2); to(x.wl.gain, w * WGAIN[i] * .7, t, .08); to(x.wr.gain, w * WGAIN[i] * .7, t, .08); pa += (l * l + r * r) * .5; pw += w * w * .3; });
     { const x = this.patter, l = Math.sqrt(P[12]), r = Math.sqrt(P[13]), w = Math.sqrt(P[14]); to(x.l.gain, l * 9, t, .1); to(x.r.gain, r * 9, t, .1); to(x.lp.frequency, lpf, t, .2); to(x.wl.gain, w * 4, t, .1); to(x.wr.gain, w * 4, t, .1); pa += (l * l + r * r) * .5; }

@@ -22,7 +22,7 @@ export class Diesels {
       const nb = K.filt('bandpass', 380, .6), nl = K.filt('lowpass', 950, .5), nt = K.gain(.1), ng = K.gain(1), am = K.gain(0); (i ? this.nz2 : this.nz).connect(am); nIn.connect(am.gain); /* the second channel is not sound but the opening of the gas noise: the noise itself is fresh all the time */ am.connect(nb).connect(nl).connect(ng).connect(sum); nb.connect(nt).connect(ng); const ns = K.filt('lowpass', 1100, .5), nu = K.gain(.55); am.connect(ns).connect(nu).connect(ng); /* 250 to 1000 Hz, and above it a part of the puff as it is: the top falls off gently, no wall */
       const choke = K.filt('bandpass', 230, 1.2), cg = K.gain(0); this.gl.connect(choke).connect(cg).connect(shade); /* bubbles in the outlet */
       K.chain(sum, shade, out, pan, air); pIn.connect(this.wIn[i]); wob.connect(wg); drift.connect(dg);
-      return { sp, out, pan, shade, ng, cg, wg, dg, v: null, band: -1 };
+      return { sp, sum, out, pan, shade, ng, cg, wg, dg, v: null, band: -1 }; /* sum: the engine as it is, before place and distance (the rooms hear it through steel from there) */
     });
   }
   async build(tick) { const e = this.S.o.engine || { cyl: 9, rpmMax: 470 }, f = this.fix(e.cyl), bank = []; for (const k of ANCHOR) { bank.push(this.one(e.cyl, e.rpmMax, k, f)); if (tick) await tick(); } this.bank = bank; this.kind = e.cyl + ' ' + e.rpmMax; }
@@ -57,6 +57,8 @@ export class Diesels {
       if (run <= 0) { if (e.v) { e.v.s.stop(t + .2); e.v.g.gain.setTargetAtTime(0, t, .05); e.v = null; e.band = -1; } to(e.out.gain, 0, t, .1); continue; }
       const band = x < .47 ? 0 : x < .8 ? 1 : 2, hy = e.band === 0 ? x < .5 : e.band === 2 ? x > .76 : e.band === 1 ? x > .44 && x < .83 : false; if (e.band < 0 || (band !== e.band && !hy)) this.swap(e, i, band, t);
       to(e.v.s.playbackRate, rpm / e.v.rpm, t, .08);
+      // the buffer never comes round the same way: each time it reaches its end it begins again at another whole cycle (the start of the loop is moved every few seconds; the end stays), so no stretch of 9 s is heard twice in the same order
+      if (S.t >= (e.v.ls || 0)) { const cyc = 120 / e.v.rpm, n = Math.round(e.v.s.buffer.duration / cyc); e.v.s.loopStart = Math.floor(S.R() * (n - 6)) * cyc; e.v.s.loopEnd = e.v.s.buffer.duration; e.v.ls = S.t + 1.5 + S.R() * 3; }
       // where the listener is: distance to this side's outlet, the hull between for the far side, the tower and hull between from ahead
       const o = b.exhaust[i], dx = o[0] - c.x, dy = o[1] - c.y, dz = o[2] - c.z, r = Math.hypot(dx, dy, dz), d = Math.max(3, r), lat = (c.x - b.mid[0]) * b.axis[0] + (c.z - b.mid[2]) * b.axis[2], side = i ? 1 : -1, high = clamp((c.y - b.mid[1] - 3) / 6), far = side * lat < 0 ? 1 - Math.max(high, clamp(1 - Math.abs(lat) / (b.beam + 1))) : 0, ahead = smooth(.88, .985, (-dx * bowx - dz * bowz) / (r || 1)); /* only from close to the line of her bow do tower and hull stand between; from abeam of the fore part the outlet is in plain sight */
       const sh = db(-7 * far - 7 * ahead), dBA = 68 + 14 * clamp((x - .35) / .65, -.6, 1), dr = b.drown ? b.drown[i] : 0, amp = db(dBA - 70) * 5 / d * sh * run * (1 - .7 * dr);

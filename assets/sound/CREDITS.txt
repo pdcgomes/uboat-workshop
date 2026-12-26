@@ -7,14 +7,9 @@ water.mp3
   Source: https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg
   Changes: cut into pieces, made mono, high-passed at 100 Hz, faded at both ends, encoded as MP3; in the app the pieces are played at other speeds, filtered and mixed.
 
-Everything else is synthesised in the browser.
-
-clicks.mp3
-  From "Sperm Whale Slow Clicks.ogg", NOAA (United States National Oceanic and Atmospheric Administration), public domain.
-  https://commons.wikimedia.org/wiki/File:Sperm_Whale_Slow_Clicks.ogg
-  Changed: mono, high-pass 300 Hz, 17 dB louder, fades, mp3 64 kbit/s.
-
 song.mp3
   From "Humpbackwhale2.ogg", uploaded to Wikimedia Commons by Spyrogumas, CC0 1.0 (the claim rests on the uploader; place and gear unknown).
   https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg
   Changed: mono, 32 kHz, high-pass 60 Hz, fades, mp3 48 kbit/s.
+
+Everything else is synthesised in the browser.

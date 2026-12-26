@@ -1,0 +1,9 @@
+// node tools/sound/fake.cjs out.json [seconds] [wind] [knots]   a written scene (no app needed) for the tools and for long repeat tests:
+// a boat under way, 14 waves without a common period running along 2 x 48 stations, the ear 12 m abeam and 1.7 m up.
+const fs = require('fs'), dt = 1 / 30, frames = [], n = 96, L = 76.8, sec = +(process.argv[3] || 10), wind = +(process.argv[4] || 9), kn = +(process.argv[5] || 11.3), rpm = 470 / 18.3 * kn;
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, W = Array.from({ length: 14 }, (_, i) => { const T = 2.3 * Math.pow(1.19, i) + R() * .2, w = 6.283 / T, k = w * w / 9.81; return { a: .09 * Math.sqrt(T) * (.6 + R()) * wind / 9, w: w + k * kn * .5144 * .8, k: k * (.6 + .4 * R()), s: (R() - .5) * 2 * k * 3, p: R() * 6.283 }; });
+for (let i = 0; i < Math.round(sec / dt); i++) { const t = i * dt, st = []; for (let j2 = 0; j2 < n; j2++) { const j = j2 % 48, side = j2 < 48 ? 1 : -1, x = (j + .5) / 48 * L - L / 2; let y = 0, rise = 0; for (const q of W) { const ph = q.k * x + q.s * side + q.p - q.w * t; y += q.a * Math.sin(ph); rise -= q.a * q.w * Math.cos(ph); }
+    st.push(x, y, side * 3, side, rise, Math.max(0, rise), y > 1.6 ? Math.min(1, (y - 1.6) * 2) : 0, y > .9 ? 1 : .4, y < .2 ? .4 : 0); }
+  frames.push({ on: true, inside: null, open: false, cam: { x: 4, y: 1.7, z: 15.4, rx: -1, ry: 0, rz: 0, surf: 0, sub: 0, under: false }, sea: { wind, Hs: 2 * wind / 9, dir: 2.75, level: 0, breakers: [] },
+    boat: { L, beam: 3.4, speed: kn, depth: 0, mid: [0, 0, 0], axis: [0, 0, 1], rpm: [rpm, rpm * 1.012], cyl: 9, rpmMax: 470, shaft: rpm, blades: 3, motors: false, screwR: .9, screws: [-30, -1.5, 0], exhaust: [[-12, 1.5, -2.7], [-12, 1.5, 2.7]], drown: [0, 0], venting: 0, blowing: 0, live: true, n, st: st.map(v => Math.round(v * 1000) / 1000) }, animals: [] }); }
+fs.writeFileSync(process.argv[2], JSON.stringify({ name: 'fake', dt, frames }));
