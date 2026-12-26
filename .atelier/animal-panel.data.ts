@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:18:53+00:00",
+ "updated": "2026-12-26T16:19:37+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -14,7 +14,7 @@ export const data = {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Gave every animal its opening marks. Waits for the first one to pass the biologist."
+   "now": "Judging the pilot whale."
   },
   {
    "n": 3,
@@ -36,41 +36,39 @@ export const data = {
    "name": "Pilot whale",
    "group": 0,
    "img": "docs/panel/pilot.jpg",
-   "imgNote": "fourth version, 26 Dec",
-   "now": "Passed the biologist on every point; last touches to the skin, then the camera operator",
+   "imgNote": "fifth version, 26 Dec",
+   "now": "With the camera operator, the first animal to get there",
    "parts": {
     "shape": {
      "passed": 1,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Goes to the camera operator next"
+      "With the camera operator"
      ],
      "good": "body, lip and melon, fin, front of the head, calf"
     },
     "skin": {
      "passed": 1,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Seen from above, the light from the waves glows too strongly on whales just under the surface",
-      "In air a little too light and too dry"
+      "With the camera operator"
      ],
-     "good": "colour, mottling, light and shade under water"
+     "good": "wet and dark in air, mottling, light and shade under water"
     },
     "move": {
      "passed": 1,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Waits for the camera operator",
-      "Passed on measurements; still to be watched"
+      "With the camera operator"
      ],
      "good": "rolls, wanders, turns and keeps the group together"
     },
     "surface": {
      "passed": 1,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Waits for the camera operator",
-      "Blow could come half a second earlier"
+      "With the camera operator",
+      "Blow is a soft even cloud and the water around the head lies too still (water, not the whale)"
      ],
      "good": "rises, breathes and rolls under in one movement"
     }

@@ -23,7 +23,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in progress; passed the biologist, camera operator next |
+| 2 | Pilot whale: new body and skin | in progress; passed the biologist, now with the camera operator |
 | 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; pilot and fin whale passed the biologist, the others being corrected |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in progress; petrel's shape and feathers and fulmar's flight passed the biologist |
 | 5 | Swimming under water: measured against the real animals, then corrected | measured; corrections in progress |
