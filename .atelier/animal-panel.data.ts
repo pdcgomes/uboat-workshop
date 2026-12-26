@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T14:43:31+00:00",
+ "updated": "2026-12-26T15:19:45+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -36,25 +36,25 @@ export const data = {
    "name": "Pilot whale",
    "group": 0,
    "img": "docs/panel/pilot.jpg",
-   "imgNote": "third version, 26 Dec",
-   "now": "Two small repairs, then light on skin under water",
+   "imgNote": "fourth version, 26 Dec",
+   "now": "Last touches before the camera operator sees it",
    "parts": {
     "shape": {
      "passed": 1,
      "state": "doing",
      "left": [
-      "Repair: the lip has nearly vanished from the side; half of it comes back, with a notch under the melon"
+      "Goes to the camera operator next"
      ],
-     "good": "body, melon, fin, front of the head, calf"
+     "good": "body, lip and melon, fin, front of the head, calf"
     },
     "skin": {
-     "passed": 0,
+     "passed": 1,
      "state": "doing",
      "left": [
-      "In air: passed, but for a pale line like a glued joint along the foot of the fin",
-      "Under water: pale and lit from within; still to be judged"
+      "Seen from above, the light from the waves glows too strongly on whales just under the surface",
+      "In air a little too light and too dry"
      ],
-     "good": "neutral colour, broken highlight, mottling, drops"
+     "good": "colour, mottling, light and shade under water"
     },
     "move": {
      "passed": 0,
@@ -101,10 +101,11 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Black gloss; should be slate grey, satin, scratched",
+      "Black gloss in air; should be slate grey, satin, scratched",
+      "Pale flipper was too bright; corrected, still to be seen",
       "No white water where the body parts the sea"
      ],
-     "good": "takes the light shafts well"
+     "good": "light under water, passed by the biologist"
     },
     "move": {
      "passed": 0,
@@ -243,10 +244,11 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Seen through the surface it is a flat mint-green cut-out",
       "Pattern too black and too sharp",
-      "Lumps in rows, like rivets"
-     ]
+      "Lumps in rows, like rivets",
+      "Through the surface: still to be checked"
+     ],
+     "good": "light under water, passed by the biologist"
     },
     "move": {
      "passed": 0,
@@ -339,10 +341,9 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Fins and belly glow",
-      "No moving light on the back"
+      "The step from blue to white is a line; should run through a metallic flank"
      ],
-     "good": "the blue"
+     "good": "the blue; light under water, passed by the biologist"
     },
     "move": {
      "passed": 0,
@@ -799,8 +800,8 @@ export const data = {
   },
   {
    "title": "Pale parts glow; no moving light on backs",
-   "state": "todo",
-   "note": "one change for all, after the pilot whale"
+   "state": "doing",
+   "note": "done and passed for pilot whale, dolphin, blue shark and humpback; the other kinds still have to be looked at"
   },
   {
    "title": "No white water where a body parts the sea",
@@ -850,6 +851,13 @@ export const data = {
    "title": "Pilot whale, third version: yes for shape, and for skin in air",
    "ok": true,
    "text": "Two repairs due: the lip from the side, and a pale line at the foot of the fin. Skin under water is judged on its own."
+  },
+  {
+   "at": "2026-12-26T15:19:45+00:00",
+   "who": "Biologist",
+   "title": "Light on skin under water: yes for pilot whale, dolphin, blue shark, humpback",
+   "ok": true,
+   "text": "Backs catch the light, bellies are darker, and light from the waves moves over them. The pilot whale has now passed the first review for shape and for skin."
   }
  ]
 };
