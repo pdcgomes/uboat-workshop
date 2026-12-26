@@ -2,6 +2,9 @@
 
 The right words for the water, the boat, the animals and the picture itself, each with a plain explanation and what one might say instead. [`index.html`](index.html) is the same glossary as a page with a search and labelled pictures: run the app as the [main readme](../../README.md) says and open `/docs/glossary/`.
 
+![Submarine seen from the side with a bow wave](img/labelled/bow-wave.jpg)
+*A Type IXC/40 at speed. Reflection: see Specular reflection.*
+
 - [The boat](#the-boat)
 - [Water on the hull](#water-on-the-hull)
 - [Waves from the boat](#waves-from-the-boat)
@@ -35,11 +38,11 @@ The parts that meet the water or come up often.
 
 What happens where the sea and the steel meet.
 
-![Close view of water along the hull](img/sea-along-hull.jpg)
-*A wave has just passed and the side is draining.*
+![Close view of water along the hull](img/labelled/sea-along-hull.jpg)
+*A wave has just passed and the side is draining. Aerated water: see Entrainment.*
 
-![Water pouring from slots in a storm](img/storm-deck-draining.jpg)
-*Storm: the casing empties after a wave has gone over the deck.*
+![Water pouring from slots in a storm](img/labelled/storm-deck-draining.jpg)
+*Storm: the casing empties after a wave has gone over the deck. Foam patch: see Residual foam.*
 
 | Term | What it is | You might say |
 |---|---|---|
@@ -60,7 +63,7 @@ What happens where the sea and the steel meet.
 
 Everything the boat adds to the sea by moving through it.
 
-![Submarine turning, seen from above](img/turning.jpg)
+![Submarine turning, seen from above](img/labelled/turning.jpg)
 *A turn from above. The bent wake shows the way the boat has come.*
 
 | Term | What it is | You might say |
@@ -101,11 +104,11 @@ The water without the boat.
 
 Light, bubbles and what floats about.
 
-![Camera half under water](img/waterline.jpg)
-*Camera half in, half out.*
+![Camera half under water](img/labelled/waterline.jpg)
+*Camera half in, half out. Reflection: see Specular reflection. Deep water colour: see Absorption.*
 
-![Surface seen from below](img/from-below.jpg)
-*Looking up at the side of the boat.*
+![Surface seen from below](img/labelled/from-below.jpg)
+*Looking up at the side of the boat. Underside of the surface: see Snell’s window.*
 
 | Term | What it is | You might say |
 |---|---|---|
@@ -123,10 +126,10 @@ Light, bubbles and what floats about.
 
 Names for the parts of whales, dolphins and sharks.
 
-![Humpback leaping out of the water](img/breach.jpg)
-*Humpback at the top of a breach.*
+![Humpback leaping out of the water](img/labelled/breach.jpg)
+*Humpback at the top of a breach. Flipper: see Pectoral fins.*
 
-![Two pilot whales at the surface](img/pilot-whales.jpg)
+![Two pilot whales at the surface](img/labelled/pilot-whales.jpg)
 *Long-finned pilot whales.*
 
 | Term | What it is | You might say |
@@ -148,8 +151,8 @@ Names for the parts of whales, dolphins and sharks.
 
 How they swim, come up and go down.
 
-![Humpback raising its tail to dive](img/humpback-dive.jpg)
-*Fluke-up dive, seen from the side.*
+![Humpback raising its tail to dive](img/labelled/humpback-dive.jpg)
+*Fluke-up dive, seen from the side. Water curtain: see Water sheets.*
 
 | Term | What it is | You might say |
 |---|---|---|
