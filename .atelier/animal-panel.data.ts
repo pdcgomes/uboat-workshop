@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:46:02+00:00",
+ "updated": "2026-12-26T21:48:03+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Tail being corrected, for all whales at once; then the water round it",
+   "now": "Tail being corrected, for all whales at once; the water round it in progress too",
    "parts": {
     "shape": {
      "passed": 3,
