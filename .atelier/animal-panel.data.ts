@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T15:50:23+00:00",
+ "updated": "2026-12-26T16:18:53+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the corrected whales and birds."
+   "now": "Judging how sharks, tuna, mackerel and jellyfish swim."
   },
   {
    "n": 2,
@@ -335,7 +335,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Turning and fins",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -356,10 +356,10 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Breast fins stand still",
-      "Every turn at the tightest circle"
+      "Wider and more varied turns, breast fins trim",
+      "Beats in step with the others beside a fast boat"
      ],
      "good": "tail beat"
     }
@@ -375,7 +375,7 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Turning and fins",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -398,10 +398,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Always the same circle",
-      "Fins never trim"
+      "Wider and more varied turns, breast fins trim"
      ],
      "good": "speed and beat"
     }
@@ -417,7 +416,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Head swing",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -437,9 +436,10 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Head swings out of step with the tail and twice too wide"
+      "Head swings once for each beat, as it should",
+      "Light on the back may be too blotchy"
      ],
      "good": "the school keeps together"
     }
@@ -455,7 +455,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Head swing, turning, fins",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -475,11 +475,10 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Head swings out of step with the tail",
-      "Always the same circle",
-      "Fins stand still"
+      "Head swings once for each beat, as it should",
+      "Turns more than before; to be judged"
      ]
     }
    }
@@ -494,7 +493,7 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Circling beside the boat",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -514,10 +513,10 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Circles without end beside a stopped boat, lying on its side",
-      "Head does not answer the tail"
+      "No longer circles without end; turns a quarter of the time and leans far less",
+      "Keeps farther from the boat now, perhaps too far to be seen"
      ],
      "good": "tail beat"
     }
@@ -533,7 +532,7 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swimming measured and nearly right; waits for the silver",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -555,10 +554,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Tilt more when the shoal turns",
-      "Still to be seen in pictures"
+      "Was nearly right from the start; unchanged"
      ],
      "good": "everything else"
     }
@@ -574,7 +572,7 @@ export const data = {
     "skin": 6,
     "move": 6
    },
-   "now": "Arms",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -594,9 +592,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Arms are straight sticks; the pulse should run down them"
+      "Arms hang and drift; a wave runs down after each pulse"
      ],
      "good": "the pulse"
     }
@@ -612,7 +610,7 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "Arms",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -631,9 +629,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Arms move as one stiff piece"
+      "Arms hang and drift; a wave runs down after each pulse"
      ],
      "good": "the pulse"
     }
