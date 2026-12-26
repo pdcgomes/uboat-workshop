@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T22:02:29+00:00",
+ "updated": "2026-12-26T22:11:24+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "The water near animals gets one physical rule: the whole moving body, fins and flukes included, pushes a small simulated patch of sea, instead of mounds placed by hand. In progress beside it: the whales' tails with the humpback's new leap and dive, the humpback's skin in air, and mirror image, splash and breath. Next: sperm whale and great white, then a check of everything for sudden changes.",
+  "detail": "Two foundations first. A benchmark: checked photographs and a sheet with measures for every kind, and reviewers who must prove that they find known faults. A real skeleton: joints with limits, stiffness and weight, moved by muscles and water, tested by numbers without pictures. Beside them: water that answers to the whole body, mirror image and splash. Great white and sperm whale are the first to be built on the new footing.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -293,6 +293,15 @@
     {
      "name": "Steps",
      "items": [
+      {
+       "title": "Benchmark: checked photographs and a sheet for every kind",
+       "state": "doing"
+      },
+      {
+       "title": "Skeleton for every animal, with a test of movement by numbers",
+       "state": "todo",
+       "note": "next to start"
+      },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
        "state": "doing"
@@ -577,6 +586,18 @@
    "decision": "Every whale and shark is measured, with the blue shark as the measure",
    "why": "Numbers find what a look from above the water hides",
    "by": "you"
+  },
+  {
+   "at": "2026-12-26T22:11:24+00:00",
+   "decision": "A benchmark before any review: what must be exact, what follows from a rule, what may be faked",
+   "why": "Experts said yes to glaring mistakes",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-26T22:11:24+00:00",
+   "decision": "Every animal gets a skeleton, and its movement is tested by numbers",
+   "why": "Without one, consistent movement stays a hunt for single faults",
+   "by": "you"
   }
  ],
  "log": [
@@ -735,6 +756,14 @@
   {
    "at": "2026-12-26T22:02:29+00:00",
    "text": "Great white swims anew: its body bends 2.5 times as much and no longer stands still for 6 s. Close pictures of it and the sperm whale confirm your verdict; both get a new body and skin, faults written down"
+  },
+  {
+   "at": "2026-12-26T22:11:24+00:00",
+   "text": "Your finding: the experts passed glaring mistakes. Cause: poor references, among them a bar chart and a sticker, and yes without looking. All earlier passes withdrawn, new standard written"
+  },
+  {
+   "at": "2026-12-26T22:11:24+00:00",
+   "text": "Your proposal: a skeleton for every animal, measured without pictures. Plan written, starts when the present movement work is handed over"
   }
  ]
 }

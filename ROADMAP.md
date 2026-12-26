@@ -23,7 +23,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in progress; third reviewer passed shape and swimming, sent back skin and the water round it |
+| 2 | Pilot whale: new body and skin | to be judged again under the new standard |
 | 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; five of six kinds passed the biologist; the humpback's movement is being rebuilt, its leap and dive jerked |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | paused; petrel's shape and feathers and fulmar's flight passed the biologist |
 | 5 | Swimming under water: measured against the real animals, then corrected | in progress; 13 of the 14 swimming kinds passed the biologist |
@@ -36,16 +36,18 @@ Each animal passes three reviewers, each harder to please than the one before: a
 
 ## Next
 
-1. Water that answers to the whole body of every animal: a small simulated patch of sea, pushed by the real shape with fins and flukes, in place of effects placed by hand. In progress.
-2. No sudden changes anywhere. The water over a whale's back used to jump and no longer does; the same check follows for everything else: a change of sea state or light, the camera, the boat's controls, animals coming and going.
-3. Sperm whale and great white shark: movement measured against the blue shark and the literature, then body and skin.
-4. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
-5. Skin that dries with time after an animal has come up.
-6. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
-7. Sound: each room's own machines and actions.
-8. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-9. Glowing wake at night, where disturbed water sets off bioluminescence.
-10. Whale calls and other sea sounds on the hydrophone.
+1. A benchmark for the animals: checked photographs and a sheet with measures for every kind, and what must be exact, what follows from a rule and what may be faked ([docs/animal-standard.md](docs/animal-standard.md)). In progress; all earlier passes were withdrawn.
+2. A skeleton for every animal: joints with limits, stiffness and weight, moved by muscles and the water, and a test bench that measures every movement without pictures.
+3. Water that answers to the whole body of every animal: a small simulated patch of sea, pushed by the real shape with fins and flukes, in place of effects placed by hand. In progress.
+4. No sudden changes anywhere. The water over a whale's back used to jump and no longer does; the same check follows for everything else: a change of sea state or light, the camera, the boat's controls, animals coming and going.
+5. Sperm whale and great white shark: movement measured against the blue shark and the literature, then body and skin.
+6. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
+7. Skin that dries with time after an animal has come up.
+8. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
+9. Sound: each room's own machines and actions.
+10. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+11. Glowing wake at night, where disturbed water sets off bioluminescence.
+12. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 

@@ -2,25 +2,25 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T22:02:29+00:00",
+ "updated": "2026-12-26T22:11:24+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "New condition for all: movement measured frame by frame, so that no jerk slips through."
+   "now": "Waits for the species sheets. Must first prove that it finds known faults."
   },
   {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "New condition: every breath is also watched from under water, with the tail in the picture."
+   "now": "Waits for the species sheets. Must first prove that it finds known faults."
   },
   {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "First sitting done: the pilot whale passed in two of four parts."
+   "now": "Waits for the species sheets. Must first prove that it finds known faults."
   }
  ],
  "groups": [
@@ -40,26 +40,30 @@ export const data = {
    "now": "Tail being corrected, for all whales at once; the water round it in progress too",
    "parts": {
     "shape": {
-     "passed": 3,
-     "state": "done",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "not told from photos by its shape"
     },
     "skin": {
-     "passed": 2,
+     "passed": 0,
      "state": "back",
      "left": [
       "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
       "Flukes let light through like glass",
-      "No single drops on the skin"
+      "No single drops on the skin",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "from the side, in air and under water"
     },
     "move": {
-     "passed": 2,
+     "passed": 0,
      "state": "back",
      "left": [
-      "Tail stiff and bowed downwards while it comes up and goes down"
+      "Tail stiff and bowed downwards while it comes up and goes down",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "stroke, glide and pace"
     },
@@ -89,19 +93,21 @@ export const data = {
    "now": "Movement being rebuilt: leap, tail dive and the stroke under water",
    "parts": {
     "shape": {
-     "passed": 2,
-     "state": "doing",
+     "passed": 0,
+     "state": "todo",
      "left": [
-      "Knobs on the head a third smaller"
+      "Knobs on the head a third smaller",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "build and long flippers"
     },
     "skin": {
-     "passed": 1,
+     "passed": 0,
      "state": "back",
      "left": [
       "In the air too smooth, like satin",
-      "White of the flippers cut like paper"
+      "White of the flippers cut like paper",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "under water"
     },
@@ -157,9 +163,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "slow, heavy stroke and one wide rolling turn"
     },
     "surface": {
@@ -202,9 +210,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "long glides between strokes"
     },
     "surface": {
@@ -231,21 +241,27 @@ export const data = {
    "now": "Breath corrected; leap being smoothed",
    "parts": {
     "shape": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "slim and firm, right from the side in air and under water"
     },
     "skin": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "pattern and shine in the air"
     },
     "move": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "todo",
+     "left": [
+      "Passed under the old rules, to be judged again"
+     ],
      "good": "quick, small strokes"
     },
     "surface": {
@@ -289,19 +305,21 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
       "Waits for the camera operator",
-      "Passed on measurements; still to be watched"
+      "Passed on measurements; still to be watched",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "rolls, banks and leaves a moving boat"
     },
     "surface": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Passed by numbers; still to be seen in a picture"
+      "Passed by numbers; still to be seen in a picture",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "pace, and the fin out for about .6 s"
     }
@@ -337,10 +355,11 @@ export const data = {
      "good": "the blue; light under water, passed by the biologist"
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "slow wide turns, fins that trim"
     }
@@ -415,11 +434,12 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
       "Waits for the camera operator",
-      "Spacing passed on measurements; the whole school still to be watched"
+      "Spacing passed on measurements; the whole school still to be watched",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "head swings once for each beat; room between the sharks"
     }
@@ -454,10 +474,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "head swings once for each beat, slow wide turns"
     }
@@ -492,10 +513,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "long straight stretches, shallow lean, a pass at 4 to 12 m every two or three minutes"
     }
@@ -532,10 +554,11 @@ export const data = {
      "good": "stripes, blue-green back"
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "the whole shoal"
     }
@@ -570,10 +593,11 @@ export const data = {
      "good": "colour"
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "arms hang and drift, a wave runs down after each pulse"
     }
@@ -607,10 +631,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "arms hang and drift, a wave runs down after each pulse"
     }
@@ -648,11 +673,12 @@ export const data = {
      "good": "mottled upper wing"
     },
     "move": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
       "Waits for the camera operator",
-      "Does not settle on the water yet"
+      "Does not settle on the water yet",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "glides, wheels and beats like a fulmar"
     }
@@ -713,18 +739,20 @@ export const data = {
    "now": "Paused until the whales are further",
    "parts": {
     "shape": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator"
+      "Waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "short round wings, legs and feet"
     },
     "skin": {
-     "passed": 1,
+     "passed": 0,
      "state": "todo",
      "left": [
-      "Both repairs made; waits for the camera operator"
+      "Both repairs made; waits for the camera operator",
+      "Passed under the old rules, to be judged again"
      ],
      "good": "sooty brown, white rump, white bar under the wing"
     },
@@ -1145,6 +1173,13 @@ export const data = {
    "title": "Humpback: fins and water",
    "ok": false,
    "text": "The water does not answer to the fins. To be solved by physics for every part of every animal."
+  },
+  {
+   "at": "2026-12-26T22:11:24+00:00",
+   "who": "You",
+   "title": "The reviews themselves",
+   "ok": false,
+   "text": "Experts said yes to glaring mistakes. All earlier passes no longer count."
   }
  ]
 };
