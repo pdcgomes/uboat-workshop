@@ -24,7 +24,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
 | 2 | Pilot whale: new body and skin | in progress; second reviewer passed all but the skin from close by |
-| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; pilot and fin whale passed the biologist, the others being corrected |
+| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; all six kinds passed the biologist; pilot whale the camera operator too |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | paused; petrel's shape and feathers and fulmar's flight passed the biologist |
 | 5 | Swimming under water: measured against the real animals, then corrected | in progress; 11 of the 14 swimming kinds passed the biologist |
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress; passed for four kinds |
