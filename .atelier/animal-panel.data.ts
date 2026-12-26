@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:01:53+00:00",
+ "updated": "2026-12-26T21:18:18+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the humpback's last dive, third attempt."
+   "now": "New condition for all: movement measured frame by frame, so that no jerk slips through."
   },
   {
    "n": 2,
@@ -20,7 +20,7 @@ export const data = {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "Next: the pilot whale, blind against photos, once its breath is corrected."
+   "now": "Looking at the pilot whale now, mixed blind with photos."
   }
  ],
  "groups": [
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Ready for the effects supervisor's blind test",
+   "now": "With the third reviewer: blind among photos",
    "parts": {
     "shape": {
      "passed": 2,
@@ -85,7 +85,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Shape and swimming passed two reviewers; last dive, flippers and skin in the air being corrected",
+   "now": "Movement being rebuilt: leap, tail dive and the stroke under water",
    "parts": {
     "shape": {
      "passed": 2,
@@ -105,20 +105,23 @@ export const data = {
      "good": "under water"
     },
     "move": {
-     "passed": 2,
-     "state": "doing",
-     "left": [],
+     "passed": 0,
+     "state": "back",
+     "left": [
+      "Tail under water looks stiff and stubby",
+      "Jerks and snaps, seen by you on the phone and now measured"
+     ],
      "good": "slow stroke, seen in pictures"
     },
     "surface": {
      "passed": 0,
      "state": "back",
      "left": [
-      "Last dive: the whale vanishes for a moment between fin and tail",
-      "A flipper sometimes sticks out in an ordinary breath",
-      "Splash of the leap is flat fog"
+      "Leap: jerks at the start, at take-off and at landing",
+      "Last dive: single joints snap and the body trembles",
+      "A flipper sometimes sticks out in an ordinary breath"
      ],
-     "good": "breath, blow and the leap itself"
+     "good": "breath and blow"
     }
    }
   },
@@ -225,7 +228,7 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Three of four parts past the camera operator; breath and view from above being corrected",
+   "now": "Breath corrected; leap being smoothed",
    "parts": {
     "shape": {
      "passed": 2,
@@ -246,11 +249,11 @@ export const data = {
      "good": "quick, small strokes"
     },
     "surface": {
-     "passed": 1,
+     "passed": 0,
      "state": "back",
      "left": [
-      "The breath comes late and looks like stacked discs",
-      "Seen from above, the body under the surface breaks into shreds"
+      "High leap: two jerks, at take-off and landing",
+      "Breath and view from above corrected, wait for the judge"
      ],
      "good": "back, fin and breath now clear the sea beside the moving boat"
     }
@@ -1096,6 +1099,13 @@ export const data = {
    "title": "Humpback: leap",
    "ok": false,
    "text": "Only for the water: the splash hangs like fog."
+  },
+  {
+   "at": "2026-12-26T21:18:18+00:00",
+   "who": "You",
+   "title": "Humpback: swimming, leap and tail dive, live on the phone",
+   "ok": false,
+   "text": "Tail stiff and stubby; leap and dive jerk and snap. Two earlier passes withdrawn."
   }
  ]
 };

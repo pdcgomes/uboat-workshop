@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T21:01:53+00:00",
+ "updated": "2026-12-26T21:18:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -34,8 +34,8 @@
   }
  ],
  "now": {
-  "doing": "Corrections after the last sitting: breath and splash of the whales, the humpback once more.",
-  "detail": "The new version is in the workshop. In the last sitting the dolphin passed the camera operator in three of four parts, the humpback in two. In progress: breath and splash, which look like discs and fog; the humpback's last dive, where it vanishes for a moment; its skin in the air.",
+  "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
+  "detail": "You saw jerks in the humpback's leap and tail dive and a stiff, stubby tail under water. Measured frame by frame, you were right: the reviewers had judged from stills and missed it. The whole movement is being rebuilt, the dolphin's leap with it. From now on no movement passes without this measurement. In progress too: the great whales' blow and the splash of the leap.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -485,7 +485,7 @@
    "role": "Whale animator",
    "owns": "Swimming, coming up, going down",
    "reviewer": "Biologist",
-   "now": "The humpback's last dive and flippers",
+   "now": "The humpback's leap, dive and stroke, rebuilt",
    "active": true
   },
   {
@@ -517,7 +517,7 @@
   {
    "role": "Water",
    "owns": "Sea, foam, spray, blows",
-   "now": "Breath, splash and the view from above",
+   "now": "The great whales' blow and the splash of the leap",
    "active": true
   },
   {
@@ -676,6 +676,10 @@
   {
    "at": "2026-12-26T21:01:53+00:00",
    "text": "Dolphin and humpback judged: most of the shape and all the swimming passed; breath, splash and the last dive sent back"
+  },
+  {
+   "at": "2026-12-26T21:18:18+00:00",
+   "text": "Your finding: humpback jerks and its tail is stiff. Measured, confirmed, passes withdrawn; movement being rebuilt; frame-by-frame check now a condition for every animal"
   }
  ]
 }
