@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:18:18+00:00",
+ "updated": "2026-12-26T21:39:39+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -20,7 +20,7 @@ export const data = {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "Looking at the pilot whale now, mixed blind with photos."
+   "now": "First sitting done: the pilot whale passed in two of four parts."
   }
  ],
  "groups": [
@@ -37,40 +37,39 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "With the third reviewer: blind among photos",
+   "now": "First animal before the third reviewer: shape and swimming passed, skin and water sent back",
    "parts": {
     "shape": {
-     "passed": 2,
-     "state": "doing",
-     "left": [
-      "From 2 m the mouth is a straight slot, eye and blowhole hard to find",
-      "Waits for the effects supervisor"
-     ],
-     "good": "body, melon, fin, calf"
+     "passed": 3,
+     "state": "done",
+     "left": [],
+     "good": "not told from photos by its shape"
     },
     "skin": {
      "passed": 2,
-     "state": "doing",
-     "left": [],
-     "good": "fine lines of light on the back from two metres; wet, then satin"
+     "state": "back",
+     "left": [
+      "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
+      "Flukes let light through like glass",
+      "No single drops on the skin"
+     ],
+     "good": "from the side, in air and under water"
     },
     "move": {
-     "passed": 2,
-     "state": "doing",
-     "left": [
-      "Holds one pose while gliding; flippers should move",
-      "Waits for the effects supervisor"
-     ],
-     "good": "beats, then glides, each at its own time"
+     "passed": 3,
+     "state": "done",
+     "left": [],
+     "good": "stroke, glide and pace"
     },
     "surface": {
      "passed": 2,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Blow comes a little late",
-      "Waits for the effects supervisor"
+      "Mirror image in the water is a hard cut-out",
+      "No white water at the snout, a white ribbon behind the fin",
+      "Breath is even fog, too little light and shade"
      ],
-     "good": "a true roll"
+     "good": "order and timing of the breath"
     }
    }
   },
@@ -1106,6 +1105,20 @@ export const data = {
    "title": "Humpback: swimming, leap and tail dive, live on the phone",
    "ok": false,
    "text": "Tail stiff and stubby; leap and dive jerk and snap. Two earlier passes withdrawn."
+  },
+  {
+   "at": "2026-12-26T21:39:39+00:00",
+   "who": "Effects supervisor",
+   "title": "Pilot whale: shape and swimming, among photos",
+   "ok": true,
+   "text": "Nothing there gives it away."
+  },
+  {
+   "at": "2026-12-26T21:39:39+00:00",
+   "who": "Effects supervisor",
+   "title": "Pilot whale: skin and water, among photos",
+   "ok": false,
+   "text": "All eight pictures were told from the photos, most by the water: mirror image, edge and breath."
   }
  ]
 };
