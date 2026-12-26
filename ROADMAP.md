@@ -2,22 +2,43 @@
 
 Target device: a phone at high picture detail, often held close to the hull. Published methods come before own inventions.
 
-## In, and still being refined
+## Done
 
-- **The sea at the hull:** foam that follows the plating, flood slots as real openings with water pouring out, bow wave and spray, water draining off the deck after a sea, one sea height for the boat and the picture.
-- **The sea seen from below** and at the waterline: sky and boat through the round window overhead, plumes where water falls in from the slots.
-- **Turning:** rudder orders, turning circle, loss of speed and lean after the Type VII C manual; a wake that curves along her track.
-- **Sound:** waves, wind, diesels, screws, tanks, animals, the muffled world under water, and the rooms. To come: each room's own machines and actions.
-- **Animals at the surface:** swell over a rising back, white water along the skin, rings, foam and footprints, water running off flukes. To come: skin that dries with time.
-- **A storm:** seas of 7 to 9 m that break over the boat.
-- **Clouds** with real volume, after published work and with the density model of three-clouds.
-- **Sea life:** sharks, whales, dolphins, jellyfish, shoals and seabirds. In work: a truer pilot whale.
+- **Four boats:** Type IID, VIIC, IXC/40 and XXI, with blueprints and cutaway. The IXC/40 is fitted out room by room.
+- **Working stations:** diving and trim, diesels, motors and battery, torpedoes and attack calculator, hydrophones, radar, Enigma and radio.
+- **The sea at the hull:** foam that follows the plating, flood slots as real openings, bow wave and spray, water draining off the deck, storm seas of 7 to 9 m that break over the boat.
+- **The sea from below** and at the waterline, with the sky and the boat through the round window overhead.
+- **Turning:** rudder orders, turning circle, loss of speed and lean after the Type VIIC manual, and a wake that curves with her.
+- **Clouds** with real volume, after published work.
+- **Sound** above and below the water, and in the rooms.
+- **Sea life, first version:** 17 kinds of whales, dolphins, sharks, fish, jellyfish and seabirds, and the water they move.
+- **Full screen** when the phone is turned, and a [glossary](docs/glossary/README.md).
+
+## Now: every animal once more
+
+Each animal passes three reviewers, each harder to please than the one before: a biologist, a wildlife camera operator and a creature effects supervisor. Judged one by one: shape, skin, swimming under water, and coming up and going down.
+
+| Step | What | State |
+|---|---|---|
+| 1 | Survey of all animals beside photographs | done |
+| 2 | Pilot whale: new body and skin | in work, first version sent back |
+| 3 | Whales at the surface: the back slides over like a rope over a drum | in work, humpback first |
+| 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in work |
+| 5 | Swimming under water measured against the real animals, all kinds | in work |
+| 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | next |
+| 7 | Common dolphin | after step 6 |
+| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | after step 6 |
+| 9 | Mackerel, blue shark, compass jellyfish | after step 6 |
+| 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
+| 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |
 
 ## Next
 
-1. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-2. Glowing wake at night, where disturbed water sets off bioluminescence.
-3. Whale calls and other sea sounds on the hydrophone.
+1. Skin that dries with time after an animal has come up.
+2. Sound: each room's own machines and actions.
+3. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+4. Glowing wake at night, where disturbed water sets off bioluminescence.
+5. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 
