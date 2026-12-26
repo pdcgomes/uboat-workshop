@@ -23,10 +23,10 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in work, shape passed, skin in its third round |
-| 3 | Whales at the surface: the back slides over like a rope over a drum | in work, humpback first |
-| 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in work |
-| 5 | Swimming under water: measured against the real animals, then corrected | measured; corrections in work |
+| 2 | Pilot whale: new body and skin | in progress, shape passed, skin in its third round |
+| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress, humpback first |
+| 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in progress |
+| 5 | Swimming under water: measured against the real animals, then corrected | measured; corrections in progress |
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | next |
 | 7 | Common dolphin | after step 6 |
 | 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | after step 6 |
