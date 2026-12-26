@@ -2,6 +2,8 @@
 
 Target device: a phone at high picture detail, often held close to the hull. Published methods come before own inventions.
 
+The same roadmap as a board, with states and a log: `.atelier/roadmap.canvas.json`, drawn with [Atelier](https://github.com/pdcgomes/atelier). Change both together.
+
 ## Done
 
 - **Four boats:** Type IID, VIIC, IXC/40 and XXI, with blueprints and cutaway. The IXC/40 is fitted out room by room.
@@ -21,7 +23,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in work, first version sent back |
+| 2 | Pilot whale: new body and skin | in work, second version being judged |
 | 3 | Whales at the surface: the back slides over like a rope over a drum | in work, humpback first |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in work |
 | 5 | Swimming under water measured against the real animals, all kinds | in work |

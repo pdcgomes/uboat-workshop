@@ -1,0 +1,117 @@
+{
+  "template": "studio",
+  "title": "U-boat workshop roadmap",
+  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
+  "updated": "2026-12-26T13:56:55+00:00",
+  "links": [
+    { "label": "Play the public version", "href": "https://claude.ai/artifact/FYrijCtXdju3qD6AvxYJ1v" },
+    { "label": "Private preview", "href": "https://claude.ai/artifact/TbxQXH7NUAAdE29Z18qgYt" },
+    { "label": "Glossary", "href": "https://claude.ai/artifact/BVKb6J6U7fn9CNCRizkb3g" },
+    { "label": "Repository", "href": "https://github.com/pdcgomes/uboat-workshop" },
+    { "label": "Roadmap as text", "path": "ROADMAP.md" },
+    { "label": "Patrol plan", "path": "PATROL_PLAN.md" }
+  ],
+  "now": {
+    "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
+    "detail": "The pilot whale's second version is ready to be judged. The humpback's way through the surface is being corrected. New seabirds are being built. The swimming of all 17 kinds is being measured against the real animals.",
+    "waiting": "nothing that holds up the work; a few questions below.",
+    "next": "The first animal that passes goes into the private preview, with pictures from before and after."
+  },
+  "needsYou": [
+    { "id": "whale-roll", "title": "The humpback's odd roll: which moment did you mean?", "detail": "The ordinary breath, or when it comes partly out of the water? Both are being worked on, so this only decides which gets the closest look. Please answer in the chat.", "unblocks": "Closer judging of the humpback", "blocking": false },
+    { "id": "smooth-high", "title": "Is High still smooth on your phone with whales close by, and in a storm?", "detail": "Press Done if it is. If not, tell me in the chat where it stutters.", "unblocks": "How much detail the new animals may have", "blocking": false },
+    { "id": "sound-real", "title": "Does the sound seem real, without crackling?", "detail": "Press Done if so. If not, tell me in the chat which sound and where.", "unblocks": "The sounds of the rooms", "blocking": false },
+    { "id": "full-screen", "title": "Does full screen come on by itself when you turn the phone?", "detail": "Press Done if it does.", "blocking": false }
+  ],
+  "phases": [
+    { "id": "done", "name": "Done", "note": "In the public version" },
+    { "id": "now", "name": "Now", "note": "Every animal once more" },
+    { "id": "next", "name": "Next", "note": "In this order" },
+    { "id": "later", "name": "Later", "note": "Bigger steps, order still open" }
+  ],
+  "milestones": [
+    { "id": "1", "name": "Boats and stations", "phase": "done", "status": "done", "groups": [
+      { "name": "Boats", "items": [
+        { "title": "Type IID, VIIC, IXC/40 and XXI, with blueprints and cutaway", "state": "done" },
+        { "title": "The IXC/40 fitted out room by room", "state": "done" },
+        { "title": "Turning: rudder, turning circle, loss of speed and lean", "state": "done", "note": "after the Type VIIC manual" } ] },
+      { "name": "Stations", "items": [
+        { "title": "Diving and trim, diesels, motors and battery", "state": "done" },
+        { "title": "Torpedoes and attack calculator", "state": "done" },
+        { "title": "Hydrophones, radar, Enigma and radio", "state": "done" } ] } ] },
+    { "id": "2", "name": "Sea, sky and sound", "phase": "done", "status": "done", "groups": [
+      { "name": "Sea", "items": [
+        { "title": "Foam, bow wave, spray and draining water at the hull", "state": "done" },
+        { "title": "Storm seas of 7 to 9 m that break over the boat", "state": "done" },
+        { "title": "The sea from below and at the waterline", "state": "done" } ] },
+      { "name": "Sky, sound, filming", "items": [
+        { "title": "Clouds with real volume", "state": "done" },
+        { "title": "Sound above and below the water, and in the rooms", "state": "done" },
+        { "title": "Full screen for filming, glossary", "state": "done" } ] } ] },
+    { "id": "3", "name": "Sea life, first version", "phase": "done", "status": "done", "groups": [
+      { "name": "Animals", "items": [ { "title": "17 kinds of whales, dolphins, sharks, fish, jellyfish and seabirds", "state": "done" }, { "title": "The water they move when they come up", "state": "done" } ] } ] },
+    { "id": "4", "name": "Every animal once more", "phase": "now", "status": "active", "gate": "each animal passes a biologist, a wildlife camera operator and a creature effects supervisor", "groups": [
+      { "name": "In work", "items": [
+        { "title": "Survey of all animals beside photographs", "state": "done" },
+        { "title": "Pilot whale: new body and skin", "state": "doing", "note": "second version ready, being judged" },
+        { "title": "Whales at the surface: the back slides over like a rope over a drum", "state": "doing", "note": "humpback first" },
+        { "title": "Fulmar, great shearwater, storm petrel: new bodies, wings and flight", "state": "doing" },
+        { "title": "Swimming under water measured against the real animals, all kinds", "state": "doing" } ] },
+      { "name": "Then", "items": [
+        { "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves", "state": "todo", "note": "starts when the pilot whale passes" },
+        { "title": "Common dolphin", "state": "todo" },
+        { "title": "Humpback, sperm and fin whale: skin, white water, the shape of each kind's blow", "state": "todo" },
+        { "title": "Mackerel, blue shark, compass jellyfish", "state": "todo" },
+        { "title": "Great white, hammerheads, bluefin tuna, porpoise, mauve stinger", "state": "todo" },
+        { "title": "Remoras on whales and sharks, pilot fish with sharks", "state": "todo", "note": "in warm water, same three reviewers" } ] } ] },
+    { "id": "5", "name": "Finer sea and sound", "phase": "next", "status": "next", "groups": [
+      { "name": "Steps", "items": [
+        { "title": "Skin that dries after an animal has come up", "state": "todo" },
+        { "title": "Each room's own machines and actions as sound", "state": "todo" },
+        { "title": "More sharks: mako, oceanic whitetip, porbeagle, thresher", "state": "todo" },
+        { "title": "Glowing wake at night", "state": "todo" },
+        { "title": "Whale calls and other sea sounds on the hydrophone", "state": "todo" } ] } ] },
+    { "id": "6", "name": "A whole patrol", "phase": "later", "status": "later", "groups": [
+      { "name": "Steps", "items": [ { "title": "You as commander, free to take over any station", "state": "todo", "note": "the plan is written" }, { "title": "Travel in fast time, attack, being hunted, coming home", "state": "todo" } ] } ] },
+    { "id": "7", "name": "Destruction", "phase": "later", "status": "later", "groups": [
+      { "name": "Steps", "items": [
+        { "title": "The explosion under water, seen and heard", "state": "todo" },
+        { "title": "Shaking and small damage", "state": "todo" },
+        { "title": "Flooding and trim", "state": "todo", "note": "the patrol needs this too" },
+        { "title": "Plating that tears and opens", "state": "todo", "note": "the hardest part" },
+        { "title": "The sinking, and what is left on the sea", "state": "todo" } ] } ] },
+    { "id": "8", "name": "Encyclopaedia and more boats", "phase": "later", "status": "later", "groups": [
+      { "name": "Steps", "items": [ { "title": "Interiors of the other three boats", "state": "todo" }, { "title": "The encyclopaedia, built on the research already collected", "state": "todo" }, { "title": "Overcast and storm skies with the new clouds", "state": "todo" } ] } ] }
+  ],
+  "flow": {
+    "title": "How an animal gets into the picture",
+    "note": "Each reviewer is harder to please than the one before, and can send it back.",
+    "nodes": [ { "id": "make", "label": "Make" }, { "id": "bio", "label": "Biology" }, { "id": "cam", "label": "Camera" }, { "id": "fx", "label": "Effects" }, { "id": "prev", "label": "Private preview" }, { "id": "you", "label": "You" } ],
+    "edges": [ { "from": "make", "to": "bio" }, { "from": "bio", "to": "cam" }, { "from": "cam", "to": "fx" }, { "from": "fx", "to": "prev" }, { "from": "prev", "to": "you" }, { "from": "bio", "to": "make", "label": "sent back" }, { "from": "you", "to": "make", "label": "feedback" } ],
+    "current": "bio"
+  },
+  "roles": [
+    { "role": "Whale modeller", "owns": "Bodies and skin of whales and dolphins", "reviewer": "Biologist", "now": "Pilot whale, second version", "active": true },
+    { "role": "Animator", "owns": "Swimming, coming up, going down", "reviewer": "Biologist", "now": "Humpback at the surface", "active": true },
+    { "role": "Bird modeller", "owns": "Fulmar, shearwater, petrel", "reviewer": "Biologist", "now": "Fulmar", "active": true },
+    { "role": "Biologist", "owns": "First review, facts and measurements", "now": "Swimming of all 17 kinds", "active": true },
+    { "role": "Camera operator", "owns": "Second review", "now": "Survey finished; waits for the first animal" },
+    { "role": "Water", "owns": "Sea, foam, spray, blows", "now": "Waits for the animator" },
+    { "role": "Sound", "owns": "Everything you hear", "now": "First version done" }
+  ],
+  "decisions": [
+    { "at": "2026-12-25T22:20:29+00:00", "decision": "Destruction becomes a milestone of its own", "why": "Explosion, damage, flooding and sinking are too much for one step", "by": "you" },
+    { "at": "2026-12-26T11:45:33+00:00", "decision": "The preview goes into the public version", "why": "You were happy with it apart from the pilot whales", "by": "you" },
+    { "at": "2026-12-26T13:52:20+00:00", "decision": "Remoras and pilot fish come last in the pass over the animals", "why": "They need finished sharks and whales to sit on, and go through the same three reviewers", "by": "you" }
+  ],
+  "log": [
+    { "at": "2026-12-25T21:44:07+00:00", "text": "The boat turns, with a wake that curves with her" },
+    { "at": "2026-12-26T00:41:53+00:00", "text": "Screws turn at the shaft's true speed, in step with the sound; buttons moved under the picture" },
+    { "at": "2026-12-26T02:48:52+00:00", "text": "Sound inside the rooms" },
+    { "at": "2026-12-26T07:37:07+00:00", "text": "Water runs off whales and flukes" },
+    { "at": "2026-12-26T11:45:33+00:00", "text": "Everything so far went into the public version" },
+    { "at": "2026-12-26T13:07:16+00:00", "text": "Glossary finished, with labels in the pictures" },
+    { "at": "2026-12-26T13:52:20+00:00", "text": "Roadmap written down" },
+    { "at": "2026-12-26T13:55:51+00:00", "text": "Pilot whale, second version, ready to be judged. The regular dark stripes on all animals, and on the boat's plating seen at a flat angle, came from one fault in the shading; it is corrected in the working copy" }
+  ]
+}
