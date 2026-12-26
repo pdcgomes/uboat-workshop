@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T15:22:08+00:00",
+ "updated": "2026-12-26T15:22:54+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Judging how whales and dolphins come up, go down and swim."
+   "now": "Waits for the corrected surfacing and the new birds."
   },
   {
    "n": 2,
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fourth version, 26 Dec",
-   "now": "Last touches before the camera operator sees it",
+   "now": "Passed the biologist on every point; last touches to the skin, then the camera operator",
    "parts": {
     "shape": {
      "passed": 1,
@@ -57,21 +57,22 @@ export const data = {
      "good": "colour, mottling, light and shade under water"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Now rolls, wanders and turns; being judged"
+      "Waits for the camera operator",
+      "Passed on measurements; still to be watched"
      ],
-     "good": "tail beat"
+     "good": "rolls, wanders, turns and keeps the group together"
     },
     "surface": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "A small saddle is left at the neck when the head lifts",
-      "Its blow is a dense, tall fog; should be low, bushy and gone in a second or two"
+      "Waits for the camera operator",
+      "Blow could come half a second earlier"
      ],
-     "good": "the back rolling over"
+     "good": "rises, breathes and rolls under in one movement"
     }
    }
   },
@@ -86,7 +87,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Breath, dive and swimming are being judged",
+   "now": "Breath and tail being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -109,19 +110,22 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "judging",
+     "state": "doing",
      "left": [
-      "Each turn now draws its own circle, mostly wide; being judged"
+      "Slow stroke is too large",
+      "Keeps up with a fast boat; should fall behind"
      ],
-     "good": "tail and flippers"
+     "good": "wide turns, each one different"
     },
     "surface": {
      "passed": 0,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "Dive: now rolls over and lifts its tail; being judged",
-      "Breath: smooth now, but perhaps too low in the water and too long"
-     ]
+      "Breath: too low and too slow; values that look right are found and going in",
+      "Dive: the tail hangs and never stands up; should reach 2 to 2.5 m",
+      "Dive without the tail showing: the chest nods twice"
+     ],
+     "good": "the arch of the back in the dive"
     }
    }
   },
@@ -136,7 +140,7 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Surfacing is being judged",
+   "now": "Tail in the dive being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -164,10 +168,11 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "Now arches and lifts its flukes before the deep dive; not yet seen in pictures"
-     ]
+      "The tail hangs instead of standing up before the deep dive"
+     ],
+     "good": "lying like a log, and the arch"
     }
    }
   },
@@ -182,7 +187,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Surfacing is being judged",
+   "now": "Surfacing passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -209,11 +214,13 @@ export const data = {
      ]
     },
     "surface": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Now a long roll without flukes; not yet seen in pictures"
-     ]
+      "Waits for the camera operator",
+      "Tail tips should stay under in the last dive"
+     ],
+     "good": "one long low roll"
     }
    }
   },
@@ -228,7 +235,7 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Swimming is being judged; body and skin come next",
+   "now": "Breath being corrected; body and skin come next",
    "parts": {
     "shape": {
      "passed": 0,
@@ -251,20 +258,19 @@ export const data = {
      "good": "light under water, passed by the biologist"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Banks twice as steeply as before, still less than in life",
-      "Too few pauses in the beat"
+      "Waits for the camera operator",
+      "Passed on measurements; still to be watched"
      ],
-     "good": "riding the bow, keeping in pairs"
+     "good": "banks into its turns"
     },
     "surface": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "No fan of spray from the head",
-      "Sinks level instead of diving"
+      "Often breathes under water: beside a moving boat the blowhole stays covered in half its breaths"
      ],
      "good": "quick low roll"
     }
@@ -281,7 +287,7 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Breath being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -300,17 +306,20 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Now rolls, banks and leaves a moving boat; being judged"
-     ]
+      "Waits for the camera operator",
+      "Passed on measurements; still to be watched"
+     ],
+     "good": "rolls, banks and leaves a moving boat"
     },
     "surface": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Head and whole back come out together"
+      "Too slow; should be a quick roll",
+      "Head and fin show together"
      ],
      "good": "short forward roll, no splash"
     }
@@ -866,6 +875,27 @@ export const data = {
    "title": "Light on skin under water: yes for pilot whale, dolphin, blue shark, humpback",
    "ok": true,
    "text": "Backs catch the light, bellies are darker, and light from the waves moves over them. The pilot whale has now passed the first review for shape and for skin."
+  },
+  {
+   "at": "2026-12-26T15:22:54+00:00",
+   "who": "Biologist",
+   "title": "Coming up: yes for pilot whale and fin whale",
+   "ok": true,
+   "text": "The pilot whale has now passed the first review on every point."
+  },
+  {
+   "at": "2026-12-26T15:22:54+00:00",
+   "who": "Biologist",
+   "title": "Coming up: no for humpback, sperm whale, dolphin and porpoise",
+   "ok": false,
+   "text": "The dolphin often breathes under water, the tails of the big whales hang instead of standing, the humpback lies too low and is too slow, the porpoise is too slow. For the humpback the right values were found and filmed."
+  },
+  {
+   "at": "2026-12-26T15:22:54+00:00",
+   "who": "Biologist",
+   "title": "Swimming: yes for pilot whale, dolphin and porpoise",
+   "ok": true,
+   "text": "Judged on measurements. The turns of the humpback are right too, its slow stroke is not yet."
   }
  ]
 };
