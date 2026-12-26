@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T15:22:54+00:00",
+ "updated": "2026-12-26T15:50:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale has passed the biologist on every point and goes to the camera operator after some last touches. The new light on skin under water is in for all kinds. Pilot whale and fin whale come up and go down as they should. The humpback's breath, the tails of the big whales and the dolphin's breath were sent back and are being corrected. All three seabirds are rebuilt and flying; their last faults are being cleared before the biologist sees them. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has passed the biologist on every point and goes to the camera operator after some last touches. The new light on skin under water is in for all kinds. Pilot whale and fin whale come up and go down as they should. The humpback's breath, the tails of the big whales and the dolphin's breath were sent back and are being corrected. All three seabirds are rebuilt and flying: the petrel passed the biologist for shape and feathers, the fulmar for flight, and the rest is being corrected. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -224,7 +224,7 @@
       {
        "title": "Fulmar, great shearwater, storm petrel: new bodies, wings and flight",
        "state": "doing",
-       "note": "all three rebuilt and flying; last faults being cleared, then the biologist"
+       "note": "petrel passed the biologist for shape and feathers, fulmar for flight; the rest being corrected"
       },
       {
        "title": "Swimming under water measured against the real animals, all 17 kinds",
@@ -480,13 +480,13 @@
    "role": "Bird modeller",
    "owns": "Fulmar, shearwater, petrel",
    "reviewer": "Biologist",
-   "now": "Clearing the last faults on all three birds",
+   "now": "Correcting what the biologist sent back",
    "active": true
   },
   {
    "role": "Biologist",
    "owns": "First review, facts and measurements",
-   "now": "Waits for the corrected surfacing and the birds",
+   "now": "Waits for the corrected whales and birds",
    "active": false
   },
   {
@@ -589,6 +589,10 @@
   {
    "at": "2026-12-26T15:22:54+00:00",
    "text": "Biologist on surfacing: yes for pilot and fin whale, no for humpback, sperm whale, dolphin and porpoise. Swimming: yes for pilot whale, dolphin and porpoise"
+  },
+  {
+   "at": "2026-12-26T15:50:23+00:00",
+   "text": "Biologist on the seabirds: yes for the petrel's shape and feathers and the fulmar's flight; body and wing of fulmar and shearwater sent back"
   }
  ]
 }

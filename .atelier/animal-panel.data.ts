@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T15:22:54+00:00",
+ "updated": "2026-12-26T15:50:23+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the corrected surfacing and the new birds."
+   "now": "Waits for the corrected whales and birds."
   },
   {
    "n": 2,
@@ -649,32 +649,36 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "New bird is flying; faults being cleared before the biologist sees it",
+   "now": "Flight passed; body and feathers being corrected",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Wing reads too narrow and too swept"
+      "Body is a spindle; should be a short barrel",
+      "Bill too long",
+      "Wing tapers too much"
      ],
      "good": "neck, head, hooked bill, jointed wing"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Upper wing one flat grey; should be mottled, with a pale patch"
+      "Pale wing patches shine like lamps",
+      "Too brown",
+      "Underwing is white right to the tip"
      ],
      "good": "white head and body, light through the feathers"
     },
     "move": {
-     "passed": 0,
-     "state": "doing",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Banked too steeply too often",
+      "Waits for the camera operator",
       "Does not settle on the water yet"
      ],
-     "good": "head stays level while the body banks; wing folds on the upstroke"
+     "good": "glides, wheels and beats like a fulmar"
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -689,32 +693,33 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "New bird is flying; faults being cleared before the biologist sees it",
+   "now": "Wing, tail and beat being corrected",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "To be judged by the biologist"
+      "Wing curved like a scythe",
+      "Tail is a stub"
      ],
      "good": "body and long stiff wings"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "White collar and tail band are too hard and too white",
-      "Pale feather edges hardly show"
+      "Outer third of the underwing should be dark"
      ],
-     "good": "brown above, dark cap"
+     "good": "nearly there: brown above, dark cap"
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
+      "The hand folds in the beat; the whole wing should stay stiff",
       "Does not settle on the water yet"
      ],
-     "good": "long low legs with one wheel up into the wind"
+     "good": "the glide"
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -729,31 +734,33 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "New bird is flying; faults being cleared before the biologist sees it",
+   "now": "Body and feathers passed; pattering on the water being corrected",
    "parts": {
     "shape": {
-     "passed": 0,
-     "state": "doing",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Wing still a slab from the side"
+      "Waits for the camera operator"
      ],
      "good": "short round wings, legs and feet"
     },
     "skin": {
-     "passed": 0,
+     "passed": 1,
      "state": "doing",
      "left": [
-      "Pale band on the wing has a regular zigzag"
+      "Two small repairs, then the camera operator"
      ],
-     "good": "sooty brown, white rump, white bar now under the wing"
+     "good": "sooty brown, white rump, white bar under the wing"
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Feet mostly hang just above the water instead of touching it"
+      "Feet mostly miss the water",
+      "Drops hang in the air at wing height",
+      "Wing tips sometimes dip under"
      ],
-     "good": "flutters, then patters facing the wind"
+     "good": "the fluttering flight"
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -896,6 +903,20 @@ export const data = {
    "title": "Swimming: yes for pilot whale, dolphin and porpoise",
    "ok": true,
    "text": "Judged on measurements. The turns of the humpback are right too, its slow stroke is not yet."
+  },
+  {
+   "at": "2026-12-26T15:50:23+00:00",
+   "who": "Biologist",
+   "title": "Storm petrel: yes for shape and feathers; fulmar: yes for flight",
+   "ok": true,
+   "text": "Two small repairs to the feathers of the petrel."
+  },
+  {
+   "at": "2026-12-26T15:50:23+00:00",
+   "who": "Biologist",
+   "title": "Fulmar and shearwater: no for body and feathers",
+   "ok": false,
+   "text": "The fulmar is too slender, its bill too long and its wing patches too bright. The shearwater has a scythe for a wing and folds its hand in the beat. The feet of the petrel miss the water when it patters."
   }
  ]
 };
