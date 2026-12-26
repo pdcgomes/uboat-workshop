@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:29:00+00:00",
+ "updated": "2026-12-26T16:32:37+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -261,7 +261,8 @@
       },
       {
        "title": "Mackerel, blue shark, compass jellyfish",
-       "state": "todo"
+       "state": "doing",
+       "note": "mackerel and compass jellyfish in progress; blue shark follows"
       },
       {
        "title": "Great white, hammerheads, bluefin tuna, porpoise, mauve stinger",
@@ -472,9 +473,9 @@
   },
   {
    "role": "Fish animator",
-   "owns": "Swimming of fish, sharks, jellyfish",
+   "owns": "Swimming of fish, sharks, jellyfish; bodies and skin of fish and jellyfish",
    "reviewer": "Biologist",
-   "now": "Hammerhead school and tuna passes",
+   "now": "Mackerel and compass jellyfish: body and skin",
    "active": true
   },
   {
@@ -612,6 +613,10 @@
   {
    "at": "2026-12-26T16:28:43+00:00",
    "text": "Camera operator on the pilot whale: yes for shape, swimming and surfacing, no for skin within 3 m. Work starts on the water around animals and on the blows"
+  },
+  {
+   "at": "2026-12-26T16:32:37+00:00",
+   "text": "Hammerheads swim farther apart, tuna pass at 4 to 12 m. Work starts on body and skin of mackerel and compass jellyfish"
   }
  ]
 }

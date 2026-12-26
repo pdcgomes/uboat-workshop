@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:29:00+00:00",
+ "updated": "2026-12-26T16:32:37+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -417,7 +417,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Spacing of the school being corrected",
+   "now": "New spacing of the school is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -438,9 +438,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "Sharks of the school swim too close together"
+      "School swims farther apart now; being judged"
      ],
      "good": "head swings once for each beat"
     }
@@ -494,7 +494,7 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Swimming passed the biologist; two small repairs",
+   "now": "Swimming passed and repaired; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -514,11 +514,11 @@ export const data = {
     },
     "move": {
      "passed": 1,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Two repairs: pass by at 5 to 10 m, and no single fish cutting across the school"
+      "Waits for the camera operator"
      ],
-     "good": "long straight stretches, shallow lean"
+     "good": "long straight stretches, shallow lean, a pass at 4 to 12 m every two or three minutes"
     }
    }
   },
@@ -532,11 +532,11 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "Swimming passed; body and skin in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Fins stand up like teeth; should be folded away",
       "A little too deep in the belly"
@@ -545,7 +545,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "No silver: flank should be a mirror and flash when the fish rolls",
       "All alike"
@@ -610,11 +610,11 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "Swimming passed; body and skin in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Arms look like a fish skeleton; should be soft ruffled curtains"
      ],
@@ -622,7 +622,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "An opaque teal ball; should be a clear, milky cream dome with brown V marks"
      ]

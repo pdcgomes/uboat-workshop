@@ -30,7 +30,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress; passed for four kinds |
 | 7 | Common dolphin | after step 6 |
 | 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | white water and blows in progress; skin after step 6 |
-| 9 | Mackerel, blue shark, compass jellyfish | after step 6 |
+| 9 | Mackerel, blue shark, compass jellyfish | in progress, mackerel and jellyfish first |
 | 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
 | 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |
 
