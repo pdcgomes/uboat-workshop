@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T23:16:44+00:00",
+ "updated": "2026-12-26T23:17:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -309,7 +309,8 @@
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
-       "state": "doing"
+       "state": "doing",
+       "note": "body works, fins still too weak; second round"
       },
       {
        "title": "No sudden changes anywhere: sea state, light, camera, boat controls, animals coming and going",
@@ -799,6 +800,10 @@
   {
    "at": "2026-12-26T23:16:44+00:00",
    "text": "Great white: 32 checked photographs and a sheet with measures; new body, mouth and teeth started"
+  },
+  {
+   "at": "2026-12-26T23:17:38+00:00",
+   "text": "Simulated water, first version: head, back and body raise the water by one rule, checked against theory. Fins still show too little and the water can dip over a sinking back, so it stays off; second round started, to be tried on the bench"
   }
  ]
 }
