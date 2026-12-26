@@ -3,7 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { clamp, lerp, sstep } from './geo.js';
 import { Cetacean, KIND } from './cetacean.js';
 import { WhaleVisit, splash } from './pod.js';
-import { SHOWER, ROPE, BREATH } from './wet.js';
+import { SHOWER, ROPE, BREATH, THREAD } from './wet.js';
 import { damp, drift, wrap } from './swim.js';
 
 const u = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
@@ -81,7 +81,7 @@ export class HumpbackVisit extends WhaleVisit {
   pour(S, E, dt) {
     const W = E.wet, B = S.body, L = B.len; if (!W || !S.over) { S.wetF = 0; S.downF = false; return; } B.pose(); S.point(.985, 0, a); const up = a.y - E.surf(a.x, a.z); if (up > .01 * L) { if (!S.wetF) S.wetF = 1e-3; S.wetF += dt; S.wasUp = true; } else if (S.wasUp && !S.downF && up < -.01 * L) { S.downF = true; W.foam(a.x, a.z, .1 * L, .34 * L, 26, { ring: 1, quick: .5 }); W.foam(a.x, a.z, .03 * L, .2 * L, 14, { quick: .6 }); } if (!(S.wetF > 0) || up < 0) return;
     const k = Math.exp(-S.wetF / 2.2), sy = Math.sin(B.yaw), cy = Math.cos(B.yaw), R = Math.random; S.point(.94, 0, b); const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, n = Math.round((16 * k + 2) * dt * 30 + Math.random() * .6);
-    for (let i = 0; i < n; i++) { const q = (R() * 2 - 1) * .162 * L, e = R() * .06 * L / Math.hypot(dx, dy, dz) * .05 * L, x = a.x + sy * q + dx * e, y = a.y + dy * e - .02, z = a.z + cy * q + dz * e, sheet = R() < Math.max(k, .8); /* it runs off the trailing edge in threads that hang together, few loose drops */ W.drop(sheet ? ROPE : SHOWER, x, y, z, B.vel.x * .85 + (R() - .5) * .15, B.vel.y * .3 - .9 - R() * 1.1, B.vel.z * .85 + (R() - .5) * .15, sheet ? .035 + .06 * R() : .025 + .025 * R(), sheet ? .7 : .6, .35 + .45 * R()); }
+    for (let i = 0; i < n; i++) { const q = (R() * 2 - 1) * .162 * L, e = R() * .06 * L / Math.hypot(dx, dy, dz) * .05 * L, x = a.x + sy * q + dx * e, y = a.y + dy * e - .02, z = a.z + cy * q + dz * e, sheet = R() < Math.max(k, .8); /* it runs off the trailing edge in threads that hang together, few loose drops */ W.drop(sheet ? THREAD : SHOWER, x, y, z, B.vel.x * .85 + (R() - .5) * .15, B.vel.y * .3 - .9 - R() * 1.1, B.vel.z * .85 + (R() - .5) * .15, sheet ? .12 + .16 * R() : .06 + .06 * R(), sheet ? .8 : .6, Math.min(1.1, Math.sqrt(up / 4.7)) * (.8 + .3 * R())); }
   }
   step(dt, E) {
     if (!this.under || this.o.still) { /* the breach: rare, never the leader of two, never towards the boat */ const all = this.all, last = all[all.length - 1]; if (!this.under && !this.o.still && !last.br && !this.leaving) { this.brIn ??= this.o.breach ?? (this.r() < .12 ? 25 + 40 * this.r() : 1e9); if (this.age > this.brIn && last.mode === 'swim' && !last.over && !(last.breath > 0) && this.clearAhead(last, E)) { last.br = { ph: 0, t: 0, ang: lerp(.95, 1.2, this.r()), v: lerp(6.6, 7.5, this.r()), spin: (this.r() < .5 ? -1 : 1) * lerp(1.6, 2.6, this.r()), more: this.brMore ?? (this.o.breach != null ? 0 : this.r() * 2.5 | 0) }; this.brIn = 1e9; } }
