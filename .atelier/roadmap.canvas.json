@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T22:11:24+00:00",
+ "updated": "2026-12-26T22:20:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "Two foundations first. A benchmark: checked photographs and a sheet with measures for every kind, and reviewers who must prove that they find known faults. A real skeleton: joints with limits, stiffness and weight, moved by muscles and water, tested by numbers without pictures. Beside them: water that answers to the whole body, mirror image and splash. Great white and sperm whale are the first to be built on the new footing.",
+  "detail": "Three foundations. A benchmark: checked photographs and a sheet with measures for every kind. An animal bench, a page of its own to look at one animal as skeleton or with skin, slowed down, with live graphs. A real skeleton: joints with limits, stiffness and weight, moved by muscles and water; it starts next and is built on the bench. Beside them: water that answers to the whole body, mirror image and splash.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -295,6 +295,10 @@
      "items": [
       {
        "title": "Benchmark: checked photographs and a sheet for every kind",
+       "state": "doing"
+      },
+      {
+       "title": "Animal bench: skeleton, skin, slow motion and live graphs on a page of its own",
        "state": "doing"
       },
       {
@@ -598,6 +602,12 @@
    "decision": "Every animal gets a skeleton, and its movement is tested by numbers",
    "why": "Without one, consistent movement stays a hunt for single faults",
    "by": "you"
+  },
+  {
+   "at": "2026-12-26T22:20:23+00:00",
+   "decision": "Animals are worked on and judged on a bench of their own before they go into the main simulation",
+   "why": "Simpler to inspect: skeleton, skin and measures in real time, later the water too",
+   "by": "you"
   }
  ],
  "log": [
@@ -764,6 +774,10 @@
   {
    "at": "2026-12-26T22:11:24+00:00",
    "text": "Your proposal: a skeleton for every animal, measured without pictures. Plan written, starts when the present movement work is handed over"
+  },
+  {
+   "at": "2026-12-26T22:20:23+00:00",
+   "text": "Your idea of a separate animal bench is being built: skeleton, skin, slow motion, live graphs with the range of the real animal behind them"
   }
  ]
 }

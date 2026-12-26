@@ -37,17 +37,18 @@ Each animal passes three reviewers, each harder to please than the one before: a
 ## Next
 
 1. A benchmark for the animals: checked photographs and a sheet with measures for every kind, and what must be exact, what follows from a rule and what may be faked ([docs/animal-standard.md](docs/animal-standard.md)). In progress; all earlier passes were withdrawn.
-2. A skeleton for every animal: joints with limits, stiffness and weight, moved by muscles and the water, and a test bench that measures every movement without pictures.
-3. Water that answers to the whole body of every animal: a small simulated patch of sea, pushed by the real shape with fins and flukes, in place of effects placed by hand. In progress.
-4. No sudden changes anywhere. The water over a whale's back used to jump and no longer does; the same check follows for everything else: a change of sea state or light, the camera, the boat's controls, animals coming and going.
-5. Sperm whale and great white shark: movement measured against the blue shark and the literature, then body and skin.
-6. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
-7. Skin that dries with time after an animal has come up.
-8. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
-9. Sound: each room's own machines and actions.
-10. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-11. Glowing wake at night, where disturbed water sets off bioluminescence.
-12. Whale calls and other sea sounds on the hydrophone.
+2. An animal bench: a page of its own that shows one animal as skeleton or with skin, in slow motion, with live graphs and the range of the real animal behind them; later the water too. In progress. Animals are finished there before they go into the main simulation.
+3. A skeleton for every animal: joints with limits, stiffness and weight, moved by muscles and the water, and a test bench that measures every movement without pictures.
+4. Water that answers to the whole body of every animal: a small simulated patch of sea, pushed by the real shape with fins and flukes, in place of effects placed by hand. In progress.
+5. No sudden changes anywhere. The water over a whale's back used to jump and no longer does; the same check follows for everything else: a change of sea state or light, the camera, the boat's controls, animals coming and going.
+6. Sperm whale and great white shark: movement measured against the blue shark and the literature, then body and skin.
+7. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
+8. Skin that dries with time after an animal has come up.
+9. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
+10. Sound: each room's own machines and actions.
+11. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+12. Glowing wake at night, where disturbed water sets off bioluminescence.
+13. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 
