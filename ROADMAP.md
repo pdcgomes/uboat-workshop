@@ -37,10 +37,11 @@ Each animal passes three reviewers, each harder to please than the one before: a
 ## Next
 
 1. Skin that dries with time after an animal has come up.
-2. Sound: each room's own machines and actions.
-3. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-4. Glowing wake at night, where disturbed water sets off bioluminescence.
-5. Whale calls and other sea sounds on the hydrophone.
+2. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
+3. Sound: each room's own machines and actions.
+4. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+5. Glowing wake at night, where disturbed water sets off bioluminescence.
+6. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 

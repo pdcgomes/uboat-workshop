@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:35:04+00:00",
+ "updated": "2026-12-26T16:38:25+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -289,6 +289,11 @@
       {
        "title": "Skin that dries after an animal has come up",
        "state": "todo"
+      },
+      {
+       "title": "Water on the lens: runs off and dries when the camera comes up; keeps sloshing at the waterline",
+       "state": "todo",
+       "note": "polish, after the animals"
       },
       {
        "title": "Each room's own machines and actions as sound",
@@ -625,6 +630,10 @@
   {
    "at": "2026-12-26T16:35:04+00:00",
    "text": "Storm petrel walks on the water; fulmar and shearwater get a new outline, measured against photographs"
+  },
+  {
+   "at": "2026-12-26T16:38:25+00:00",
+   "text": "New on the roadmap: water that runs off the lens and dries when the camera comes up"
   }
  ]
 }
