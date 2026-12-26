@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:48:03+00:00",
+ "updated": "2026-12-26T21:57:41+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -137,7 +137,7 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Swimming passed two reviewers; body and skin still to come",
+   "now": "Moved up: looks poor to you; its tail is being corrected, its own body comes next",
    "parts": {
     "shape": {
      "passed": 0,
@@ -316,7 +316,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "Looks good to you; the measure for the other sharks",
    "parts": {
     "shape": {
      "passed": 0,
@@ -355,7 +355,7 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "Moved up: looks poor to you; hardly bends and stands still up to 6 s, next in line",
    "parts": {
     "shape": {
      "passed": 0,
@@ -513,7 +513,7 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swimming passed; body and skin come after the whales",
+   "now": "Looks good to you; waits for its reviewers",
    "parts": {
     "shape": {
      "passed": 0,
@@ -1126,6 +1126,27 @@ export const data = {
    "title": "Pilot whale: coming up and going down, live on the phone",
    "ok": false,
    "text": "Tail stiff and bowed the wrong way. Earlier passes for surfacing withdrawn."
+  },
+  {
+   "at": "2026-12-26T21:57:41+00:00",
+   "who": "You",
+   "title": "Blue shark and mackerel, live on the phone",
+   "ok": true,
+   "text": "Look good."
+  },
+  {
+   "at": "2026-12-26T21:57:41+00:00",
+   "who": "You",
+   "title": "Sperm whale and great white, live on the phone",
+   "ok": false,
+   "text": "Still look quite bad."
+  },
+  {
+   "at": "2026-12-26T21:57:41+00:00",
+   "who": "You",
+   "title": "Humpback: fins and water",
+   "ok": false,
+   "text": "The water does not answer to the fins. To be solved by physics for every part of every animal."
   }
  ]
 };
