@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T19:15:35+00:00",
+ "updated": "2026-12-26T20:26:06+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -14,13 +14,13 @@ export const data = {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Waits for the dolphin and one last picture of the pilot whale."
+   "now": "Waits for the dolphin and the humpback."
   },
   {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "Has not started."
+   "now": "Next: the pilot whale, blind against photos."
   }
  ],
  "groups": [
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "One picture short of the camera operator's yes; then the blind test",
+   "now": "Ready for the effects supervisor's blind test",
    "parts": {
     "shape": {
      "passed": 2,
@@ -49,12 +49,10 @@ export const data = {
      "good": "body, melon, fin, calf"
     },
     "skin": {
-     "passed": 1,
-     "state": "judging",
-     "left": [
-      "The fine net of light from very close under water still has to be seen"
-     ],
-     "good": "wet and shining as it comes up, satin a second later"
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "fine lines of light on the back from two metres; wet, then satin"
     },
     "move": {
      "passed": 2,
@@ -87,7 +85,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "New body and skin wait for the judge; tail in the last dive being corrected",
+   "now": "New body and skin and the corrected last dive wait for the judge",
    "parts": {
     "shape": {
      "passed": 0,
@@ -111,9 +109,9 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "Last dive: the tail rises as a stiff plank, half a second too early"
+      "Splash of the leap hides the whale like fog for two seconds"
      ],
      "good": "the breath and the blow, passed by two reviewers"
     }
@@ -1034,6 +1032,13 @@ export const data = {
    "title": "Humpback: last dive, now seen in pictures",
    "ok": false,
    "text": "The tail comes up stiff while the back fin is still out."
+  },
+  {
+   "at": "2026-12-26T20:26:06+00:00",
+   "who": "Camera operator",
+   "title": "Pilot whale: light net under water, from two metres",
+   "ok": true,
+   "text": "Fine lines, no curls. Second reviewer done."
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T19:15:35+00:00",
+ "updated": "2026-12-26T20:26:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -34,12 +34,19 @@
   }
  ],
  "now": {
-  "doing": "A new version for the workshop, and every animal once more: shape, skin, swimming, coming up and going down.",
-  "detail": "A new version with everything that is ready is being tested on all four boats. The pilot whale is one picture short of its second reviewer; sperm and fin whale swim as they should. The humpback has a new body and skin that wait for the judge; its tail in the last dive is being corrected. In progress too: the sea from close by, whose pale outlines looked like lines on a map, and buttons that ask an animal for something rare, such as a leap.",
+  "doing": "The new version is out: new whales, softer water around animals, buttons for rare behaviour.",
+  "detail": "The workshop has the new whale bodies and skin, natural swimming and surfacing, and buttons for a leap, a dive with the tail up and a high dolphin jump. The private preview has the same plus a new sea from close by, darker toward the sun and without the pale outlines; the choice between the two is yours. Next: the judge looks at dolphin and humpback, and the pilot whale faces the third reviewer.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
  "needsYou": [
+  {
+   "id": "new-sea",
+   "title": "Which sea do you prefer: the workshop's or the preview's?",
+   "detail": "The preview has no pale outlines close by, but the water toward the sun is much darker. Look at both with the sun ahead of you, then tell me in the chat.",
+   "unblocks": "The new sea in the workshop",
+   "blocking": false
+  },
   {
    "id": "whale-roll",
    "title": "The humpback's odd roll: which moment did you mean?",
@@ -287,9 +294,9 @@
      "name": "Steps",
      "items": [
       {
-       "title": "Buttons for rare behaviour: humpback leap, tail-up dive, dolphin leap; more kinds after that",
-       "state": "doing",
-       "note": "show only while such an animal is near"
+       "title": "Buttons for rare behaviour: humpback leap, tail-up dive, dolphin high leap",
+       "state": "done",
+       "note": "more kinds later, sleeping sperm whales first"
       },
       {
        "title": "Skin that dries after an animal has come up",
@@ -478,7 +485,7 @@
    "role": "Whale animator",
    "owns": "Swimming, coming up, going down",
    "reviewer": "Biologist",
-   "now": "Rare behaviour on request; the humpback's last dive",
+   "now": "Handed in; free",
    "active": true
   },
   {
@@ -510,7 +517,7 @@
   {
    "role": "Water",
    "owns": "Sea, foam, spray, blows",
-   "now": "The sea from close by, without pale outlines",
+   "now": "Handed in; free",
    "active": true
   },
   {
@@ -661,6 +668,10 @@
   {
    "at": "2026-12-26T19:15:35+00:00",
    "text": "New on the roadmap, asked for by you: buttons for rare behaviour, such as the humpback's leap; started"
+  },
+  {
+   "at": "2026-12-26T20:26:06+00:00",
+   "text": "Workshop, preview and main branch updated: new whales, surfacing, behaviour buttons; new sea in the preview only"
   }
  ]
 }

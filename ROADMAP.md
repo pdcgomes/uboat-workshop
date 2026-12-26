@@ -36,7 +36,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 
 ## Next
 
-1. Rare behaviour on request (in progress): buttons that show only while an animal is near and let it do something seldom seen: the humpback leaps, humpback and sperm whale dive with the tail up, dolphins leap high. Then further kinds, each only with what it really does.
+1. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
 2. Skin that dries with time after an animal has come up.
 3. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
 4. Sound: each room's own machines and actions.
