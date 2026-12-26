@@ -2,11 +2,15 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T14:04:15+00:00",
+ "updated": "2026-12-26T14:09:13+00:00",
  "links": [
   {
    "label": "Play the public version",
    "href": "https://claude.ai/artifact/FYrijCtXdju3qD6AvxYJ1v"
+  },
+  {
+   "label": "Animal judging panel",
+   "href": "https://claude.ai/artifact/A4irSWo5apYESfE8hr1a1f"
   },
   {
    "label": "Private preview",
@@ -31,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale's new body has passed; its colour in the sun and the front of its head get one more round. The humpback's way through the surface is being corrected. New seabirds are being built. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has its first yes from the biologist, for its shape and its skin in air; two small repairs are left there, then its skin under water. The humpback's way through the surface is being corrected. New seabirds are being built. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -210,7 +214,7 @@
       {
        "title": "Pilot whale: new body and skin",
        "state": "doing",
-       "note": "second version: shape passed; colour in the sun and the front of the head go back once more"
+       "note": "shape, and skin in air, passed the biologist; two small repairs and the skin under water are left"
       },
       {
        "title": "Whales at the surface: the back slides over like a rope over a drum",
@@ -454,7 +458,7 @@
    "role": "Whale modeller",
    "owns": "Bodies and skin of whales and dolphins",
    "reviewer": "Biologist",
-   "now": "Pilot whale, third round",
+   "now": "Pilot whale: lip and fin repairs, then light on skin for all",
    "active": true
   },
   {
@@ -555,11 +559,19 @@
   },
   {
    "at": "2026-12-26T14:03:45+00:00",
-   "text": "Pilot whale, second version: shape passed, two faults left in the skin and the front of the head"
+   "text": "Pilot whale, second version: body right, two faults left in the skin and the front of the head"
   },
   {
    "at": "2026-12-26T14:03:45+00:00",
    "text": "Swimming of all 17 kinds measured against published values; eight faults listed, corrections begun"
+  },
+  {
+   "at": "2026-12-26T14:09:13+00:00",
+   "text": "Pilot whale: first yes from the biologist, for shape and for skin in air"
+  },
+  {
+   "at": "2026-12-26T14:09:13+00:00",
+   "text": "A board of its own for the judging panel, with every animal and what is left to do on it"
   }
  ]
 }

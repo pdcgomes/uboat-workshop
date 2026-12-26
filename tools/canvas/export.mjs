@@ -14,7 +14,9 @@ import { fileURLToPath } from 'node:url';
 const [, , input, out, theme = 'neon-dusk'] = process.argv;
 const atelier = resolve(process.env.ATELIER_DIR ?? '../atelier');
 const { build } = createRequire(join(atelier, 'package.json'))('esbuild');
-const data = JSON.parse(readFileSync(input, 'utf8'));
+// A template canvas (.json) is data; a custom one (.tsx) is bundled as it is, with the kit.
+const custom = /\.tsx$/.test(input);
+const data = custom ? { template: 'custom', title: /title:\s*'([^']+)'/.exec(readFileSync(input, 'utf8'))?.[1] } : JSON.parse(readFileSync(input, 'utf8'));
 
 
 const dir = mkdtempSync(join(tmpdir(), 'canvas-export-'));
@@ -24,6 +26,9 @@ import { start } from ${JSON.stringify(join(atelier, 'packages/kit/src/runtime.t
 import { receive, getState } from ${JSON.stringify(join(atelier, 'packages/kit/src/bridge.ts'))};
 import themes from ${JSON.stringify(join(atelier, 'packages/themes/themes.json'))};
 const data = ${JSON.stringify(data)};
+${custom ? `import { templates } from ${JSON.stringify(join(atelier, 'templates/index.ts'))};
+import Custom from ${JSON.stringify(resolve(input))};
+(templates as any).custom = { View: Custom };` : ''}
 const repo = ${JSON.stringify(process.env.REPO_URL ?? '')};
 const theme = (themes as any[]).find((t) => t.id === ${JSON.stringify(theme)});
 import { makePost } from ${JSON.stringify(fileURLToPath(new URL('./bridge.ts', import.meta.url)))};
@@ -53,8 +58,21 @@ const realLinks = {
     });
   },
 };
+// Pictures are served beside the page, under the path they have in the project.
+const pictures = {
+  name: 'pictures',
+  setup(b) {
+    b.onLoad({ filter: /packages[\\/]kit[\\/]src[\\/]bridge\.ts$/ }, (a) => {
+      const src = readFileSync(a.path, 'utf8');
+      const re = /export function fileUrl\([\s\S]*?\n}\n/;
+      if (!re.test(src)) throw new Error('pictures: fileUrl not found in bridge.ts');
+      return { contents: src.replace(re, 'export function fileUrl(path: string): Promise<string> { return Promise.resolve(path); }\n'), loader: 'ts' };
+    });
+  },
+};
 const r = await build({
-  plugins: [realLinks],
+  plugins: [realLinks, pictures],
+  alias: { atelier: join(atelier, 'packages/kit/src/index.ts'), 'atelier/templates': join(atelier, 'templates/index.ts') },
   entryPoints: [boot], bundle: true, format: 'iife', minify: true, write: false, jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"production"' },
   nodePaths: [join(atelier, 'node_modules')], loader: { '.json': 'json' }, logLevel: 'error',
@@ -68,6 +86,6 @@ body .at-codeblock pre{font-size:15px;white-space:pre-wrap;overflow-wrap:anywher
 body a.at-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}body .at-panel{font-size:14px}
 </style>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const search = `${data.title ?? 'Roadmap'}: what is done, what is being made now, what comes next and later, open questions, who works on what, decisions and a log.`;
+const search = process.env.SEARCH ?? `${data.title ?? 'Roadmap'}: what is done, what is being made now, what comes next and later, open questions, who works on what, decisions and a log.`;
 writeFileSync(out, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(data.title ?? 'Canvas')}</title><meta name="claude:search" content="${esc(search)}">${css}</head><body><div id="root"></div><script>${js}</script></body></html>\n`);
 console.log(out, (js.length / 1024).toFixed(0) + ' KB');

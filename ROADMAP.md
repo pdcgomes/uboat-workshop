@@ -18,12 +18,12 @@ The same roadmap as a board, with states and a log: `.atelier/roadmap.canvas.jso
 
 ## Now: every animal once more
 
-Each animal passes three reviewers, each harder to please than the one before: a biologist, a wildlife camera operator and a creature effects supervisor. Judged one by one: shape, skin, swimming under water, and coming up and going down.
+Each animal passes three reviewers, each harder to please than the one before: a biologist, a wildlife camera operator and a creature effects supervisor. Judged one by one: shape, skin, swimming under water, and coming up and going down. Where each animal stands: `.atelier/animal-panel.canvas.tsx`.
 
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in progress, shape passed, skin in its third round |
+| 2 | Pilot whale: new body and skin | in progress; shape and skin in air passed the biologist |
 | 3 | Whales at the surface: the back slides over like a rope over a drum | in progress, humpback first |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in progress |
 | 5 | Swimming under water: measured against the real animals, then corrected | measured; corrections in progress |
