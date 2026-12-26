@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:38:25+00:00",
+ "updated": "2026-12-26T16:49:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -224,7 +224,7 @@
       {
        "title": "Fulmar, great shearwater, storm petrel: new bodies, wings and flight",
        "state": "doing",
-       "note": "petrel passed the biologist for shape and feathers, fulmar for flight; the rest being corrected"
+       "note": "petrel passed the biologist for shape and feathers, fulmar for flight; paused, new outline of fulmar and shearwater comes next"
       },
       {
        "title": "Swimming under water measured against the real animals, all 17 kinds",
@@ -261,8 +261,8 @@
       },
       {
        "title": "Mackerel, blue shark, compass jellyfish",
-       "state": "doing",
-       "note": "mackerel and compass jellyfish in progress; blue shark follows"
+       "state": "todo",
+       "note": "swimming passed; body and skin after the whales"
       },
       {
        "title": "Great white, hammerheads, bluefin tuna, porpoise, mauve stinger",
@@ -466,7 +466,7 @@
    "role": "Whale modeller",
    "owns": "Bodies and skin of whales and dolphins",
    "reviewer": "Biologist",
-   "now": "Common dolphin",
+   "now": "Pilot whale: skin from close by",
    "active": true
   },
   {
@@ -480,15 +480,15 @@
    "role": "Fish animator",
    "owns": "Swimming of fish, sharks, jellyfish; bodies and skin of fish and jellyfish",
    "reviewer": "Biologist",
-   "now": "Mackerel and compass jellyfish: body and skin",
-   "active": true
+   "now": "Paused, notes being written for the next stage",
+   "active": false
   },
   {
    "role": "Bird modeller",
    "owns": "Fulmar, shearwater, petrel",
    "reviewer": "Biologist",
-   "now": "New outline for fulmar and shearwater",
-   "active": true
+   "now": "Paused, notes being written for the next stage",
+   "active": false
   },
   {
    "role": "Biologist",
@@ -531,6 +531,12 @@
    "at": "2026-12-26T13:52:20+00:00",
    "decision": "Remoras and pilot fish come last in the pass over the animals",
    "why": "They need finished sharks and whales to sit on, and go through the same three reviewers",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-26T16:49:00+00:00",
+   "decision": "Fewer animals at the same time",
+   "why": "To use fewer resources: two or three animals in progress instead of six, short picture runs, fresh starts from written notes. Quality and the three reviewers stay.",
    "by": "you"
   }
  ],
@@ -634,6 +640,10 @@
   {
    "at": "2026-12-26T16:38:25+00:00",
    "text": "New on the roadmap: water that runs off the lens and dries when the camera comes up"
+  },
+  {
+   "at": "2026-12-26T16:49:00+00:00",
+   "text": "Work is spread out to use fewer resources: birds, fish and jellyfish pause; pilot whale skin, surfacing and the water go on"
   }
  ]
 }

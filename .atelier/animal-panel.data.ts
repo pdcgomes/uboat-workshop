@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:35:04+00:00",
+ "updated": "2026-12-26T16:49:00+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -533,11 +533,11 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swimming passed; body and skin in progress",
+   "now": "Swimming passed; body and skin come after the whales",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "Fins stand up like teeth; should be folded away",
       "A little too deep in the belly"
@@ -546,7 +546,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "No silver: flank should be a mirror and flash when the fish rolls",
       "All alike"
@@ -611,11 +611,11 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "Swimming passed; body and skin in progress",
+   "now": "Swimming passed; body and skin come after the whales",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "Arms look like a fish skeleton; should be soft ruffled curtains"
      ],
@@ -623,7 +623,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "An opaque teal ball; should be a clear, milky cream dome with brown V marks"
      ]
@@ -648,7 +648,7 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "Outline being rebuilt against photographs",
+   "now": "Paused until the whales are further",
    "parts": {
     "shape": {
      "passed": 0,
@@ -691,7 +691,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Outline being rebuilt against photographs",
+   "now": "Paused until the whales are further",
    "parts": {
     "shape": {
      "passed": 0,
@@ -712,7 +712,7 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "judging",
+     "state": "todo",
      "left": [
       "Wing now stays stiff in the beat; to be judged",
       "Does not settle on the water yet"
@@ -732,7 +732,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Pattering corrected, waits for the biologist",
+   "now": "Paused until the whales are further",
    "parts": {
     "shape": {
      "passed": 1,
@@ -752,7 +752,7 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "judging",
+     "state": "todo",
      "left": [
       "Feet now touch the water with a ring at each step; to be judged with the other birds"
      ],
