@@ -83,6 +83,7 @@ It needs a browser with WebGL 2. Add `?detail=light`, `?detail=medium` or `?deta
 | `vendor/` | three.js, bundled |
 | `tools/` | Tests and picture tools |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | What each source file does |
+| [`docs/glossary/`](docs/glossary/README.md) | The words for water, waves, foam, animals, movement and picture faults, explained |
 | [`ROADMAP.md`](ROADMAP.md) | What is done and what comes next |
 | [`PATROL_PLAN.md`](PATROL_PLAN.md) | A plan for simulating a whole patrol |
 
