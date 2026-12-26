@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:19:37+00:00",
+ "updated": "2026-12-26T16:23:38+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Judging how sharks, tuna, mackerel and jellyfish swim."
+   "now": "Waits for the corrected whales, birds and hammerheads."
   },
   {
    "n": 2,
@@ -333,7 +333,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -353,13 +353,12 @@ export const data = {
      "good": "the blue; light under water, passed by the biologist"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Wider and more varied turns, breast fins trim",
-      "Beats in step with the others beside a fast boat"
+      "Waits for the camera operator"
      ],
-     "good": "tail beat"
+     "good": "slow wide turns, fins that trim"
     }
    }
   },
@@ -373,7 +372,7 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -395,12 +394,13 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Wider and more varied turns, breast fins trim"
+      "Waits for the camera operator",
+      "Passed mostly on measurements; could swim straight more often"
      ],
-     "good": "speed and beat"
+     "good": "slow wide turns, fins that trim"
     }
    }
   },
@@ -414,7 +414,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Spacing of the school being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -429,17 +429,17 @@ export const data = {
      "state": "todo",
      "left": [
       "Glows pale mint from below; should be a dark shape",
-      "Bronze of the back missing"
+      "Bronze of the back missing",
+      "Light on the back falls in large white blotches"
      ]
     },
     "move": {
      "passed": 0,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "Head swings once for each beat, as it should",
-      "Light on the back may be too blotchy"
+      "Sharks of the school swim too close together"
      ],
-     "good": "the school keeps together"
+     "good": "head swings once for each beat"
     }
    }
   },
@@ -453,7 +453,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -472,12 +472,12 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Head swings once for each beat, as it should",
-      "Turns more than before; to be judged"
-     ]
+      "Waits for the camera operator"
+     ],
+     "good": "head swings once for each beat, slow wide turns"
     }
    }
   },
@@ -491,7 +491,7 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; two small repairs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -510,13 +510,12 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "doing",
      "left": [
-      "No longer circles without end; turns a quarter of the time and leans far less",
-      "Keeps farther from the boat now, perhaps too far to be seen"
+      "Two repairs: pass by at 5 to 10 m, and no single fish cutting across the school"
      ],
-     "good": "tail beat"
+     "good": "long straight stretches, shallow lean"
     }
    }
   },
@@ -530,7 +529,7 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -551,12 +550,12 @@ export const data = {
      "good": "stripes, blue-green back"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Was nearly right from the start; unchanged"
+      "Waits for the camera operator"
      ],
-     "good": "everything else"
+     "good": "the whole shoal"
     }
    }
   },
@@ -570,7 +569,7 @@ export const data = {
     "skin": 6,
     "move": 6
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -589,12 +588,12 @@ export const data = {
      "good": "colour"
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Arms hang and drift; a wave runs down after each pulse"
+      "Waits for the camera operator"
      ],
-     "good": "the pulse"
+     "good": "arms hang and drift, a wave runs down after each pulse"
     }
    }
   },
@@ -608,7 +607,7 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "Swimming is being judged",
+   "now": "Swimming passed the biologist; body and skin still to come",
    "parts": {
     "shape": {
      "passed": 0,
@@ -626,12 +625,12 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 0,
-     "state": "judging",
+     "passed": 1,
+     "state": "todo",
      "left": [
-      "Arms hang and drift; a wave runs down after each pulse"
+      "Waits for the camera operator"
      ],
-     "good": "the pulse"
+     "good": "arms hang and drift, a wave runs down after each pulse"
     }
    }
   },
@@ -913,6 +912,20 @@ export const data = {
    "title": "Fulmar and shearwater: no for body and feathers",
    "ok": false,
    "text": "The fulmar is too slender, its bill too long and its wing patches too bright. The shearwater has a scythe for a wing and folds its hand in the beat. The feet of the petrel miss the water when it patters."
+  },
+  {
+   "at": "2026-12-26T16:23:38+00:00",
+   "who": "Biologist",
+   "title": "Swimming: yes for tuna, mackerel, both jellyfish, blue shark, great white and smooth hammerhead",
+   "ok": true,
+   "text": "The tuna should come by at 5 to 10 m every two or three minutes."
+  },
+  {
+   "at": "2026-12-26T16:23:38+00:00",
+   "who": "Biologist",
+   "title": "Swimming: no for the scalloped hammerhead, close",
+   "ok": false,
+   "text": "The head is right now, but the sharks of the school swim too close to each other."
   }
  ]
 };

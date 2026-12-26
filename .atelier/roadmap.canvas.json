@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:19:37+00:00",
+ "updated": "2026-12-26T16:23:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -233,7 +233,7 @@
       {
        "title": "Swimming corrected: tuna, sharks and jellyfish",
        "state": "doing",
-       "note": "first corrections in for all eight kinds, being judged"
+       "note": "seven of eight kinds passed the biologist; the hammerhead school swims too close together"
       },
       {
        "title": "Swimming corrected: whales, dolphins, porpoise",
@@ -473,8 +473,8 @@
    "role": "Fish animator",
    "owns": "Swimming of fish, sharks, jellyfish",
    "reviewer": "Biologist",
-   "now": "First version handed in",
-   "active": false
+   "now": "Hammerhead school and tuna passes",
+   "active": true
   },
   {
    "role": "Bird modeller",
@@ -486,8 +486,8 @@
   {
    "role": "Biologist",
    "owns": "First review, facts and measurements",
-   "now": "Judging how sharks, fish and jellyfish swim",
-   "active": true
+   "now": "Waits for corrected whales, birds and hammerheads",
+   "active": false
   },
   {
    "role": "Camera operator",
@@ -602,6 +602,10 @@
   {
    "at": "2026-12-26T16:19:37+00:00",
    "text": "Pilot whale goes to the camera operator, the first animal to reach the second review"
+  },
+  {
+   "at": "2026-12-26T16:23:38+00:00",
+   "text": "Biologist on swimming: yes for tuna, mackerel, both jellyfish, blue shark, great white and smooth hammerhead; the scalloped hammerheads swim too close together"
   }
  ]
 }
