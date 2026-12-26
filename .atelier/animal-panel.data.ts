@@ -2,19 +2,19 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:49:00+00:00",
+ "updated": "2026-12-26T17:26:52+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the corrected whales and birds."
+   "now": "Waits for the corrected dolphin and the last dives."
   },
   {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Has judged the pilot whale; waits for its skin from close by."
+   "now": "Passed the humpback's breath; waits for the pilot whale's skin."
   },
   {
    "n": 3,
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Three of four points passed the camera operator; skin from close by being corrected",
+   "now": "Mouth, eye and blowhole found; the film of water on its side being corrected",
    "parts": {
     "shape": {
      "passed": 2,
@@ -52,10 +52,10 @@ export const data = {
      "passed": 1,
      "state": "back",
      "left": [
-      "Within 3 m in air the head looks like dry rubber; needs a wet shine that fades after a second or two",
-      "Light from the waves a little too coarse"
+      "Within 3 m: fine parallel lines along the side, like the grooves of a record; water should run down and back in broken tongues",
+      "Net of light from very close: lines too wide"
      ],
-     "good": "from 6 m, from the bridge, in rough sea, at night and under water"
+     "good": "mouth line, eye and blowhole can now be found from close by"
     },
     "move": {
      "passed": 2,
@@ -88,7 +88,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Breath and tail being corrected",
+   "now": "Breath passed two reviewers; one flipper to correct in the last dive",
    "parts": {
     "shape": {
      "passed": 0,
@@ -122,11 +122,10 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Breath: too low and too slow; values that look right are found and going in",
-      "Dive: the tail hangs and never stands up; should reach 2 to 2.5 m",
-      "Dive without the tail showing: the chest nods twice"
+      "Last dive: the white flipper lies in the air for half a second",
+      "Blow too thin; should be bushy and about 3 m high"
      ],
-     "good": "the arch of the back in the dive"
+     "good": "the breath, and the flukes: they stand up 2.6 m and slip under"
     }
    }
   },
@@ -141,7 +140,7 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Tail in the dive being corrected",
+   "now": "Flukes passed; the back in the dive being corrected",
    "parts": {
     "shape": {
      "passed": 0,
@@ -171,9 +170,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "The tail hangs instead of standing up before the deep dive"
+      "The underside of the tail hangs clear of the sea before the flukes rise"
      ],
-     "good": "lying like a log, and the arch"
+     "good": "the flukes, almost 3 m up"
     }
    }
   },
@@ -236,27 +235,26 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Breath being corrected; body and skin come next",
+   "now": "First draft of the new body judged; colours being corrected",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Beak is a short black peg",
-      "Fins have no thickness",
-      "Eye is a dot"
+      "Flukes meet the tail with a hard seam",
+      "Eye, mouth corner and blowhole a little too far forward"
      ],
-     "good": "proportions, fin, arc in the leap"
+     "good": "body, beak, forehead and fin"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Pattern too black and too sharp",
-      "Lumps in rows, like rivets",
-      "Through the surface: still to be checked"
+      "Rear side as pale as the front patch; should be a darker grey",
+      "Cream mask over the forehead",
+      "Lower jaw white all along; only the tip should be pale"
      ],
-     "good": "light under water, passed by the biologist"
+     "good": "the hourglass and its place on the body"
     },
     "move": {
      "passed": 1,
@@ -271,9 +269,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Often breathes under water: beside a moving boat the blowhole stays covered in half its breaths"
+      "Beside the moving boat only a sliver of back shows: the bow wave stands higher than reckoned"
      ],
-     "good": "quick low roll"
+     "good": "breathes above water almost every time, by the numbers"
     }
    }
   },
@@ -288,7 +286,7 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "Breath being corrected",
+   "now": "Pace passed by numbers; its fin above the water still has to be shown",
    "parts": {
     "shape": {
      "passed": 0,
@@ -319,10 +317,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Too slow; should be a quick roll",
-      "Head and fin show together"
+      "Show the fin above the water for half a second"
      ],
-     "good": "short forward roll, no splash"
+     "good": "pace, and head and fin together"
     }
    }
   },
@@ -950,6 +947,55 @@ export const data = {
    "title": "Swimming: yes for the scalloped hammerhead, and for both repairs to the tuna",
    "ok": true,
    "text": "All sharks, fish and jellyfish have now passed the first review for swimming."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Biologist",
+   "title": "Humpback: breath",
+   "ok": true,
+   "text": "Snout, blow, round back and fin all pass through one place."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Camera operator",
+   "title": "Humpback: breath",
+   "ok": true,
+   "text": "Weight and order read true. The blow is too thin."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Biologist",
+   "title": "Humpback: last dive",
+   "ok": false,
+   "text": "Arch and flukes are right; the white flipper lies in the air."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Biologist",
+   "title": "Sperm whale: last dive",
+   "ok": false,
+   "text": "Flukes are right; the underside of the tail hangs clear of the sea."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Biologist",
+   "title": "Dolphin: new body, first draft",
+   "ok": false,
+   "text": "Body, beak and fin are right; the colours are not yet."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Biologist",
+   "title": "Hammerheads: light on their backs",
+   "ok": true,
+   "text": "The blotches are gone."
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "who": "Camera operator",
+   "title": "Pilot whale: skin from close by",
+   "ok": false,
+   "text": "Mouth, eye and blowhole are right; lines along the side give it away."
   }
  ]
 };

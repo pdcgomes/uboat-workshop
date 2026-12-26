@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:49:00+00:00",
+ "updated": "2026-12-26T17:26:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale has passed the biologist on every point and three of four points with the camera operator; its skin from close by is being corrected. The water around animals that come up, and their blows, are in progress. The new light on skin under water is in for all kinds. Pilot whale and fin whale come up and go down as they should. The humpback's breath, the tails of the big whales and the dolphin's breath were sent back and are being corrected. All three seabirds are rebuilt and flying: the petrel passed the biologist for shape and feathers, the fulmar for flight, and the rest is being corrected. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has passed all but one point with two reviewers: the film of water on its side, seen from close by, is being corrected. The humpback's breath passed both; in its last dive the flukes now stand up as they should and one flipper is being corrected. The common dolphin has a new body, and its colours are being corrected. Dolphins beside the moving boat are being lifted above the bow wave. The sea now swells before a whale breaks through. Seabirds, fish and jellyfish pause until the whales are further, to use fewer resources.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -466,7 +466,7 @@
    "role": "Whale modeller",
    "owns": "Bodies and skin of whales and dolphins",
    "reviewer": "Biologist",
-   "now": "Pilot whale: skin from close by",
+   "now": "Common dolphin: colours and flukes",
    "active": true
   },
   {
@@ -644,6 +644,10 @@
   {
    "at": "2026-12-26T16:49:00+00:00",
    "text": "Work is spread out to use fewer resources: birds, fish and jellyfish pause; pilot whale skin, surfacing and the water go on"
+  },
+  {
+   "at": "2026-12-26T17:26:52+00:00",
+   "text": "Judged in one sitting: humpback's breath passed two reviewers; pilot whale's skin, two last dives and the dolphin draft sent back with a short list"
   }
  ]
 }
