@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T21:57:41+00:00",
+ "updated": "2026-12-26T22:02:29+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -731,6 +731,10 @@
   {
    "at": "2026-12-26T21:57:41+00:00",
    "text": "All whales and sharks measured as you proposed. The great white hardly bends ahead of the tail and stands still up to 6 s; sperm and fin whale hold their tails still 3 to 7 s near the surface"
+  },
+  {
+   "at": "2026-12-26T22:02:29+00:00",
+   "text": "Great white swims anew: its body bends 2.5 times as much and no longer stands still for 6 s. Close pictures of it and the sperm whale confirm your verdict; both get a new body and skin, faults written down"
   }
  ]
 }

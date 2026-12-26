@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:57:52+00:00",
+ "updated": "2026-12-26T22:02:29+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -137,22 +137,23 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Moved up: looks poor to you; its tail is being corrected, its own body comes next",
+   "now": "Gets a new body and skin next; its tail is being corrected",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Blowhole and the forward, left slant of the blow cannot be made out"
+      "Lower jaw hangs under the head like a pipe",
+      "Hump like a sail; no eye, no blowhole, no mouth line"
      ],
      "good": "unmistakable above and below"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Wrinkles look like bark; should be long shallow folds",
-      "Too black; should be dark grey-brown and matt"
+      "Folds look like computer camouflage instead of long soft waves",
+      "Flukes like glass"
      ]
     },
     "move": {
@@ -355,35 +356,32 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Moved up: looks poor to you; hardly bends and stands still up to 6 s, next in line",
+   "now": "New stroke done; gets a new body and skin next",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Gill slits like a bar code",
-      "Breast fins too small",
-      "Mouth hardly there"
+      "Head too long, low and pointed; mouth small and without gape",
+      "Gill slits look painted, pelvic fin like a shard"
      ],
      "good": "girth, snout, tail"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "No moving light on the back",
-      "Line between grey and white looks stitched",
-      "No scars"
+      "Belly not white, so no contrast between back and belly",
+      "Smooth like plastic: no scars, no net of light"
      ]
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
-      "Hardly bends ahead of the tail: 1 % of its length at the middle, the blue shark 4 to 5 %",
-      "Stands still for up to 6 s with fins that do not trim"
+      "New stroke done and measured; waits for the biologist"
      ],
-     "good": "slow wide turns, fins that trim"
+     "good": "bends 2.5 times as much, longest standstill 2.8 s instead of 6"
     }
    }
   },
