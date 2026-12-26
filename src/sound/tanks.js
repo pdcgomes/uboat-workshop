@@ -11,7 +11,7 @@ export class Tanks {
   wake() {
     const S = this.S, n0 = S.K.run.length; this.ends = []; const K = S.K, B = S.buf, air = S.grp.boat.air, wat = S.grp.boat.water, breath = (r, o, depth, g) => { const w = K.loop(B.slow, r, o), d = K.gain(depth); w.connect(d).connect(g.gain); };
     // the air: bands of noise per ear, the body (2200 Hz falling to 800 as the tanks fill), a hollow part below and the hiss above; each vent breathes, so the roar is never even
-    const p = S.pair(air); this.p = p; this.roar = [p.l, p.r].map((g, e) => { const s = K.drift(e ? B.white2 : B.white, B.slow, 1.07 - .1 * e, .21 + .5 * e), bp = K.filt('bandpass', 2000, .7), hp = K.filt('highpass', 3500, .5), gh = K.gain(.15), lo = K.filt('bandpass', 420, .8), gl = K.gain(.9), m = K.gain(.6); s.connect(bp).connect(m); s.connect(hp).connect(gh).connect(m); s.connect(lo).connect(gl).connect(m); breath(6.1 + 1.7 * e, .3 + .4 * e, .3, m); breath(17 + 4 * e, .7 - .4 * e, .2, m); m.connect(g); return { bp, lo, gh }; });
+    const p = S.pair(air); this.p = p; this.roar = [p.l, p.r].map((g, e) => { const s = K.drift(e ? B.white2 : B.white, B.slow, 1.07 - .1 * e, .21 + .5 * e), bp = K.filt('bandpass', 2000, .7), hp = K.filt('highpass', 3500, .5), gh = K.gain(.05), lo = K.filt('bandpass', 420, .8), gl = K.gain(1.5), m = K.gain(.6); s.connect(bp).connect(m); s.connect(hp).connect(gh).connect(m); s.connect(lo).connect(gl).connect(m); breath(6.1 + 1.7 * e, .3 + .4 * e, .3, m); breath(17 + 4 * e, .7 - .4 * e, .2, m); const dark = K.filt('lowpass', 1500, .5); m.connect(dark).connect(g); return { bp, lo, gh }; });
     // the columns of spray falling back on deck and sea
     const sp = S.pair(air); this.sp = sp; [sp.l, sp.r].forEach((g, e) => { const a = K.drift(B.patter, B.slow, 1.25 + .2 * e, .1 + .5 * e), f = K.drift(B.fizz, B.slow, .85 + .1 * e, .4 + .3 * e), gf = K.gain(.6); a.connect(g); f.connect(gf).connect(g); });
     // under water: the tanks gulping and the air going up
@@ -30,9 +30,9 @@ export class Tanks {
     const bx = b.axis[2], bz = -b.axis[0], rx = c.x - b.mid[0], rz = c.z - b.mid[2], al = clamp(rx * bx + rz * bz, -b.L * .42, b.L * .42), px = b.mid[0] + bx * al - c.x, pz = b.mid[2] + bz * al - c.z, py = b.mid[1] + 2 - c.y, r = Math.hypot(px, py, pz), d = Math.max(3, r), near = 5 / d, depth = b.depth || 0;
     ears((px * c.rx + pz * c.rz) / (r || 1) * .8, E);
     // venting: force by what air is left (it leaves fast at first), in air only while the vents stand clear of the sea
-    const vent = clamp(this.df * 7) * (b.venting ? 1 : 0), force = Math.pow(1 - fl, .55) * vent, clear = 1 - smooth(.9, 2.4, depth), A = force * clear * near * 6;
-    to(this.p.l.gain, A * E[0], t, .12); to(this.p.r.gain, A * E[1], t, .12); for (const q of this.roar) { to(q.bp.frequency, 1300 - 800 * fl, t, .2); to(q.lo.frequency, 480 - 200 * fl, t, .2); to(q.gh.gain, .18 * (1 - fl), t, .2); }
-    const Sg = Math.pow(force, .7) * clear * near * 7; to(this.sp.l.gain, Sg * E[0], t, .4); to(this.sp.r.gain, Sg * E[1], t, .4); /* the spray goes on falling a moment after the air slackens */
+    const vent = clamp(this.df * 7) * (b.venting ? 1 : 0), force = Math.pow(1 - fl, .55) * vent, clear = 1 - smooth(.9, 2.4, depth), A = force * clear * near * 40;
+    to(this.p.l.gain, A * E[0], t, .12); to(this.p.r.gain, A * E[1], t, .12); for (const q of this.roar) { to(q.bp.frequency, 950 - 500 * fl, t, .2); to(q.lo.frequency, 480 - 200 * fl, t, .2); to(q.gh.gain, .06 * (1 - fl), t, .2); }
+    const Sg = Math.pow(force, .7) * clear * near * 5; to(this.sp.l.gain, Sg * E[0], t, .4); to(this.sp.r.gain, Sg * E[1], t, .4); /* the spray goes on falling a moment after the air slackens */
     // under water: while venting, and while the casing's air still comes up on the way down
     const W = Math.max(vent * (.4 + .6 * smooth(.3, 2, depth)), depth < 16 && b.v > .4 ? .6 : 0) * 10 / Math.max(4, r) * 5; to(this.w.l.gain, W, t, .3); to(this.w.r.gain, W, t, .3);
     // blowing: while the tanks empty. Under water the roar of the air; at the surface the seething along her sides

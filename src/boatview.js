@@ -1,4 +1,5 @@
 // The live boat: diving simulation, sea, cutaway, compartment tour.
+import { smear } from './spin.js';
 import { THREE, M, clamp, lerp, damp, smooth, TAU, RAD, audio } from './kit.js';
 import { BOATS, ROOMS } from './boats.js';
 import { buildBoat, linesOf } from './hull.js';
@@ -113,7 +114,10 @@ export function createBoat(id) {
         if (surf) { const bow = h[n - 1][1] - (rd.y + rd.p * h[n - 1][0]); st.speed *= 1 - Math.min(.5, Math.max(0, bow - 1.2) * .09) * dt; }
       } else { rd.vy = rd.vp = rd.vr = 0; rd.y = damp(rd.y, mean * k, 1.9, dt); rd.p = damp(rd.p, sl / sq * k * .95, 1.7, dt); rd.r = damp(rd.r, clamp(-rl * k * 1.5, -.3, .3), 1.3, dt); } } else { rd.y = damp(rd.y, 0, 2, dt); rd.p = damp(rd.p, 0, 2, dt); rd.r = damp(rd.r, 0, 2, dt); }
     const calm = st.inside ? .35 : 1; group.rotation.y = st.head; pivot.rotation.set((rd.r + turn.heel) * calm, 0, (st.pitch + rd.p) * calm); pivot.position.y = rd.y * calm;
-    const rev = (surf ? 6 : 3.4) * (st.speed / vmax || 0); a.props.forEach(p => p.rotation.x += dt * rev * (p.userData.hand || 1)); a.spin.forEach((p, i) => p.rotation.z += dt * rev * 1.6);
+    /* the shaft, revolutions a minute: what is ordered at once, the boat follows; when nothing drives it the water passing keeps the screw turning slowly.
+       props.rpm: at full speed on the surface and dived. VII C: her manual (471 at 17.7 kn, 285 at 8 kn). IX C: no gears, engine at 470. XXI: gears 1.62 and 5.08 to 1, pitch 2.12 m (US Navy design study). II D: estimate from size and speed */
+    const full = b.props.rpm, ask = air ? (surf && !sub ? full[0] : full[1] * vmax / b.speed[1]) * air : .3 * full[0] * st.speed / b.speed[0]; st.rpm = damp(st.rpm || 0, ask, ask > st.rpm ? .8 : .6, dt); if (st.rpm < .5 && !ask) st.rpm = 0;
+    const rev = (surf ? 6 : 3.4) * (st.speed / vmax || 0), turnBy = dt * st.rpm / 60 * Math.PI * 2; a.props.forEach(p => { p.rotation.x += turnBy * (p.userData.hand || 1); (p.userData.smear ||= smear(p, b.props.blades))(dt ? st.rpm : 0); }); a.spin.forEach((p, i) => p.rotation.z += dt * rev * 1.6);
     const pl = clamp(-(st.target - st.depth) * .02 - st.v * .05, -.4, .4) * (sub || st.depth > 1 ? 1 : 0); a.bowPlanes.rotation.z = damp(a.bowPlanes.rotation.z, pl, 2, dt); a.sternPlanes.rotation.z = damp(a.sternPlanes.rotation.z, -pl * .8, 2, dt); a.rudders.forEach(r => r.rotation.y = turn.rud * RAD + (turn.order === null && st.speed > .5 ? Math.sin(t * .23) * .045 : 0)); /* on a straight course the helmsman's small corrections */
     st.mast.p = damp(st.mast.p, st.depth > periDepth + 4 ? 0 : st.scope, 1.6, dt); a.scopes.forEach((m, i) => { m.position.y = m.userData.y0 - .9 + m.userData.up * st.mast.p * (i ? .8 : 1) + .9 * st.mast.p; m.rotation.y = Math.sin(t * .3 + i) * .9; });
     if (a.radar) { st.mast.r = damp(st.mast.r, surf ? 1 : 0, 1, dt); a.radar.position.y = a.radar.userData.y0 - 1.2 + (a.radar.userData.up + 1.2) * st.mast.r; a.radar.rotation.y = t * .5; a.radar.visible = st.mast.r > .03; }

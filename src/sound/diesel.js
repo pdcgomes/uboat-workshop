@@ -50,8 +50,8 @@ export class Diesels {
     g.gain.setTargetAtTime(1, t, .12); const old = e.v; if (old) { old.g.gain.setTargetAtTime(0, t, .12); old.s.stop(t + .8); old.s.onended = () => old.g.disconnect(); } e.v = { s, g, rpm: bk.rpm }; e.band = band;
   }
   step(dt, sc, t, ear) {
-    const S = this.S, b = sc.boat, c = sc.cam; if (!this.bank || this.kind !== b.cyl + ' ' + b.rpmMax) { for (const e of this.e) if (e.v) { e.v.s.stop(t + .1); e.v = null; e.band = -1; } this.bank = this.make(b.cyl, b.rpmMax); this.kind = b.cyl + ' ' + b.rpmMax; }
-    let pa = 0, pw = 0; const bowx = b.axis[2], bowz = -b.axis[0];
+    const S = this.S, b = sc.boat, c = sc.cam; { const kind = b.cyl + ' ' + b.rpmMax; if (this.kind !== kind && this.making !== kind) { this.making = kind; const cyl = b.cyl, max = b.rpmMax; (async () => { const f = this.fix(cyl), bank = []; for (const k of ANCHOR) { bank.push(this.one(cyl, max, k, f)); if (S.pace) await S.pace(); } if (this.making !== kind) return; for (const e of this.e) if (e.v) { e.v.s.stop(); e.v = null; e.band = -1; } this.bank = bank; this.kind = kind; })(); /* another boat, another engine: its buffers are made in slices beside the picture, the old ones sound meanwhile */ } if (!this.bank) return; }
+    let pa = 0, pw = 0; const bowx = b.axis[2], bowz = -b.axis[0]; this.still = (this.rpm[0] > 1 || this.rpm[1] > 1 || b.rpm[0] > 0 || b.rpm[1] > 0) ? 0 : (this.still || 0) + dt; this.rest = this.still > 1.5; /* engines stopped: nothing of this layer is worked out */
     for (let i = 0; i < 2; i++) {
       const e = this.e[i], want = b.rpm[i] || 0, was = this.rpm[i], rpm = this.rpm[i] = S.fresh ? want : was + (want - was) * (1 - Math.exp(-dt / (want > was ? 1.1 : 1.6))), x = rpm / b.rpmMax, run = smooth(.06, .16, x);
       if (run <= 0) { if (e.v) { e.v.s.stop(t + .2); e.v.g.gain.setTargetAtTime(0, t, .05); e.v = null; e.band = -1; } to(e.out.gain, 0, t, .1); continue; }

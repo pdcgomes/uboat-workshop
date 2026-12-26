@@ -14,7 +14,7 @@ export class OpenSea {
   step(dt, sc, t, ear) {
     const S = this.S, sea = sc.sea, U = sea.wind, c = sc.cam;
     // far bed: level by the wind (calm 40, moderate 58, rough 67, storm 78 dB(A)); the hump goes down as the waves grow; a head low over the water hears a little less of it
-    const dBA = 40 + 45 * Math.log10(Math.max(U, 1) / 3.6), amp = db(dBA - 70), f0 = 300 + 600 / (1 + 2 * sea.Hs);
+    const dBA = 58 + (U < 9 ? 60 : 35) * Math.log10(Math.max(U, 1) / 9), /* calm 34, moderate 58, rough 68, storm 73 */ amp = db(dBA - 70), f0 = 300 + 600 / (1 + 2 * sea.Hs);
     for (const b of this.bands) for (const ch of b.ch) { to(ch.g.gain, amp * b.v * 4.2, t, .3); to(ch.bp.frequency, b.f * f0 / 420, t, .5); }
     let pa = amp * amp, pw = 0;
     // breakers

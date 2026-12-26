@@ -24,14 +24,14 @@ export class Animals {
       if (a.kind === 'spermWhale' && a.y < sc.sea.level - 3) sperm = Math.min(sperm, d); if (/^humpback/.test(a.kind) && a.y < sc.sea.level - 3) hump = Math.min(hump, d);
       if (!was || S.fresh) continue;
       // the breath: once, as it begins
-      if (a.breath > 0 && !was.breath && this.blows) { const L = big ? this.blows.whale : this.blows.small; let gi = (R() * L.length) | 0; if (S.t - L[gi].last < 4) gi = (gi + 1) % L.length; L[gi].last = S.t; const amp = (big ? .9 * Math.min(1.6, a.len / 12) : .22) * 15 / d * (d > 150 ? 150 / d : 1); /* a great whale's blow carries half a mile on a still day */
+      if (a.breath > 0 && !was.breath && this.blows) { const L = big ? this.blows.whale : this.blows.small; let gi = (R() * L.length) | 0; if (S.t - L[gi].last < 4) gi = (gi + 1) % L.length; L[gi].last = S.t; const amp = (big ? 2.7 * Math.min(1.6, a.len / 12) : .9) * 15 / d * (d > 150 ? 150 / d : 1); /* a great whale's blow carries half a mile on a still day */
         if (amp > .003) { S.shot(L[gi].b, { t: t + .01, rate: (big ? .85 : .9) + R() * .3, gain: amp, pan, lp: clamp(14000 / (1 + d / 80), 1800, 14000), wgain: 0, group: 'animals' }); pa += amp * amp * .3; } }
       // out of the water and back into it: the sea's own splash, by the size of the body
-      if (a.air !== was.air && S.hull && S.hull.grains) { const back = !a.air, size = clamp(a.len / 12, .15, 1.2), amp = (back ? 1.3 : .35) * Math.pow(a.len / 3, 1.2) * 5 / d; S.hull.fire(t, back ? clamp(.2 + size, 0, 1) : .2, amp, pan, d, false); pa += amp * amp * .3; }
+      if (a.air !== was.air && S.hull && S.hull.grains) { const back = !a.air, size = clamp(a.len / 12, .15, 1.2), amp = (back ? 4 : 1.1) * Math.pow(a.len / 3, 1.2) * 5 / d; S.hull.fire(t, back ? clamp(.2 + size, 0, 1) : .2, amp, pan, d, false); pa += amp * amp * .3; }
     }
     if (seen.size > 40) for (const [k, v] of seen) if (S.t - v.t > 5) seen.delete(k);
     // calls under water: pieces of the recordings with pauses between, as long as such an animal is down there. Sound goes far in water: little is lost in a mile
-    for (const [k, d, len, gap, g0] of [['clicks', sperm, 9, 3, 1], ['song', hump, 10, 5, .25]]) { const q = this.calls[k]; if (d > 1e8) continue; this.need(k); if (!q.buf) continue; const gain = g0 * Math.min(1, Math.sqrt(40 / d)); if (S.t >= q.next && ear.u > .2) { const L = len * (.7 + R() * .8); this.call(k, t + .05, L, gain); q.next = S.t + L + gap * (.4 + R() * 1.6); } pw += gain * gain * .05; }
+    for (const [k, d, len, gap, g0] of [['clicks', sperm, 9, 3, 3], ['song', hump, 10, 5, 1.5]]) { const q = this.calls[k]; if (d > 1e8) continue; this.need(k); if (!q.buf) continue; const gain = g0 * Math.min(1, Math.sqrt(40 / d)); if (S.t >= q.next && ear.u > .2) { const L = len * (.7 + R() * .8); this.call(k, t + .05, L, gain); q.next = S.t + L + gap * (.4 + R() * 1.6); } pw += gain * gain * .05; }
     S.heard((1 - ear.u) * pa + ear.u * pw);
   }
 }

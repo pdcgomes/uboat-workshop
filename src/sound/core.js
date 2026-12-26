@@ -73,15 +73,15 @@ export function band(d, sr, f, q) { const w = TAU * f / sr, al = Math.sin(w) / (
 /** Graph helpers bound to one context. */
 export function kit(ctx) {
   const K = {
-    gain: (v = 1) => { const g = ctx.createGain(); g.gain.value = v; return g; },
-    filt: (type, f, q = .707, g = 0) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.gain.value = g; return b; },
-    pan: (v = 0) => { const p = ctx.createStereoPanner(); p.pan.value = v; return p; },
+    gain: (v = 1) => { K.n++; const g = ctx.createGain(); g.gain.value = v; return g; },
+    filt: (type, f, q = .707, g = 0) => { K.n++; const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.gain.value = g; return b; },
+    pan: (v = 0) => { K.n++; const p = ctx.createStereoPanner(); p.pan.value = v; return p; },
     /** A looping source, started at a point of its own so that copies of one buffer never run in step. */
-    loop: (buf, rate = 1, at = 0) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate; s.start(0, (at * buf.duration) % buf.duration); K.run.push(s); return s; },
+    loop: (buf, rate = 1, at = 0) => { K.n++; const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate; s.start(0, (at * buf.duration) % buf.duration); K.run.push(s); return s; },
     /** The same, its speed wandering by a share w, led by one of three slow sources shared by all: what comes round again is then never the same samples, also for plain noise. */
     drift: (buf, slow, rate, at, w = .09) => { const s = K.loop(buf, rate, at); if (!K.slow) K.slow = [[.83, .11], [1.37, .47], [2.3, .73]].map(([r, o]) => K.loop(slow, r, o)); const g = K.gain(w * rate * (K.nd % 2 ? -1 : 1) * (1 + .13 * (K.nd % 5))); K.slow[K.nd++ % 3].connect(g).connect(s.playbackRate); return s; },
     chain: (...n) => { for (let i = 1; i < n.length; i++) n[i - 1].connect(n[i]); return n[n.length - 1]; },
-    run: [], nd: 0,
+    run: [], nd: 0, n: 0,
   };
   return K;
 }
