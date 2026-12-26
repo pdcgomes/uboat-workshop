@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T15:19:45+00:00",
+ "updated": "2026-12-26T15:22:08+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale has passed the biologist for shape and skin and goes to the camera operator after some last touches. The new light on skin under water is in for all kinds. The humpback now rolls over its back and lifts its tail when it dives; the biologist is judging that and the swimming of whales and dolphins. New seabirds are being built. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has passed the biologist for shape and skin and goes to the camera operator after some last touches. The new light on skin under water is in for all kinds. The humpback now rolls over its back and lifts its tail when it dives; the biologist is judging that and the swimming of whales and dolphins. All three seabirds are rebuilt and flying; their last faults are being cleared before the biologist sees them. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -223,7 +223,8 @@
       },
       {
        "title": "Fulmar, great shearwater, storm petrel: new bodies, wings and flight",
-       "state": "doing"
+       "state": "doing",
+       "note": "all three rebuilt and flying; last faults being cleared, then the biologist"
       },
       {
        "title": "Swimming under water measured against the real animals, all 17 kinds",
@@ -479,7 +480,7 @@
    "role": "Bird modeller",
    "owns": "Fulmar, shearwater, petrel",
    "reviewer": "Biologist",
-   "now": "Fulmar",
+   "now": "Clearing the last faults on all three birds",
    "active": true
   },
   {
@@ -580,6 +581,10 @@
   {
    "at": "2026-12-26T15:19:45+00:00",
    "text": "Pilot whale passes the biologist for shape and skin; light on skin under water passes for four kinds"
+  },
+  {
+   "at": "2026-12-26T15:22:08+00:00",
+   "text": "Fulmar, great shearwater and storm petrel rebuilt with jointed wings, moving heads and real flight paths"
   }
  ]
 }

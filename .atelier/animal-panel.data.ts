@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T15:19:45+00:00",
+ "updated": "2026-12-26T15:22:08+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -640,32 +640,35 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "First of the three new birds",
+   "now": "New bird is flying; faults being cleared before the biologist sees it",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "A capsule with a wing stuck through it: no neck, no shoulder, no hooked bill"
+      "Wing reads too narrow and too swept"
      ],
-     "good": "length to span"
+     "good": "neck, head, hooked bill, jointed wing"
     },
     "skin": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flat bands instead of feathers",
-      "No light through the spread hand"
-     ]
+      "Upper wing one flat grey; should be mottled, with a pale patch"
+     ],
+     "good": "white head and body, light through the feathers"
     },
     "move": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "A model aeroplane on a wire: never trims, and the head banks with the body"
-     ]
+      "Banked too steeply too often",
+      "Does not settle on the water yet"
+     ],
+     "good": "head stays level while the body banks; wing folds on the upstroke"
     }
-   }
+   },
+   "imgNote": "first version of the new bird, 26 Dec"
   },
   {
    "id": "shearwater",
@@ -677,31 +680,35 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "After the fulmar",
+   "now": "New bird is flying; faults being cleared before the biologist sees it",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Body is a stick; should be a stout cigar"
-     ]
+      "To be judged by the biologist"
+     ],
+     "good": "body and long stiff wings"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Plain dark; should be brown and scaly with cap and collar"
-     ]
+      "White collar and tail band are too hard and too white",
+      "Pale feather edges hardly show"
+     ],
+     "good": "brown above, dark cap"
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Does not work along the wave troughs"
+      "Does not settle on the water yet"
      ],
-     "good": "the long banked turn"
+     "good": "long low legs with one wheel up into the wind"
     }
-   }
+   },
+   "imgNote": "first version of the new bird, 26 Dec"
   },
   {
    "id": "petrel",
@@ -713,33 +720,34 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "After the shearwater",
+   "now": "New bird is flying; faults being cleared before the biologist sees it",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Wings like a swift's; should be short and round",
-      "Legs missing"
-     ]
+      "Wing still a slab from the side"
+     ],
+     "good": "short round wings, legs and feet"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "White bar is on the wrong side of the wing",
-      "Too black"
-     ]
+      "Pale band on the wing has a regular zigzag"
+     ],
+     "good": "sooty brown, white rump, white bar now under the wing"
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Never hangs and patters on the water"
+      "Feet mostly hang just above the water instead of touching it"
      ],
-     "good": "fluttering beat"
+     "good": "flutters, then patters facing the wind"
     }
-   }
+   },
+   "imgNote": "first version of the new bird, 26 Dec"
   },
   {
    "id": "remora",
