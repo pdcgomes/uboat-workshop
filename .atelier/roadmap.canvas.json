@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T20:26:06+00:00",
+ "updated": "2026-12-26T21:01:53+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -34,8 +34,8 @@
   }
  ],
  "now": {
-  "doing": "The new version is out: new whales, softer water around animals, buttons for rare behaviour.",
-  "detail": "The workshop has the new whale bodies and skin, natural swimming and surfacing, and buttons for a leap, a dive with the tail up and a high dolphin jump. The private preview has the same plus a new sea from close by, darker toward the sun and without the pale outlines; the choice between the two is yours. Next: the judge looks at dolphin and humpback, and the pilot whale faces the third reviewer.",
+  "doing": "Corrections after the last sitting: breath and splash of the whales, the humpback once more.",
+  "detail": "The new version is in the workshop. In the last sitting the dolphin passed the camera operator in three of four parts, the humpback in two. In progress: breath and splash, which look like discs and fog; the humpback's last dive, where it vanishes for a moment; its skin in the air.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -478,14 +478,14 @@
    "role": "Whale modeller",
    "owns": "Bodies and skin of whales and dolphins",
    "reviewer": "Biologist",
-   "now": "Humpback and dolphin handed in, wait for the judge",
+   "now": "The humpback's skin in the air",
    "active": true
   },
   {
    "role": "Whale animator",
    "owns": "Swimming, coming up, going down",
    "reviewer": "Biologist",
-   "now": "Handed in; free",
+   "now": "The humpback's last dive and flippers",
    "active": true
   },
   {
@@ -517,7 +517,7 @@
   {
    "role": "Water",
    "owns": "Sea, foam, spray, blows",
-   "now": "Handed in; free",
+   "now": "Breath, splash and the view from above",
    "active": true
   },
   {
@@ -672,6 +672,10 @@
   {
    "at": "2026-12-26T20:26:06+00:00",
    "text": "Workshop, preview and main branch updated: new whales, surfacing, behaviour buttons; new sea in the preview only"
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "text": "Dolphin and humpback judged: most of the shape and all the swimming passed; breath, splash and the last dive sent back"
   }
  ]
 }

@@ -2,25 +2,25 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T20:26:06+00:00",
+ "updated": "2026-12-26T21:01:53+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the humpback's new body and its last dive."
+   "now": "Waits for the humpback's last dive, third attempt."
   },
   {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Waits for the dolphin and the humpback."
+   "now": "Waits for the dolphin's breath and the humpback's skin and splash."
   },
   {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "Next: the pilot whale, blind against photos."
+   "now": "Next: the pilot whale, blind against photos, once its breath is corrected."
   }
  ],
  "groups": [
@@ -85,35 +85,40 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "New body and skin and the corrected last dive wait for the judge",
+   "now": "Shape and swimming passed two reviewers; last dive, flippers and skin in the air being corrected",
    "parts": {
     "shape": {
-     "passed": 0,
-     "state": "judging",
-     "left": [],
-     "good": "body and flippers under water, the best large animal so far"
-    },
-    "skin": {
-     "passed": 0,
-     "state": "judging",
-     "left": [],
-     "good": "light under water, passed by the biologist"
-    },
-    "move": {
-     "passed": 1,
+     "passed": 2,
      "state": "doing",
      "left": [
-      "Passed by numbers; still to be seen in a picture"
+      "Knobs on the head a third smaller"
      ],
-     "good": "wide turns, each one different"
+     "good": "build and long flippers"
+    },
+    "skin": {
+     "passed": 1,
+     "state": "back",
+     "left": [
+      "In the air too smooth, like satin",
+      "White of the flippers cut like paper"
+     ],
+     "good": "under water"
+    },
+    "move": {
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "slow stroke, seen in pictures"
     },
     "surface": {
      "passed": 0,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "Splash of the leap hides the whale like fog for two seconds"
+      "Last dive: the whale vanishes for a moment between fin and tail",
+      "A flipper sometimes sticks out in an ordinary breath",
+      "Splash of the leap is flat fog"
      ],
-     "good": "the breath and the blow, passed by two reviewers"
+     "good": "breath, blow and the leap itself"
     }
    }
   },
@@ -220,36 +225,32 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Corrected for the camera operator; waits for the second look",
+   "now": "Three of four parts past the camera operator; breath and view from above being corrected",
    "parts": {
     "shape": {
-     "passed": 1,
-     "state": "judging",
+     "passed": 2,
+     "state": "doing",
      "left": [],
-     "good": "body, beak, forehead, fin and flukes"
+     "good": "slim and firm, right from the side in air and under water"
     },
     "skin": {
-     "passed": 1,
-     "state": "judging",
-     "left": [
-      "Light net on the back: loose curls instead of fine lines"
-     ],
-     "good": "the hourglass; under water at 8 m it passed the camera operator"
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "pattern and shine in the air"
     },
     "move": {
-     "passed": 1,
-     "state": "todo",
-     "left": [
-      "Waits for the camera operator",
-      "Passed on measurements; still to be watched"
-     ],
-     "good": "banks into its turns"
+     "passed": 2,
+     "state": "doing",
+     "left": [],
+     "good": "quick, small strokes"
     },
     "surface": {
      "passed": 1,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "Splash looks lumpy from above"
+      "The breath comes late and looks like stacked discs",
+      "Seen from above, the body under the surface breaks into shreds"
      ],
      "good": "back, fin and breath now clear the sea beside the moving boat"
     }
@@ -1039,6 +1040,62 @@ export const data = {
    "title": "Pilot whale: light net under water, from two metres",
    "ok": true,
    "text": "Fine lines, no curls. Second reviewer done."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Camera operator",
+   "title": "Dolphin: shape, skin, swimming",
+   "ok": true,
+   "text": "Passes as footage from the side at 3 and 8 m."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Camera operator",
+   "title": "Dolphin: coming up",
+   "ok": false,
+   "text": "Breath late and built of discs; shreds when seen from above."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Biologist",
+   "title": "Humpback: new body and skin",
+   "ok": true,
+   "text": "Right for the species; knobs a little large."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Camera operator",
+   "title": "Humpback: shape and swimming",
+   "ok": true,
+   "text": "Holds from close by."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Camera operator",
+   "title": "Humpback: skin in the air",
+   "ok": false,
+   "text": "Too smooth, and the white ends too sharply."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Biologist",
+   "title": "Humpback: last dive",
+   "ok": false,
+   "text": "Back fin goes under and nothing shows until the tail comes; the back must run on."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Biologist",
+   "title": "Humpback: leap",
+   "ok": true,
+   "text": "Rise, turn and fall are right."
+  },
+  {
+   "at": "2026-12-26T21:01:53+00:00",
+   "who": "Camera operator",
+   "title": "Humpback: leap",
+   "ok": false,
+   "text": "Only for the water: the splash hangs like fog."
   }
  ]
 };
