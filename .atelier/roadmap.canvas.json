@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T22:46:04+00:00",
+ "updated": "2026-12-26T23:16:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "Four foundations in progress. A real skeleton, pilot whale first, then the humpback, tested by numbers. An animal bench to look at one animal as skeleton or with skin, with live graphs. A benchmark: checked photographs and a sheet for every kind. Water that answers to the whole body. A smoother humpback leap and tail dive are ready and come with the next preview.",
+  "detail": "The animal bench is ready to try: skeleton, skin, slow motion, live graphs. In progress: the skeleton (pilot whale swims on it, humpback next), a new body and mouth for the great white, photographs and sheets for the other kinds, water that answers to the whole body.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -299,12 +299,13 @@
       },
       {
        "title": "Animal bench: skeleton, skin, slow motion and live graphs on a page of its own",
-       "state": "doing"
+       "state": "done",
+       "note": "first version ready to try"
       },
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "pilot whale first, then humpback"
+       "note": "pilot whale swims on it; humpback next"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
@@ -786,6 +787,18 @@
   {
    "at": "2026-12-26T22:46:04+00:00",
    "text": "Private preview updated: smoother humpback leap and tail dive, white splash, softer reflections, livelier tails, great white swims with its body. Its head is still the old one"
+  },
+  {
+   "at": "2026-12-26T23:16:44+00:00",
+   "text": "Animal bench ready to try. It finds the faults you named, and one more: the humpback falls too slowly in its leap, 6 instead of 9.8 m/s2"
+  },
+  {
+   "at": "2026-12-26T23:16:44+00:00",
+   "text": "Pilot whale swims on its new skeleton, all marks green; still to do: more of the back out of the water at the breath, a stiffer chest"
+  },
+  {
+   "at": "2026-12-26T23:16:44+00:00",
+   "text": "Great white: 32 checked photographs and a sheet with measures; new body, mouth and teeth started"
   }
  ]
 }
