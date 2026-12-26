@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T21:18:18+00:00",
+ "updated": "2026-12-26T21:37:03+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "You saw jerks in the humpback's leap and tail dive and a stiff, stubby tail under water. Measured frame by frame, you were right: the reviewers had judged from stills and missed it. The whole movement is being rebuilt, the dolphin's leap with it. From now on no movement passes without this measurement. In progress too: the great whales' blow and the splash of the leap.",
+  "detail": "The humpback's movement is being rebuilt: leap, tail dive and the stroke under water. The pilot whale is with the third reviewer. The great whales' blow and the splash of the leap are being corrected. The water over a whale's back no longer jumps; that fix is in the workshop. Next: a check of everything else for sudden changes, the switch of sea state first.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -294,6 +294,11 @@
      "name": "Steps",
      "items": [
       {
+       "title": "No sudden changes anywhere: sea state, light, camera, boat controls, animals coming and going",
+       "state": "todo",
+       "note": "after the humpback"
+      },
+      {
        "title": "Buttons for rare behaviour: humpback leap, tail-up dive, dolphin high leap",
        "state": "done",
        "note": "more kinds later, sleeping sperm whales first"
@@ -550,6 +555,12 @@
    "decision": "Fewer animals at the same time",
    "why": "To use fewer resources: two or three animals in progress instead of six, short picture runs, fresh starts from written notes. Quality and the three reviewers stay.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-26T21:37:03+00:00",
+   "decision": "Every change must be smooth",
+   "why": "Nothing that shows may switch from one frame to the next; only what is sudden in nature may be",
+   "by": "you"
   }
  ],
  "log": [
@@ -680,6 +691,10 @@
   {
    "at": "2026-12-26T21:18:18+00:00",
    "text": "Your finding: humpback jerks and its tail is stiff. Measured, confirmed, passes withdrawn; movement being rebuilt; frame-by-frame check now a condition for every animal"
+  },
+  {
+   "at": "2026-12-26T21:37:03+00:00",
+   "text": "Your finding on the fin whale: the water over its back jumped, up to 46 cm in one frame. Fixed for every animal and updated in workshop and preview"
   }
  ]
 }

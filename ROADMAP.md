@@ -36,13 +36,14 @@ Each animal passes three reviewers, each harder to please than the one before: a
 
 ## Next
 
-1. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
-2. Skin that dries with time after an animal has come up.
-3. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
-4. Sound: each room's own machines and actions.
-5. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-6. Glowing wake at night, where disturbed water sets off bioluminescence.
-7. Whale calls and other sea sounds on the hydrophone.
+1. No sudden changes anywhere. The water over a whale's back used to jump and no longer does; the same check follows for everything else: a change of sea state or light, the camera, the boat's controls, animals coming and going.
+2. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
+3. Skin that dries with time after an animal has come up.
+4. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
+5. Sound: each room's own machines and actions.
+6. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+7. Glowing wake at night, where disturbed water sets off bioluminescence.
+8. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 
