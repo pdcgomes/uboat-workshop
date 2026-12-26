@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T21:39:39+00:00",
+ "updated": "2026-12-26T21:46:02+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "The pilot whale stood before the third reviewer, mixed among photos: shape and swimming passed, skin and water did not. What gives it away most is the water round the body, so that is being solved once for all animals. The humpback's movement is being rebuilt. Next: a check of everything else for sudden changes, the switch of sea state first.",
+  "detail": "The whales' tails are being corrected first: you saw that the pilot whale's hangs stiff and bowed while it breathes, and all whales share that fault. With it comes the humpback's new leap and dive. Then the water round every animal: mirror image, edge and breath. After that a check of everything else for sudden changes, the switch of sea state first.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -699,6 +699,10 @@
   {
    "at": "2026-12-26T21:39:39+00:00",
    "text": "First animal before the third reviewer: pilot whale passed in shape and swimming; mirror image, edge of the water, breath and close-up skin sent back"
+  },
+  {
+   "at": "2026-12-26T21:46:02+00:00",
+   "text": "Your finding on the pilot whale: its tail hangs stiff through every breath. Measured, confirmed, passes withdrawn; the tail is being corrected for all whales"
   }
  ]
 }

@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:39:39+00:00",
+ "updated": "2026-12-26T21:46:02+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -14,7 +14,7 @@ export const data = {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Waits for the dolphin's breath and the humpback's skin and splash."
+   "now": "New condition: every breath is also watched from under water, with the tail in the picture."
   },
   {
    "n": 3,
@@ -37,7 +37,7 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "First animal before the third reviewer: shape and swimming passed, skin and water sent back",
+   "now": "Tail being corrected, for all whales at once; then the water round it",
    "parts": {
     "shape": {
      "passed": 3,
@@ -56,20 +56,22 @@ export const data = {
      "good": "from the side, in air and under water"
     },
     "move": {
-     "passed": 3,
-     "state": "done",
-     "left": [],
-     "good": "stroke, glide and pace"
-    },
-    "surface": {
      "passed": 2,
      "state": "back",
      "left": [
-      "Mirror image in the water is a hard cut-out",
-      "No white water at the snout, a white ribbon behind the fin",
-      "Breath is even fog, too little light and shade"
+      "Tail stiff and bowed downwards while it comes up and goes down"
      ],
-     "good": "order and timing of the breath"
+     "good": "stroke, glide and pace"
+    },
+    "surface": {
+     "passed": 0,
+     "state": "back",
+     "left": [
+      "Hind body hangs still for two seconds of every breath, seen by you and now measured",
+      "Mirror image in the water is a hard cut-out",
+      "No white water at the snout, a white ribbon behind the fin"
+     ],
+     "good": "head, blow and back fin"
     }
    }
   },
@@ -161,10 +163,9 @@ export const data = {
     },
     "surface": {
      "passed": 1,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Passed by numbers; still to be seen in a picture",
-      "Back bends too sharply at one place in the dive"
+      "Shares the pilot whale's stiff tail; being corrected with it"
      ],
      "good": "the flukes, almost 3 m up"
     }
@@ -207,10 +208,9 @@ export const data = {
     },
     "surface": {
      "passed": 1,
-     "state": "todo",
+     "state": "back",
      "left": [
-      "Waits for the camera operator",
-      "Tail tips should stay under in the last dive"
+      "Shares the pilot whale's stiff tail; being corrected with it"
      ],
      "good": "one long low roll"
     }
@@ -1119,6 +1119,13 @@ export const data = {
    "title": "Pilot whale: skin and water, among photos",
    "ok": false,
    "text": "All eight pictures were told from the photos, most by the water: mirror image, edge and breath."
+  },
+  {
+   "at": "2026-12-26T21:46:02+00:00",
+   "who": "You",
+   "title": "Pilot whale: coming up and going down, live on the phone",
+   "ok": false,
+   "text": "Tail stiff and bowed the wrong way. Earlier passes for surfacing withdrawn."
   }
  ]
 };
