@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:33:51+00:00",
+ "updated": "2026-12-26T16:35:04+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -648,7 +648,7 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "Flight passed; body and feathers being corrected",
+   "now": "Outline being rebuilt against photographs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -664,11 +664,10 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Pale wing patches shine like lamps",
-      "Too brown",
-      "Underwing is white right to the tip"
+      "Too brown, pale wing patches too bright",
+      "Underwing should have dark flight feathers"
      ],
-     "good": "white head and body, light through the feathers"
+     "good": "mottled upper wing"
     },
     "move": {
      "passed": 1,
@@ -692,7 +691,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Wing, tail and beat being corrected",
+   "now": "Outline being rebuilt against photographs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -713,9 +712,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "The hand folds in the beat; the whole wing should stay stiff",
+      "Wing now stays stiff in the beat; to be judged",
       "Does not settle on the water yet"
      ],
      "good": "the glide"
@@ -733,7 +732,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Body and feathers passed; pattering on the water being corrected",
+   "now": "Pattering corrected, waits for the biologist",
    "parts": {
     "shape": {
      "passed": 1,
@@ -745,24 +744,22 @@ export const data = {
     },
     "skin": {
      "passed": 1,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Two small repairs, then the camera operator"
+      "Both repairs made; waits for the camera operator"
      ],
      "good": "sooty brown, white rump, white bar under the wing"
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "judging",
      "left": [
-      "Feet mostly miss the water",
-      "Drops hang in the air at wing height",
-      "Wing tips sometimes dip under"
+      "Feet now touch the water with a ring at each step; to be judged with the other birds"
      ],
-     "good": "the fluttering flight"
+     "good": "flutters and walks on the water"
     }
    },
-   "imgNote": "first version of the new bird, 26 Dec"
+   "imgNote": "second version, 26 Dec"
   },
   {
    "id": "remora",
