@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:28:43+00:00",
+ "updated": "2026-12-26T16:29:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -256,7 +256,8 @@
       },
       {
        "title": "Humpback, sperm and fin whale: skin, white water, the shape of each kind's blow",
-       "state": "todo"
+       "state": "doing",
+       "note": "white water and blows in progress, for all kinds; the skin comes later"
       },
       {
        "title": "Mackerel, blue shark, compass jellyfish",
