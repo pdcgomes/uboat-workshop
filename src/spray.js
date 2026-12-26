@@ -22,9 +22,10 @@ export class Spray {
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms, vertexShader: VERT, fragmentShader: FRAG.replace(' vec3 view=normalize(vec3(0.));', '') })); this.mesh.frustumCulled = false; this.mesh.renderOrder = 2;
   }
   emit(kind, x, y, z, vx, vy, vz, size, alpha, life, floor = -1e9) { const i = this.i = (this.i + 1) % this.n, j = i * 4; this.P.array.set([x, y, z, size], j); this.V.array.set([vx, vy, vz, 0], j); this.S.array.set([kind, Math.random(), alpha, 0], j); this.life[i] = life; this.floor[i] = floor; this.grow[i] = kind === MIST ? 1.1 : kind === SHEET ? .75 : .5; }
-  step(dt) {
-    const P = this.P.array, V = this.V.array, S = this.S.array;
-    for (let i = 0, j = 0; i < this.n; i++, j += 4) { if (S[j + 2] <= 0) continue; const k = S[j], drag = k === MIST ? 1.5 : k === SHEET ? .55 : .16, q = 1 - Math.min(.9, drag * dt); V[j + 3] += dt / this.life[i]; V[j + 1] -= (k === MIST ? .7 : 9.3) * dt; V[j] *= k === MIST ? 1 - .3 * dt : q; V[j + 1] *= q; V[j + 2] *= q; P[j] += V[j] * dt; P[j + 1] += V[j + 1] * dt; P[j + 2] += V[j + 2] * dt; P[j + 3] *= 1 + this.grow[i] * dt; if (V[j + 3] >= 1 || (P[j + 1] < this.floor[i] && V[j + 1] < 0)) S[j + 2] = 0; }
+  /** sea: { st, n, L, c, s, at(x, z) }, c and s the cosine and sine of the boat's heading: the sea's height at the hull stations (wake.js meet) and elsewhere; what falls below it is gone. Along the hull every frame, the rest in turns, a quarter a frame. */
+  step(dt, sea) {
+    const P = this.P.array, V = this.V.array, S = this.S.array, turn = this.turn = ((this.turn || 0) + 1) & 3;
+    for (let i = 0, j = 0; i < this.n; i++, j += 4) { if (S[j + 2] <= 0) continue; const k = S[j], drag = k === MIST ? 1.5 : k === SHEET ? .55 : .16, q = 1 - Math.min(.9, drag * dt); V[j + 3] += dt / this.life[i]; V[j + 1] -= (k === MIST ? .7 : 9.3) * dt; V[j] *= k === MIST ? 1 - .3 * dt : q; V[j + 1] *= q; V[j + 2] *= q; P[j] += V[j] * dt; P[j + 1] += V[j + 1] * dt; P[j + 2] += V[j + 2] * dt; P[j + 3] *= 1 + this.grow[i] * dt; if (V[j + 3] >= 1 || (P[j + 1] < this.floor[i] && V[j + 1] < 0)) S[j + 2] = 0; else if (sea) { const bx = P[j] * sea.c - P[j + 2] * sea.s, bz = P[j] * sea.s + P[j + 2] * sea.c, /* in the boat's axes */ s = sea.st && Math.abs(bz) < 6 ? Math.floor((bx / sea.L + .5) * sea.n) : -1, m = k === SHEET ? .3 : .1; if (s >= 0 && s < sea.n) { if (P[j + 1] < sea.st[s + (bz < 0 ? sea.n : 0)].wy - m) S[j + 2] = 0; } else if ((i & 3) === turn && P[j + 1] < sea.top && P[j + 1] < sea.at(P[j], P[j + 2]) - m) S[j + 2] = 0; } }
     this.P.needsUpdate = this.V.needsUpdate = this.S.needsUpdate = true;
   }
   dispose() { this.mesh.geometry.dispose(); this.mesh.material.dispose(); }

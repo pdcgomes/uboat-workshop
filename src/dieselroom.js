@@ -9,7 +9,7 @@ import { fitout } from './fitout.js';
 const N = 9, PITCH = .58, RC = .23, ROD = 1.0, BORE = .2, YC = -1.05, ZC = 1.02, ORDER = [1, 3, 5, 7, 9, 8, 6, 4, 2], fire = i => ORDER.indexOf(i + 1) * 80;
 // crank degrees after firing top dead centre; intake opens 75 before and closes 35 after, exhaust opens 45 before and closes 55 after (S41-5)
 const lift = (a, s, e) => { a = ((a % 720) + 720) % 720; return a < s || a > e ? 0 : Math.sin((a - s) / (e - s) * Math.PI) ** 1.2; };
-export const INTAKE = [285, 575], EXHAUST = [135, 415], RPM = [0, 295, 383, 470]; // quarter, half and full rated power
+export const INTAKE = [285, 575], EXHAUST = [135, 415], RPM = [0, 165, 291, 470]; // direct drive: the shaft turns as fast as the engine, about 26 a minute for each knot (manual of the VII C: 180 at 7.2 kn, 340 at 12.4, 471 at 17.7)
 
 export function buildDieselRoom(b, out, parent) {
   const [, , X0, X1] = b.rooms.find(r => r[0] === 'diesel'), T = fitout(out, parent, X0, X1), { P, R0, g, k, lining, wallZ, label, gauge, wheel, flange, band, pipe, cage, prism, sector, tex, lampMat, redMat, iv, ivD, steel, iron, brass, alu, black, red, green, blue, brown, violet, grey, yellow, leather, copper } = T;
@@ -134,7 +134,7 @@ export function buildDieselRoom(b, out, parent) {
   });
   /** Engine noise: one full firing cycle rendered to a loop and played back at the engine's speed. */
   anim.noise = () => {
-    const ac = audio(); if (!ac || anim.sound) return; const sr = ac.sampleRate, n = Math.round(sr * 120 / 383), out_ = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; out_.gain.value = 0; lp.connect(out_).connect(ac.destination); let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 1073741823 - 1;
+    const ac = audio(); if (!ac || anim.sound) return; const sr = ac.sampleRate, n = Math.round(sr * 120 / 383), out_ = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; out_.gain.value = 0; lp.connect(out_).connect((ac.out || ac.destination)); let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 1073741823 - 1;
     const src = [0, 1].map(e => { const buf = ac.createBuffer(1, n, sr), d = buf.getChannelData(0); for (let c = 0; c < N; c++) { const o = Math.floor(fire(c) / 720 * n), am = .75 + .25 * Math.abs(rnd()), f1 = 46 + rnd() * 5, f2 = 118 + rnd() * 14; let nz = 0; for (let i = 0; i < n; i++) { const t = i / sr; nz += (rnd() - nz) * .32; d[(o + i) % n] += am * (Math.sin(TAU * f1 * t) * Math.exp(-t * 26) * .8 + Math.sin(TAU * f2 * t) * Math.exp(-t * 48) * .4 + nz * Math.exp(-t * 60) * .9); } const tk = Math.floor((o + n * .035) % n); for (let i = 0; i < sr * .008; i++) d[(tk + i) % n] += rnd() * Math.exp(-i / sr * 700) * .22; } let mx = 0; for (const v of d) mx = Math.max(mx, Math.abs(v)); for (let i = 0; i < n; i++) d[i] *= .5 / mx; const q = ac.createBufferSource(); q.buffer = buf; q.loop = true; q.connect(lp); q.start(0, e * .1); return q; });
     anim.sound = v => { const r = anim.rpm / 383; src.forEach((q, e) => q.playbackRate.setTargetAtTime(Math.max(.02, r * (e ? 1.012 : 1)), ac.currentTime, .05)); out_.gain.setTargetAtTime(v * clamp(r * 1.4, 0, 1) * .55, ac.currentTime, .08); }; anim.stop = () => { src.forEach(q => q.stop()); out_.disconnect(); anim.sound = null; };
   };

@@ -1,0 +1,15 @@
+Recordings used by the sound (src/sound)
+
+water.mp3
+  23 short pieces (single breaking waves and quieter washes) cut from
+  "Oceanwavescrushing.ogg" by Luftrum: surf on pebbles at Kalundborg Fjord, Denmark, recorded 2 m from the water.
+  Licence: Creative Commons Attribution 3.0 Unported (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg
+  Changes: cut into pieces, made mono, high-passed at 100 Hz, faded at both ends, encoded as MP3; in the app the pieces are played at other speeds, filtered and mixed.
+
+song.mp3
+  From "Humpbackwhale2.ogg", uploaded to Wikimedia Commons by Spyrogumas, CC0 1.0 (the claim rests on the uploader; place and gear unknown).
+  https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg
+  Changed: mono, 32 kHz, high-pass 60 Hz, fades, mp3 48 kbit/s.
+
+Everything else is synthesised in the browser.

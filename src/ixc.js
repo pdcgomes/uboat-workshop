@@ -3,6 +3,7 @@
 import { THREE, Kit, latheX, propeller, lerp, TAU, M } from './kit.js';
 import { hullPaint, towerPaint, gearPaint, darkSteel, bronze, deckPaint, redLead, plain } from './surface.js';
 import { curve, beamAt, linesOf } from './hull.js';
+import { anchor } from './anchor.js';
 
 const surf = (pos, idx, uv) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv || new Array(pos.length / 3 * 2).fill(0), 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
 /** Skin between two rings of equal length. Rings are lists of [x, y, z]. */
@@ -36,7 +37,10 @@ function m42(k, m, x, y) { k.at(x, y, 0); k.cyl(m.gear, .52, .07, 'y', 0, .035, 
 
 export function materials(u) {
   if (u.mats) return u.mats; const P = (c, o) => plain(u, c, o);
-  return u.mats = { hull: hullPaint(u), tower: towerPaint(u), gear: gearPaint(u), dark: darkSteel(u), bronze: bronze(u), deck: deckPaint(u), steelDeck: deckPaint(u, true), ph: redLead(u), wood: P([.16, .095, .05], { rough: .7, key: 'wd', wear: .7 }), brass: P([.6, .42, .16], { rough: .32, metal: 1, key: 'br' }), black: P([.012, .013, .014], { rough: .45, key: 'bk' }), rubber: P([.02, .02, .02], { rough: .85, key: 'rb' }), red: P([.36, .045, .025], { rough: .5, key: 'rd' }), white: P([.68, .66, .58], { rough: .5, key: 'wh' }), wire: P([.05, .052, .055], { rough: .5, metal: .6, key: 'wr' }), glass: new THREE.MeshPhysicalMaterial({ color: 0x9fc6c8, roughness: .04, metalness: 0, transparent: true, opacity: .4, depthWrite: false }) };
+  // a wire thinner than a pixel breaks into dots: keep it about a pixel wide however far away it is
+  const thin = (m, r) => { const was = m.onBeforeCompile, key = m.customProgramCacheKey; m.onBeforeCompile = (sh, rn) => { was?.call(m, sh, rn); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+{ vec4 mv_=modelViewMatrix*vec4(position,1.); transformed+=normalize(normal)*max(0.,-mv_.z/(projectionMatrix[1][1]*900.)-${r.toFixed(3)}); }`); }; m.customProgramCacheKey = () => (key ? key.call(m) : '') + 'thin'; return m; };
+  return u.mats = { hull: hullPaint(u), tower: towerPaint(u), gear: gearPaint(u), dark: darkSteel(u), bronze: bronze(u), deck: deckPaint(u), steelDeck: deckPaint(u, true), ph: redLead(u), wood: P([.16, .095, .05], { rough: .7, key: 'wd', wear: .7 }), brass: P([.6, .42, .16], { rough: .32, metal: 1, key: 'br' }), black: P([.012, .013, .014], { rough: .45, key: 'bk' }), rubber: P([.02, .02, .02], { rough: .85, key: 'rb' }), red: P([.36, .045, .025], { rough: .5, key: 'rd' }), white: P([.68, .66, .58], { rough: .5, key: 'wh' }), wire: thin(P([.05, .052, .055], { rough: .5, metal: .6, key: 'wr' }), .011), glass: new THREE.MeshPhysicalMaterial({ color: 0x9fc6c8, roughness: .04, metalness: 0, transparent: true, opacity: .4, depthWrite: false }) };
 }
 
 /** Adds everything outside the plating. Returns moving parts in out.anim. */
@@ -62,7 +66,7 @@ export function buildExterior(b, out, root, shells, fittings) {
   { const hx = [[6.3, .1], [6.9, -1.95], [7.3, -2.3], [8.4, -2.62], [9.3, -2.62], [12.2, -1.36], [12, -1.2], [9, -1.25]]; k.add(m.hull, new THREE.ExtrudeGeometry(new THREE.Shape([[5.2, -2.12], [6.4, -2.12], [8.2, -2.62], [9.3, -2.62], [12.2, -1.36], [9.6, -1.36], [9.1, -2.36], [8.4, -2.36], [6.6, -1.96], [5.2, -2.04]].map(p => new THREE.Vector2(...p))), { depth: .14, bevelEnabled: false }), 0, 0, -.07); k.box(m.hull, .42, 1.1, .16, 8.75, -1.9, 0); }
   // --- bow: hydrophone arc, anchor, bullnose
   for (const s of [-1, 1]) for (let i = 0; i < 24; i++) { const a = lerp(-.25, Math.PI + .25, i / 23), x = 68.1 + Math.cos(a) * 1.75, y = -.62 + Math.sin(a) * .95, z = beamAt(b, x, y); k.cyl(m.dark, .058, .05, 'z', x, y, s * (z + .004), undefined, 14); k.ring(m.hull, .062, .008, 'z', x, y, s * (z + .028)); }
-  { const x = 72.2, y = 2.75, z = beamAt(b, x, y); k.cyl(m.dark, .2, .14, 'z', x, y, z - .02, undefined, 20); k.rod(m.gear, .055, [x, y, z + .02], [x - .95, y - .28, z + .16]); k.box(m.gear, .12, .5, .09, x - .98, y - .3, z + .2, 0, 0, .3); for (const s of [-1, 1]) k.box(m.gear, .42, .09, .07, x - .82, y - .3 + s * .24, z + .2, 0, 0, .3 - s * .5); }
+  anchor(k, b, { hull: m.hull, dark: m.dark, u }, beamAt);
   k.add(m.gear, new THREE.TorusGeometry(.13, .045, 10, 24), 76.25, yD(76.2) + .12, 0, 0, Math.PI / 2, 0, 1, 1, 1);
   // --- deck
   const wood = u.deckMat = m.deck; { const xs = Array.from({ length: 221 }, (_, i) => lerp(.5, 76.3, i / 220)), g = skin(xs.map(x => { const d = L.d(x) * .985, y = yD(x) + .035; return [[x, y - .03, -d], [x, y, -d + .03], [x, y + .018, -d * .5], [x, y + .025, 0], [x, y + .018, d * .5], [x, y, d - .03], [x, y - .03, d]]; }), false); const dm = new THREE.Mesh(g, wood); dm.receiveShadow = dm.castShadow = true; shells.add(dm); }
