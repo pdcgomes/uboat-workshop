@@ -23,13 +23,13 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | Step | What | State |
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
-| 2 | Pilot whale: new body and skin | in progress; passed the biologist, now with the camera operator |
+| 2 | Pilot whale: new body and skin | in progress; second reviewer passed all but the skin from close by |
 | 3 | Whales at the surface: the back slides over like a rope over a drum | in progress; pilot and fin whale passed the biologist, the others being corrected |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in progress; petrel's shape and feathers and fulmar's flight passed the biologist |
 | 5 | Swimming under water: measured against the real animals, then corrected | in progress; 10 of the 14 swimming kinds passed the biologist |
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress; passed for four kinds |
 | 7 | Common dolphin | after step 6 |
-| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | after step 6 |
+| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | white water and blows in progress; skin after step 6 |
 | 9 | Mackerel, blue shark, compass jellyfish | after step 6 |
 | 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
 | 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T16:23:38+00:00",
+ "updated": "2026-12-26T16:28:43+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale has passed the biologist on every point and is now with the camera operator. The new light on skin under water is in for all kinds. Pilot whale and fin whale come up and go down as they should. The humpback's breath, the tails of the big whales and the dolphin's breath were sent back and are being corrected. All three seabirds are rebuilt and flying: the petrel passed the biologist for shape and feathers, the fulmar for flight, and the rest is being corrected. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has passed the biologist on every point and three of four points with the camera operator; its skin from close by is being corrected. The water around animals that come up, and their blows, are in progress. The new light on skin under water is in for all kinds. Pilot whale and fin whale come up and go down as they should. The humpback's breath, the tails of the big whales and the dolphin's breath were sent back and are being corrected. All three seabirds are rebuilt and flying: the petrel passed the biologist for shape and feathers, the fulmar for flight, and the rest is being corrected. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -214,7 +214,7 @@
       {
        "title": "Pilot whale: new body and skin",
        "state": "doing",
-       "note": "passed the biologist on every point; now with the camera operator"
+       "note": "camera operator: yes for shape, swimming and surfacing, no for skin within 3 m"
       },
       {
        "title": "Whales at the surface: the back slides over like a rope over a drum",
@@ -492,13 +492,14 @@
   {
    "role": "Camera operator",
    "owns": "Second review",
-   "now": "Judging the pilot whale",
-   "active": true
+   "now": "Waits for the pilot whale's skin from close by",
+   "active": false
   },
   {
    "role": "Water",
    "owns": "Sea, foam, spray, blows",
-   "now": "Waits for the animator"
+   "now": "Water where animals break the surface, and their blows",
+   "active": true
   },
   {
    "role": "Sound",
@@ -606,6 +607,10 @@
   {
    "at": "2026-12-26T16:23:38+00:00",
    "text": "Biologist on swimming: yes for tuna, mackerel, both jellyfish, blue shark, great white and smooth hammerhead; the scalloped hammerheads swim too close together"
+  },
+  {
+   "at": "2026-12-26T16:28:43+00:00",
+   "text": "Camera operator on the pilot whale: yes for shape, swimming and surfacing, no for skin within 3 m. Work starts on the water around animals and on the blows"
   }
  ]
 }

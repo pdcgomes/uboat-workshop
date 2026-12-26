@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T16:23:38+00:00",
+ "updated": "2026-12-26T16:28:43+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -14,7 +14,7 @@ export const data = {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Judging the pilot whale."
+   "now": "Has judged the pilot whale; waits for its skin from close by."
   },
   {
    "n": 3,
@@ -37,40 +37,43 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "With the camera operator, the first animal to get there",
+   "now": "Three of four points passed the camera operator; skin from close by being corrected",
    "parts": {
     "shape": {
-     "passed": 1,
-     "state": "judging",
+     "passed": 2,
+     "state": "doing",
      "left": [
-      "With the camera operator"
+      "From 2 m the mouth is a straight slot, eye and blowhole hard to find",
+      "Waits for the effects supervisor"
      ],
-     "good": "body, lip and melon, fin, front of the head, calf"
+     "good": "body, melon, fin, calf"
     },
     "skin": {
      "passed": 1,
-     "state": "judging",
+     "state": "back",
      "left": [
-      "With the camera operator"
+      "Within 3 m in air the head looks like dry rubber; needs a wet shine that fades after a second or two",
+      "Light from the waves a little too coarse"
      ],
-     "good": "wet and dark in air, mottling, light and shade under water"
+     "good": "from 6 m, from the bridge, in rough sea, at night and under water"
     },
     "move": {
-     "passed": 1,
-     "state": "judging",
+     "passed": 2,
+     "state": "doing",
      "left": [
-      "With the camera operator"
+      "Holds one pose while gliding; flippers should move",
+      "Waits for the effects supervisor"
      ],
-     "good": "rolls, wanders, turns and keeps the group together"
+     "good": "beats, then glides, each at its own time"
     },
     "surface": {
-     "passed": 1,
-     "state": "judging",
+     "passed": 2,
+     "state": "doing",
      "left": [
-      "With the camera operator",
-      "Blow is a soft even cloud and the water around the head lies too still (water, not the whale)"
+      "Blow comes a little late",
+      "Waits for the effects supervisor"
      ],
-     "good": "rises, breathes and rolls under in one movement"
+     "good": "a true roll"
     }
    }
   },
@@ -824,7 +827,8 @@ export const data = {
   },
   {
    "title": "No white water where a body parts the sea",
-   "state": "todo"
+   "state": "doing",
+   "note": "in progress: bulge, run-off, foam and slick, and a real blow for each kind"
   },
   {
    "title": "Fins and flukes without thickness",
@@ -926,6 +930,20 @@ export const data = {
    "title": "Swimming: no for the scalloped hammerhead, close",
    "ok": false,
    "text": "The head is right now, but the sharks of the school swim too close to each other."
+  },
+  {
+   "at": "2026-12-26T16:28:43+00:00",
+   "who": "Camera operator",
+   "title": "Pilot whale: yes for shape, swimming and surfacing",
+   "ok": true,
+   "text": "The shot is kept from 6 m outward and under water."
+  },
+  {
+   "at": "2026-12-26T16:28:43+00:00",
+   "who": "Camera operator",
+   "title": "Pilot whale: no for skin within 3 m",
+   "ok": false,
+   "text": "Close up the head looks like dry rubber. The blow and the still sea around the head are faults of the water, not of the whale."
   }
  ]
 };
