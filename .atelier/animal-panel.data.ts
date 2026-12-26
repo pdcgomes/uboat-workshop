@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T21:57:41+00:00",
+ "updated": "2026-12-26T21:57:52+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -162,10 +162,10 @@ export const data = {
      "good": "slow, heavy stroke and one wide rolling turn"
     },
     "surface": {
-     "passed": 1,
+     "passed": 0,
      "state": "back",
      "left": [
-      "Shares the pilot whale's stiff tail; being corrected with it"
+      "Tail stands still 4 to 7 s near the surface, measured; being corrected with the pilot whale's"
      ],
      "good": "the flukes, almost 3 m up"
     }
@@ -207,10 +207,10 @@ export const data = {
      "good": "long glides between strokes"
     },
     "surface": {
-     "passed": 1,
+     "passed": 0,
      "state": "back",
      "left": [
-      "Shares the pilot whale's stiff tail; being corrected with it"
+      "Tail stands still 3 to 5 s near the surface, measured; being corrected with the pilot whale's"
      ],
      "good": "one long low roll"
     }
@@ -377,11 +377,11 @@ export const data = {
      ]
     },
     "move": {
-     "passed": 1,
-     "state": "todo",
+     "passed": 0,
+     "state": "back",
      "left": [
-      "Waits for the camera operator",
-      "Passed mostly on measurements; could swim straight more often"
+      "Hardly bends ahead of the tail: 1 % of its length at the middle, the blue shark 4 to 5 %",
+      "Stands still for up to 6 s with fins that do not trim"
      ],
      "good": "slow wide turns, fins that trim"
     }
