@@ -28,8 +28,8 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | paused; petrel's shape and feathers and fulmar's flight passed the biologist |
 | 5 | Swimming under water: measured against the real animals, then corrected | in progress; 11 of the 14 swimming kinds passed the biologist |
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | in progress; passed for four kinds |
-| 7 | Common dolphin | after step 6 |
-| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | white water and blows in progress; skin after step 6 |
+| 7 | Common dolphin | new body, skin and breath passed the biologist; last corrections for the camera operator |
+| 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | surfacing passed the biologist; humpback skin, white water and blows in progress |
 | 9 | Mackerel, blue shark, compass jellyfish | after the whales |
 | 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
 | 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |
