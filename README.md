@@ -41,6 +41,9 @@ Sharks, whales, dolphins, jellyfish, shoals and seabirds come and go, depending 
 ![](docs/img/breach.jpg)
 **A humpback breaches.** It does so on about one visit in eight; more often it dives with its flukes in the air.
 
+![](docs/img/pilot-whales.jpg)
+**Pilot whales at the surface.** Animals move the water as the boat does: it rises over a back before it breaks through, runs white along the skin, and carries rings, foam and smooth footprints away from a fall or a dive.
+
 ## Inside the boat
 
 The rooms of the Type IXC/40 are modelled from drawings, photographs and measurements, and their machinery works: valves, gauges, engines and tubes follow what the boat is doing.

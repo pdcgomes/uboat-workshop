@@ -63,7 +63,7 @@ export class Ocean {
     this.ping = rt(work, false); this.pong = rt(work, false);
     this.c = PATCH.map((L, i) => ({ L, i, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)], h0: null }));
     this.m = { evolve: raw(EVOLVE, { h0: { value: null }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, keep: { value: .42 }, adv: { value: new THREE.Vector2() }, N: { value: N } }) };
-    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() }, uHd: { value: new THREE.Vector4() } };
+    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() }, uHd: { value: new THREE.Vector4() }, uAn: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAm: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAnC: { value: new THREE.Vector4() } }; // uAn, uAm, uAnC: what animals do to the surface, see LIFE_GLSL
     this.time = 40; this.flip = 0; this.swellDir = 2.75; this.run = 0; /* run: metres made good along the bow; with uScroll (the boat's place on the sea, both axes) all there is of her track */
   }
   /** Choose a sea state; rebuilds the spectrum. */
@@ -103,6 +103,26 @@ export const HEAD_GLSL = `
 #ifndef HEAD_GLSL
 #define HEAD_GLSL
 uniform vec4 uHd; vec2 toBoat(vec2 p){ return vec2(p.x+p.x*uHd.x-p.y*uHd.y,p.y+p.x*uHd.y+p.y*uHd.x); } vec2 toSea(vec2 v){ return vec2(v.x+v.x*uHd.x+v.y*uHd.y,v.y-v.x*uHd.y+v.y*uHd.x); }
+#endif
+`;
+/** What animals at the surface do to it: a few analytic wave forms (analytic wave packets for a handful of bodies; the same idea as wave particles, Yuksel 2007, without a texture), laid on the drawn height and slope wherever the boat's own waves are (wakeAt).
+ *  uAnC: middle (world x, z) and radius of all of them, and their number: beyond the radius, or with none, nothing is worked out.
+ *  uAn[i]: place (world x, z), R, height in m; uAm[i]: course (x, z as a unit vector), a figure, width w in m.
+ *    R = 0: a mound, stretched along the course by the figure: water lifted over a back, the hollow after a fall.
+ *    R > 0: one wave group of a ring, at radius R, 2.9 w from crest to crest, the figure being the phase of its crests in the group; stronger ahead on the course (here its vector may be shorter than 1, or nothing: the same all round). A fall sends three such groups of different
+ *      length, each at its own group speed with its crests running through it at twice that (deep water: the long ones lead, the short ones follow and die first).
+ *    R < 0: the wake behind a body running at the surface, |R| m long: two arms at 20 degrees and the transverse crests between them, the figure being their wave number g / v^2. */
+export const LIFE_GLSL = `
+#ifndef LIFE_GLSL
+#define LIFE_GLSL
+uniform vec4 uAn[16], uAm[16], uAnC;
+float lifeH(vec2 q){ float h=0.; for(int i=0;i<16;i++){ if(float(i)>=uAnC.w) break; vec4 a=uAn[i], m=uAm[i]; vec2 e=q-a.xy, d=vec2(e.x*m.x+e.y*m.y,e.y*m.x-e.x*m.y); float w=m.w;
+  if(a.z<0.){ float s=-d.x; if(s>-w&&s<-a.z*2.2&&abs(d.y)<s*.36+4.*w){ float n=abs(d.y), sp=max(s,0.), arm=sp*.36, wa=w*(1.+sp*.06); h+=a.w*(exp(-(n-arm)*(n-arm)/(wa*wa))*(1.+.4*cos(m.z*1.5*sp))+.6*exp(-n*n/((arm+w)*(arm+w)))*cos(m.z*sp))*exp(sp/a.z)*smoothstep(-w,w*.5,s)*(1.-smoothstep(-a.z*1.6,-a.z*2.2,s)); } }
+  else if(a.z>0.){ float r=length(e), x=(r-a.z)/w; if(abs(x)<4.){ vec2 u=e/max(r,.01); float s2=2.*u.x*u.y, c2=u.x*u.x-u.y*u.y, s3=u.x*s2+u.y*c2, g=w*7.; /* no fall is round: the front runs out farther on some sides, and its crests are short, each its own height */
+    x-=min(1.2,.09*a.z/w)*(.6*sin(g)*c2+.6*cos(g)*s2+.5*s3); float b=sin(dot(e,vec2(.83,.41))/w+g)*sin(dot(e,vec2(-.52,.97))/w+2.*g); h+=a.w*exp(-x*x)*cos(2.2*x+m.z)*(1.+.6*dot(e,m.xy)/max(r,.01))*(.5+.55*b+.25*s3*cos(g)); } } else { float x=length(vec2(d.x/m.z,d.y))/w; if(x<3.) h+=a.w*exp(-x*x); } }
+ return h; }
+float lifeUp(vec2 q){ if(uAnC.w<.5) return 0.; vec2 c=q-uAnC.xy; return dot(c,c)>uAnC.z*uAnC.z?0.:lifeH(q); }
+vec3 lifeAt(vec2 q){ if(uAnC.w<.5) return vec3(0.); vec2 c=q-uAnC.xy; if(dot(c,c)>uAnC.z*uAnC.z) return vec3(0.); float h=lifeH(q); const float e=.1; return vec3(h,(lifeH(q+vec2(e,0.))-h)/e,(lifeH(q+vec2(0.,e))-h)/e); }
 #endif
 `;
 /** Shader code shared by everything that needs to know where the water surface is. */

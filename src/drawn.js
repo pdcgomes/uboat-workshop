@@ -16,7 +16,7 @@ void main(){ vec4 P=texelFetch(uPts,ivec2(gl_FragCoord.xy),0); if(P.z<.5){ o=vec
 
 export class Probe {
   constructor(renderer, ocean, U) {
-    this.r = renderer; this.ocean = ocean; const N = SLOTS, u = { uPts: { value: null } }; for (const k of ['uDisp', 'uSlope', 'uPatch', 'uScroll', 'uHd', 'uWkA', 'uWkB', 'uWk', 'uWakeOn', 'uBowK', 'uRipT', 'uRip', 'uSideOn']) u[k] = U[k];
+    this.r = renderer; this.ocean = ocean; const N = SLOTS, u = { uPts: { value: null } }; for (const k of ['uDisp', 'uSlope', 'uPatch', 'uScroll', 'uHd', 'uAn', 'uAm', 'uAnC', 'uWkA', 'uWkB', 'uWk', 'uWakeOn', 'uBowK', 'uRipT', 'uRip', 'uSideOn']) u[k] = U[k];
     this.p = new Float32Array(N * 4); this.tex = u.uPts.value = new THREE.DataTexture(this.p, N, 1, THREE.RGBAFormat, THREE.FloatType); this.rt = new THREE.WebGLRenderTarget(N, 1, { depthBuffer: false });
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'precision highp float; in vec3 position; void main(){ gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: FS });
     this.scene = new THREE.Scene(); this.cam = new THREE.Camera(); this.quad = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), this.mat); this.quad.frustumCulled = false; this.scene.add(this.quad);

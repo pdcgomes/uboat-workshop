@@ -20,6 +20,6 @@ Plain ES modules, no build step. The boat stays at the origin and the sea moves 
 To add a type, add an entry to `src/boats.js`.
 - `src/sim/deck.js` water left on the casing by a sea: a small shallow-water state in the boat's own coordinates, drawn by the planks' shading in `src/surface.js` as a flow map (after Vlachos, SIGGRAPH 2010).
 - `src/clouds.js` volume clouds; how they work and where they come from: `src/CLOUDS.md`.
-- `src/life/` sea life; how it is hooked in: `src/life/INTEGRATION.md`. Viewer: `tools/life.html`.
+- `src/life/` sea life; how it is hooked in: `src/life/INTEGRATION.md`. Viewer: `tools/life.html`. What animals do to the water is in `src/life/stir.js`: mounds, wakes and rings as up to 16 analytic wave forms (`LIFE_GLSL` in `src/ocean.js`), foam and footprints as stamps into the foam map (`src/wake.js`).
 - The split view with the eye at the surface: within 1.2 m of it each pixel is under water or in air by where its ray leaves a lens of 0.5 m about the eye (`LENS_GLSL` in `src/water.js`); the sea nearer than the lens is not drawn, the mesh tells its own side, and a meniscus is drawn last. The Waterline button (`float` in `src/main.js`) keeps the camera there: it follows the sea with a little lag, and stays at the surface when the boat dives.
 - Full screen (`bare` in `src/main.js`, end of `style.css`): only the picture, for filming; by itself when a phone is held sideways, or by button. Where the page does not turn with the phone, the picture is laid on its side and touches are turned with it.

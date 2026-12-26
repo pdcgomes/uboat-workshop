@@ -3,7 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { SKY_GLSL } from '../sky.js';
 import { WATER_GLSL } from '../water.js';
 import { CAUSTIC_GLSL } from '../caustics.js';
-import { OCEAN_GLSL } from '../ocean.js';
+import { OCEAN_GLSL, LIFE_GLSL } from '../ocean.js';
 
 export const JOINTS = 20;                         // points along a spine
 /** Places a rest-pose point on the living spine. uP: joint positions (metres, camera-independent), uQ: joint rotations. */
@@ -35,7 +35,7 @@ float line(float d, float w){ float f=max(fwidth(d),1e-5); return smoothstep(w+f
 `.replace(' uniform mat4 viewMatrix2;', '');
 
 /** Uniforms every animal shares with the sea, by reference. */
-export const sharedUniforms = water => { const U = water.uniforms, o = {}; for (const k of ['uClouds', 'uSunDir', 'uSunCol', 'uZen', 'uHor', 'uGlow', 'uSunPow', 'uStars', 'uScatter', 'uExt', 'uAmb', 'uCausA', 'uCausB', 'uCaus', 'uCausS', 'uNoise', 'uLevel', 'uTime', 'uBelow', 'uDisp', 'uPatch', 'uScroll']) o[k] = U[k] ||= { value: null }; return o; };
+export const sharedUniforms = water => { const U = water.uniforms, o = {}; for (const k of ['uClouds', 'uSunDir', 'uSunCol', 'uZen', 'uHor', 'uGlow', 'uSunPow', 'uStars', 'uScatter', 'uExt', 'uAmb', 'uCausA', 'uCausB', 'uCaus', 'uCausS', 'uNoise', 'uLevel', 'uTime', 'uBelow', 'uDisp', 'uPatch', 'uScroll']) o[k] = U[k] ||= { value: null }; for (const k of ['uAn', 'uAm']) o[k] = U[k] ||= { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }; o.uAnC = U.uAnC ||= { value: new THREE.Vector4() }; /* the water the animals themselves raise */ return o; };
 
 /** Material for a body with a spine and up to eight fins.
  *  fins: [[x, y, z, spine place], ...] hinge points of the paired fins, right side; parts 2k+1 (right) and 2k+2 (left) turn about hinge k.
@@ -44,12 +44,12 @@ export const sharedUniforms = water => { const U = water.uniforms, o = {}; for (
  *  skin: GLSL body filling alb, rough, sil, thin, occ, bump from vP (rest place), vB, vS (side). */
 export function bodyMaterial(shared, { fins, skin, head = '', vary = '', move = '', after = '', extra = {}, side = THREE.FrontSide, finMove = '' }) {
   const n = Math.max(1, fins.length), glf = v => Number(v).toFixed(5);
-  const vert = `precision highp float; precision highp sampler2D; attribute vec4 aB; ${OCEAN_GLSL} ${SPINE_GLSL} uniform float uLevel, uSea, uLap; varying float vSea; uniform vec4 uF[${n * 2}]; uniform vec4 uTip; varying vec3 vP, vW, vN, vR; varying vec4 vB; ${vary} const vec4 HG[${n}]=vec4[${n}](${(fins.length ? fins : [[0, 0, 0, 0]]).map(f => `vec4(${f.map(glf)})`)});
+  const vert = `precision highp float; precision highp sampler2D; attribute vec4 aB; ${OCEAN_GLSL} ${LIFE_GLSL} ${SPINE_GLSL} uniform float uLevel, uSea, uLap; varying float vSea; uniform vec4 uF[${n * 2}]; uniform vec4 uTip; varying vec3 vP, vW, vN, vR; varying vec4 vB; ${vary} const vec4 HG[${n}]=vec4[${n}](${(fins.length ? fins : [[0, 0, 0, 0]]).map(f => `vec4(${f.map(glf)})`)});
 mat2 r2(float a){ float c=cos(a), s=sin(a); return mat2(c,s,-s,c); } vec3 rod(vec3 v, vec3 k, float a){ float c=cos(a), s=sin(a); return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c); }
 void main(){ vec3 p=position, n=normal; float s=aB.x; int part=int(aB.y+.5); vP=p; vR=normal; vB=aB; vec3 l=p+vec3(s,0.,0.);
  if(part>0&&part<=${fins.length * 2}){ int k=(part-1)/2; vec4 h=HG[k], f=uF[part-1]; float sd=part%2==1?1.:-1.; s=h.w; vec3 q=p-vec3(h.x,h.y,h.z*sd); float u=aB.z; ${finMove || `float fl=(f.x+f.w*u*u)*sd, blend=smoothstep(0.,.18,u); q.xy=r2(-f.y*blend)*q.xy; n.xy=r2(-f.y*blend)*n.xy; q.xz=r2(f.z*sd*blend)*q.xz; n.xz=r2(f.z*sd*blend)*n.xz; q.zy=r2(fl*blend)*q.zy; n.zy=r2(fl*blend)*n.zy;`} l=q+vec3(h.x+s,h.y,h.z*sd); }
  else if(part>=20&&part<30){ int m=part-20; float b=m==0?uTip.x:m==1?uTip.y:uTip.z; if(m==2) l.y+=b*aB.z*aB.z*(.3+.7*aB.w); else l.z+=b*aB.z*aB.z*(.3+.7*aB.w); }
- ${move} vec3 w; spine(s,l,n,w); vW=w; vN=n; vSea=uLap>0.?uLevel+oceanHeight(w.xz):uSea; ${after} gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
+ ${move} vec3 w; spine(s,l,n,w); vW=w; vN=n; vSea=uLap>0.?uLevel+oceanHeight(w.xz)+lifeUp(w.xz):uSea; ${after} gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
   const frag = LIFE_HEAD + ` varying float vSea; varying vec3 vP, vW, vN, vR; varying vec4 vB; uniform float uLen; uniform vec4 uVar; ${vary.replace(/attribute[^;]*;|uniform[^;]*;/g, '')} ${head}
 void main(){ gSea=vSea; vec3 V=normalize(cameraPosition-vW), N=normalize(vN)*(gl_FrontFacing?1.:-1.), P=vP, alb=vec3(.4); float px=max(length(fwidth(vP)),1e-6), rough=.45, sil=0., thin=0., occ=1., bump=0., part=floor(vB.y+.5); 
 ${skin}
