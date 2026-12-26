@@ -2,13 +2,13 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T14:09:13+00:00",
+ "updated": "2026-12-26T14:43:31+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Passed the pilot whale's shape, and its skin in air. Next: its skin under water, and the seabirds."
+   "now": "Judging how whales and dolphins come up, go down and swim."
   },
   {
    "n": 2,
@@ -58,15 +58,15 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Goes by as if on a rail: hardly rolls, hardly turns"
+      "Now rolls, wanders and turns; being judged"
      ],
      "good": "tail beat"
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
       "A small saddle is left at the neck when the head lifts",
       "Its blow is a dense, tall fog; should be low, bushy and gone in a second or two"
@@ -86,7 +86,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Coming up and going down",
+   "now": "Breath, dive and swimming are being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -108,19 +108,18 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Every turn at the tightest circle",
-      "Keeps up with a fast boat for minutes"
+      "Each turn now draws its own circle, mostly wide; being judged"
      ],
      "good": "tail and flippers"
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "A plank on a seesaw: head, back and fin out together",
-      "Flukes come up without a bow in the tail stock"
+      "Dive: now rolls over and lifts its tail; being judged",
+      "Breath: smooth now, but perhaps too low in the water and too long"
      ]
     }
    }
@@ -136,7 +135,7 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Coming up and going down",
+   "now": "Surfacing is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -164,9 +163,9 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Bobs; should lie like a log, blow for minutes, then arch and lift its flukes"
+      "Now arches and lifts its flukes before the deep dive; not yet seen in pictures"
      ]
     }
    }
@@ -182,7 +181,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Coming up and going down",
+   "now": "Surfacing is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -210,9 +209,9 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "judging",
      "left": [
-      "Back is short and humped; should be very long, flat and slide by for seconds"
+      "Now a long roll without flukes; not yet seen in pictures"
      ]
     }
    }
@@ -228,7 +227,7 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Next, once the light on skin is right",
+   "now": "Swimming is being judged; body and skin come next",
    "parts": {
     "shape": {
      "passed": 0,
@@ -251,9 +250,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Turns flat; should bank 30 to 60 degrees",
+      "Banks twice as steeply as before, still less than in life",
       "Too few pauses in the beat"
      ],
      "good": "riding the bow, keeping in pairs"
@@ -280,7 +279,7 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "Waiting",
+   "now": "Swimming is being judged",
    "parts": {
     "shape": {
      "passed": 0,
@@ -300,10 +299,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "judging",
      "left": [
-      "Turns flat and never rolls",
-      "Races a moving boat without a pause; should leave"
+      "Now rolls, banks and leaves a moving boat; being judged"
      ]
     },
     "surface": {

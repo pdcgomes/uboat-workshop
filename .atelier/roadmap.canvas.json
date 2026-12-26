@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T14:09:13+00:00",
+ "updated": "2026-12-26T14:43:31+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -35,7 +35,7 @@
  ],
  "now": {
   "doing": "Every animal once more: shape, skin, swimming, and how it comes up and goes down.",
-  "detail": "The pilot whale has its first yes from the biologist, for its shape and its skin in air; two small repairs are left there, then its skin under water. The humpback's way through the surface is being corrected. New seabirds are being built. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
+  "detail": "The pilot whale has its first yes from the biologist, for its shape and its skin in air; two small repairs are left there, then its skin under water. The humpback now rolls over its back and lifts its tail when it dives; the biologist is judging that and the swimming of whales and dolphins. New seabirds are being built. All 17 kinds were measured swimming: the tail beats are right, the turns, rolls and fins are being corrected.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
@@ -219,7 +219,7 @@
       {
        "title": "Whales at the surface: the back slides over like a rope over a drum",
        "state": "doing",
-       "note": "humpback first"
+       "note": "first version ready: the humpback rolls over and lifts its tail; being judged"
       },
       {
        "title": "Fulmar, great shearwater, storm petrel: new bodies, wings and flight",
@@ -236,8 +236,8 @@
       },
       {
        "title": "Swimming corrected: whales, dolphins, porpoise",
-       "state": "todo",
-       "note": "after the work at the surface; more rolling and banking"
+       "state": "doing",
+       "note": "first corrections made, being judged"
       }
      ]
     },
@@ -465,8 +465,8 @@
    "role": "Whale animator",
    "owns": "Swimming, coming up, going down",
    "reviewer": "Biologist",
-   "now": "Humpback at the surface",
-   "active": true
+   "now": "First version handed in",
+   "active": false
   },
   {
    "role": "Fish animator",
@@ -485,8 +485,8 @@
   {
    "role": "Biologist",
    "owns": "First review, facts and measurements",
-   "now": "Judged pilot whale and swimming; waits for the next look",
-   "active": false
+   "now": "Judging surfacing and swimming of the whales",
+   "active": true
   },
   {
    "role": "Camera operator",
@@ -572,6 +572,10 @@
   {
    "at": "2026-12-26T14:09:13+00:00",
    "text": "A board of its own for the judging panel, with every animal and what is left to do on it"
+  },
+  {
+   "at": "2026-12-26T14:43:31+00:00",
+   "text": "New surfacing for humpback, sperm, fin and pilot whale, and better turns and rolls under water, ready to be judged"
   }
  ]
 }

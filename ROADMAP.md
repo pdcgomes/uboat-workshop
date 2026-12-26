@@ -24,7 +24,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 |---|---|---|
 | 1 | Survey of all animals beside photographs | done |
 | 2 | Pilot whale: new body and skin | in progress; shape and skin in air passed the biologist |
-| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress, humpback first |
+| 3 | Whales at the surface: the back slides over like a rope over a drum | in progress, first version being judged |
 | 4 | Fulmar, great shearwater, storm petrel: new bodies, wings and flight | in progress |
 | 5 | Swimming under water: measured against the real animals, then corrected | measured; corrections in progress |
 | 6 | Light on skin for all: bright backs, darker bellies, moving light from the waves | next |
