@@ -39,7 +39,7 @@ Sharks, whales, dolphins, jellyfish, shoals and seabirds come and go, depending 
 | ![](docs/img/blue-shark.jpg) **A blue shark** inspects the submerged boat, with sunlight playing over the hull. | ![](docs/img/dolphins.jpg) **Common dolphins** at the bow. |
 
 ![](docs/img/breach.jpg)
-**A humpback breaches.** It does so on about one visit in eight; more often it dives with its flukes in the air.
+**A humpback breaches.** It does so on about one visit in eight; more often it dives with its flukes in the air. While an animal is near, buttons under "Behaviour" ask it for the rare things: a leap, or a dive with the tail up.
 
 ![](docs/img/humpback-dive.jpg)
 **A humpback goes down.** Water runs off the trailing edge of the flukes in threads that break into beads.
