@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T02:54:12+00:00",
+ "updated": "2026-12-27T02:56:30+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,14 +43,13 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Second review"
+      "Third look after the last corrections"
      ],
      "good": [
-      "Rounded jaw, lip that stands out",
+      "6 of 10 parts passed by a strict reviewer",
+      "Throat patch in its place",
       "Eye a dark slit under a fold",
-      "Melon narrower from above",
-      "Heart on the throat",
-      "Longer flippers, hooked back fin"
+      "Outline, flippers, back fin, skin"
      ]
     },
     "skin": {
@@ -219,18 +218,17 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "To be reviewed",
-      "Jaw not longer than the snout",
-      "Eye with a dark ring from very near"
+      "Blowholes perhaps too far forward, to be measured",
+      "Flipper root like a white collar",
+      "Pale chevron too broad and soft",
+      "Left border like torn paper",
+      "Tail root lies on the blade like a rod"
      ],
      "good": [
-      "Flat pointed head with one ridge",
-      "Right jaw white, left jaw dark",
-      "Throat grooves",
-      "Flippers with a shoulder",
-      "Flukes with a notch"
+      "4 of 10 parts passed by a strict reviewer",
+      "Outline, back fin, skin, under water"
      ]
     },
     "skin": {
@@ -411,18 +409,17 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Head from ahead too small",
-      "Open mouth less round than in photographs, gum too pink",
-      "Hollow nape when the head is fully lifted",
-      "Edge of the lip dark under water"
+      "Lower teeth stained brown",
+      "Upper gum too deep, striped like a curtain",
+      "No palate, a black hole",
+      "Step at the corner of the mouth",
+      "Breast fins about 15 percent too short"
      ],
      "good": [
-      "Teeth lighter than the gum",
-      "Mouth in the right place",
-      "Bite lifts the head, upper jaw comes forward",
-      "Border of grey and white is torn, not drawn"
+      "4 of 10 parts passed by a strict reviewer",
+      "Outline, eye, back fin, tail"
      ]
     },
     "skin": {
@@ -1261,6 +1258,27 @@ export const data = {
    "title": "Humpback's leap, three versions as outlines",
    "ok": false,
    "text": "Tonight's version best with 6 of 10; the one you rejected got 3. Tips over too fast in the air, head goes in before the tail. Right order of versions without knowing them, but the reviewer missed most rows made wrong on purpose"
+  },
+  {
+   "at": "2026-12-27T02:56:30+00:00",
+   "who": "Second body reviewer",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "6 of 10, nearest to release. Throat patch too far back, crease like a second mouth, eye like a rivet"
+  },
+  {
+   "at": "2026-12-27T02:56:30+00:00",
+   "who": "Second body reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "4 of 10. Good outline and skin; flipper roots, chevron, border and tail root to correct"
+  },
+  {
+   "at": "2026-12-27T02:56:30+00:00",
+   "who": "Second body reviewer",
+   "title": "Great white",
+   "ok": false,
+   "text": "4 of 10. Mouth still wrong: stained teeth, gum too deep, no palate"
   }
  ]
 };
