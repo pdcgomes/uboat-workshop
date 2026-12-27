@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T06:34:48+00:00",
+ "updated": "2026-12-27T07:03:36+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -665,6 +665,12 @@
    "decision": "Thrown water is drawn as swarms of drops that follow from the simulated pieces",
    "why": "Photographs of breaches show a closed cloud of very fine drops. Large textured leaves always looked like a fence of white posts",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "decision": "The skeleton goes on to other whales only when the humpback's leap has passed",
+   "why": "All of them will use the same body in the same water: a fault in how it sinks would be copied eight times",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1111,6 +1117,18 @@
   {
    "at": "2026-12-27T06:34:48+00:00",
    "text": "Sharks round 3 done: pointed snout and dark mouth for the great white, flat sharp tail and thin blade for the hammerheads. Goes to a blind comparison with the version before"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "text": "Humpback leap round 8 judged blind with rounds 6 and 7: best of the three, 6.5 of 10 (climb 7.5, air 7.5, after the landing 5.5). Not passed. Measured since: it sinks 3 m where weight and drag ask for 5 to 6. Round 9 works on that alone, then on the swim back up"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "text": "Sharks round 3 on the bench. Blind comparison: the new version is better in all three (great white 6.5, was 5.5; scalloped hammerhead 6, was 4.5; smooth hammerhead 6.5, was 5.5). Under water their backs are lit too brightly: that is the shared light, being corrected"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "text": "Common dolphin and harbour porpoise: first round of new bodies in progress"
   }
  ]
 }

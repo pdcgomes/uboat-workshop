@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T06:34:48+00:00",
+ "updated": "2026-12-27T07:03:36+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -128,9 +128,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "After the landing: plunge, rest, breath",
-      "Speed grows with each stroke",
-      "More curl in the air"
+      "Sink deeper after the landing",
+      "Swim up with two slow strokes",
+      "Slower beat in the climb"
      ],
      "good": "slow stroke, seen in pictures"
     },
@@ -138,9 +138,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Sheets of water to the side",
-      "White water that stays",
-      "Water thrown as it leaves the sea"
+      "Spray judged by an independent eye",
+      "Sheets of water off the back"
      ],
      "good": [
       "No speed out of nothing at the hit",
@@ -274,7 +273,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Passed under the old rules, to be judged again"
      ],
@@ -322,7 +321,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Flipper and its dark stripe cannot be made out"
      ],
@@ -413,9 +412,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Snout a pointed cone",
-      "Mouth slot higher and dark",
-      "Breast fins darker under water"
+      "Upper teeth covered at rest",
+      "Darker back under water",
+      "Lower teeth slimmer, uneven"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -457,9 +456,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Front edge a thin blade",
-      "Middle notch deepest",
-      "Tail tip sharp"
+      "Dents only at the edge",
+      "Pelvic fins hang",
+      "Matt neck"
      ],
      "good": "fin, head, long tail"
     },
@@ -496,8 +495,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Tail tip sharp",
-      "Colour a little warmer"
+      "Matt neck and shoulder",
+      "Fuller tip of the back fin",
+      "Pelvic fins hang"
      ],
      "good": "fin, head, long tail"
     },
@@ -1424,6 +1424,34 @@ export const data = {
    "title": "Pilot whale",
    "ok": false,
    "text": "6.5 of 10 (before: 5.5). The lip is a hard button; the darkness in the sea is corrected since"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "who": "Blind comparison, leap round 8",
+   "title": "Humpback",
+   "ok": false,
+   "text": "6.5 of 10 (round 6 by the same eye: 5.5). The tail starts and drives the climb; after the landing it sinks too little and rises without a real stroke"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "who": "Blind comparison, sharks round 3",
+   "title": "Great white",
+   "ok": false,
+   "text": "6.5 of 10 (before: 5.5). Snout and mouth right; too many upper teeth bare at rest, back glows under water"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "who": "Blind comparison, sharks round 3",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "6 of 10 (before: 4.5). Dents of the front edge run back as grooves, pelvic fins too flat"
+  },
+  {
+   "at": "2026-12-27T07:03:36+00:00",
+   "who": "Blind comparison, sharks round 3",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "6.5 of 10 (before: 5.5). A metallic sheen on neck and shoulder"
   }
  ]
 };
