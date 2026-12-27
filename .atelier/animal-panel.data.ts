@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T08:28:41+00:00",
+ "updated": "2026-12-27T08:36:06+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -41,10 +41,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Flat lip",
-      "Throat patch brighter under water"
+      "Lip of the earlier version",
+      "Brighter throat patch"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -100,10 +100,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "White patches thin out like smoke",
-      "Broad round folds"
+      "Smooth folds at the cheek",
+      "Patch behind the eye"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -163,10 +163,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Thin pale lip line",
-      "One round curve on the head"
+      "Soft edge of the pale lip",
+      "Line of the brow"
      ],
      "good": [
       "Level mouth, no smile",
@@ -216,10 +216,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "One strong pale chevron, quiet flank",
-      "Root of the flipper"
+      "Pale shoulder that shows from above",
+      "Quieter flank"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -1523,6 +1523,34 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "7 of 10 (before: 6). Same foot of the breast fin, back fin too broad"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "who": "Blind comparison, whales round 5",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "Before: 6.5 of 10, round 5: 5.5. Skin like brushed metal, pale chevron too weak"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "who": "Blind comparison, whales round 5",
+   "title": "Long-finned pilot whale",
+   "ok": false,
+   "text": "Round 5: 6.5 of 10, before: 6.5. Better in the sea; the lip was better before"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "who": "Blind comparison, whales round 5",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Before: 6.5 of 10, round 5: 6.5 and softer. The white patch behind the eye looks rolled on"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "who": "Blind comparison, whales round 5",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Before: 6.5 of 10, round 5: 6. The pale lip looks like torn paper"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T08:28:40+00:00",
+ "updated": "2026-12-27T08:36:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -79,6 +79,13 @@
    "title": "Under water: as the eye sees it, or as a photograph?",
    "detail": "Now everything goes blue-green with distance, as for a diver. Photographs are corrected, so whales look grey in front of blue. The reviewer compares with photographs and marks ours down for it. Tell me in the chat which you prefer.",
    "unblocks": "The colour of all animals under water",
+   "blocking": false
+  },
+  {
+   "id": "skin-source",
+   "title": "May real photographs be a source for the skins?",
+   "detail": "So far photographs are only looked at and every skin is painted by formula. The whales stay at 6 to 7 of 10 that way. Free photographs (public domain, for example from NOAA) could give the fine detail: scars, spots, folds. They would then be part of the public repository, with their source named.",
+   "unblocks": "Whale skins above 7 of 10",
    "blocking": false
   }
  ],
@@ -690,6 +697,12 @@
    "decision": "The great white on the bench joins two rounds: teeth, eye and light of round 4, border of grey and white of round 3",
    "why": "The blind reviewer named exactly those parts as the better ones",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "decision": "After the joining round no more skin rounds for the whales with the present method",
+   "why": "Two rounds in a row changed much and gained nothing in the blind comparison: 6 to 7 of 10 looks like the ceiling of skin painted by formula. More needs another source of detail",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1200,6 +1213,14 @@
   {
    "at": "2026-12-27T08:28:40+00:00",
    "text": "Whale bodies round 5 finished, waiting for the blind comparison. Sharks round 5 in progress"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "text": "Blind comparison of whale bodies round 5: only the pilot whale is better, by a hair. Fin whale, humpback and sperm whale were better before and stay as they were. Next: join the best parts of both, nothing else"
+  },
+  {
+   "at": "2026-12-27T08:36:06+00:00",
+   "text": "The larger splash checked in the open sea of the main simulation, in a copy: it holds up there too"
   }
  ]
 }
