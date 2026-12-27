@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-26T23:20:37+00:00",
+ "updated": "2026-12-27T00:01:40+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -295,7 +295,8 @@
      "items": [
       {
        "title": "Benchmark: checked photographs and a sheet for every kind",
-       "state": "doing"
+       "state": "doing",
+       "note": "sheets for 12 kinds written"
       },
       {
        "title": "Animal bench: skeleton, skin, slow motion and live graphs on a page of its own",
@@ -305,7 +306,7 @@
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "pilot whale done; humpback swims, its leap still too weak"
+       "note": "pilot whale nearly, one size still wrong; humpback swims, its leap still too weak"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
@@ -808,6 +809,18 @@
   {
    "at": "2026-12-26T23:20:37+00:00",
    "text": "Pilot whale on its skeleton: head, back and fin now come clear at the breath and the chest stays stiff, all marks green. Humpback swims, turns and dives well on it; its breath, leap and tail dive are not right yet, second round started"
+  },
+  {
+   "at": "2026-12-27T00:01:40+00:00",
+   "text": "Great white rebuilt after the photographs: broad chin, dark mouth with single teeth, new border, gills, fins. To see on the bench. Seen from ahead it still smiles; an independent reviewer who is not told which version is new looks at it now"
+  },
+  {
+   "at": "2026-12-27T00:01:40+00:00",
+   "text": "Sperm whale: new body, head and skin started"
+  },
+  {
+   "at": "2026-12-27T00:01:40+00:00",
+   "text": "Pilot whale's skeleton: two of three individuals tested are right, a third swings too wide; back to work"
   }
  ]
 }

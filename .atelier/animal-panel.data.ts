@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-26T23:16:44+00:00",
+ "updated": "2026-12-27T00:01:40+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -147,7 +147,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Lower jaw hangs under the head like a pipe",
       "Hump like a sail; no eye, no blowhole, no mouth line"
@@ -156,7 +156,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Folds look like computer camouflage instead of long soft waves",
       "Flukes like glass"
@@ -381,10 +381,14 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Head too long, low and pointed; mouth small and without gape",
-      "Gill slits look painted, pelvic fin like a shard"
+      "From ahead the mouth still smiles",
+      "Snout too long and slim",
+      "Gills like ruled lines"
      ],
-     "good": "girth, snout, tail"
+     "good": [
+      "Deep white chin",
+      "Dark mouth with single teeth"
+     ]
     },
     "skin": {
      "passed": 0,
