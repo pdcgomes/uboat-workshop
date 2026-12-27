@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T18:02:33+00:00",
+ "updated": "2026-12-27T18:07:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -72,20 +72,6 @@
    "id": "full-screen",
    "title": "Does full screen come on by itself when you turn the phone?",
    "detail": "Press Done if it does.",
-   "blocking": false
-  },
-  {
-   "id": "water-eye",
-   "title": "Under water: as the eye sees it, or as a photograph?",
-   "detail": "Now everything goes blue-green with distance, as for a diver. Photographs are corrected, so whales look grey in front of blue. The reviewer compares with photographs and marks ours down for it. Tell me in the chat which you prefer.",
-   "unblocks": "The colour of all animals under water",
-   "blocking": false
-  },
-  {
-   "id": "skin-source",
-   "title": "May real photographs be a source for the skins?",
-   "detail": "So far photographs are only looked at and every skin is painted by formula. The whales stay at 6 to 7 of 10 that way. Free photographs (public domain, for example from NOAA) could give the fine detail: scars, spots, folds. They would then be part of the public repository, with their source named.",
-   "unblocks": "Whale skins above 7 of 10",
    "blocking": false
   }
  ],
@@ -790,6 +776,18 @@
    "decision": "Three of four new whale skins were not taken",
    "why": "The blind comparison preferred the old ones. A newer version only replaces an older one when it wins",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T18:07:06+00:00",
+   "decision": "Under water stays as a diver's eye sees it",
+   "why": "Colour correction, as in photographs, can come as a later stage",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-27T18:07:06+00:00",
+   "decision": "Free, public domain photographs may be a source for the whales' skins",
+   "why": "Skin painted by formula alone still looks artificial from near. Each picture's source and licence is noted",
+   "by": "you"
   }
  ],
  "log": [
@@ -1656,6 +1654,10 @@
   {
    "at": "2026-12-27T18:02:33+00:00",
    "text": "White shark and both hammerheads: a close-up round has begun (skin from near, snout and teeth, the hammerheads' eye)"
+  },
+  {
+   "at": "2026-12-27T18:07:06+00:00",
+   "text": "The animal bench runs smoothly on the phone. Search for public domain photographs of whale skin has begun; the humpback goes first"
   }
  ]
 }
