@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T11:54:21+00:00",
+ "updated": "2026-12-27T11:56:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1420,6 +1420,10 @@
   {
    "at": "2026-12-27T11:54:21+00:00",
    "text": "Porpoise: the lighter, cloudy flipper won (7 against 6.5), its root now runs softly into the skin. On the bench"
+  },
+  {
+   "at": "2026-12-27T11:56:58+00:00",
+   "text": "Bench: the great white has a new behaviour, Bite. Its jaw is now kept in every frame, so slow motion and going back show the mouth as it was"
   }
  ]
 }
