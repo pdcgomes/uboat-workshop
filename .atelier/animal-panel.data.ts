@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T07:38:11+00:00",
+ "updated": "2026-12-27T08:06:40+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -127,9 +127,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Sink deeper after the landing",
-      "Swim up with two slow strokes",
-      "Slower beat in the climb"
+      "First stroke after the landing without a snap",
+      "Falls harder, sinks deeper",
+      "Slower strokes in the climb"
      ],
      "good": "slow stroke, seen in pictures"
     },
@@ -270,7 +270,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Mouth ends earlier",
       "Eye a dark drop",
@@ -320,7 +320,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Small soft snout spot",
       "Cheek stripe",
@@ -411,11 +411,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Upper teeth covered at rest",
-      "Darker back under water",
-      "Lower teeth slimmer, uneven"
+      "Foot of the breast fin",
+      "Torn, lumpy gum",
+      "Belly darker towards the keel"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -455,11 +455,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Dents only at the edge",
-      "Pelvic fins hang",
-      "Matt neck"
+      "Foot of the breast fin",
+      "Flatter gills",
+      "Smaller mouth from ahead"
      ],
      "good": "fin, head, long tail"
     },
@@ -494,11 +494,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Matt neck and shoulder",
-      "Fuller tip of the back fin",
-      "Pelvic fins hang"
+      "Foot of the breast fin",
+      "Flatter gills",
+      "Narrower back fin"
      ],
      "good": "fin, head, long tail"
     },
@@ -1495,6 +1495,34 @@ export const data = {
    "title": "Harbour porpoise",
    "ok": false,
    "text": "7.5 of 10 from 5 to 10 m, 6 close (before: 3.5 and 2.5). Dark snout spot too large and too sharp, cheek stripe reads as a second mouth"
+  },
+  {
+   "at": "2026-12-27T08:06:40+00:00",
+   "who": "Blind review, leap round 9",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 of 10 (climb 7.5, air 7.5, after the landing 6.5; round 8 by the same eye: 4.5). Sinks and swims up. Left: a snap of the tail, a harder fall, slower strokes"
+  },
+  {
+   "at": "2026-12-27T08:06:40+00:00",
+   "who": "Blind comparison, sharks round 4",
+   "title": "Great white",
+   "ok": false,
+   "text": "Round 3: 7 of 10, round 4: 6.5. Teeth like a denture, gum too smooth. The mix of both rounds has not been judged"
+  },
+  {
+   "at": "2026-12-27T08:06:40+00:00",
+   "who": "Blind comparison, sharks round 4",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7 of 10 (before: 6). Breast fin sits on like a board, gills like louvres"
+  },
+  {
+   "at": "2026-12-27T08:06:40+00:00",
+   "who": "Blind comparison, sharks round 4",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7 of 10 (before: 6). Same foot of the breast fin, back fin too broad"
   }
  ]
 };
