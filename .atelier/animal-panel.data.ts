@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T20:13:12+00:00",
+ "updated": "2026-12-27T20:18:30+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -381,15 +381,16 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Trial piece for the shared parts of all faces",
+   "now": "New eye, gills and lips being compared; mouth from ahead comes next",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "White and grey meet like torn paper, mouth without flesh"
+      "From ahead the mouth still grins",
+      "Teeth too thin and too far apart"
      ],
-     "good": "resting mouth, bite, nose from ahead",
+     "good": "Real eye, gill flaps and lips",
      "mark": 7.5
     },
     "skin": {
@@ -502,11 +503,11 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head and skin being rebuilt like the remora",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Jaw and gill cover drawn like ink lines"
      ],
@@ -544,11 +545,11 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Next after the tuna, with the same parts",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Face without bones"
      ],
@@ -821,16 +822,16 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "Head and skin are being rebuilt",
+   "now": "Rebuilt and on the bench; a round of corrections is being compared",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Snout nearly twice too long, mouth too low"
+      "Softer gill edges and higher back fin: made, being compared"
      ],
-     "good": "side view",
-     "mark": 8
+     "good": "Lips, gill plates and snout",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
@@ -2642,6 +2643,13 @@ export const data = {
    "title": "Remora",
    "ok": true,
    "text": "Looks much better"
+  },
+  {
+   "at": "2026-12-27T20:18:30+00:00",
+   "who": "Fish photographer, blind",
+   "title": "Pilot fish",
+   "ok": true,
+   "text": "New better in 11 of 11 pictures. Correct 7 (before 5.5), alive close up 6 (before 3). Still to do: softer gill edges, smoother face, higher back fin, eye without dots"
   }
  ]
 };
