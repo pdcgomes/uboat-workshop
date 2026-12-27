@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T06:11:19+00:00",
+ "updated": "2026-12-27T06:34:48+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -659,6 +659,12 @@
    "decision": "New versions of an animal are compared blind with the version before, by one reviewer in one sitting",
    "why": "Each new reviewer had been stricter than the last, so marks from different rounds could not show progress",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T06:34:48+00:00",
+   "decision": "Thrown water is drawn as swarms of drops that follow from the simulated pieces",
+   "why": "Photographs of breaches show a closed cloud of very fine drops. Large textured leaves always looked like a fence of white posts",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1093,6 +1099,18 @@
   {
    "at": "2026-12-27T06:11:19+00:00",
    "text": "Light on animals under water, second correction: broad soft light on the back instead of thin threads, very dark skin no longer black. Checked on eight animals"
+  },
+  {
+   "at": "2026-12-27T06:34:48+00:00",
+   "text": "Splash on the bench: thrown water is now a cloud of many small drops (36 for each piece of water the simulation throws) instead of large leaves. Dense it is a white wall, thin it is spray. No errors with humpback, dolphin, sperm whale and pilot whale"
+  },
+  {
+   "at": "2026-12-27T06:34:48+00:00",
+   "text": "White water where a whale falls now stays in the open sea: solid for some seconds, lace after 20. Cause found: the sea's foam faded far too fast there. Foam along the hull is unchanged, picture for picture"
+  },
+  {
+   "at": "2026-12-27T06:34:48+00:00",
+   "text": "Sharks round 3 done: pointed snout and dark mouth for the great white, flat sharp tail and thin blade for the hammerheads. Goes to a blind comparison with the version before"
   }
  ]
 }
