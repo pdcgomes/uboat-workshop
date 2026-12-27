@@ -65,7 +65,9 @@ float lipd(vec2 c, vec3 p){ return (c.y-vmo(p.x))*.2; } // way from the line of 
 // behind the corner a crease turns down: how far from it, and how far along
 vec2 bend(vec3 p){ vec2 a=vec2(${f(HS)},${f(HY)}), b=vec2(.0095,-.0125), q=p.xy-a; float t=clamp(dot(q,b)/dot(b,b),0.,1.); q-=b*t; q.x+=.0035*sin(t*3.14159); return vec2(length(q),t); }
 // the long folds behind the head: ridges that run with the body, join and part
-float fold(vec2 c, float s, vec4 n, vec4 n2){ float v=c.y, on=smoothstep(.345,.425,s+(n.g-.5)*.06)*smoothstep(.95,.74,s+(n.b-.5)*.05); if(on<=0.) return 0.; vec2 q=vec2(v*.64+(n.r-.5)*.085+(n2.g-.5)*.010,s*1.45+.31); float a=textureLod(uNoise,q,1.7).a, b2=textureLod(uNoise,q*vec2(1.9,1.6)+vec2(.37,.11),1.5).a, bk=smoothstep(.8,.97,v); return on*((a-.5)*1.15+(b2-.5)*.3)*mix(1.,.6,bk); }
+float fold(vec2 c, float s, vec4 n, vec4 n2){ float v=c.y, on=smoothstep(.345,.425,s+(n.g-.5)*.06)*smoothstep(.95,.74,s+(n.b-.5)*.05); if(on<=0.) return 0.; float w=(n.r-.5)*.085+(n2.r-.5)*.020, di=smoothstep(.56,.74,s+(n.a-.5)*.08), bk=smoothstep(.8,.97,v);
+ /* two sets of short ridges a few degrees apart: where they meet they join, where they leave one another a furrow opens */ vec2 q=vec2(v*.90+s*.20+w,s*3.9+.31), k=vec2(v*.80-s*.26+w+.37,s*4.6+.11), e=vec2(0.,.026); float a=.5*(textureLod(uNoise,q+e,1.9).a+textureLod(uNoise,q-e,1.9).a), b2=.5*(textureLod(uNoise,k+e,1.9).a+textureLod(uNoise,k-e,1.9).a), f=max(a,b2)*.75+min(a,b2)*.25-.54;
+ /* on the hind back the ridges are cut up into dimples */ float d=textureLod(uNoise,vec2(v*1.1+s*.5+w,s*2.6+.2),1.8).g-.5; return on*mix(f*1.85,f*.8+d*1.1,di)*mix(1.,.6,bk); }
 // cut: 1 everything, for the shading; 0 only the broad forms the mesh can follow
 float ridge(float z, float w){ return exp(-(sqrt(z*z+.00002)-.0045)/w); }
 float relief(vec2 c, vec3 p, float cut){
