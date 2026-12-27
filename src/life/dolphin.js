@@ -5,7 +5,6 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { Build, Loft, curve, sstep, lerp, clamp, glslCurve } from './geo.js';
 import { bodyMaterial, plateOf } from './skin.js';
 import { VARY, bake, f5 as f } from './shark.js';
-import { KIND } from './cetacean.js'; // read only when that file builds its list, see `tuck` in DOLPHIN
 
 /** The frame of a flipper: at: where its span starts inside the body, drop: how far it hangs below level. For the side sd: the way of its span, and where a point of its own plane lies. */
 const arm = (at, drop) => sd => { const c = Math.cos(drop), s = Math.sin(drop); return { up: [0, -s, sd * c], place: (x, y, t) => [at[0] + x, at[1] - y * s + t * c, sd * (at[2] + y * c + t * s)] }; };
@@ -124,7 +123,7 @@ const hinge = [...ARM(1).place((PEC.le[0][0] + PEC.te[0][0]) / 2, Y0, 0), PEC.hi
 /** The parts of the kind that are its own shape and skin; how it moves stays with the entry in cetacean.js. */
 export const DOLPHIN = {
   body: BODY, dorsal: [DORSAL.le, DORSAL.te, DORSAL.thick], pec: { at: [-.208, -.012, 0], hinge: PEC.hinge }, eye: EYE, wet: .16, flukes: plan(FRONT, REAR, HALF),
-  /* cetacean.js spreads this object into its list; the porpoise, which still has its old general shape there, gets its own at that moment */ get tuck() { if (KIND.porpoise.build !== PORPOISE.build) Object.assign(KIND.porpoise, PORPOISE); return [.2, .3, .35]; }, // the flippers lie back against the chest: raised, swept back (radians), share of their trim that is left
+  tuck: [.2, .3, .35], // the flippers lie back against the chest: raised, swept back (radians), share of their trim that is left
   build: geometry,
   material: (shared, life) => own(shared, life, hinge, plan(FRONT, REAR, HALF), SKIN, MOVE, KINDOF),
   /** Who this one is, from its length and its number. */

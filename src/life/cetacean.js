@@ -4,7 +4,7 @@ import { Build, clamp, lerp, rng, glslCurve, sstep } from './geo.js';
 import { bodyMaterial, plateOf } from './skin.js';
 import { Swimmer, drift, damp } from './swim.js';
 import { HUMPBACK } from './humpback.js';
-import { PILOT } from './pilot.js'; import { DOLPHIN } from './dolphin.js'; import { SPERM } from './sperm.js'; import { FIN } from './fin.js';
+import { PILOT } from './pilot.js'; import { DOLPHIN, PORPOISE } from './dolphin.js'; import { SPERM } from './sperm.js'; import { FIN } from './fin.js';
 
 // flukes seen from above, [x, z] from the left tip over the root to the right tip
 const flukes = (span, chord, sweep, notch, x0 = -.905) => { const h = span / 2, le = [], te = []; for (const [u, a, b] of [[-1, 1, 1.02], [-.82, .72, .99], [-.55, .42, .93], [-.26, .13, .93], [-.05, 0, .92 - notch], [.05, 0, .92 - notch], [.26, .13, .93], [.55, .42, .93], [.82, .72, .99], [1, 1, 1.02]]) { le.push([x0 - sweep * a, u * h]); te.push([x0 - Math.max(sweep * a + .001, chord * b), u * h]); } return [le, te]; };
@@ -44,7 +44,7 @@ export const KIND = {
     /* its body, head, mouth, fins and skin: fin.js */
   },
 };
-KIND.humpback = HUMPBACK; KIND.pilotWhale = { ...PILOT, trim: 1 }; KIND.dolphin = { ...KIND.dolphin, ...DOLPHIN }; KIND.spermWhale = { ...KIND.spermWhale, ...SPERM }; KIND.finWhale = { ...KIND.finWhale, ...FIN }; /* its own shape and skin; how it moves stays above */
+KIND.porpoise = { ...KIND.porpoise, ...PORPOISE }; KIND.humpback = HUMPBACK; KIND.pilotWhale = { ...PILOT, trim: 1 }; KIND.dolphin = { ...KIND.dolphin, ...DOLPHIN }; KIND.spermWhale = { ...KIND.spermWhale, ...SPERM }; KIND.finWhale = { ...KIND.finWhale, ...FIN }; /* its own shape and skin; how it moves stays above */
 function geometry(K, q) {
   const b = new Build(), d = [1, 1, .55, .3][q], n = v => Math.max(3, Math.round(v * d)); b.body(K.body, n(96), n(40)); if (K.jaw) { const f = b.at; b.body(K.jaw, n(30), n(18), { part: 10, from: K.jaw[0][0] }); b.at = f; }
   const [dl, dt, dh] = K.dorsal, [fl, ft, fh] = K.flukes; b.fin(dl, dt, { nu: n(18), nv: n(9), thick: dh, part: 20, flare: .8 }); for (const [x, y, h] of K.knuckles || []) b.fin([[x + .02, y - .006], [x + .012, y + h * .3], [x, y + h * .5]], [[x - .02, y - .009], [x - .012, y + h * .2], [x - .004, y + h * .48]], { nu: n(6), nv: n(6), thick: .4, part: 23 });
