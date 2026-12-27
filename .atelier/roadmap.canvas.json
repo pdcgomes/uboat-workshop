@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T01:41:44+00:00",
+ "updated": "2026-12-27T01:44:50+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -306,12 +306,12 @@
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "pilot whale nearly, one size still wrong; humpback swims, its leap still too weak"
+       "note": "climb and strokes right; landing needs a spine that bends sideways"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
        "state": "doing",
-       "note": "to see on the bench; hard edges at the surface still to smooth"
+       "note": "edges and jerks solved; the splash and white water in progress"
       },
       {
        "title": "No sudden changes anywhere: sea state, light, camera, boat controls, animals coming and going",
@@ -899,6 +899,10 @@
   {
    "at": "2026-12-27T01:41:44+00:00",
    "text": "Outside review of the humpback, fin whale and pilot whale bodies started; its list decides what is corrected and what rebuilt"
+  },
+  {
+   "at": "2026-12-27T01:44:50+00:00",
+   "text": "Moving water, third round: no more dark folds, largest jerk 0.4 cm in a calm sea (was 1.7), sinking backs are covered, leap presses a hollow of 0.8 m into the sea. Not passed by me: walls of 0.7 m at a landing, photographs show about 3 m; too little white round tail and flippers. Fourth round started: one splash rule for every body part"
   }
  ]
 }
