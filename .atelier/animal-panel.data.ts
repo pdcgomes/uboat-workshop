@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T19:14:49+00:00",
+ "updated": "2026-12-27T19:24:43+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -102,16 +102,18 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Marks from free photographs are being tried"
+      "White flecks too bright",
+      "Back fin bare",
+      "Hard edges on the white fields"
      ],
      "good": "torn white with specks and scratches; passes far off in the sea",
-     "mark": 7.5
+     "mark": 7
     },
     "move": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flippers, slow beat and bend in the turn changed since: look again"
+      "Calmer flippers and front half not yet reviewed"
      ],
      "good": "swims, glides, turns and dives inside all limits on the skeleton",
      "byNumbers": true,
@@ -774,11 +776,11 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Walk changed since: look again"
+      "No bend at the ankle"
      ],
      "good": "flutters and walks on the water",
      "byNumbers": true,
-     "mark": 7.5
+     "mark": 6.5
     }
    },
    "imgNote": "second version, 26 Dec"
@@ -845,10 +847,10 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Changed since: look again"
+      "One crosses over the shark's snout"
      ],
      "good": "keeps station round the shark",
-     "mark": 7
+     "mark": 6.5
     }
    }
   }
@@ -2511,6 +2513,34 @@ export const data = {
    "title": "Remora",
    "ok": false,
    "text": "Blocky and inorganic"
+  },
+  {
+   "at": "2026-12-27T19:24:43+00:00",
+   "who": "Blind comparison, skin",
+   "title": "Humpback",
+   "ok": false,
+   "text": "New skin better in all 14 pictures, 7 against 5. White flecks too bright, back fin bare, ochre patch and white fields hard-edged"
+  },
+  {
+   "at": "2026-12-27T19:24:43+00:00",
+   "who": "Blind comparison, movement",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Better than before: slow climb 6 against 5, turn 6.5 against 6. Flippers still followed the beat, front half rocked"
+  },
+  {
+   "at": "2026-12-27T19:24:43+00:00",
+   "who": "Blind comparison, movement",
+   "title": "Pilot fish",
+   "ok": false,
+   "text": "Slightly better, 6.5 against 6, not certain. One crosses over the shark's snout"
+  },
+  {
+   "at": "2026-12-27T19:24:43+00:00",
+   "who": "Blind comparison, movement",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Clearly better, 6.5 against 4. Legs still like straight scissors, no bend at the ankle"
   }
  ]
 };
