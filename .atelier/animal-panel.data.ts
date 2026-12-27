@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T16:42:06+00:00",
+ "updated": "2026-12-27T17:12:13+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -189,7 +189,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Breath rebuilt this afternoon: rises flat, blows, rolls through, fin last",
+   "now": "Third try at its breath in progress; the bench shows the earlier one, which won",
    "parts": {
     "shape": {
      "passed": 0,
@@ -218,13 +218,13 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "New breath not judged by a reviewer yet",
-      "Last arch a little flat"
+      "Comes up a little steeply, chin clear of the water",
+      "Goes down a little fast"
      ],
-     "good": "blow 8; breath by numbers good on six animals",
-     "mark": 7.5
+     "good": "back rolls through, fin last and alone",
+     "mark": 7
     }
    }
   },
@@ -239,27 +239,26 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Next round for its looks in progress",
+   "now": "New looks on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Flipper sits on like a plank",
-      "Eye"
+      "Flipper a little airbrushed, dark rim"
      ],
      "good": "back, beak, groove at the forehead",
      "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Colours too evenly filled",
-      "Dark band over the yellow patch darker"
+      "Yellow patch like a sticker: lower edge should melt into the belly",
+      "Stripe from beak to flipper too faint"
      ],
-     "good": "pattern",
-     "mark": 7
+     "good": "uneven patch, dark band over it",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
@@ -290,24 +289,23 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "Next round for its looks in progress",
+   "now": "New looks on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Flipper like a paddle set on",
-      "Blowhole a little far back"
+      "Forehead a little upright",
+      "Smudge at the root of the flipper"
      ],
-     "good": "snout, chin, back fin",
+     "good": "blended flipper, small chin spot",
      "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Flank too even",
-      "Underside dull under water"
+      "Belly under water one flat tone with a hard edge"
      ],
      "good": "soft grey cloud on the flank, one clean mouth line",
      "mark": 7
@@ -342,24 +340,26 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "You found its movement very realistic. Its looks are now judged strictly for the first time",
+   "now": "New looks on the bench: a mix of old and new that won all nine pictures",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Breast fins too short, should be long sabres",
-      "Eye too small"
+      "Tip of the breast fin ends in a small flat plate",
+      "Eye ring a little like a button"
      ],
-     "good": "long slim body, long tail"
+     "good": "long narrow fins, eye at its height, blue to the tip",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "The step from blue to white is a line, should run through silver"
+      "A narrow streak of shine on the back in the sea"
      ],
-     "good": "the blue"
+     "good": "deep blue back, clear white belly",
+     "mark": 7
     },
     "move": {
      "passed": 0,
@@ -405,7 +405,7 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Tail a little aside early in a glide"
+      "Tail aside early in a glide: measured since, 3 degrees after 1.5 seconds, as wanted; look again"
      ],
      "good": "inside all limits",
      "mark": 6.5
@@ -665,11 +665,11 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "Three rounds today. Now being put on the bench so that you can watch it",
+   "now": "On the bench now: choose it, then Beat and glide. Next round of feathers in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Made slimmer since; look again"
      ],
@@ -678,7 +678,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Smudges under the wing faint"
      ],
@@ -689,10 +689,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flight not measured yet",
+      "A flight expert is judging it",
       "Does not settle on the water yet"
      ],
-     "good": "glides and wheels"
+     "good": "glides and wheels",
+     "byNumbers": true
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -707,11 +708,11 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Three rounds today. Now being put on the bench so that you can watch it",
+   "now": "On the bench now: choose it, then Beat and glide. Next round of feathers in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Upper side too plain"
      ],
@@ -720,7 +721,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Pale feather fringes above missing"
      ],
@@ -731,10 +732,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flight not measured yet",
+      "A flight expert is judging it",
       "Does not settle on the water yet"
      ],
-     "good": "the glide"
+     "good": "the glide",
+     "byNumbers": true
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -749,11 +751,11 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Three rounds today. Now being put on the bench so that you can watch it",
+   "now": "On the bench now: choose it, then Beat and glide or Walk on the water. Next round of feathers in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Made lighter, tail longer since; look again"
      ],
@@ -762,7 +764,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Feathers missing near the wing tip",
       "Head too smooth"
@@ -774,9 +776,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flight and walking on the water not measured yet"
+      "A flight expert is judging it"
      ],
-     "good": "flutters and walks on the water"
+     "good": "flutters and walks on the water",
+     "byNumbers": true
     }
    },
    "imgNote": "second version, 26 Dec"
@@ -2275,6 +2278,41 @@ export const data = {
    "title": "Compass jellyfish",
    "ok": false,
    "text": "Shape 7, skin 6.5 (before 6.5 and 6). Frills still flat strips with even teeth"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "who": "Blind comparison, blue shark, dolphin, porpoise",
+   "title": "Blue shark",
+   "ok": false,
+   "text": "Shape 7, skin 7 (before 6 and 5.5). Blue to the tip of the snout, longer breast fins. The shine on the flank and the eye ring softened since, better again"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "who": "Blind comparison, blue shark, dolphin, porpoise",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "Shape 7.5, skin 7.5 (before 7.5 and 7). Yellow patch still a little like a sticker"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "who": "Blind comparison, blue shark, dolphin, porpoise",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "Shape 7, skin 7 (before 7 and 6.5). Belly under water one flat tone; forehead a little upright"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "who": "Breath reviewer, blind",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "New breath 5.5, the one before 7: back and fin vanished together. The one before is back"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "who": "Marks on the bench",
+   "title": "Storm petrel",
+   "ok": true,
+   "text": "No red marks left: comes down to walk on the water without a snap"
   }
  ]
 };

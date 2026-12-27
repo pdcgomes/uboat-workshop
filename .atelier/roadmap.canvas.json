@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T16:42:06+00:00",
+ "updated": "2026-12-27T17:12:13+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1616,6 +1616,18 @@
   {
    "at": "2026-12-27T16:42:06+00:00",
    "text": "Judging panel put right: many of its lists still showed the state of yesterday. Every animal now shows its latest mark beside the mark it began with, what is good, what is left and whether anyone is on it. Next round started for blue shark, dolphin and porpoise: the looks of the blue shark had not been judged under the stricter rules yet"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "text": "Fulmar, great shearwater and storm petrel are on the animal bench, with flight marks, graphs, skeleton and slow motion. The bench found a snap at once: the petrel was pulled down half a metre within one picture when it began to walk on the water. It now slows down, comes down softly, walks and takes off again"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "text": "Blue shark, dolphin and porpoise: next round of looks on the bench. For the blue shark the round's own version lost to the old one; a mix of both won all nine pictures"
+  },
+  {
+   "at": "2026-12-27T17:12:13+00:00",
+   "text": "Fin whale: the breath made this afternoon lost against the one before (5.5 against 7) and was taken back. A third one is being searched for, with the back fin last and alone in every breath"
   }
  ]
 }
