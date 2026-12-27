@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:11:13+00:00",
+ "updated": "2026-12-27T22:14:49+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -89,7 +89,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "New skin on the bench, ready for your eye",
+   "now": "Second step of the flippers being compared",
    "parts": {
     "shape": {
      "passed": 0,
@@ -114,11 +114,13 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Calmer flippers and front half not yet reviewed"
+      "Flippers: smaller, slower sweeps, one after the other (being compared)",
+      "Head nods a little too much",
+      "A jerk in the leap"
      ],
-     "good": "swims, glides, turns and dives inside all limits on the skeleton",
+     "good": "Calm flippers, a tail beat that looks right",
      "byNumbers": true,
-     "mark": 6.5
+     "mark": 6
     },
     "surface": {
      "passed": 0,
@@ -2755,6 +2757,13 @@ export const data = {
    "title": "Pilot whale",
    "ok": true,
    "text": "New head better in 11 of 11 pictures. 6 correct, 4 alive (before 4 and 2.5). Still a vinyl model up close: skin with one-way streaks, shine like stickers, lips like piping, jaw too blunt from below, throat patch flat"
+  },
+  {
+   "at": "2026-12-27T22:14:49+00:00",
+   "who": "Humpback cameraperson, blind",
+   "title": "Humpback",
+   "ok": true,
+   "text": "Calmer flippers better in 2 of 3 strips, 1 level. 6 of 10 against 5, slow cruise 7 for both; the tail beat looks right. Judged from stills, so quick jerks were not covered. Left: flippers sweep too far and in step, head nods a little too much"
   }
  ]
 };
