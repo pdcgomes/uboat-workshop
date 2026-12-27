@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T03:58:47+00:00",
+ "updated": "2026-12-27T03:58:56+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1283,36 +1283,36 @@ export const data = {
   },
   {
    "at": "2026-12-27T03:58:47+00:00",
-   "who": "pilot",
-   "title": "Independent reviewer, round 3",
+   "who": "Third body reviewer",
+   "title": "Pilot whale",
    "ok": false,
    "text": "7.5 of 10, the nearest. Nothing false in the side, head and sea views. A nick at the tail root shows close up; patches of light under water have hard edges"
   },
   {
    "at": "2026-12-27T03:58:47+00:00",
-   "who": "humpback",
-   "title": "Independent reviewer, round 3",
+   "who": "Third body reviewer",
+   "title": "Humpback",
    "ok": false,
    "text": "7 of 10. Convincing as a whole. The tail looks stuck on close up; the knobs on the head are too few and too scattered"
   },
   {
    "at": "2026-12-27T03:58:47+00:00",
-   "who": "sperm",
-   "title": "Independent reviewer, round 3",
+   "who": "Third body reviewer",
+   "title": "Sperm whale",
    "ok": false,
    "text": "6.5 of 10. The blowhole looks like a picture fault; step at the tail root; the hump sits too far back"
   },
   {
    "at": "2026-12-27T03:58:47+00:00",
-   "who": "fin",
-   "title": "Independent reviewer, round 3",
+   "who": "Third body reviewer",
+   "title": "Fin whale",
    "ok": false,
    "text": "6 of 10. The tail ends as a stump on the flukes; the pale lines behind the head look like a strap; the pale patch behind the right mouth corner is missing"
   },
   {
    "at": "2026-12-27T03:58:47+00:00",
-   "who": "great-white",
-   "title": "Independent reviewer, round 3",
+   "who": "Third body reviewer",
+   "title": "Great white",
    "ok": false,
    "text": "6.5 of 10, best of the five under water. At rest the wrong row of teeth shows: it must be the lower one; the root of the tail is blurred; snout a little too thin"
   }
