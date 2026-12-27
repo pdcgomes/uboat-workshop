@@ -36,7 +36,7 @@ function tail(M, S, na, nr) {
 }
 function leg(M, S, sd, seg) {
   const L = S.leg, [hs, hy, hz] = L.hip, dx = -Math.cos(L.rest), dy = Math.sin(L.rest), J = [sd > 0 ? 6 : 7, sd > 0 ? 6 : 7, 1], R = [], i0 = M.i.length, P = (t, up = 0, z = 0) => [-hs + dx * t - dy * up, hy + dy * t + dx * up, sd * (hz + z)], full = L.shin + L.tarsus + L.toe;
-  for (const [t, r] of [[0, 1.5], [L.shin * .9, 1.1], [L.shin, 1.3], [L.shin + L.tarsus * .5, .85], [L.shin + L.tarsus, 1.2]]) { const g = []; for (let j = 0; j < seg; j++) { const a = j / seg * TAU; g.push(M.v(P(t, Math.cos(a) * r * L.r, Math.sin(a) * r * L.r * sd), [0, 30, t / full, 0], J)); } R.push(g); } M.skin(R, false); M.outward(i0);
+  for (const [t, r] of [[0, 1.5], [L.shin * .9, 1.1], [L.shin, 1.3], [L.shin + L.tarsus * .5, .85], [L.shin + L.tarsus, 1.2], [L.shin + L.tarsus + L.toe * .4, .75], [L.shin + L.tarsus + L.toe * .9, .35]]) { const g = []; for (let j = 0; j < seg; j++) { const a = j / seg * TAU; g.push(M.v(P(t, Math.cos(a) * r * L.r, Math.sin(a) * r * L.r * sd), [0, 30, t / full, 0], J)); } R.push(g); } M.skin(R, false); M.outward(i0);
   const t0 = L.shin + L.tarsus; for (const fc of [1, -1]) { const A = M.v(P(t0), [0, 30, t0 / full, 0], J), fan = []; for (let k = -2; k <= 2; k++) { const z = k * .19 * L.toe, t = t0 + L.toe * (k % 2 ? .84 : k ? .93 : 1); fan.push(M.v(P(t, 0, z), [Math.abs(k % 2), 30, t / full, sd * z], J)); } for (let k = 0; k < 4; k++) M.tri(A, fan[k], fan[k + 1], (sd < 0) !== (fc < 0)); }
 }
 function eye(M, S, f, sd, na, nr) {
