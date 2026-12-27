@@ -17,6 +17,7 @@ import { JellyVisit } from './jelly.js';
 import { BirdVisit } from './birds.js';
 import { DolphinVisit, WhaleVisit } from './pod.js';
 import { ShoalVisit } from './fish.js';
+import { LittleVisit } from './remora.js';
 
 // The sea's own colour behind everything below the horizon. Edges of a body are smoothed against what lies behind it in the main picture, and the bright haze there drew a dotted white rim round whatever stood before dark water.
 const BACK_V = 'varying vec3 vD; uniform mat4 uInvP; void main(){ vec4 q=uInvP*vec4(position.xy,1.,1.); vD=(vec4(q.xyz/q.w,0.)*viewMatrix).xyz; gl_Position=vec4(position.xy,.999999,1.); }', BACK_F = `precision highp float; precision highp sampler2D; ${SKY_GLSL} ${WATER_GLSL} uniform float uUp; varying vec3 vD;
@@ -40,6 +41,7 @@ export const SPECIES = {
   porpoise: { label: 'Harbour porpoise', make: (l, n, o) => new DolphinVisit(l, n, o) },
   mackerel: { label: 'Mackerel shoal', make: (l, n, o) => new ShoalVisit(l, n, o) },
   bluefin: { label: 'Bluefin tuna', make: (l, n, o) => new ShoalVisit(l, n, o) },
+  remora: { label: 'Remora', make: (l, n, o) => new LittleVisit(l, n, o) }, pilotFish: { label: 'Pilot fish', make: (l, n, o) => new LittleVisit(l, n, o) },
 };
 /** Turns a place or direction about the vertical the way a heading counts: by a, the bow (1, 0, 0) goes to (cos a, 0, -sin a). */
 export function rotY(v, a) { const c = Math.cos(a), s = Math.sin(a), x = v.x; v.x = x * c + v.z * s; v.z = -x * s + v.z * c; return v; }

@@ -17,8 +17,12 @@ export const NORMS = {
   finWhale: { ...BASE, side: SIDE, hz: r(.15, .31, GO, .22), speed: r(1.6, 3, GO, 2.1), sweep: r(.11, .18, E, .15), stride: r(.4, .9), still: r(0, 1.3), radius: r(2, 10), bank: r(4, 40), limitT: r(0, 32, 'as the humpback, a little stiffer: an estimate'), limit: r(0, 11) },
   mackerel: { ...BASE, whip: 400, hz: r(3, 7, E, 4.5), speed: r(.6, 1.5, 'estimate: 2 to 3.5 lengths a second', 1), sweep: r(.15, .24, 'the same at all speeds (Videler and Wardle 1991)', .2), stride: r(.55, .95), still: r(0, 3.6), radius: r(1, 12), bank: r(0, 45), limit: r(0, 14) },
   bluefin: { ...BASE, hz: r(.5, 1.5, 'Gleiss 2019', 1), speed: r(.8, 2.6, 'mostly under .7 to 1 length a second (Gleiss 2019)', 1.6), sweep: r(.13, .21), stride: r(.55, 1.1), still: r(0, 4.0, 'beats and glides (Gleiss 2019)'), radius: r(4, 16), bank: r(3, 35) },
+  remora: { ...BASE, hz: r(2, 5, 'estimate: as other fish of this build', 3.4), speed: r(.4, 1.1, 'estimate: 1.6 to 2.4 lengths a second', .65), sweep: r(.15, .23), stride: r(.42, .8, E, .56), still: r(0, 3), radius: r(.8, 9), bank: r(1, 35), limit: r(0, 16, 'estimate: a supple fish, longer in the body than a mackerel') },
+  pilotFish: { ...BASE, hz: r(2, 5.5, 'estimate: as other fish of this build', 3.6), speed: r(.45, 1.2, 'estimate: 2 to 3 lengths a second', .72), sweep: r(.15, .23), stride: r(.5, .9, E, .66), still: r(0, 3), radius: r(.8, 9), bank: r(1, 35), limit: r(0, 14) },
   pelagia: { hz: r(.6, 1.15, E, .8), speed: r(1.5, 7), arms: r(.55, .93), snapV: r(0, 1.5) },
   compass: { hz: r(.28, .62, E, .4), speed: r(2, 12), arms: r(.55, .93), snapV: r(0, 2.5) },
 };
+/** Companions of a host (act "company"). disc: gap or overlap between disc and skin, cm; hind: least room of the rider's hind body to the skin, cm; host: usual room between a pilot fish and the skin, cm; least, mate: least room to the skin and to the next fish, cm; beat: a second; loose: how much a pilot fish wanders in the host's frame, cm. */
+export const COMPANY = { disc: r(0, .3, 'wanted by the brief'), hind: r(0, 6, 'it never sinks in'), host: r(8, 45, 'estimate: 10 to 40 cm'), least: r(1, 40, 'they do not touch'), mate: r(1, 200, 'they do not touch'), beat: r(1.5, 5.5), loose: r(4, 60, 'estimate: 5 to 10 cm about a place, more with every change'), late: r(0, 1.5, 'estimate: up to a second or so; those before the nose turn with it') };
 const none = {};
 export const norm = name => NORMS[name] || none;
