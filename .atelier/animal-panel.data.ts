@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T03:58:56+00:00",
+ "updated": "2026-12-27T04:23:15+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -125,10 +125,11 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
-      "Tail under water looks stiff and stubby",
-      "Jerks and snaps, seen by you on the phone and now measured"
+      "After the landing: plunge, rest, breath",
+      "Speed grows with each stroke",
+      "More curl in the air"
      ],
      "good": "slow stroke, seen in pictures"
     },
@@ -136,11 +137,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Tips over too fast, lands head first",
-      "Climb should gain speed with each stroke",
-      "Upper flipper sticks out too long",
-      "Splash and white water",
-      "Tail raised high before a deep dive"
+      "Sheets of water to the side",
+      "White water that stays",
+      "Water thrown as it leaves the sea"
      ],
      "good": [
       "No speed out of nothing at the hit",
@@ -1315,6 +1314,13 @@ export const data = {
    "title": "Great white",
    "ok": false,
    "text": "6.5 of 10, best of the five under water. At rest the wrong row of teeth shows: it must be the lower one; the root of the tail is blurred; snout a little too thin"
+  },
+  {
+   "at": "2026-12-27T04:23:15+00:00",
+   "who": "Blind movement reviewer",
+   "title": "Humpback, leap",
+   "ok": false,
+   "text": "4.5 and 5 of 10 for the two newest versions, 2 for the one before. Good until the landing; after it no life, no rest at the surface, no breath. Splash right in size, wrong in form: a pillow instead of sheets to the side, and no white water left behind"
   }
  ]
 };

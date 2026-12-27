@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T04:00:18+00:00",
+ "updated": "2026-12-27T04:23:15+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1009,6 +1009,14 @@
   {
    "at": "2026-12-27T03:58:47+00:00",
    "text": "Smooth changes, first part: the sea state no longer jumps. Calm, moderate and rough grow into one another wave by wave in 9 seconds; a storm comes up through a rough sea and a short dissolve. In the working project, not yet on the public page"
+  },
+  {
+   "at": "2026-12-27T04:23:15+00:00",
+   "text": "Humpback leap, fifth version: it now lands flat with its head up and throws up water along its whole side. A reviewer who did not know which version was which gave the leap you saw 2 of 10, the fourth 5 and the fifth 4.5. The way up holds (6.5); after the landing it drifts down as if dead. Sixth version in progress: a visible plunge, chest first back up, a slow roll upright, a breath"
+  },
+  {
+   "at": "2026-12-27T04:23:15+00:00",
+   "text": "Bench camera: follows the whole leap from the belly side and keeps the whale in the picture for some seconds after the landing. Goes up together with the new leap"
   }
  ]
 }
