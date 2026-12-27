@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T13:58:19+00:00",
+ "updated": "2026-12-27T14:16:12+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -55,7 +55,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
       "Flukes let light through like glass",
@@ -114,7 +114,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "In the air too smooth, like satin",
       "White of the flippers cut like paper",
@@ -175,7 +175,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Folds look like computer camouflage instead of long soft waves",
       "Flukes like glass"
@@ -228,7 +228,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Black; should be brownish grey satin",
       "No white water along the body"
@@ -1917,6 +1917,13 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "6.0. Left: head too even, body folds too weak"
+  },
+  {
+   "at": "2026-12-27T14:16:12+00:00",
+   "who": "Movement reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Dive with the tail up 7.0 (the version before it 5.0). Left: splash and foam too loud as the tail goes in, flukes straighten a little fast, tail leans 10 to 15 degrees too much"
   }
  ]
 };
