@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T21:54:15+00:00",
+ "updated": "2026-12-27T21:54:46+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -194,13 +194,16 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head being shaped over real photographs",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Step on the head, square eye"
+      "Blowhole as a low mound with two lips",
+      "Eye in a socket",
+      "Jaw with a lip and shading",
+      "Streaks along the flow"
      ],
      "good": "outline, jaw, blowholes, back fin",
      "mark": 7

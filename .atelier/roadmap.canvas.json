@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T21:54:15+00:00",
+ "updated": "2026-12-27T21:54:46+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1939,6 +1939,10 @@
   {
    "at": "2026-12-27T21:54:15+00:00",
    "text": "First real reference for the bubbles and for the colour of blue water. Tuna and mackerel, third round, are on the bench: better in 19 of 21 unlabelled pictures, one level, one lost and put right afterwards"
+  },
+  {
+   "at": "2026-12-27T21:54:46+00:00",
+   "text": "Fin whale's head started, the first one shaped with the overlay tool from the beginning"
   }
  ]
 }
