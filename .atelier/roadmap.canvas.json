@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T00:29:13+00:00",
+ "updated": "2026-12-27T00:29:20+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -41,10 +41,10 @@
  },
  "needsYou": [
   {
-   "id": "new-sea",
+   "id": "humpback-leap",
    "title": "Humpback leap with the new skeleton",
    "detail": "On the bench: Humpback, Animal tab, New skeleton, then Leap. Does it look right to you?",
-   "unblocks": "The new sea in the workshop",
+   "unblocks": "Real skeletons in the main simulation",
    "blocking": false
   },
   {
