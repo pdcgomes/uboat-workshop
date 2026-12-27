@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T11:14:55+00:00",
+ "updated": "2026-12-27T11:20:27+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1331,6 +1331,14 @@
   {
    "at": "2026-12-27T11:14:55+00:00",
    "text": "Sharks round 7: both hammerheads better in the blind comparison, great white joined from both versions (new snout line, old lower teeth). On the bench. Round 8 in progress: the face of the great white from ahead, and the gills of the hammerheads"
+  },
+  {
+   "at": "2026-12-27T11:20:27+00:00",
+   "text": "Humpback after the landing: the first trial won for the large whale and lost for the small one (a hook in the tail), the second won for both (7 against 6 and 5.5). Longest pause of the tail 1 s, before up to 2.1. On the bench"
+  },
+  {
+   "at": "2026-12-27T11:20:27+00:00",
+   "text": "Dolphin: darker lower back won by a hair, on the bench. Porpoise: lighter flipper lost and was dropped; a darker back fin waits for its comparison"
   }
  ]
 }

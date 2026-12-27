@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T11:14:55+00:00",
+ "updated": "2026-12-27T11:20:27+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -126,11 +126,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Tail after the landing",
       "Flipper on the water side",
-      "Flukes higher at the landing"
+      "Flukes higher at the landing",
+      "Last stroke before the breath softer"
      ],
-     "good": "rise, fall, flipper in the air"
+     "good": "rise, fall, sinking, tail works after the landing"
     },
     "surface": {
      "passed": 0,
@@ -318,10 +318,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flipper lighter, with a rounded root",
+      "Back fin nearly black",
       "Edge of the dark hood from ahead softer"
      ],
-     "good": "snout and skin over the flipper"
+     "good": "snout, flipper, skin over the flipper"
     },
     "skin": {
      "passed": 0,
@@ -1736,6 +1736,27 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "7.5 of 10, 6.5 close up (before 6). Gills too long and drawn with a pen"
+  },
+  {
+   "at": "2026-12-27T11:20:27+00:00",
+   "who": "Blind comparison, after the landing",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 of 10 (before 6 and 5.5). Sinks and does not float. Last stroke before the breath a little too hard, a short pause at depth"
+  },
+  {
+   "at": "2026-12-27T11:20:27+00:00",
+   "who": "Blind comparison, colours",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "7.5 of 10, 7 close up. Dark band over the yellow patch could be darker still"
+  },
+  {
+   "at": "2026-12-27T11:20:27+00:00",
+   "who": "Blind comparison, colours",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "7.5 of 10, 7.5 close up for the version that stays. Back fin far too pale"
   }
  ]
 };
