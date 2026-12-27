@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T10:23:47+00:00",
+ "updated": "2026-12-27T11:01:25+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1301,6 +1301,22 @@
   {
    "at": "2026-12-27T10:23:47+00:00",
    "text": "In progress: humpback skeleton round 13 (fall in the air, bending flippers, tail at the landing) and sharks round 7 (front edge of the hammer, lower teeth)"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "text": "Dolphin round 7 lost its blind comparison (6 of 10 against 7.5) and was dropped: the lowered neck had made a ramp of the back. The version on the bench stays"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "text": "Porpoise: the joined version won (7.5 against 7): snout between the two trials, dark cloud over the flipper gone. On the bench"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "text": "Humpback skeleton round 13: cause of the hard fall in the air found: a tail stroke that came a little early was hurried through a whole extra beat. It now eases off instead. 12 measures of the leap outside the real animal's range, before 14; flippers fall back along the body in the air. In blind comparison"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "text": "Sharks round 7 built, in blind comparison"
   }
  ]
 }

@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T10:23:47+00:00",
+ "updated": "2026-12-27T11:01:25+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -269,10 +269,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Neck behind the blowhole",
-      "Skin less even"
+      "Lower back darker",
+      "Flipper without the even dark rim"
      ],
-     "good": "slim and firm, right from the side in air and under water"
+     "good": "arched back and forehead right"
     },
     "skin": {
      "passed": 0,
@@ -318,10 +318,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Snout narrower from above",
-      "Dark cloud over the flipper away"
+      "Flipper lighter, with a rounded root",
+      "Edge of the dark hood from ahead softer"
      ],
-     "good": "reads as a porpoise at once"
+     "good": "snout and skin over the flipper"
     },
     "skin": {
      "passed": 0,
@@ -1697,6 +1697,20 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "7.5 of 10 (before 6.5), 6.5 close up. Snout too blunt from above, dark cloud over the flipper"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "who": "Blind comparison, round 7",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "7.5 of 10 for the version that stays, 6.5 close up. Colours too evenly filled, lower back a little too pale, flipper with a dark rim"
+  },
+  {
+   "at": "2026-12-27T11:01:25+00:00",
+   "who": "Blind comparison, joined version",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "7.5 of 10, 6.5 close up. Flipper is a flat black paddle, should be lighter with a rounded root"
   }
  ]
 };
