@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:37:18+00:00",
+ "updated": "2026-12-27T09:52:35+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1629,6 +1629,27 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "7.5 of 10 (before: 6.9). Mouth and belly under water were better before"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "who": "Blind comparison, leap round 11",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Leap 7 of 10 (climb 8, air 7.5, after 6.5), breathing 7. Still rises with a quiet tail for two seconds after the landing"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "who": "Blind comparison, round 4",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "New version not better (6 against 6.5): flipper too narrow. Flipper colour and yellow patch are better and are kept"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "who": "Blind comparison, round 4",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "6.5 of 10 (before 6): better chin, blowhole and stripe. Forehead too pale, eye too round"
   }
  ]
 };

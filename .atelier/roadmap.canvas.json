@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T09:37:18+00:00",
+ "updated": "2026-12-27T09:52:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1263,6 +1263,18 @@
   {
    "at": "2026-12-27T09:37:18+00:00",
    "text": "Sharks round 6 in progress: join the best parts (mouths, gum, gills)"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "text": "Humpback skeleton round 11: best in the blind comparison for the leap (7 of 10, climb 8) and for breathing (7, before 5.5), on the bench now. Not passed: from 8"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "text": "Humpback skeleton round 12 in progress: a full tail stroke on the way up after the leap, no level lying after the breath, flukes thrown up at the landing"
+  },
+  {
+   "at": "2026-12-27T09:52:35+00:00",
+   "text": "Dolphin and porpoise round 4: the porpoise is better (6.5, before 6), the dolphin is not (6, before 6.5). The dolphin gets its earlier form back with the new colours, blind comparison next"
   }
  ]
 }
