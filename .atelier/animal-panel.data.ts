@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T04:34:12+00:00",
+ "updated": "2026-12-27T04:38:42+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,8 +43,7 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Nick at the tail root",
-      "Hard edges in the light under water"
+      "Independent review, round 4"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -102,8 +101,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Tail root",
-      "Rows of knobs on the head"
+      "Independent review, round 4",
+      "Feet of the knobs from very near"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -166,9 +165,7 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Blowhole",
-      "Tail root",
-      "Hump further forward"
+      "Independent review, round 4"
      ],
      "good": [
       "Level mouth, no smile",
@@ -220,9 +217,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Tail root",
-      "Pale patch behind the right mouth corner",
-      "Lines behind the head softer"
+      "Independent review, round 4",
+      "Tips of the flukes perhaps further back"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -454,7 +450,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Mouth and chin",
       "Neck under the hammer",
@@ -494,7 +490,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Mouth and chin",
       "Neck under the hammer",
