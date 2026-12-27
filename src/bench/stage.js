@@ -104,7 +104,7 @@ export class Stage {
     this.cam.position.set(c.x + Math.cos(a - yaw) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.sin(a - yaw) * Math.cos(e) * d); this.orbit.update(); this.last = null; this.hold = !!arc; this.arc = arc ? { path: arc.path, x: c.x, y: c.y, z: c.z, w: this.wide(arc.path) } : null; /* the picture runs along the leap's own path */
   }
   /** Near the surface the picture stands still in height, so that a breath can be seen for what it is; deeper down it goes along. */
-  level(y) { const L = this.src.len; return y < -.5 * L ? y + .5 * L : 0; }
+  level(y) { const L = this.src.len, u = Math.max(0, y - .2 * L); return y < -.5 * L ? y + .5 * L : u * u / (u + .2 * L); } /* and in a leap clear of the water it goes up with the animal */
   /** Moves camera and aim along with the animal. */
   /** Where the picture's middle lies at frame i of a leap. */
   /** How far the picture stands open at this moment of a leap (1: as begun). */
