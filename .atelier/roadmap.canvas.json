@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T03:51:04+00:00",
+ "updated": "2026-12-27T03:58:47+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -641,6 +641,12 @@
    "decision": "Every new skeleton version is judged against older ones and real film outlines by a reviewer who is not told which is which",
    "why": "Numbers alone passed movements that looked wrong",
    "by": "you"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "decision": "A body counts as finished from 8 of 10 with no fault seen at first glance, given by a reviewer who has not seen it before",
+   "why": "Earlier reviewers said yes to glaring mistakes",
+   "by": "you"
   }
  ],
  "log": [
@@ -995,6 +1001,14 @@
   {
    "at": "2026-12-27T03:51:04+00:00",
    "text": "Hammerheads begun. Pictures of all five large animals taken for a new independent review"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "text": "Independent review of the five large bodies: none passes yet. Pilot whale 7.5, humpback 7, sperm whale 6.5, great white 6.5, fin whale 6 of 10. All four whales share one fault, the flukes sit on the tail like a plate; that is being mended for all four at once"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "text": "Smooth changes, first part: the sea state no longer jumps. Calm, moderate and rough grow into one another wave by wave in 9 seconds; a storm comes up through a rough sea and a short dissolve. In the working project, not yet on the public page"
   }
  ]
 }

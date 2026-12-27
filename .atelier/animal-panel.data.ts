@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T03:51:04+00:00",
+ "updated": "2026-12-27T03:58:47+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,7 +43,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Third look after the last corrections"
+      "Nick at the tail root",
+      "Hard edges in the light under water"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -101,9 +102,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Second review",
-      "Folds flatter than in the photos",
-      "Skin a little too plain"
+      "Tail root",
+      "Rows of knobs on the head"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -167,7 +167,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Second review"
+      "Blowhole",
+      "Tail root",
+      "Hump further forward"
      ],
      "good": [
       "Level mouth, no smile",
@@ -219,8 +221,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Third look after the corrections",
-      "Water at the surface"
+      "Tail root",
+      "Pale patch behind the right mouth corner",
+      "Lines behind the head softer"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -410,8 +413,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Third look after the new mouth",
-      "Bite seen from the side is too narrow"
+      "Lower teeth at rest",
+      "Root of the tail",
+      "Snout deeper"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -1276,6 +1280,41 @@ export const data = {
    "title": "Great white",
    "ok": false,
    "text": "4 of 10. Mouth still wrong: stained teeth, gum too deep, no palate"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "who": "pilot",
+   "title": "Independent reviewer, round 3",
+   "ok": false,
+   "text": "7.5 of 10, the nearest. Nothing false in the side, head and sea views. A nick at the tail root shows close up; patches of light under water have hard edges"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "who": "humpback",
+   "title": "Independent reviewer, round 3",
+   "ok": false,
+   "text": "7 of 10. Convincing as a whole. The tail looks stuck on close up; the knobs on the head are too few and too scattered"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "who": "sperm",
+   "title": "Independent reviewer, round 3",
+   "ok": false,
+   "text": "6.5 of 10. The blowhole looks like a picture fault; step at the tail root; the hump sits too far back"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "who": "fin",
+   "title": "Independent reviewer, round 3",
+   "ok": false,
+   "text": "6 of 10. The tail ends as a stump on the flukes; the pale lines behind the head look like a strap; the pale patch behind the right mouth corner is missing"
+  },
+  {
+   "at": "2026-12-27T03:58:47+00:00",
+   "who": "great-white",
+   "title": "Independent reviewer, round 3",
+   "ok": false,
+   "text": "6.5 of 10, best of the five under water. At rest the wrong row of teeth shows: it must be the lower one; the root of the tail is blurred; snout a little too thin"
   }
  ]
 };
