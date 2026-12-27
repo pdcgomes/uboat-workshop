@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:48:14+00:00",
+ "updated": "2026-12-27T23:01:12+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,19 +37,19 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "New head on the bench; second round over real photographs",
+   "now": "Second round lost its check; its better parts are being joined to the head on the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Lip as a narrow strip",
-      "Jaw a V from below",
-      "Fine even skin, no streaks",
-      "Torn shine instead of a lamp spot"
+      "Join the better parts of both versions",
+      "Skin without smeared streaks",
+      "Lips of uneven width",
+      "Shine broken into threads"
      ],
-     "good": "Lips, crease and an eye you find at once, on the bench",
-     "mark": 6
+     "good": "Lips, corner of the mouth, blowhole",
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
@@ -201,11 +201,11 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "New head on the bench; second round waits for a free place",
+   "now": "New head on the bench; second round in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Eye smaller, lids softer",
       "Head from above: narrower behind, fuller near the tip",
@@ -2803,6 +2803,13 @@ export const data = {
    "title": "Fin whale",
    "ok": true,
    "text": "New head better in 11 of 11 pictures. 5.5 correct, 4 alive against 4 and 3. Left: eye about 1.4 times too big in a drilled hole; from above the head is an arrowhead (0.59 of its length wide at the corner of the mouth, photograph 0.46); pale streaks combed into fingers; ridge a hairline; chin bald"
+  },
+  {
+   "at": "2026-12-27T23:01:12+00:00",
+   "who": "Pilot whale expert, blind",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "Second round worse in 9 of 11 pictures (6 correct, 3.5 alive against 6.5 and 4): mouth a slot without lips, pale dots like dust, the sheet of water like a torn sticker. Better only in the eye's glint and the throat patch"
   }
  ]
 };
