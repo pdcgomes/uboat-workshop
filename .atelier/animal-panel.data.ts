@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T18:32:07+00:00",
+ "updated": "2026-12-27T19:09:45+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -87,7 +87,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "In progress: skin from public domain photographs",
+   "now": "Skin with marks from real photographs in progress; calmer flippers on the bench",
    "parts": {
     "shape": {
      "passed": 0,
@@ -102,18 +102,20 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Patch on the neck still soft at its edge",
-      "Knobs smooth like rivets"
+      "Marks from free photographs are being tried"
      ],
      "good": "torn white with specks and scratches; passes far off in the sea",
      "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "todo",
-     "left": [],
+     "state": "doing",
+     "left": [
+      "Flippers, slow beat and bend in the turn changed since: look again"
+     ],
      "good": "swims, glides, turns and dives inside all limits on the skeleton",
-     "byNumbers": true
+     "byNumbers": true,
+     "mark": 6.5
     },
     "surface": {
      "passed": 0,
@@ -218,7 +220,7 @@ export const data = {
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "Comes up a little steeply, chin clear of the water",
       "Goes down a little fast"
@@ -404,10 +406,10 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Glide changed since: look again"
+      "Pace should fall a little in the glide"
      ],
      "good": "inside all limits",
-     "mark": 7.5
+     "mark": 8
     }
    }
   },
@@ -772,7 +774,7 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Walk on the water changed since: look again"
+      "Walk changed since: look again"
      ],
      "good": "flutters and walks on the water",
      "byNumbers": true,
@@ -807,10 +809,10 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "A short slide before it holds on"
+      "Head swings a little too much"
      ],
      "good": "lets go, climbs the flank and settles by the back fin",
-     "mark": 7
+     "mark": 7.5
     }
    }
   },
@@ -840,10 +842,10 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Steadier since: look again"
+      "Changed since: look again"
      ],
      "good": "keeps station round the shark",
-     "mark": 6
+     "mark": 7
     }
    }
   }
@@ -2464,6 +2466,41 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "Shape 7.5, skin 7: the old skin stays, longer fins taken. Fins look set on"
+  },
+  {
+   "at": "2026-12-27T19:09:45+00:00",
+   "who": "Movement review from film strips",
+   "title": "Great white",
+   "ok": true,
+   "text": "Glide 8 of 10: nothing wrong at first glance"
+  },
+  {
+   "at": "2026-12-27T19:09:45+00:00",
+   "who": "Movement review from film strips",
+   "title": "Pilot fish",
+   "ok": false,
+   "text": "7 and 6.5: one stood glued to the fin beside it. Changed since"
+  },
+  {
+   "at": "2026-12-27T19:09:45+00:00",
+   "who": "Movement review from film strips",
+   "title": "Remora",
+   "ok": false,
+   "text": "7.5 swimming freely: the head swings a little too much"
+  },
+  {
+   "at": "2026-12-27T19:09:45+00:00",
+   "who": "Movement review from film strips",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Walk 6: tail in the water, no foot lifted. Changed since"
+  },
+  {
+   "at": "2026-12-27T19:09:45+00:00",
+   "who": "Movement review from film strips",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Slow climb 6, turn 7: the flippers row, the body is stiff in the turn. Changed since"
   }
  ]
 };
