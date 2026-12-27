@@ -27,7 +27,7 @@ const naca = c => .2969 * Math.sqrt(c) - .126 * c - .3516 * c * c + .2843 * c * 
 function wing(M, S, sd, nu, nv) {
   const W = S.wing, [ax, ay, az] = W.at, YM = W.le[W.le.length - 1][0], LE = curve(W.le), TE = curve(W.te), TH = curve(W.thick), part = sd > 0 ? 1 : 2, o = sd > 0 ? 0 : 3, b = W.blend, id = [];
   const bone = Y => { const e = sstep(W.elbow[1] - b, W.elbow[1] + b, Y), h = sstep(W.wrist[1] - b, W.wrist[1] + b, Y); return h > 0 ? [o + 1, o + 2, h] : [o, o + 1, e]; };
-  for (let i = 0; i <= nu; i++) { const Y = YM * (1 - Math.pow(1 - i / nu, 1.3)), xl = LE(Y)[0], ch = Math.max(0, xl - TE(Y)[0]), [T, cam] = TH(Y), row = [[], []]; for (let k = 0; k < 2; k++) for (let j = 0; j <= nv; j++) { if (k && !j) { row[1].push(row[0][0]); continue; } const c = Math.pow(j / nv, 1.45), y = ay + cam * ch * 4 * c * (1 - c) * (1.25 - .5 * c) + (k ? -.5 : .5) * T * prof(c); row[k].push(M.v([-ax + xl - ch * c, y, sd * (az + Y)], [k ? -1 : 1, part, Y / YM, c], bone(Y))); } id.push(row); }
+  for (let i = 0; i <= nu; i++) { const g = 1 - i / nu, Y = YM * (1 - Math.pow(g, 1.3) * Math.min(1, g / .2)) /* closer together where the tip turns round */, xl = LE(Y)[0], ch = Math.max(0, xl - TE(Y)[0]), [T, cam] = TH(Y), row = [[], []]; for (let k = 0; k < 2; k++) for (let j = 0; j <= nv; j++) { if (k && !j) { row[1].push(row[0][0]); continue; } const c = Math.pow(j / nv, 1.45), y = ay + cam * ch * 4 * c * (1 - c) * (1.25 - .5 * c) + (k ? -.5 : .5) * T * prof(c); row[k].push(M.v([-ax + xl - ch * c, y, sd * (az + Y)], [k ? -1 : 1, part, Y / YM, c], bone(Y))); } id.push(row); }
   for (let i = 0; i < nu; i++) for (let k = 0; k < 2; k++) for (let j = 0; j < nv; j++) { const A = id[i][k], B = id[i + 1][k], f = (sd > 0) !== (k > 0); M.tri(A[j], B[j], A[j + 1], f); M.tri(A[j + 1], B[j], B[j + 1], f); }
 }
 function tail(M, S, na, nr) {
@@ -49,7 +49,7 @@ function eye(M, S, f, sd, na, nr) {
 export function birdGeometry(S, q) {
   const M = new Mesh(), d = [1, .58, .32][q], n = (v, m = 3) => Math.max(m, Math.round(v * d)), [h0, h1] = S.neck, B = S.bill, ct = Math.cos(B.tilt), st = Math.sin(B.tilt), put = (x, y, z) => [-B.at[0] - x * ct + y * st, B.at[1] + x * st + y * ct, z];
   const f = loft(M, S.body, [3, 2, 1][q], n(24, 8), (s, a) => [[s, 0, a, 0], [0, 0, 1 - sstep(h0, h1, s)]]);
-  for (const sd of [1, -1]) wing(M, S, sd, n(26, 8), n(8, 3));
+  for (const sd of [1, -1]) wing(M, S, sd, n(28, 8), n(8, 3));
   tail(M, S, n(S.tail.n, 5), n(3, 1));
   loft(M, B.rows, q ? 1 : 2, n(14, 5), (b, a) => [[b / B.len, 50, a, 0], [0, 0, 1]], put); if (q < 2 && B.tube) loft(M, B.tube, q ? 1 : 2, n(12, 5), (b, a) => [[b / B.len, 51, a, 0], [0, 0, 1]], put);
   for (const sd of [1, -1]) { eye(M, S, f, sd, n(16, 6), n(4, 2)); leg(M, S, sd, q > 1 ? 3 : 5); }
