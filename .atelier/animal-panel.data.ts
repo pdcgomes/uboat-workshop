@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T15:12:11+00:00",
+ "updated": "2026-12-27T15:22:35+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -2036,6 +2036,48 @@ export const data = {
    "title": "Remora",
    "ok": false,
    "text": "Shape 7.5, skin 7.5. Left: pinched crease in the lips, jaw like a duck's bill"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "Blow 7.5, breath 8 (before 5 and 5.5). The blow came a third of a second late; earlier since"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "Blow 7, breath 7.5 (before 6). Left: the back under the fin should show a little more"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Blow 8, breath 7.5 (before 6.5). Left: flukes still travel a little far"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "Blow 8, breath 7.5, last dive 7. Left: comes up a little steeply, last arch a little flat"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Blow 7.5 (before 5), breath 7.5. Left: fin shows a little early after the blow"
+  },
+  {
+   "at": "2026-12-27T15:22:35+00:00",
+   "who": "Breath reviewer",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "Blow 6, breath 7.5. White balls beside the fin; cured since"
   }
  ]
 };
