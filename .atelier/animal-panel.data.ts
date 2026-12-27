@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T12:25:02+00:00",
+ "updated": "2026-12-27T12:48:07+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1819,6 +1819,34 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": true,
    "text": "No red marks left on three animals: the small jerks at the start and end of a run of strokes are gone"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "who": "Blind review, movement",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "Breath 7.5 (before 2). Left: the far breast fin stands out about 35 degrees"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "who": "Blind review, movement",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "Swimming 7.5, breath 7.5. Left: the head comes a little too high, the breath starts late"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "who": "Blind review, movement",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7 (before 6). Left: a slight corner where the tail blade begins"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "who": "Blind review, movement",
+   "title": "Great white",
+   "ok": false,
+   "text": "6.5 (before 6). Left: the tail is still a little aside early in a glide"
   }
  ]
 };

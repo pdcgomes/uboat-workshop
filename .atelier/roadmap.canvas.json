@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T12:25:02+00:00",
+ "updated": "2026-12-27T12:48:07+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -766,6 +766,12 @@
    "decision": "The skeleton goes to sperm and fin whale now, before the humpback has 8 of 10",
    "why": "You found the animals on the bench so much better and asked to keep going",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "decision": "Every animal is also judged from film strips of the bench, with its skin, not only from marks",
+   "why": "The marks only find what they measure. The strip showed a fold that all marks had missed; sideways bend is a mark of its own now",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1432,6 +1438,26 @@
   {
    "at": "2026-12-27T12:25:02+00:00",
    "text": "Sharks, round 9, in progress: the great white's lip in the bite, the hammerheads' eyes, the front edge of the scalloped hammer"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "text": "Dolphin: it folded sideways by up to 75 degrees when it came up for breath. Found by a film strip of the bench, because no mark measured it. Now it takes a breath straight ahead; blind review 2 before, 7.5 after"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "text": "All animals: the tail now beats across the animal's own back. Before, one that leaned or lay on its side beat in the wrong direction. Dolphin and porpoise: 15 red marks before, 6 now"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "text": "Hammerheads: the tail blade bent like a fishing rod (45 degrees), now about 25; blind review 6 before, 7 after. Great white: it glided with the tail held aside, now it comes back to the middle within a second; 6 before, 6.5 after"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "text": "Dolphin's high leap: it turns evenly in the air (80 to 100 degrees a second, before 36 to 138), and the knock on hitting the water is gone"
+  },
+  {
+   "at": "2026-12-27T12:48:07+00:00",
+   "text": "Sperm whale and fin whale: a first skeleton for each is built and filmed; a blind review against the present ones is in progress"
   }
  ]
 }
