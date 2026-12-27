@@ -4,18 +4,17 @@ import { data } from './animal-panel.data.ts';
 export const meta = { title: 'Animal judging panel' };
 
 type State = 'todo' | 'doing' | 'judging' | 'back' | 'done';
-type Part = { passed: number; state: string; left: string[]; good?: string };
+type Part = { passed: number; state: string; left: string[]; good?: string; mark?: number; byNumbers?: boolean };
 type Animal = {
   id: string; name: string; group: number; img?: string; imgNote?: string; now: string;
   marks?: Record<string, number>; parts: Record<string, Part>;
 };
 
 const animals = data.animals as unknown as Animal[];
-const REVIEWS = data.reviewers.length;
 const PARTS = ['shape', 'skin', 'move', 'surface'];
 const TITLE: Record<string, string> = { shape: 'Shape', skin: 'Skin', move: 'Swimming', surface: 'At the surface' };
 const STATE = {
-  todo: { label: 'waiting', tone: 'muted' },
+  todo: { label: 'no one on it at the moment', tone: 'muted' },
   doing: { label: 'in progress', tone: 'info' },
   judging: { label: 'being judged', tone: 'warning' },
   back: { label: 'sent back, in progress', tone: 'danger' },
@@ -23,22 +22,20 @@ const STATE = {
 } as const;
 
 const partsOf = (a: Animal) => PARTS.filter((p) => a.parts[p]).map((p) => a.parts[p]!);
-const need = (a: Animal) => partsOf(a).length * REVIEWS;
-const passed = (a: Animal) => partsOf(a).reduce((n, p) => n + p.passed, 0);
 const busy = (p: Part) => p.state === 'doing' || p.state === 'back' || p.state === 'judging';
 const working = (a: Animal) => partsOf(a).some(busy);
-const finished = (a: Animal) => passed(a) === need(a);
+const good = (p: Part) => (p.mark ?? 0) >= 8 || !!p.byNumbers;
+const sofar = (a: Animal) => partsOf(a).filter(good).length;
+const finished = (a: Animal) => sofar(a) === partsOf(a).length;
 const sum = (f: (a: Animal) => number) => animals.reduce((n, a) => n + f(a), 0);
 const name = (a: Animal, p: string) => (p === 'move' && a.group === 3 ? 'Flight' : TITLE[p]!);
 
 function Dots({ part }: { part?: Part }) {
   if (!part) return <Text tone="muted" as="span">–</Text>;
-  const s = STATE[part.state as State];
+  const m = part.mark;
   return (
-    <Text as="span" tone={part.passed === REVIEWS ? 'success' : s.tone}>
-      {'●'.repeat(part.passed)}
-      {busy(part) ? '◐' : ''}
-      {'○'.repeat(Math.max(0, REVIEWS - part.passed - (busy(part) ? 1 : 0)))}
+    <Text as="span" tone={m !== undefined && m >= 8 ? 'success' : busy(part) ? 'info' : m !== undefined && m < 7 ? 'warning' : undefined}>
+      {m !== undefined ? String(m) : part.byNumbers ? '✓' : '·'}{busy(part) ? ' ◐' : ''}
     </Text>
   );
 }
@@ -46,10 +43,8 @@ function Dots({ part }: { part?: Part }) {
 function Legend() {
   return (
     <Stack gap={4}>
-      <Text size="sm" tone="secondary">One dot for each reviewer. ● passed, ◐ being worked on, ○ still to come, – does not apply.</Text>
-      <Row gap={12}>
-        {(['doing', 'back', 'judging', 'done', 'todo'] as const).map((s) => <Text key={s} size="sm" as="span" tone={STATE[s].tone}>{STATE[s].label}</Text>)}
-      </Row>
+      <Text size="sm" tone="secondary">The latest mark out of 10; a part passes from 8. ✓ inside all measured limits, not marked by a reviewer. ◐ in progress. · not judged yet under the strict rules. – does not apply.</Text>
+      <Text size="sm" tone="muted">Marks of two reviewers differ by up to .7, so only marks of one review can be compared exactly.</Text>
     </Stack>
   );
 }
@@ -107,11 +102,11 @@ function One({ a }: { a: Animal }) {
       <Stack gap={10}>
         {a.img && <Image path={a.img} alt={`Our ${a.name.toLowerCase()} as it looks at present`} caption={a.imgNote ?? 'before this pass'} />}
         <Text>{a.now}</Text>
-        <Meter value={passed(a)} max={need(a)} label={`Reviews passed: ${passed(a)} of ${need(a)}`} tone="success" />
+        <Meter value={sofar(a)} max={partsOf(a).length} label={`Parts at 8 or inside all limits: ${sofar(a)} of ${partsOf(a).length}`} tone="success" />
         {PARTS.filter((p) => a.parts[p]).map((p) => {
           const part = a.parts[p]!;
           return (
-            <Section key={p} title={name(a, p)} count={<Dots part={part} />} info={a.marks?.[p] !== undefined ? `began at ${a.marks[p]} of 10` : undefined} open={busy(part)} stateKey={`part:${a.id}:${p}`}>
+            <Section key={p} title={name(a, p)} count={<Dots part={part} />} info={a.marks?.[p] !== undefined ? `began at ${a.marks[p]}${part.mark !== undefined ? `, now ${part.mark}` : ''} of 10` : undefined} open={busy(part)} stateKey={`part:${a.id}:${p}`}>
               <Stack gap={4}>
                 <Text size="sm" tone={STATE[part.state as State].tone}>{STATE[part.state as State].label}</Text>
                 {part.left.map((l) => <Text key={l} size="sm">○ {l}</Text>)}
@@ -158,19 +153,21 @@ function Verdicts() {
 }
 
 export default function AnimalPanel() {
-  const all = sum(need);
-  const got = sum(passed);
+  const marked = animals.flatMap((a) => PARTS.filter((q) => a.parts[q]?.mark !== undefined && a.marks?.[q] !== undefined).map((q) => [a.marks![q]!, a.parts[q]!.mark!] as const));
+  const mean = (k: 0 | 1) => (marked.reduce((n, m) => n + m[k], 0) / Math.max(1, marked.length)).toFixed(1);
+  const all = sum((a) => partsOf(a).length);
+  const got = sum(sofar);
   return (
     <Stack gap={14}>
       <Panel title="Animal judging panel" info={<Time at={data.updated} />} tone="accent">
         <Stack gap={10}>
-          <Text>Every animal has to pass a biologist, a wildlife camera operator and an effects supervisor, separately for shape, skin, swimming and, for whales and dolphins, the surface.</Text>
+          <Text>Shape, skin, swimming and, for whales and dolphins, the surface are judged one by one: first measured, then compared old against new by an independent AI reviewer who is not told which is which, then looked at by you.</Text>
           <Stats min={90}>
             <Stat label="Done" value={`${animals.filter(finished).length}/${animals.length}`} />
             <Stat label="In progress" value={animals.filter(working).length} tone="info" />
-            <Stat label="Sent back" value={animals.filter((a) => partsOf(a).some((p) => p.state === 'back')).length} tone="danger" />
+            <Stat label="Average mark" value={`${mean(0)} → ${mean(1)}`} tone="success" />
           </Stats>
-          <Meter value={got} max={all} label={`Reviews passed: ${got} of ${all}`} tone="success" />
+          <Meter value={got} max={all} label={`Parts at 8 or inside all limits: ${got} of ${all}`} tone="success" />
         </Stack>
       </Panel>
       <Tabs tabs={[

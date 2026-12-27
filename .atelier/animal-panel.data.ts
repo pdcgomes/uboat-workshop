@@ -2,25 +2,25 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T16:40:24+00:00",
+ "updated": "2026-12-27T16:42:06+00:00",
  "reviewers": [
   {
    "n": 1,
    "name": "Biologist",
    "asks": "Is it the right animal? Proportions, markings, how it swims and breathes, against photographs and measurements.",
-   "now": "Waits for the species sheets. Must first prove that it finds known faults."
+   "now": "Now a new independent reviewer for every round, who gets pictures in pairs, old and new, and is not told which is which. From 8 of 10 with no fault at first glance a part passes."
   },
   {
    "n": 2,
    "name": "Camera operator",
    "asks": "Would this shot be kept? Weight, timing, and how body, water and light belong together.",
-   "now": "Waits for the species sheets. Must first prove that it finds known faults."
+   "now": "Judges film strips of breath, dive, leap and swimming, again old against new without knowing which. Before that the movement is measured against limits from papers."
   },
   {
    "n": 3,
    "name": "Effects supervisor",
    "asks": "A blind test: our pictures mixed with real photographs. Which are ours, and what gives them away?",
-   "now": "Waits for the species sheets. Must first prove that it finds known faults."
+   "now": "Comes last, among real photographs, once the first two pass."
   }
  ],
  "groups": [
@@ -37,51 +37,42 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Tail being corrected, for all whales at once; the water round it in progress too",
+   "now": "Waits for you: breath on the new skeleton is on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Foot of the back fin",
-      "Head under water"
+      "Foot of the back fin looks put on",
+      "Lip should be a flat brim"
      ],
-     "good": [
-      "6 of 10 parts passed by a strict reviewer",
-      "Throat patch in its place",
-      "Eye a dark slit under a fold",
-      "Outline, flippers, back fin, skin"
-     ]
+     "good": "body, eye, throat",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
-      "Flukes let light through like glass",
-      "No single drops on the skin",
-      "Passed under the old rules, to be judged again"
-     ],
-     "good": "from the side, in air and under water"
+     "state": "todo",
+     "left": [],
+     "good": "throat patch and wet shine; the old skin won and stays",
+     "mark": 8
     },
     "move": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Tail stiff and bowed downwards while it comes up and goes down",
-      "Passed under the old rules, to be judged again"
+      "Look at it on the bench with New skeleton"
      ],
-     "good": "stroke, glide and pace"
+     "good": "swims, glides, turns and dives inside all limits on the skeleton",
+     "byNumbers": true
     },
     "surface": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Hind body hangs still for two seconds of every breath, seen by you and now measured",
-      "Mirror image in the water is a hard cut-out",
-      "No white water at the snout, a white ribbon behind the fin"
+      "One pull of the back at the limit on some breaths"
      ],
-     "good": "head, blow and back fin"
+     "good": "the tail works through the whole breath now, 8 where it had 5.5",
+     "mark": 8
     }
    }
   },
@@ -96,54 +87,43 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Movement being rebuilt: leap, tail dive and the stroke under water",
+   "now": "Leap waits for your comments; the new skin is on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Neck folds as broad, unequal rolls"
+      "Neck folds a little like hoses"
      ],
-     "good": [
-      "Pointed head, real lower jaw",
-      "Folds behind the cheek that branch",
-      "Blowholes in a high mound",
-      "Knobs different on every whale",
-      "Flippers, tail, back fin"
-     ]
+     "good": "head, lower jaw, knobs, blowholes",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "In the air too smooth, like satin",
-      "White of the flippers cut like paper",
-      "Passed under the old rules, to be judged again"
+      "Patch on the neck still soft at its edge",
+      "Knobs smooth like rivets"
      ],
-     "good": "under water"
+     "good": "torn white with specks and scratches; passes far off in the sea",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Flipper on the water side",
-      "Flukes higher at the landing",
-      "Last stroke before the breath softer"
-     ],
-     "good": "rise, fall, sinking, tail works after the landing"
+     "state": "todo",
+     "left": [],
+     "good": "swims, glides, turns and dives inside all limits on the skeleton",
+     "byNumbers": true
     },
     "surface": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Spray judged by an independent eye",
-      "Sheets of water off the back"
+      "Back fin shows a little early after the blow",
+      "Leap 7 to 7.5: falls a little too fast, limp tail on some landings"
      ],
-     "good": [
-      "No speed out of nothing at the hit",
-      "Sinks after the hit",
-      "Tail beats all the way up"
-     ]
+     "good": "breath, blow, sinking and rising after the leap",
+     "mark": 7.5
     }
    }
   },
@@ -158,44 +138,43 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Gets a new body and skin next; its tail is being corrected",
+   "now": "Its dive with the tail up is the one to look at; it stays on its old movement, which won",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Scars, peeling skin and folds on the head"
+      "Head a little clean: scars and peeling skin"
      ],
-     "good": [
-      "Level mouth, no smile",
-      "Throat in line with the jaw",
-      "Eye a slit under its fold",
-      "Jaw that opens, with teeth"
-     ]
+     "good": "forehead, mouth, eye, hump and knuckles",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Folds look like computer camouflage instead of long soft waves",
-      "Flukes like glass"
-     ]
+      "Folds a little even, they stop abruptly behind the flipper"
+     ],
+     "good": "short folds that join and part; passes far off in the sea",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Skeleton: swimming, breathing, dive with the flukes up"
+      "Tail leans a little too much in the dive"
      ],
-     "good": ""
+     "good": "dive with the tail up, 7 where it had 5",
+     "mark": 7
     },
     "surface": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Tail stands still 4 to 7 s near the surface, measured; being corrected with the pilot whale's"
+      "Flukes still travel a little far between breaths"
      ],
-     "good": "the flukes, almost 3 m up"
+     "good": "the blow, 8 of 10",
+     "mark": 7.5
     }
    }
   },
@@ -210,45 +189,42 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Swimming passed two reviewers; body and skin still to come",
+   "now": "Breath rebuilt this afternoon: rises flat, blows, rolls through, fin last",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Shoulder band as a tongue of the dark back"
+      "Dark band at the shoulder reads as a strap"
      ],
-     "good": [
-      "Outline, back fin, skin, under water",
-      "Blowholes in their place",
-      "Flipper root without a collar",
-      "Narrow pale chevron",
-      "Right jaw white, left jaw dark"
-     ]
+     "good": "outline, jaw, blowholes, back fin",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Black; should be brownish grey satin",
-      "No white water along the body"
-     ]
+      "A little airbrushed, no small scars"
+     ],
+     "good": "brown-grey, chevron, pale swirls at the shoulder",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Skeleton: swimming, breathing, high arch before the dive"
-     ],
-     "good": ""
+     "state": "todo",
+     "left": [],
+     "good": "swims, glides, turns and dives inside all limits on the skeleton",
+     "byNumbers": true
     },
     "surface": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Tail stands still 3 to 5 s near the surface, measured; being corrected with the pilot whale's"
+      "New breath not judged by a reviewer yet",
+      "Last arch a little flat"
      ],
-     "good": "one long low roll"
+     "good": "blow 8; breath by numbers good on six animals",
+     "mark": 7.5
     }
    }
   },
@@ -263,41 +239,43 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Breath corrected; leap being smoothed",
+   "now": "Next round for its looks in progress",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Lower back darker",
-      "Flipper without the even dark rim"
+      "Flipper sits on like a plank",
+      "Eye"
      ],
-     "good": "arched back and forehead right"
+     "good": "back, beak, groove at the forehead",
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Passed under the old rules, to be judged again"
+      "Colours too evenly filled",
+      "Dark band over the yellow patch darker"
      ],
-     "good": "pattern and shine in the air"
+     "good": "pattern",
+     "mark": 7
     },
     "move": {
      "passed": 0,
      "state": "todo",
-     "left": [
-      "Passed under the old rules, to be judged again"
-     ],
-     "good": "quick, small strokes"
+     "left": [],
+     "good": "inside all limits",
+     "byNumbers": true
     },
     "surface": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "High leap: two jerks, at take-off and landing",
-      "Breath and view from above corrected, wait for the judge"
+      "White balls beside the fin cured since; look again"
      ],
-     "good": "back, fin and breath now clear the sea beside the moving boat"
+     "good": "breath, 7.5 where it had 2",
+     "mark": 7.5
     }
    }
   },
@@ -312,43 +290,45 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "Swimming and breathing passed the biologist by numbers; new body comes later",
+   "now": "Next round for its looks in progress",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "More unevenness in the flipper's tone",
-      "Light on fin and belly under water"
+      "Flipper like a paddle set on",
+      "Blowhole a little far back"
      ],
-     "good": "snout, back fin, skin over the flipper, root of the flipper"
+     "good": "snout, chin, back fin",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Too even; needs a paler, streaked flank",
-      "Fades to nothing seen through the water"
-     ]
+      "Flank too even",
+      "Underside dull under water"
+     ],
+     "good": "soft grey cloud on the flank, one clean mouth line",
+     "mark": 7
     },
     "move": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator",
-      "Passed on measurements; still to be watched",
-      "Passed under the old rules, to be judged again"
+      "Turns a little wide when left alone"
      ],
-     "good": "rolls, banks and leaves a moving boat"
+     "good": "stroke and pace",
+     "mark": 7.5
     },
     "surface": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Passed by numbers; still to be seen in a picture",
-      "Passed under the old rules, to be judged again"
+      "Back shows under the fin now; look again"
      ],
-     "good": "pace, and the fin out for about .6 s"
+     "good": "quick roll, gone in 1.1 seconds",
+     "mark": 7.5
     }
    }
   },
@@ -362,33 +342,31 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Looks good to you; the measure for the other sharks",
+   "now": "You found its movement very realistic. Its looks are now judged strictly for the first time",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Breast fins are short paddles; should be long sabres",
+      "Breast fins too short, should be long sabres",
       "Eye too small"
      ],
      "good": "long slim body, long tail"
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "The step from blue to white is a line; should run through a metallic flank"
+      "The step from blue to white is a line, should run through silver"
      ],
-     "good": "the blue; light under water, passed by the biologist"
+     "good": "the blue"
     },
     "move": {
      "passed": 0,
      "state": "todo",
-     "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
-     ],
-     "good": "slow wide turns, fins that trim"
+     "left": [],
+     "good": "slow wide turns, fins that trim; passed by you",
+     "byNumbers": true
     }
    }
   },
@@ -402,31 +380,35 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "New stroke done; gets a new body and skin next",
+   "now": "New head, teeth and stroke on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "In the bite: a thick round roll of the upper lip instead of a flat wall"
+      "Snout a little shallow, teeth too even",
+      "Faint ring under the throat in the bite"
      ],
-     "good": "resting mouth, front teeth, nose from ahead"
+     "good": "resting mouth, bite, nose from ahead",
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Belly not white, so no contrast between back and belly",
-      "Smooth like plastic: no scars, no net of light"
-     ]
+      "Close up a little plain"
+     ],
+     "good": "pale belly, light under water",
+     "mark": 7
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "New stroke done and measured; waits for the biologist"
+      "Tail a little aside early in a glide"
      ],
-     "good": "bends 2.5 times as much, longest standstill 2.8 s instead of 6"
+     "good": "inside all limits",
+     "mark": 6.5
     }
    }
   },
@@ -440,31 +422,34 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming passed the biologist; light on the back being corrected",
+   "now": "New body and stroke on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Deeper notch at the nostril, waves of the front edge",
-      "Eye with a bright rim and iris"
+      "Eye a little small, sits too much in the middle"
      ],
-     "good": "gills, underside of the hammer"
+     "good": "hammer with its notches and waves",
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Plain close up: folds, wet shine, shadow"
-     ]
+      "Close up a little plain"
+     ],
+     "good": "gills, flank",
+     "mark": 7
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Jerks when it turns and dives"
+      "A slight corner where the tail blade begins"
      ],
-     "good": "head swings once for each beat; room between the sharks"
+     "good": "inside all limits",
+     "mark": 7
     }
    }
   },
@@ -478,32 +463,32 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "New body and stroke on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Shorter gills with folds",
-      "Softer shades below"
+      "Breast fins could be a little longer"
      ],
-     "good": "soft shine, breast fin"
+     "good": "hammer, gills",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Check that the pale flank holds from every side"
+      "Close up a little plain"
      ],
-     "good": "gills, flank above the breast fin"
+     "good": "soft shine, pale flank",
+     "mark": 7
     },
     "move": {
      "passed": 0,
-     "state": "doing",
-     "left": [
-      "Jerks when it turns and dives"
-     ],
-     "good": "head swings once for each beat, slow wide turns"
+     "state": "todo",
+     "left": [],
+     "good": "inside all limits",
+     "byNumbers": true
     }
    }
   },
@@ -517,31 +502,35 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Swimming passed and repaired; body and skin still to come",
+   "now": "New body on the bench; this afternoon's changes lost and were taken back",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Look again at the gill cover"
+      "Gill lines look drawn"
      ],
-     "good": "the best fish: shoulders, fins, tail"
+     "good": "shoulders, sickle fins, finlets, tail",
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Light gliding along the flank in a steep bank"
-     ]
+      "Bars on the flank too clear and even",
+      "Light along the flank in a steep bank not looked at"
+     ],
+     "good": "silver flank, dark blue back",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
+      "Beats a little fast for its pace when left alone"
      ],
-     "good": "long straight stretches, shallow lean, a pass at 4 to 12 m every two or three minutes"
+     "good": "long straight stretches, wide turns",
+     "byNumbers": true
     }
    }
   },
@@ -555,33 +544,35 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Looks good to you; waits for its reviewers",
+   "now": "New body, third version today, on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Look again at the new tail",
+      "Tail fin without rays",
       "Lengths differ too little"
      ],
-     "good": "outline"
+     "good": "deeper body, forked tail",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Fish in shade: look again"
+      "Flank matt, should be a mirror"
      ],
-     "good": "stripes, blue-green back"
+     "good": "fine uneven bars, blue-green back, eye",
+     "mark": 6.5
     },
     "move": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
+      "Tail blade a little flat in a fright"
      ],
-     "good": "the whole shoal"
+     "good": "the whole shoal; you liked it",
+     "byNumbers": true
     }
    }
   },
@@ -595,32 +586,33 @@ export const data = {
     "skin": 6,
     "move": 6
    },
-   "now": "Swimming passed the biologist; body and skin still to come",
+   "now": "New body, third version today, on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Arms curl up a little too short while it drifts"
+      "Frills wide and glassy, should be a narrow hem"
      ],
-     "good": "tentacles, warts"
+     "good": "bell, arms, long threads",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Folded bands inside the bell thicker still"
+      "Warts look a little printed",
+      "Arms milky in the sea"
      ],
-     "good": "colour"
+     "good": "clear violet bell, rust-brown warts",
+     "mark": 7
     },
     "move": {
      "passed": 0,
      "state": "todo",
-     "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
-     ],
-     "good": "arms hang and drift, a wave runs down after each pulse"
+     "left": [],
+     "good": "pulse and drift inside all limits",
+     "byNumbers": true
     }
    }
   },
@@ -634,31 +626,32 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "Swimming passed; body and skin come after the whales",
+   "now": "New body, third version today, on the bench",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Root of the arms: four ribs with folded lace, not a sack"
+      "Frills are strips with even teeth, should be folded and torn"
      ],
-     "good": "outline of the bell"
+     "good": "bell, lobes, dense arms",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Look again at the new cream colour"
-     ]
+      "Arms a little grey, should be cream"
+     ],
+     "good": "sixteen marks, rim spots, brown middle line",
+     "mark": 6.5
     },
     "move": {
      "passed": 0,
      "state": "todo",
-     "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
-     ],
-     "good": "arms hang and drift, a wave runs down after each pulse"
+     "left": [],
+     "good": "pulse and drift inside all limits",
+     "byNumbers": true
     }
    }
   },
@@ -672,36 +665,34 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "Paused until the whales are further",
+   "now": "Three rounds today. Now being put on the bench so that you can watch it",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Body is a spindle; should be a short barrel",
-      "Bill too long",
-      "Wing tapers too much"
+      "Made slimmer since; look again"
      ],
-     "good": "neck, head, hooked bill, jointed wing"
+     "good": "head, bill, long tail",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Too brown, pale wing patches too bright",
-      "Underwing should have dark flight feathers"
+      "Smudges under the wing faint"
      ],
-     "good": "mottled upper wing"
+     "good": "soft grey above, dark wing tips",
+     "mark": 6.5
     },
     "move": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Waits for the camera operator",
-      "Does not settle on the water yet",
-      "Passed under the old rules, to be judged again"
+      "Flight not measured yet",
+      "Does not settle on the water yet"
      ],
-     "good": "glides, wheels and beats like a fulmar"
+     "good": "glides and wheels"
     }
    },
    "imgNote": "first version of the new bird, 26 Dec"
@@ -716,30 +707,31 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Paused until the whales are further",
+   "now": "Three rounds today. Now being put on the bench so that you can watch it",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Wing curved like a scythe",
-      "Tail is a stub"
+      "Upper side too plain"
      ],
-     "good": "body and long stiff wings"
+     "good": "long stiff wings, wedge tail",
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Outer third of the underwing should be dark"
+      "Pale feather fringes above missing"
      ],
-     "good": "nearly there: brown above, dark cap"
+     "good": "cap, collar, marks under the wing",
+     "mark": 6.5
     },
     "move": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Wing now stays stiff in the beat; to be judged",
+      "Flight not measured yet",
       "Does not settle on the water yet"
      ],
      "good": "the glide"
@@ -757,31 +749,32 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "Paused until the whales are further",
+   "now": "Three rounds today. Now being put on the bench so that you can watch it",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
+      "Made lighter, tail longer since; look again"
      ],
-     "good": "short round wings, legs and feet"
+     "good": "wing outline, feet",
+     "mark": 5.5
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "todo",
      "left": [
-      "Both repairs made; waits for the camera operator",
-      "Passed under the old rules, to be judged again"
+      "Feathers missing near the wing tip",
+      "Head too smooth"
      ],
-     "good": "sooty brown, white rump, white bar under the wing"
+     "good": "white rump, bar under the wing",
+     "mark": 6
     },
     "move": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Feet now touch the water with a ring at each step; to be judged with the other birds"
+      "Flight and walking on the water not measured yet"
      ],
      "good": "flutters and walks on the water"
     }
@@ -792,24 +785,32 @@ export const data = {
    "id": "remora",
    "name": "Remora",
    "group": 4,
-   "now": "New, last in the pass. Rides on whales and sharks",
+   "now": "Finished its rounds for now; rides on blue and white shark: choose With company",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "To be built"
-     ]
+      "Pinched crease in the lips"
+     ],
+     "good": "disc, body, fins",
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
-     "left": []
+     "state": "todo",
+     "left": [],
+     "good": "dark grey-brown",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "doing",
-     "left": []
+     "state": "todo",
+     "left": [
+      "A short slide before it holds on"
+     ],
+     "good": "lets go, climbs the flank and settles by the back fin",
+     "mark": 7
     }
    }
   },
@@ -817,24 +818,32 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "New, last in the pass. Swims with sharks",
+   "now": "Finished its rounds for now; swims with the sharks: choose With company",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "To be built"
-     ]
+      "From the front an egg with eyes stuck on"
+     ],
+     "good": "side view",
+     "mark": 8
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
-     "left": []
+     "state": "todo",
+     "left": [],
+     "good": "dark bars",
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
-     "state": "doing",
-     "left": []
+     "state": "todo",
+     "left": [
+      "Changed since; look again"
+     ],
+     "good": "keeps station round the shark",
+     "mark": 6.5
     }
    }
   }
@@ -843,26 +852,27 @@ export const data = {
   {
    "title": "Dark regular stripes at flat angles, on all animals",
    "state": "done",
-   "note": "one fault in the shading; corrected, not yet in the preview"
+   "note": "corrected"
   },
   {
    "title": "Pale parts glow; no moving light on backs",
-   "state": "doing",
-   "note": "done and passed for pilot whale, dolphin, blue shark and humpback; the other kinds still have to be looked at"
+   "state": "done",
+   "note": "corrected on every animal; light net under water on all"
   },
   {
    "title": "No white water where a body parts the sea",
    "state": "doing",
-   "note": "in progress: bulge, run-off, foam and slick, and a real blow for each kind"
+   "note": "bulge, foam, slick and thrown water are in, a blow of its own for each whale; white water along the hull of a fast whale still thin"
   },
   {
    "title": "Fins and flukes without thickness",
-   "state": "todo"
+   "state": "done",
+   "note": "every fin has a thickness now"
   },
   {
    "title": "Animals of a kind swim at one speed and fall into step beside a moving boat",
-   "state": "doing",
-   "note": "own speeds are in for dolphins, porpoises and sharks; the humpback now falls behind a fast boat"
+   "state": "done",
+   "note": "each has a speed of its own"
   }
  ],
  "verdicts": [

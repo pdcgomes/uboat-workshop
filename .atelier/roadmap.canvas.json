@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T16:40:24+00:00",
+ "updated": "2026-12-27T16:42:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1612,6 +1612,10 @@
   {
    "at": "2026-12-27T16:40:24+00:00",
    "text": "Seabirds, round six: long tails, soft feathers, marks under the wing; the new version won every picture with a difference except one of the petrel's wing tip. Fulmar and petrel made slimmer afterwards. Mackerel, mauve stinger and compass jellyfish: the small changes of this afternoon won too. Started: seabirds on the animal bench, so that they can be watched and measured in flight"
+  },
+  {
+   "at": "2026-12-27T16:42:06+00:00",
+   "text": "Judging panel put right: many of its lists still showed the state of yesterday. Every animal now shows its latest mark beside the mark it began with, what is good, what is left and whether anyone is on it. Next round started for blue shark, dolphin and porpoise: the looks of the blue shark had not been judged under the stricter rules yet"
   }
  ]
 }
