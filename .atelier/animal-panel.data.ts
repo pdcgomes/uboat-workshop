@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T01:41:44+00:00",
+ "updated": "2026-12-27T01:54:26+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -393,17 +393,16 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Teeth turn black under water",
-      "Wide open, the throat folds into a notch",
-      "Mouth a little too low",
-      "Blotches like clouds"
+      "Head from ahead too small",
+      "Open mouth less round than in photographs, gum too pink",
+      "Hollow nape when the head is fully lifted",
+      "Edge of the lip dark under water"
      ],
      "good": [
-      "Outline",
-      "Eye, nostril, gills",
-      "Tail",
-      "Border of grey and white",
-      "First glance: a great white"
+      "Teeth lighter than the gum",
+      "Mouth in the right place",
+      "Bite lifts the head, upper jaw comes forward",
+      "Border of grey and white is torn, not drawn"
      ]
     },
     "skin": {

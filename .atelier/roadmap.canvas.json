@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T01:44:50+00:00",
+ "updated": "2026-12-27T01:54:26+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -903,6 +903,10 @@
   {
    "at": "2026-12-27T01:44:50+00:00",
    "text": "Moving water, third round: no more dark folds, largest jerk 0.4 cm in a calm sea (was 1.7), sinking backs are covered, leap presses a hollow of 0.8 m into the sea. Not passed by me: walls of 0.7 m at a landing, photographs show about 3 m; too little white round tail and flippers. Fourth round started: one splash rule for every body part"
+  },
+  {
+   "at": "2026-12-27T01:54:26+00:00",
+   "text": "Great white, third round on the bench: eleven of fourteen measured corrections done, three partly. Teeth now lighter than the gum under water, the bite lifts the head by 34 degrees. Not reviewed yet"
   }
  ]
 }
