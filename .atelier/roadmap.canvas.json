@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T17:58:28+00:00",
+ "updated": "2026-12-27T18:02:33+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1648,6 +1648,14 @@
   {
    "at": "2026-12-27T17:58:28+00:00",
    "text": "Movement: seabirds' beat 7 to 7.5. The petrel's legs did not keep time with its steps, and pilot fish turned their noses where they did not go: both cured. The bench camera now lets the bob of a flying bird be seen"
+  },
+  {
+   "at": "2026-12-27T18:02:33+00:00",
+   "text": "Mackerel: tail fin swept back, dark back and pale flank under water. Blind comparison: better in all six pictures. The reviewer's further wishes for the light under water went in after that, not judged yet"
+  },
+  {
+   "at": "2026-12-27T18:02:33+00:00",
+   "text": "White shark and both hammerheads: a close-up round has begun (skin from near, snout and teeth, the hammerheads' eye)"
   }
  ]
 }

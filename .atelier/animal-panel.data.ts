@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T17:58:28+00:00",
+ "updated": "2026-12-27T18:02:33+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -380,7 +380,7 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "New head, teeth and stroke on the bench",
+   "now": "In progress: a close-up round for skin and small faults of shape",
    "parts": {
     "shape": {
      "passed": 0,
@@ -394,7 +394,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Close up a little plain"
      ],
@@ -422,7 +422,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New body and stroke on the bench",
+   "now": "In progress: a close-up round for skin and small faults of shape",
    "parts": {
     "shape": {
      "passed": 0,
@@ -435,7 +435,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Close up a little plain"
      ],
@@ -463,7 +463,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New body and stroke on the bench",
+   "now": "In progress: a close-up round for skin and small faults of shape",
    "parts": {
     "shape": {
      "passed": 0,
@@ -476,7 +476,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Close up a little plain"
      ],
@@ -544,25 +544,25 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "New tail root, gill cover and fins on the bench",
+   "now": "Swept tail and new light under water on the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Tail fin too short from front to back"
+      "Dark patch behind the head"
      ],
      "good": "deeper body, forked tail",
-     "mark": 6.5
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "In the sea the back glows and the flank is dark: should be the other way round"
+      "Light under water changed since: look again"
      ],
      "good": "fine uneven bars, blue-green back, eye",
-     "mark": 6
+     "mark": 7
     },
     "move": {
      "passed": 0,
@@ -2437,6 +2437,13 @@ export const data = {
    "title": "Fin whale",
    "ok": false,
    "text": "The earlier breath won again, narrowly: 7 against 6.5 and 5.5. The new one rises better, but its fin shows too early"
+  },
+  {
+   "at": "2026-12-27T18:02:33+00:00",
+   "who": "Blind comparison, second look at the mackerel",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "Shape 7.5, skin 7 (before 7 and 6). Under water back too bright, flank too blue: changed since"
   }
  ]
 };
