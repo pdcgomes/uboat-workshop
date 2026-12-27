@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T01:14:58+00:00",
+ "updated": "2026-12-27T01:19:50+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -124,12 +124,16 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Tail stops beating while it still rises",
-      "After landing it lies stiff and seems to float",
+      "Lies on its side like a log for 2 s after landing",
       "No water thrown up at the hit on the bench",
-      "Dive with the tail up"
+      "Dive with the tail up: flukes 1 to 1.9 m out, 2.4 wanted",
+      "Breath of the largest whales too flat"
      ],
-     "good": "breath and blow"
+     "good": [
+      "Full strokes in the climb",
+      "Rolls only at the surface",
+      "Swims off down after the landing"
+     ]
     }
    }
   },
