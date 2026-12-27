@@ -34,3 +34,13 @@ Every kind has a sheet before anyone models or judges it:
 8. **Every fault the viewer finds becomes a lasting check** for all animals.
 
 Three reviewers still follow one another: biologist, camera operator, and effects supervisor, who has to tell ours from photographs.
+
+## How movement is verified
+
+Movement is judged in three layers, from cheap to costly. Each catches what the one before cannot.
+
+1. **Marks.** Measured in seconds on every change: beats, sweep, bend, jerk, depth, order at a breath. Every fault a viewer ever finds becomes a mark, and it must first show red on the version that had the fault. Marks alone never pass anything.
+2. **Against the living animal.** Films are traced frame by frame: nose, back fin, tail root, tail tip, waterline. The same points of ours, from the same angle, are laid over them. The difference is compared with how much real animals differ among themselves.
+3. **Blind review.** A reviewer who had no part in the work sees plain black outlines, real and ours mixed, with nothing to tell them apart but the movement. It passes when they cannot tell. Before each sitting the reviewer is tested with versions that hold known faults.
+
+The viewer on the bench has the last word.

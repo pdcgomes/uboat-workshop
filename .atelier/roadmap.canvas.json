@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T00:49:38+00:00",
+ "updated": "2026-12-27T00:53:22+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -617,6 +617,12 @@
    "decision": "Skeletons stay out of the main simulation until the leap is right",
    "why": "The tail stops too early and the landing has no weight",
    "by": "you"
+  },
+  {
+   "at": "2026-12-27T00:53:22+00:00",
+   "decision": "Movement is verified in three layers: marks, tracings of real films, and a blind review of plain outlines",
+   "why": "Marks from tables let three faults through that you saw at once",
+   "by": "you"
   }
  ],
  "log": [
@@ -859,6 +865,14 @@
   {
    "at": "2026-12-27T00:49:38+00:00",
    "text": "You on the climb before the leap: hardly any tail movement. Three causes: the bench showed the tail only after 1.25 s (fixed, it now shows the whole run-up of 8 s), the whale rolls too early so that its beat can no longer be seen from the side, and the last strokes fade"
+  },
+  {
+   "at": "2026-12-27T00:53:22+00:00",
+   "text": "Great white, second round: no smile any more, dark mouth, living skin, real tail root. On the bench, now with an independent reviewer"
+  },
+  {
+   "at": "2026-12-27T00:53:22+00:00",
+   "text": "Sperm whale: new body and head on the bench. Known to be wrong: straight tail edge, hump a lump, wide open mouth, eye. With the reviewer"
   }
  ]
 }
