@@ -144,7 +144,7 @@ export const KINDS = {
     twist: { firm: .5, damp: .9, src: 'estimate, as the humpback' },
     headShare: .25, headShareSrc: 'sweep of the snout .025 against .14 to .17 at the flukes (sheet/fin.md) is .16; as the other whales, estimate',
     fin: { at: .775, base: .05, high: .028, src: 'life/fin.js: small, hooked, at three quarters' },
-    flukesUp: { easeFor: .6808, calm: .3199, pressFor: .5747, press: 28.5, overAt: 26.38, fast: 4.436, dip: .2411, driveAt: .1485, driveHz: 1.751, drive: 1.032, hold: .6239, climb: 19.75, start: .126, tip: 1.613, arch: 1.186, amp: .0916, slow: 1.643, over: 4.201, swing: 3.896, lift: .0986, pace: .8541, dry: .4892, down: 56.37, up: .0613, ease: 3.732, secs: 9.002,
+    flukesUp: { again: [4.2, 6.4, 1.1, 1.1], easeFor: .6808, calm: .3199, pressFor: .5747, press: 28.5, overAt: 26.38, fast: 4.436, dip: .2411, driveAt: .1485, driveHz: 1.751, drive: 1.032, hold: .6239, climb: 19.75, start: .126, tip: 1.613, arch: 1.186, amp: .0916, slow: 1.643, over: 4.201, swing: 3.896, lift: .0986, pace: .8541, dry: .4892, down: 56.37, up: .0613, ease: 3.732, secs: 9.002,
       marks: { tilt: [30, 46], out: [-40, 0], back: [5, 12], secs: [4, 11] }, marksSrc: 'the last dive: back 5 to 7 % of the length out, fore body 35 to 45 degrees down (from photographs, estimate), stock seen, no flukes, 6 to 8 s (sheet/fin.md)',
       src: 'estimate: found by a search over seeds 5, 9 for the marks above; dip, climb: it comes up to the last breath from a quarter of its length down; press: angle of the flukes against the flow while it tips over; fast: most pace on the way up, m/s' },
   },

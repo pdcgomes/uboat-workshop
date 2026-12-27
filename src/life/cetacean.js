@@ -36,11 +36,11 @@ export const KIND = {
     fins: `alb=vec3(.034,.035,.038);`,
   },
   spermWhale: {
-    idle: .66, fmin: .2, rest: [2, 4], row: .33, nod: 0, sway: .12, ease: .72, bank: 1.6, label: 'Sperm whale', rake: ['8.', '.3'], len: [10.5, 15.5], cruise: 1.5, stride: .62, k: .66, turn: 1.3, soft: 1.3, wave: law(.02, .108, .006), blow: 3.4, gait: [3, .8], feather: .35, neck: 0, loll: .17, peek: .55, pecs: 1,
+    idle: .66, fmin: .2, rest: [2, 4], row: .33, nod: 0, sway: .12, ease: .72, bank: 1.6, label: 'Sperm whale', rake: ['8.', '.3'], len: [10.5, 15.5], cruise: 1.5, stride: .62, k: .66, turn: 2.7, soft: 1.5, wave: law(.02, .135, .006), blow: 3.4, gait: [3, .8], feather: .35, neck: 0, loll: .17, peek: .55, pecs: 1,
     /* its body, head, jaw, fins and skin: sperm.js */
   },
   finWhale: {
-    idle: .85, fmin: .2, rest: [2, 4], glide: [5.2, 7], row: .2, nod: .05, sway: .1, bank: 2.4, label: 'Fin whale', rake: ['7.', '.06'], len: [17, 21.5], cruise: 2.4, stride: .52, k: .64, turn: 1.6, soft: 1.5, wave: law(.019, .07, .005), blow: 6, gait: [5, 1], feather: .35, neck: .03, loll: .09, peek: .3, pecs: .6,
+    idle: .85, fmin: .2, rest: [2, 4], glide: [5.2, 7], row: .2, nod: .05, sway: .1, bank: 2.4, label: 'Fin whale', rake: ['7.', '.06'], len: [17, 21.5], cruise: 2.4, stride: .52, k: .64, turn: 2.3, soft: 1.5, wave: law(.019, .07, .005), blow: 6, gait: [5, 1], feather: .35, neck: .03, loll: .09, peek: .3, pecs: .6,
     /* its body, head, mouth, fins and skin: fin.js */
   },
 };
