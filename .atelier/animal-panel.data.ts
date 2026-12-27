@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T15:52:17+00:00",
+ "updated": "2026-12-27T16:10:05+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -114,7 +114,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "In the air too smooth, like satin",
       "White of the flippers cut like paper",
@@ -175,7 +175,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Folds look like computer camouflage instead of long soft waves",
       "Flukes like glass"
@@ -228,7 +228,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Black; should be brownish grey satin",
       "No white water along the body"
@@ -2125,6 +2125,27 @@ export const data = {
    "title": "Storm petrel",
    "ok": false,
    "text": "Shape 6.5, skin 6 (before 4.5 and 4.5). White bar under the wing has a comb edge, rump and tail do not join"
+  },
+  {
+   "at": "2026-12-27T16:10:05+00:00",
+   "who": "Whale skin and photo expert",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Skin 7.5 (before 6.5), close to passing; far off in the sea it passes. The flat grey patch on the left neck has been changed since"
+  },
+  {
+   "at": "2026-12-27T16:10:05+00:00",
+   "who": "Whale skin and photo expert",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "Skin 7.5 (before 7). Pale swirls now break the dark shoulder. Still a little airbrushed, no small scars"
+  },
+  {
+   "at": "2026-12-27T16:10:05+00:00",
+   "who": "Whale skin and photo expert",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Skin 7.5 (before 6.5), far off in the sea it passes. Folds still a little even and stop abruptly behind the flipper"
   }
  ]
 };
