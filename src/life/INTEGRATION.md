@@ -25,6 +25,7 @@ this.life.view(camera, this.under);
 | | |
 |---|---|
 | `life.summon(name, { soon: true })` | lets a visit begin, in view within seconds. Also count, seed, stay (s), near (whales: on the camera's side). Returns the visit |
+| `life.can()`, `life.ask(key)` | what the animal that is there can be asked to do: `{ visit, name, acts: [{ key, label, ready, busy, why }] }` or null; `ask` gives the order, carried out as soon as it can be. Keys: leap, flukes, hop. A visit offers them in `deeds()` |
 | `life.auto = false` | the director stays quiet; summoned animals still come |
 | `life.on = false; life.clear()` | sea life off. `life.on = true` turns it on again |
 | `life.waters = ['warm']` | other waters than those of the boat: north, atlantic, warm, norway |
@@ -50,9 +51,9 @@ One table: how often each species is met in each of the waters, up to which sea 
 
 | level | bodies | shoal | drops, foam |
 |---|---|---|---|
-| high | finest model first | 315 to 460 mackerel, 7 to 10 tuna | 1500, 160 |
-| medium | as high | 225 to 330 | 1500, 160 |
-| light | a coarser model from the start | 105 to 155 | 600, 60; visits half as often |
+| high | finest model first | 315 to 460 mackerel, 7 to 10 tuna | 2200, 240 |
+| medium | as high | 225 to 330 | 2200, 240 |
+| light | a coarser model from the start | 105 to 155 | 900, 90; visits half as often |
 
 `life.dispose()` frees everything of one build. Shoal models stay for the life of the page (four small geometries). `step` never catches up more than .12 s, so a stalled tab causes no jump.
 
