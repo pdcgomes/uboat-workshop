@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T20:25:19+00:00",
+ "updated": "2026-12-27T20:49:49+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -507,16 +507,19 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Head and skin being rebuilt like the remora",
+   "now": "Second round, then the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Jaw and gill cover drawn like ink lines"
+      "Calmer streaks",
+      "Clean border of blue and silver",
+      "Smooth gill edge",
+      "Breast fin seated in its groove"
      ],
-     "good": "shoulders, sickle fins, finlets, tail",
-     "mark": 7.5
+     "good": "Jaw plate, eye in its socket, scuffed metal skin",
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
@@ -549,16 +552,18 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Next after the tuna, with the same parts",
+   "now": "Held back until the shoal is at least as good as before",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Face without bones"
+      "Shoal: near fish must match their neighbours",
+      "Soft border of green and silver",
+      "Darker, fine-rayed breast fin"
      ],
-     "good": "deeper body, forked tail",
-     "mark": 7.5
+     "good": "Jaw, gill plate and silver cheek",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -2670,6 +2675,20 @@ export const data = {
    "title": "Great white",
    "ok": false,
    "text": "New face better in 7 of 10 pictures, worse in 2, level in 1, but only 5.5 for correct and 4.5 for alive: a better finish on the same mouth. Lower teeth like thorns, mouth hollow, upper lip cut with a knife, too wide from ahead"
+  },
+  {
+   "at": "2026-12-27T20:49:49+00:00",
+   "who": "Fish photographer, blind",
+   "title": "Bluefin tuna",
+   "ok": true,
+   "text": "New better in 9 of 10 pictures, one level. Correct 6.5 (before 5.5), alive close up 5 (before 3). Left: streaks too strong, border with steps, gill edge zigzags"
+  },
+  {
+   "at": "2026-12-27T20:49:49+00:00",
+   "who": "Fish photographer, blind",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "New better in all 9 near pictures, worse in both shoal pictures: the nearest fish look like another species. Correct 6 (before 5.5), alive 5 (before 3.5)"
   }
  ]
 };

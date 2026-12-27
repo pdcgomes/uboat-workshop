@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T20:25:19+00:00",
+ "updated": "2026-12-27T20:49:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1813,6 +1813,10 @@
   {
    "at": "2026-12-27T20:25:19+00:00",
    "text": "Humpback skin, third round started: darker calm flanks, softer white on the flippers, scratches in the black of the flukes"
+  },
+  {
+   "at": "2026-12-27T20:49:49+00:00",
+   "text": "Tuna and mackerel rebuilt: both clearly better close up in the unlabelled check, but the mackerel shoal got worse, so both go through a second round before they reach the bench. Fish now blend from the plain to the detailed model instead of switching at once"
   }
  ]
 }
