@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:06:54+00:00",
+ "updated": "2026-12-27T22:11:13+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,19 +37,19 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Head being rebuilt with lips and a real eye",
+   "now": "New head on the bench; second round over real photographs",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Lips",
-      "Eye found at once",
-      "Broken shine and wrinkles",
-      "Throat patch as an anchor"
+      "Lip as a narrow strip",
+      "Jaw a V from below",
+      "Fine even skin, no streaks",
+      "Torn shine instead of a lamp spot"
      ],
-     "good": "body, eye, throat",
-     "mark": 7
+     "good": "Lips, crease and an eye you find at once, on the bench",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -2748,6 +2748,13 @@ export const data = {
    "title": "Mackerel",
    "ok": true,
    "text": "Third round better in all 11 pictures, shoal included. 6.5 correct, 5 alive (before 6 and 3.5). Left: eye like a button, skin airbrushed, bars too even, breast fin too black"
+  },
+  {
+   "at": "2026-12-27T22:11:13+00:00",
+   "who": "Pilot whale expert, blind",
+   "title": "Pilot whale",
+   "ok": true,
+   "text": "New head better in 11 of 11 pictures. 6 correct, 4 alive (before 4 and 2.5). Still a vinyl model up close: skin with one-way streaks, shine like stickers, lips like piping, jaw too blunt from below, throat patch flat"
   }
  ]
 };
