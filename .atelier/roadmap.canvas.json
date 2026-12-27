@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T02:39:24+00:00",
+ "updated": "2026-12-27T02:45:53+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -635,6 +635,12 @@
    "decision": "Movement is compared with traced films and picture sequences of real animals before anyone judges it by eye",
    "why": "The comparison found faults no reviewer had named, and it is the same every time it is run",
    "by": "you"
+  },
+  {
+   "at": "2026-12-27T02:45:53+00:00",
+   "decision": "Every new skeleton version is judged against older ones and real film outlines by a reviewer who is not told which is which",
+   "why": "Numbers alone passed movements that looked wrong",
+   "by": "you"
   }
  ],
  "log": [
@@ -941,6 +947,10 @@
   {
    "at": "2026-12-27T02:39:24+00:00",
    "text": "Fin whale: new body started"
+  },
+  {
+   "at": "2026-12-27T02:45:53+00:00",
+   "text": "Skeleton round 4: the whale no longer gains speed at the hit (a suction term in the forces was wrong, cured for every animal), sinks within about a second instead of 1.5 to 5.5, the spine now bends sideways and twists. Humpback 21 of 144 marks red, before 27. An independent reviewer is judging the outlines without knowing which version is which"
   }
  ]
 }
