@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T21:50:45+00:00",
+ "updated": "2026-12-27T21:54:15+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -507,19 +507,18 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "New head on the bench; short third round on fin, skin and eye",
+   "now": "Third round on the bench, ready for your eye",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Breast fin like a board",
-      "Metal instead of painted cloud",
-      "Smooth gill edge",
-      "Uneven eye ring"
+      "Metal instead of matt skin",
+      "Softer lines round jaw and gill cover",
+      "Uneven ring round the eye"
      ],
-     "good": "Real head up close, on the bench",
-     "mark": 6
+     "good": "Fins, eye and gill cover",
+     "mark": 7
     },
     "skin": {
      "passed": 0,
@@ -552,19 +551,19 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "New head on the bench; short third round on belly, eye and back",
+   "now": "Third round on the bench, ready for your eye",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Silver round to the belly",
-      "Eye without spokes",
-      "Jaw plate in the cheek's tone",
-      "Bars and green of the back"
+      "Eye sunk under a clear lid",
+      "Faint scales",
+      "Bars that break up and reach the nape",
+      "Clearer breast fin"
      ],
-     "good": "Real head up close, on the bench; shoal no worse",
-     "mark": 6
+     "good": "Silver belly, calm flashes in the shoal",
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
@@ -2732,6 +2731,20 @@ export const data = {
    "title": "Great white",
    "ok": true,
    "text": "Head shaped over photographs better in 10 of 10 pictures. 6 correct, 4.5 alive (before 4.5 and 3.5). Left: teeth look set on, no crease behind the corner of the mouth, snout like a knob from ahead, border of grey and white too even, blank throat"
+  },
+  {
+   "at": "2026-12-27T21:54:15+00:00",
+   "who": "Fish expert, blind",
+   "title": "Bluefin tuna",
+   "ok": true,
+   "text": "Third round better in 8 of 10 pictures, one level, one lost (the far school: fins like grey paddles; darkened afterwards, not reviewed again). 7 correct, 5.5 alive (before 6 and 4). Left: skin matt instead of metal, black hairlines round jaw and gill cover, even ring round the eye"
+  },
+  {
+   "at": "2026-12-27T21:54:15+00:00",
+   "who": "Fish expert, blind",
+   "title": "Mackerel",
+   "ok": true,
+   "text": "Third round better in all 11 pictures, shoal included. 6.5 correct, 5 alive (before 6 and 3.5). Left: eye like a button, skin airbrushed, bars too even, breast fin too black"
   }
  ]
 };
