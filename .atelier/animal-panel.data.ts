@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:05:21+00:00",
+ "updated": "2026-12-27T09:22:03+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -267,11 +267,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
-      "Eye with a lid and a wet eyeball",
-      "Flatter foot of the forehead",
-      "Darker beak and lips"
+      "Flipper with a hollow edge and a soft root",
+      "Rounded lip of the forehead",
+      "Darker drop round the eye"
      ],
      "good": "slim and firm, right from the side in air and under water"
     },
@@ -317,11 +317,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
-      "Smaller, rounder eye",
-      "Stripe from mouth to flipper",
-      "Softer border of grey and white"
+      "Narrower, softer chin stripe",
+      "Blowhole further forward",
+      "Slope of the chin"
      ],
      "good": "reads as a porpoise at once"
     },
@@ -1597,6 +1597,20 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "Best of three: 7 of 10 (climb 7.5, air 6.5, after the landing 7). Sinks to 6 m without a jerk. Left: tail wakes too late, falls over too stiffly, strokes a little fast"
+  },
+  {
+   "at": "2026-12-27T09:22:03+00:00",
+   "who": "Blind comparison, round 3",
+   "title": "Common dolphin",
+   "ok": false,
+   "text": "7.5 of 10, from near 6.5 (before: 5.5). A living eye now. The flipper sits on like a plank"
+  },
+  {
+   "at": "2026-12-27T09:22:03+00:00",
+   "who": "Blind comparison, round 3",
+   "title": "Harbour porpoise",
+   "ok": false,
+   "text": "7 of 10, from near 6.5 (before: 5). A living eye now. The dark stripe under the chin is too broad, blowhole too far back"
   }
  ]
 };
