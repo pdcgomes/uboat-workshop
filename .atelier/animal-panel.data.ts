@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T05:34:38+00:00",
+ "updated": "2026-12-27T06:11:19+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,9 +43,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Skin close up: fine scars",
-      "Eye",
-      "Throat patch less bright"
+      "Lip a low brim",
+      "Fewer dots",
+      "Foot of the back fin"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -103,9 +103,8 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Knobs irregular, more of them",
-      "Barnacles raised",
-      "Blowholes closed under water"
+      "Lip knobs uneven, 7 to 10 cm",
+      "White scrapes on chin and jaw"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -168,10 +167,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Lower jaw sunk into its groove",
-      "Front rounder",
-      "Eye",
-      "Flipper shorter and broader"
+      "Forehead level",
+      "Lip band broken up",
+      "Knuckles unequal"
      ],
      "good": [
       "Level mouth, no smile",
@@ -223,10 +221,9 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Pale patch as streaks",
-      "Eye",
-      "Grooves softer",
-      "Rear body a little deeper"
+      "Edge of the white washed out",
+      "Scars and streaks",
+      "Flipper paler and slimmer"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -1399,6 +1396,34 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "Climb of the leap now follows the measured speed over the last 5 seconds. Still 3 strokes too many; swim up and fall not done yet"
+  },
+  {
+   "at": "2026-12-27T06:11:19+00:00",
+   "who": "Blind comparison, whale bodies round 3",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "7 of 10 (before: 6.5). The forehead now slopes, the lip looks like torn paper"
+  },
+  {
+   "at": "2026-12-27T06:11:19+00:00",
+   "who": "Blind comparison, whale bodies round 3",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "6.5 of 10 (before: 4.5). The edge of the white is too straight, the back is empty"
+  },
+  {
+   "at": "2026-12-27T06:11:19+00:00",
+   "who": "Blind comparison, whale bodies round 3",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 of 10 (before: 7, close up 6 to 7). The knobs on the lip stand in line like rivets"
+  },
+  {
+   "at": "2026-12-27T06:11:19+00:00",
+   "who": "Blind comparison, whale bodies round 3",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "6.5 of 10 (before: 5.5). The lip is a hard button; the darkness in the sea is corrected since"
   }
  ]
 };
