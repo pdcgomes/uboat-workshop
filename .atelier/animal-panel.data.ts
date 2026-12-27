@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:31:33+00:00",
+ "updated": "2026-12-27T22:45:56+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -198,7 +198,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Head being shaped over real photographs",
+   "now": "New head with a reviewer, without labels",
    "parts": {
     "shape": {
      "passed": 0,
@@ -390,19 +390,19 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "New teeth and gum with a reviewer, without labels",
+   "now": "New mouth on the bench; next round after the hammerheads",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Teeth that grow out of real gum",
-      "Crease behind the corner of the mouth",
-      "Snout less like a knob",
-      "Throat and border less even"
+      "Less bare gum below the outer teeth",
+      "Inside of the mouth: a paler floor, not a black hole",
+      "Upper lip with soft notches",
+      "Gill slits less like knife cuts"
      ],
-     "good": "Head shaped over real photographs, on the bench",
-     "mark": 6
+     "good": "Teeth in two ranks in real gum, corner of the mouth, size and place of the eye",
+     "mark": 5.5
     },
     "skin": {
      "passed": 0,
@@ -434,13 +434,16 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Larger eye on the bench",
+   "now": "Head being laid over photographs",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Eye still a little small"
+      "Hammer a thin blade, not a slab",
+      "Real nostril and mouth",
+      "Gill flaps like slats",
+      "Mesh faults"
      ],
      "good": "hammer with its notches and waves",
      "mark": 7
@@ -475,13 +478,16 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head being laid over photographs",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Hammer thick as clay, no nostril"
+      "Hammer a thin blade, not a slab",
+      "Real nostril and mouth",
+      "Gill flaps like slats",
+      "Mesh faults"
      ],
      "good": "hammer, gills",
      "mark": 7.5
@@ -2773,6 +2779,20 @@ export const data = {
    "title": "Humpback",
    "ok": true,
    "text": "Slower flippers better in 3 of 4 strips, 1 level, by a little (1 to 1.5 of 3). 6 of 10 against 5. Left: near flipper still sweeps a bit like a stroke, both move within one tail beat; the tail bends rather suddenly behind the back fin. Its advice to cut the tail swing was not taken: the swing is at the low end of what was measured on living whales"
+  },
+  {
+   "at": "2026-12-27T22:45:56+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Great white",
+   "ok": false,
+   "text": "First try: better in 9 of 12 pictures, but worse in both bites: gum too dark, too heavy. 5 correct, 4 alive against 4.5 and 3. Not installed"
+  },
+  {
+   "at": "2026-12-27T22:45:56+00:00",
+   "who": "Second shark biologist, blind",
+   "title": "Great white",
+   "ok": true,
+   "text": "With paler gum and shorter teeth: better in 10 of 12, both bites among them; worse in both under-water pictures, where the gum shone like metal (calmed since, not yet reviewed). 5.5 correct, 4 alive against 5 and 3.5. Left: too much bare gum under the outer teeth, a black hole for a mouth, teeth thin edge-on, upper lip a clean cut"
   }
  ]
 };

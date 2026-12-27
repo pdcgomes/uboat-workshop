@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T22:31:33+00:00",
+ "updated": "2026-12-27T22:45:56+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2008,6 +2008,14 @@
   {
    "at": "2026-12-27T22:31:33+00:00",
    "text": "Great white's teeth stand in real gum now, two ranks, a deeper corner; being compared without labels"
+  },
+  {
+   "at": "2026-12-27T22:45:56+00:00",
+   "text": "Great white's new mouth is on the bench: teeth in two ranks in real gum. First try won 9 of 12 but lost the bite; with paler gum it won 10 of 12, both bites among them. Under water it lost, so the gum was made calmer there afterwards"
+  },
+  {
+   "at": "2026-12-27T22:45:56+00:00",
+   "text": "Fin whale's head is with a reviewer without labels; both hammerheads have started: the hammer as a thin blade"
   }
  ]
 }
