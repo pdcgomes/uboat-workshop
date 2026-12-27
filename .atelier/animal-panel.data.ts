@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T19:51:29+00:00",
+ "updated": "2026-12-27T19:54:02+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -786,22 +786,22 @@ export const data = {
    "id": "remora",
    "name": "Remora",
    "group": 4,
-   "now": "Rebuilt and on the bench. Four small cures are being judged",
+   "now": "On the bench for you to look at: is the blocky look gone?",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Cures for eye, disc edge, cheek and fins are being judged"
+      "Plates of the disc still too leaf-like"
      ],
      "good": "disc, body, fins",
      "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Still a model close up: 6 for looking alive"
+      "Skin a little matt and soft close up"
      ],
      "good": "dark grey-brown",
      "mark": 6.5
@@ -2628,6 +2628,13 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "Better in 12 of 14, 7 against 6, alive 6 against 5. White on the flipper too flat, body like marble, black of the flukes empty, knobs striped"
+  },
+  {
+   "at": "2026-12-27T19:54:02+00:00",
+   "who": "Blind comparison 2",
+   "title": "Remora",
+   "ok": false,
+   "text": "Cures better in 8 of 9: correct 7, alive 5.5. Plates of the disc like leaves, skin a little matt"
   }
  ]
 };
