@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T04:56:35+00:00",
+ "updated": "2026-12-27T05:07:47+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -647,6 +647,12 @@
    "decision": "A body counts as finished from 8 of 10 with no fault seen at first glance, given by a reviewer who has not seen it before",
    "why": "Earlier reviewers said yes to glaring mistakes",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T05:07:47+00:00",
+   "decision": "The climb is judged by measurements from tagged whales, no longer by an estimate",
+   "why": "The earlier target was too hard in one place and missed the real fault in another",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1049,6 +1055,14 @@
   {
    "at": "2026-12-27T04:56:35+00:00",
    "text": "Light on animals under water now follows measured photographs: the flank was up to six times too bright and turned every skin into turquoise stone. Changed for all animals at once, on the bench"
+  },
+  {
+   "at": "2026-12-27T05:07:47+00:00",
+   "text": "Humpback leap, round 6, on the bench: after the landing it plunges, slows, stops about a third of its length down, turns upright and comes up to breathe. Blind review by a new reviewer: 6.5 of 10, best of three versions (the others 5 and 6). Not passed: it rises like a log without tail strokes, and the climb gains no speed"
+  },
+  {
+   "at": "2026-12-27T05:07:47+00:00",
+   "text": "Found the full paper on 187 tagged breaches (Segre 2020). Real adults start the climb at about 1.8 m/s and speed up for 8 seconds with about four strokes. Ours came up at four fifths of its full speed from the start. Round 7 works to the measured numbers"
   }
  ]
 }

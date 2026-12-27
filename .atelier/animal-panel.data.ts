@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T04:56:35+00:00",
+ "updated": "2026-12-27T05:07:47+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1367,6 +1367,13 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "5.5 of 10. The lower jaw hangs like a plank, the front is too square, the eye is a button"
+  },
+  {
+   "at": "2026-12-27T05:07:47+00:00",
+   "who": "Blind movement reviewer, round 6",
+   "title": "Humpback",
+   "ok": false,
+   "text": "6.5 of 10, the best so far. The landing is now right: plunge, stop, rise. Rises without tail strokes, lands stiff, and the climb does not gain speed"
   }
  ]
 };
