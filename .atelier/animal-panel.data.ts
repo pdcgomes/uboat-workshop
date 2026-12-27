@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T21:25:19+00:00",
+ "updated": "2026-12-27T21:38:23+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -383,19 +383,19 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Being shaped over four real photographs; the bench keeps the old one",
+   "now": "New head on the bench; next the teeth and gum",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Arch of the mouth and dark gape from the side",
-      "Teeth that rise out of the gum, front ones leaning out",
-      "A lip with thickness",
-      "Skin on chin and throat"
+      "Teeth that grow out of real gum",
+      "Crease behind the corner of the mouth",
+      "Snout less like a knob",
+      "Throat and border less even"
      ],
-     "good": "Side proportions; eye, gills and quick loading ready to go in",
-     "mark": 5.5
+     "good": "Head shaped over real photographs, on the bench",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -2725,6 +2725,13 @@ export const data = {
    "title": "Humpback",
    "ok": true,
    "text": "Last skin round better in 13 of 14 pictures, one level. This reviewer was stricter: 7 at first glance, 5.5 alive (the version before 6 and 4.5). Left: flank a little too even, white fields with hard edges, scars alike"
+  },
+  {
+   "at": "2026-12-27T21:38:23+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Great white",
+   "ok": true,
+   "text": "Head shaped over photographs better in 10 of 10 pictures. 6 correct, 4.5 alive (before 4.5 and 3.5). Left: teeth look set on, no crease behind the corner of the mouth, snout like a knob from ahead, border of grey and white too even, blank throat"
   }
  ]
 };

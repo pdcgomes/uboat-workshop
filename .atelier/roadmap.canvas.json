@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T21:25:19+00:00",
+ "updated": "2026-12-27T21:38:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1839,6 +1839,10 @@
   {
    "at": "2026-12-27T21:25:19+00:00",
    "text": "Humpback skin, short last round: better in 13 of 14 pictures, one level, and on the bench. Pilot whale's head started"
+  },
+  {
+   "at": "2026-12-27T21:38:23+00:00",
+   "text": "Great white with a head shaped over four real photographs is on the bench: better in all 10 unlabelled pictures. Its eye rolls back at the bite. Next round: teeth that grow out of real gum"
   }
  ]
 }
