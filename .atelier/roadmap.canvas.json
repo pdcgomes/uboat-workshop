@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T11:01:25+00:00",
+ "updated": "2026-12-27T11:14:55+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -715,6 +715,12 @@
    "decision": "Every whale with a skeleton is measured for 'rises with a still tail' before anyone looks at it",
    "why": "The user saw it before any expert did; it can be counted, so it no longer depends on a good eye",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "decision": "Marks of different reviewers are not compared with each other, only versions within one review",
+   "why": "The same sharks got 8.0 to 8.2 from one reviewer and 7 to 7.5 from the next. The order was clear both times, the height of the mark was not",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1317,6 +1323,14 @@
   {
    "at": "2026-12-27T11:01:25+00:00",
    "text": "Sharks round 7 built, in blind comparison"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "text": "Humpback skeleton round 13 won its blind comparison (best on three of four sheets, half a mark behind on the fourth) and is on the bench. New trial in comparison: after the landing the tail starts to work after .8 s instead of 1.4 and the whale goes under nose first"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "text": "Sharks round 7: both hammerheads better in the blind comparison, great white joined from both versions (new snout line, old lower teeth). On the bench. Round 8 in progress: the face of the great white from ahead, and the gills of the hammerheads"
   }
  ]
 }

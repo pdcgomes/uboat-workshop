@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T11:01:25+00:00",
+ "updated": "2026-12-27T11:14:55+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -126,11 +126,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flipper that bends",
-      "Softer tipping over in the air",
-      "Flukes thrown up at the landing"
+      "Tail after the landing",
+      "Flipper on the water side",
+      "Flukes higher at the landing"
      ],
-     "good": "tail works on every rise, climb of the leap 8 of 10"
+     "good": "rise, fall, flipper in the air"
     },
     "surface": {
      "passed": 0,
@@ -408,14 +408,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Lower teeth broader",
-      "White band over the lip"
+      "Middle lower teeth",
+      "Blunt nose from ahead",
+      "Tail root"
      ],
-     "good": [
-      "Teeth unequal and sunk in the gum",
-      "Mouth at rest mostly dark",
-      "Round gape, dark throat"
-     ]
+     "good": "snout line, profile"
     },
     "skin": {
      "passed": 0,
@@ -451,10 +448,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Bowed front edge of the hammer",
-      "Free corner of the breast fin"
+      "Folds of the gills",
+      "Softer shades below"
      ],
-     "good": "fin, head, long tail"
+     "good": "front edge of the hammer, breast fin"
     },
     "skin": {
      "passed": 0,
@@ -489,10 +486,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Free corner of the breast fin",
-      "Matt back without stripes in the shine"
+      "Shorter gills with folds",
+      "Softer shades below"
      ],
-     "good": "fin, head, long tail"
+     "good": "soft shine, breast fin"
     },
     "skin": {
      "passed": 0,
@@ -1711,6 +1708,34 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "7.5 of 10, 6.5 close up. Flipper is a flat black paddle, should be lighter with a rounded root"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "who": "Blind comparison, leap round 13",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 rising, 6 to 7.5 in the air, 6.5 after the landing, from a stricter reviewer. Left: flipper on the water side stands straight out, limp tail after the landing, flukes too low as it lands"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "who": "Blind comparison, sharks round 7",
+   "title": "Great white",
+   "ok": false,
+   "text": "7.5 of 10, 6 close up. Middle lower teeth are stubs, nose from ahead is a cone"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "who": "Blind comparison, sharks round 7",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7.5 of 10 (before 7), 6.5 close up. Gills look drawn with a pen"
+  },
+  {
+   "at": "2026-12-27T11:14:55+00:00",
+   "who": "Blind comparison, sharks round 7",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7.5 of 10, 6.5 close up (before 6). Gills too long and drawn with a pen"
   }
  ]
 };
