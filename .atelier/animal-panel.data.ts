@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:46:21+00:00",
+ "updated": "2026-12-27T22:48:14+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -201,19 +201,19 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "New head with a reviewer, without labels",
+   "now": "New head on the bench; second round waits for a free place",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Blowhole as a low mound with two lips",
-      "Eye in a socket",
-      "Jaw with a lip and shading",
-      "Streaks along the flow"
+      "Eye smaller, lids softer",
+      "Head from above: narrower behind, fuller near the tip",
+      "Pale streaks as one or two curved plumes",
+      "Ridge as a soft fold, grooves on the chin"
      ],
-     "good": "outline, jaw, blowholes, back fin",
-     "mark": 7
+     "good": "Blowholes in a V, line of the mouth, closed snout tip",
+     "mark": 5.5
     },
     "skin": {
      "passed": 0,
@@ -2796,6 +2796,13 @@ export const data = {
    "title": "Great white",
    "ok": true,
    "text": "With paler gum and shorter teeth: better in 10 of 12, both bites among them; worse in both under-water pictures, where the gum shone like metal (calmed since, not yet reviewed). 5.5 correct, 4 alive against 5 and 3.5. Left: too much bare gum under the outer teeth, a black hole for a mouth, teeth thin edge-on, upper lip a clean cut"
+  },
+  {
+   "at": "2026-12-27T22:48:14+00:00",
+   "who": "Rorqual expert, blind",
+   "title": "Fin whale",
+   "ok": true,
+   "text": "New head better in 11 of 11 pictures. 5.5 correct, 4 alive against 4 and 3. Left: eye about 1.4 times too big in a drilled hole; from above the head is an arrowhead (0.59 of its length wide at the corner of the mouth, photograph 0.46); pale streaks combed into fingers; ridge a hairline; chin bald"
   }
  ]
 };
