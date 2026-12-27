@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T11:54:21+00:00",
+ "updated": "2026-12-27T12:25:02+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1798,6 +1798,27 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "7 of 10, 6 close up, 7 under water; before 6.5, 5.5 and 6. Dark band across the root, since softened"
+  },
+  {
+   "at": "2026-12-27T12:25:02+00:00",
+   "who": "Marks on the bench",
+   "title": "Great white",
+   "ok": true,
+   "text": "No red marks left on three animals: the small jerks at the start and end of a run of strokes are gone"
+  },
+  {
+   "at": "2026-12-27T12:25:02+00:00",
+   "who": "Marks on the bench",
+   "title": "Scalloped hammerhead",
+   "ok": true,
+   "text": "No red marks left on three animals: the small jerks at the start and end of a run of strokes are gone"
+  },
+  {
+   "at": "2026-12-27T12:25:02+00:00",
+   "who": "Marks on the bench",
+   "title": "Smooth hammerhead",
+   "ok": true,
+   "text": "No red marks left on three animals: the small jerks at the start and end of a run of strokes are gone"
   }
  ]
 };
