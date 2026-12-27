@@ -56,6 +56,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 - The encyclopaedia, built on the data in `research/`.
 - Overcast and storm skies with the new cloud model; clouds that grow and dissolve.
 - A whole patrol with a sea of its own: see [`PATROL_PLAN.md`](PATROL_PLAN.md).
+- **Ocean habitats:** the engine as a general ocean simulation, with real places around the globe, their animals and seabeds, and the U-boat as its first experience. In order: loosen the engine from the boat, place cards and night, a wreck on sand, a coral reef, the globe. Every hard part gets a bench of its own first.
 - **Destruction:** depth charges and torpedo hits that damage the boat the way they really did, up to her loss. See below.
 - Perhaps rain and lightning.
 

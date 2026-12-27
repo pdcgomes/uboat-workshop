@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T11:20:27+00:00",
+ "updated": "2026-12-27T11:33:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -447,6 +447,39 @@
      ]
     }
    ]
+  },
+  {
+   "id": "9",
+   "name": "Ocean habitats: a general ocean engine",
+   "phase": "later",
+   "status": "later",
+   "groups": [
+    {
+     "name": "Steps",
+     "items": [
+      {
+       "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
+       "state": "todo"
+      },
+      {
+       "title": "Place cards, night, water colour by place; bench for water and light",
+       "state": "todo"
+      },
+      {
+       "title": "A wreck on sand: first seabed, torch; bench for the seabed",
+       "state": "todo"
+      },
+      {
+       "title": "A coral reef: soft life, schools, habits; two more benches",
+       "state": "todo"
+      },
+      {
+       "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
+       "state": "todo"
+      }
+     ]
+    }
+   ]
   }
  ],
  "flow": {
@@ -721,6 +754,12 @@
    "decision": "Marks of different reviewers are not compared with each other, only versions within one review",
    "why": "The same sharks got 8.0 to 8.2 from one reviewer and 7 to 7.5 from the next. The order was clear both times, the height of the mark was not",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T11:33:52+00:00",
+   "decision": "A hard problem gets its own bench before it goes into a scene",
+   "why": "On the animal bench a stiff tail became an angle and a number of seconds, and it could be repaired step by step",
+   "by": "You"
   }
  ],
  "log": [
@@ -1339,6 +1378,14 @@
   {
    "at": "2026-12-27T11:20:27+00:00",
    "text": "Dolphin: darker lower back won by a hair, on the bench. Porpoise: lighter flipper lost and was dropped; a darker back fin waits for its comparison"
+  },
+  {
+   "at": "2026-12-27T11:33:52+00:00",
+   "text": "Plan written for a general ocean engine: places around the globe, their animals and seabeds, with the U-boat as its first experience. Nothing of it is built yet, the current roadmap carries on"
+  },
+  {
+   "at": "2026-12-27T11:33:52+00:00",
+   "text": "Correction: the humpback on the bench does rest its tail for a second at the bottom of its dive in one of eight whales. The check for it had been run on the version before. A repair (fuller first strokes that ease off) measures 0 s and is in blind comparison"
   }
  ]
 }
