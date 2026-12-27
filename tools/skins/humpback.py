@@ -96,9 +96,12 @@ own[len(RINGS):-len(SCARS)] = [.5 * c for c in own[len(RINGS):-len(SCARS)]]
 rings = np.zeros((480, 480), np.float32); room = []
 for t in range(4000):
     if len(room) >= 28: break
-    big = len(room) < 23; i = rnd.integers(0, len(RINGS)) if big else rnd.integers(len(RINGS), len(own)); c = own[i]; r = c.shape[0] * K * .5; x, y = rnd.random(2) * 480 if len(room) % 6 == 0 else (np.array([[120, 150], [330, 260], [180, 390]][rnd.integers(3)]) + rnd.standard_normal(2) * [62, 38]) % 480  # in three loose groups, a few alone
+    big = len(room) < 23; i = rnd.integers(0, len(RINGS)) if big else rnd.integers(len(RINGS), len(own)); c = own[i]; size = .55 * 3 ** rnd.random() if big else .72 + .5 * rnd.random(); r = c.shape[0] * K * .5 * size; x, y = rnd.random(2) * 480 if len(room) % 6 == 0 else (np.array([[120, 150], [330, 260], [180, 390]][rnd.integers(3)]) + rnd.standard_normal(2) * [62, 38]) % 480  # in three loose groups, a few alone
     if any(np.hypot((x - a + 240) % 480 - 240, (y - b + 240) % 480 - 240) < r + e for a, b, e in room): continue
-    s = c.shape[0]; z = cv2.warpAffine(c, cv2.getRotationMatrix2D((s / 2 - .5, s / 2 - .5), rnd.random() * 360, .72 + .5 * rnd.random()), (s, s)); z = sm(z) * (.35 + .65 * rnd.random() ** 1.5); Y, X = np.ix_((np.arange(z.shape[0]) + int(y)) % 480, (np.arange(z.shape[1]) + int(x)) % 480); rings[Y, X] = np.maximum(rings[Y, X], z); room.append((x, y, r))
+    s = c.shape[0]; M = cv2.getRotationMatrix2D((s / 2 - .5, s / 2 - .5), rnd.random() * 360, size); e = int(np.ceil(s * max(size, 1))); M[:, 2] += (e - s) / 2; z = cv2.warpAffine(c, M, (e, e))
+    if big and rnd.random() < .55:  # half of them have a gap, a third to two thirds of the ring
+        Y, X = np.mgrid[:e, :e] - (e - 1) / 2; k = np.abs((np.arctan2(Y, X) - rnd.random() * 6.283 + np.pi) % (2 * np.pi) - np.pi) / np.pi; w = .3 + .33 * rnd.random(); z = z * step(w - .12, w + .12, k + .10 * np.sin(5 * np.arctan2(Y, X)))
+    z = sm(z) * (.35 + .65 * rnd.random() ** 1.5); Y, X = np.ix_((np.arange(z.shape[0]) + int(y)) % 480, (np.arange(z.shape[1]) + int(x)) % 480); rings[Y, X] = np.maximum(rings[Y, X], z); room.append((x, y, r))
 put(0, 448, *[np.pad(z, 16, mode='wrap') for z in (T1, T2, np.clip(rings * 1.2, 0, 1))])
 
 for k, i in enumerate([7, 9, 13, 16, 17, 19, -1, 20]):    # a few single scars, crisp and left broken
