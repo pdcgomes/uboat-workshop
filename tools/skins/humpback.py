@@ -8,6 +8,7 @@ No colours are kept, only masks. Places in the picture (1024 x 1024, y downwards
   back                 0,448   512 x 512, a piece of 480 without seam (it goes on for 16 all round), 2 m wide
                        r: dark skin with ragged darker fields (127 = middle)   g: pale mottled skin by the fin   b: rings and dots
   broad fields         0,960   128 x 64 each: flukes left, right; 256,960 256 x 64 the flipper: r: way to the border of the white without its islands (1 step = WIDE/127 px of the fields above), g: ochre film, soft (flukes), b: shading in the white
+  scars                512,960 64 x 64 each, eight: broken rings, a cut, a pair of nicks, 15 cm wide, as they lie there       all three alike
   throat, whole front  512,448 256 x 512, chin above, 2 m long                                    r: white marks (as above)   g: barnacles   b: tone
   throat, near         768,448 256 x 512, folds upright, 1.1 m long                               r: white marks (as above)   g: 0           b: tone
 """
@@ -94,11 +95,15 @@ for x, y in SCARS: c = blur(g, .7)[y - 17:y + 18, x - 17:x + 18]; Y, X = np.mgri
 own[len(RINGS):-len(SCARS)] = [.5 * c for c in own[len(RINGS):-len(SCARS)]]
 rings = np.zeros((480, 480), np.float32); room = []
 for t in range(4000):
-    if len(room) >= 56: break
-    big = len(room) < 46; i = rnd.integers(0, len(RINGS)) if big else rnd.integers(len(RINGS), len(own)); c = own[i]; r = c.shape[0] * K * .5; x, y = rnd.random(2) * 480 if len(room) % 6 == 0 else (np.array([[120, 150], [330, 260], [180, 390]][rnd.integers(3)]) + rnd.standard_normal(2) * [62, 38]) % 480  # in three loose groups, a few alone
+    if len(room) >= 28: break
+    big = len(room) < 23; i = rnd.integers(0, len(RINGS)) if big else rnd.integers(len(RINGS), len(own)); c = own[i]; r = c.shape[0] * K * .5; x, y = rnd.random(2) * 480 if len(room) % 6 == 0 else (np.array([[120, 150], [330, 260], [180, 390]][rnd.integers(3)]) + rnd.standard_normal(2) * [62, 38]) % 480  # in three loose groups, a few alone
     if any(np.hypot((x - a + 240) % 480 - 240, (y - b + 240) % 480 - 240) < r + e for a, b, e in room): continue
     s = c.shape[0]; z = cv2.warpAffine(c, cv2.getRotationMatrix2D((s / 2 - .5, s / 2 - .5), rnd.random() * 360, .72 + .5 * rnd.random()), (s, s)); z = sm(z) * (.35 + .65 * rnd.random() ** 1.5); Y, X = np.ix_((np.arange(z.shape[0]) + int(y)) % 480, (np.arange(z.shape[1]) + int(x)) % 480); rings[Y, X] = np.maximum(rings[Y, X], z); room.append((x, y, r))
 put(0, 448, *[np.pad(z, 16, mode='wrap') for z in (T1, T2, np.clip(rings * 1.2, 0, 1))])
+
+for k, i in enumerate([7, 9, 13, 16, 17, 19, -1, 20]):    # a few single scars, crisp and left broken
+    x, y = SCARS[0] if i < 0 else RINGS[i]; c = cv2.resize(g[y - 20:y + 20, x - 20:x + 20], (128, 128), interpolation=cv2.INTER_CUBIC); Y, X = np.mgrid[:128, :128] - 63.5; c = blur(c, 1.2)
+    c = np.clip((c / np.median(c) - 1.22) / .75, 0, 1) * step(54, 40, np.hypot(X, Y)); lab, n = nd.label(c > .12); size = nd.sum(c, lab, range(1, n + 1)); c *= nd.binary_dilation(np.isin(lab, 1 + np.nonzero(size > .12 * size.max())[0]), iterations=2); put(512 + 64 * k, 960, *[fit(c / max(np.percentile(c, 99), .3), 64, 64)] * 3)
 
 # ---- throat: white scars that run down the folds, barnacles between them
 a = load(6)[600:1070, 370:556]; q = 4; W, H = 256, 512; p = cv2.resize(a, (W * q, H * q), interpolation=cv2.INTER_CUBIC); l = grey(p); sat = p[..., 0] - p[..., 2]; body = np.zeros(l.shape, np.uint8)
