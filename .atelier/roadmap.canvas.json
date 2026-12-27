@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T22:05:30+00:00",
+ "updated": "2026-12-27T22:06:54+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -412,7 +412,7 @@
    "name": "Air bubbles and plumes in the blue",
    "phase": "later",
    "status": "later",
-   "gate": "believable from the side, from below against the light and from above, filmed and checked without labels against real footage",
+   "gate": "simulated from physics; what films show has to come out by itself, then believable from the side, from below and from above without labels against real footage",
    "groups": [
     {
      "name": "The breath of a diver",
@@ -423,9 +423,9 @@
        "note": "real pace of breathing, silence in between"
       },
       {
-       "title": "The order of events in one breath: packed froth with a knobbly head, big bubbles joining, two or three domes that run ahead, a gap, a cloud that widens and thins, a tail of single beads",
+       "title": "The test: one breath runs through these stages without being told to: packed froth with a knobbly head, big bubbles joining, two or three domes that run ahead, a gap, a cloud that widens and thins, a tail of single beads",
        "state": "todo",
-       "note": "read off a film from a dive, picture by picture; about four seconds"
+       "note": "seen in a film from a dive; about four seconds. If a stage does not appear, the physics is wrong, not the film"
       },
       {
        "title": "Between breaths: a thin string of beads leaking from the kit",
@@ -474,16 +474,42 @@
      ]
     },
     {
-     "name": "How",
+     "name": "How: a simulation, not a copy of footage",
      "items": [
       {
-       "title": "Read the research on rising bubbles and on drawing them first",
+       "title": "Read the research first: rise, shape, joining and splitting of bubbles, plumes, and how to draw them",
+       "state": "todo"
+      },
+      {
+       "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
+       "state": "todo",
+       "note": "small ones round, middling ones flat and zigzagging, large ones as domes: the shape follows from size, gravity and surface tension"
+      },
+      {
+       "title": "The water moves too: a small simulated volume that the bubbles push up and that carries them in turn",
+       "state": "todo",
+       "note": "this is what makes a plume a plume"
+      },
+      {
+       "title": "Joining, tearing and growing by rule: collisions and turbulence, and gas that expands as the pressure falls",
+       "state": "todo"
+      },
+      {
+       "title": "Domes with a skin that wobbles; light bent and thrown back at a real surface",
+       "state": "todo"
+      },
+      {
+       "title": "Check against numbers: known rise speeds and shapes from experiments, speeds measured in films",
        "state": "todo"
       },
       {
        "title": "Its own bench: one bubble, one breath, a whole plume, in slow motion with graphs",
+       "state": "todo"
+      },
+      {
+       "title": "Then make it light enough for a phone",
        "state": "todo",
-       "note": "large bubbles as real shapes near by, small ones as points; must run on a phone"
+       "note": "large bubbles in full, small ones in groups; what is simplified is measured against the full version"
       }
      ]
     }
@@ -957,6 +983,12 @@
    "at": "2026-12-27T21:50:45+00:00",
    "decision": "Destruction moves up, then the ocean habitats; the patrol and the encyclopaedia go last",
    "why": "You are keener on the rich ocean simulation",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-27T22:06:54+00:00",
+   "decision": "Bubbles are a simulation from physics; footage is for checking and for the last polish",
+   "why": "The behaviour should be understood, so that it is right from every angle, at every depth and for a boat's tanks as well as a diver",
    "by": "you"
   }
  ],
@@ -1956,6 +1988,10 @@
   {
    "at": "2026-12-27T22:05:30+00:00",
    "text": "First film for the bubbles: a whole breath from the burst to the last bead, noted step by step as the pattern to follow"
+  },
+  {
+   "at": "2026-12-27T22:06:54+00:00",
+   "text": "Bubbles: plan changed from following footage to simulating the physics, with films as the test"
   }
  ]
 }
