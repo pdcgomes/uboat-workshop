@@ -25,7 +25,7 @@ const LOW = [[.28, -.056], [.3, -.0605], [.325, -.0605], [.35, -.053], [.4, -.03
 /** The flipper as [backwards, outwards] in its own plane: slim, pointed, a little bent back. Its root runs from .28 to .33 and stands on a shoulder. */
 const AT = [-.28, -.01, 0], DROP = .55, span = sd => { const c = Math.cos(DROP), s = Math.sin(DROP); return { up: [0, -s, sd * c], place: (x, y, t) => [AT[0] + x, AT[1] - y * s + t * c, sd * (AT[2] + y * c + t * s)] }; };
 const FOOT = LOFT.hit([AT[0] - .025, AT[1], 0], span(1).up), Y0 = Math.hypot(FOOT.p[1] - AT[1], FOOT.p[2]) - .004; /* how far out the skin lies where the flipper stands */
-const PEC = { le: [[0, 0], [-.005, .014], [-.014, .031], [-.028, .05], [-.045, .068], [-.062, .082], [-.0755, .0895], [-.083, .091]].map(([x, y]) => [x, Y0 + y]), te: [[-.05, 0], [-.0495, .013], [-.052, .029], [-.058, .047], [-.066, .064], [-.0745, .078], [-.081, .0875], [-.083, .091]].map(([x, y]) => [x, Y0 + y]), hinge: .305, thick: .3, R: .008 };
+const PEC = { le: [[.0085, 0], [-.0005, .0115], [-.0125, .030], [-.028, .05], [-.045, .068], [-.062, .082], [-.0755, .0895], [-.083, .091]].map(([x, y]) => [x, Y0 + y]), te: [[-.05, 0], [-.0495, .013], [-.052, .029], [-.058, .047], [-.066, .064], [-.0745, .078], [-.081, .0875], [-.083, .091]].map(([x, y]) => [x, Y0 + y]), hinge: .305, thick: .3, R: .012 };
 /** The fin: small, far back, rising out of the back in a long hollow curve, its tip hooked back to just behind the rear foot over a hollow rear edge. */
 const DORSAL = { le: [[-.698, .0468], [-.72, .0478], [-.74, .0532], [-.757, .061], [-.772, .0672], [-.783, .0699], [-.7885, .0694]], te: [[-.785, .038], [-.7815, .0438], [-.7795, .0515], [-.7808, .0592], [-.7842, .065], [-.7872, .068], [-.7885, .0694]], thick: .16, R: .006 };
 /** Flukes seen from above: s of the front and the rear edge at a share a of the half span: a crescent, the front edge bowed out and sweeping back more and more to a pointed tip well behind the notch, each rear edge hollow, a small deep notch. The front edge is drawn straight on into the stock; geo.js rounds the corner between them. */
@@ -47,10 +47,10 @@ function hull(b, L, nu, nv, nl, ni) {
 function geometry(q) { // q: 0 fine, 1 middle, 2 far
   const b = new Build(), n = (a, c, d) => [a, c, d][q]; hull(b, LOFT, n(137, 62, 29), n(13, 7, 4), n(15, 8, 5), n(4, 2, 1));
   b.graft(LOFT, DORSAL.le, DORSAL.te, { nu: n(20, 10, 5), nv: n(8, 5, 3), thick: DORSAL.thick, R: DORSAL.R, part: 20, place: (x, y, t) => [x, y, t], blend: .14 });
-  for (const sd of [1, -1]) b.graft(LOFT, PEC.le, PEC.te, { ...span(sd), nu: n(22, 11, 5), nv: n(8, 5, 3), thick: PEC.thick, R: PEC.R, bone: PEC.hinge, camber: .004, part: sd > 0 ? 1 : 2, blend: .24 });
+  for (const sd of [1, -1]) b.graft(LOFT, PEC.le, PEC.te, { ...span(sd), nu: n(20, 11, 5), nv: n(9, 5, 3), thick: PEC.thick, R: PEC.R, bone: PEC.hinge, camber: .004, part: sd > 0 ? 1 : 2, blend: .24 });
   b.tail(LOFT, { s0: JOIN, ends: b.ends, h: HALF, front: FRONT, rear: REAR, thick: a => .11 * (1 + 1.4 * Math.exp(-a * 5)), lift: () => .0035, rings: n(26, 14, 9), split: n(8, 6, 99), seal: q === 2 });
   const h = LOFT.hit([-EYE.s, EYE.y, 0], [0, 0, 1]), out = .0012; for (const sd of [1, -1]) b.eye(-EYE.s + h.n[0] * out, EYE.y + h.n[1] * out, sd * (h.p[2] + h.n[2] * out), EYE.r, sd, { part: 40, bulge: .1, n: [h.n[0], h.n[1], sd * h.n[2]], na: n(12, 8, 6), nr: n(4, 3, 2) });
-  const g = b.geometry(), a = new Float32Array(b.p.length / 3); for (let i = 0; i < a.length; i++) a[i] = b.j[i] || 0; g.setAttribute('aJ', new THREE.BufferAttribute(a, 1)); return g;
+  const g = b.foot(b.geometry(), LOFT, [1, 2, 20]), a = new Float32Array(b.p.length / 3); for (let i = 0; i < a.length; i++) a[i] = b.j[i] || 0; g.setAttribute('aJ', new THREE.BufferAttribute(a, 1)); return g;
 }
 
 // ---- the skin: relief and paint worked out once into two pictures of one flank; what differs between the sides is laid on in SKIN ----
@@ -96,24 +96,28 @@ const KINDOF = { K: { eye: EYE }, G: { form: FORM, paint: PAINT }, body: LOFT, b
 // uWho: y age (0 calf, 1 old), z and w numbers of its own
 const SKIN = `
  float s=-P.x, sd=vT.z, v=vT.y; vec2 c=vT.xy; vec4 A=texture2D(uSkA,c), M=texture2D(uSkB,c); vec3 hide=A.rgb*A.rgb/6.; float w=part<.5?1.:part<30.?vT.w:0., tl=step(21.5,part)*step(part,22.5), sk=part<.5?1.:tl*w /* 1 on the body, fading out over the root of the flukes, which are one skin with it */, mid=mix(1.,smoothstep(.0,.35,abs(2.*w-1.)),tl); occ=mix(1.,.45+.55*M.a,w); rough=.5;
- vec3 n1=texture2D(uNoise,vec2(P.x*1.7,P.y*2.+P.z*1.3)+uVar.x).rgb, n2=texture2D(uNoise,vec2(P.x*8.,P.y*9.+P.z*6.)+uVar.x).rgb; vec4 n4=mix(texture2D(uNoise,P.xz*3.1+uVar.yz),texture2D(uNoise,vec2(s*1.1+uVar.y*7.,v*.8+sd*.23+uVar.z)),tl>.5?w:1.), nb=textureLod(uNoise,vec2(s*.8+uVar.y*7.,v*.4+sd*.23+uVar.z),4.5) /* broad and soft: for smoke and washed edges */;
+ vec3 n1=texture2D(uNoise,vec2(P.x*1.7,P.y*2.+P.z*1.3)+uVar.x).rgb, n2=texture2D(uNoise,vec2(P.x*8.,P.y*9.+P.z*6.)+uVar.x).rgb; vec4 n4=mix(texture2D(uNoise,P.xz*3.1+uVar.yz),texture2D(uNoise,vec2(s*1.1+uVar.y*7.,v*.8+sd*.23+uVar.z)),tl>.5||(part>.5&&part<2.5)?w:1.), nb=textureLod(uNoise,vec2(s*.8+uVar.y*7.,v*.4+sd*.23+uVar.z),4.5) /* broad and soft: for smoke and washed edges */;
  if(sk>0.){ vec3 n=normalize(vR), B=normalize(cross(n,vec3(1.,0.,0.))+vec3(0.,1e-5,0.))*sd, T=cross(n,B)*sd; vec2 t=(M.xy*2.-1.)*smoothstep(.004,.02,c.x)*sk; vec3 r=normalize(n*sqrt(max(1.-dot(t,t),.05))+T*t.x+B*t.y); vec4 q=normalize(vQ); N=r+2.*cross(q.xyz,cross(q.xyz,r)+q.w*r); }
  rough=mix(rough,.36,.7*smoothstep(.3,.62,N.y)*smoothstep(.97,.8,N.y)*smoothstep(.47,.62,mix(n1.g*.6+n4.r*.4,.55,tl*smoothstep(1.,.8,w)))); /* wet: where the skin looks up at the sky it carries the sky as a narrow, torn sheen */
  float wetS=sk>.01?lifeSheet(N,vW,s,v,sd,px,uLen,uFresh,uVar.x)*sk:0.; rough=mix(rough,.13,wetS);
  /* every animal its own grey: slate to a brown grey, the young paler, in large quiet clouds (1 : 1.2) */ vec3 tone=mix(vec3(.96,1.,1.06),vec3(1.08,1.,.93),smoothstep(.2,.8,uVar.x))*mix(1.22,1.,smoothstep(0.,.55,uWho.y))*(1.+(n1.r-.5)*.1+(n4.r-.5)*.12);
  vec3 fin=vec3(.068,.067,.068)*tone, pale=vec3(.55,.56,.555)*(.93+.14*n1.g); hide*=tone;
- { /* pale smoke behind the head, edges soft, stronger on the right: a chevron, narrow, its point on the back over the flippers and its arms back and down, a second, fainter one behind it; a blaze behind the eye; one swirl from the flipper up the flank */
-   float k=sd>0.?1.:.5, sm=.4+1.2*nb.b, wv=(nb.r-.5)*.09, cs=.318+.17*pow(max(1.-v,0.),1.25)+wv*.35, up=smoothstep(.3,.42,v)*smoothstep(1.03,.9,v);
-   float ch=exp(-pow((s-cs)/.0085,2.))+.26*exp(-pow((s-cs-.044)/.011,2.)), dk=exp(-pow((s-cs-.02)/.014,2.)), bz=exp(-pow((s-.215-.42*(v-.5)-wv)/.045,2.))*smoothstep(.47,.6,v)*smoothstep(.92,.7,v)*(sd>0.?1.:.25), sw=exp(-pow((v-.37-1.15*(s-.33)+wv*2.)/.065,2.))*smoothstep(.3,.37,s)*smoothstep(.64,.46,s);
-   hide*=1.+(.6*ch*up*sm+.6*bz*sm+.34*sw*sm)*k*w; hide*=1.-.2*dk*up*k*w; }
+ float blz=0.; { /* pale smoke behind the head, stronger on the right: a chevron whose arms run from the back over the flippers back and down, bent, now broad now narrow, torn, a second fainter one behind it; one swirl from the flipper up the flank (above_1, above_2) */
+   float k=mix(.5,1.,smoothstep(-.012,.012,P.z)), sm=.4+1.2*nb.b, wv=(nb.r-.5)*.09, up=smoothstep(.3,.46,v)*smoothstep(1.04,.93,v), x=1.-v, tear=smoothstep(.30,.68,n4.g*.55+nb.g*.45);
+   float cs=.314+.05*x+.30*x*x+.022*sin(x*11.+uVar.w*6.)+wv*.8, wd=mix(.009,.022,smoothstep(.30,.70,nb.b))*(1.+x), wb=mix(.012,.024,smoothstep(.65,.35,nb.g)), cb=cs+.046+.05*x-.018*sin(x*9.+uVar.z*6.);
+   float ch=exp(-pow((s-cs)/wd,2.))*mix(.45,1.,tear)+.55*exp(-pow((s-cb)/wb,2.))*mix(1.,.35,tear), dk=exp(-pow((s-cs-.024)/.018,2.)), sw=exp(-pow((v-.37-1.15*(s-.33)+wv*2.)/.065,2.))*smoothstep(.3,.37,s)*smoothstep(.64,.46,s);
+   hide*=1.+(.50*ch*up*sm+.34*sw*sm)*k*w; hide*=1.-.10*dk*up*k*w;
+   /* the blaze: on the right only a broad pale wash from the lip and the corner of the mouth up the flank and back, its rims soft and torn (above_1, above_2, head_side_1) */
+   float e=(nb.g-.5)*.9+(n4.g-.5)*.35+(n1.g-.5)*.16, c0=.232+.16*(v-.5), l=(s-c0)/(s<c0?.052:.070);
+   blz=smoothstep(1.15,.25,length(vec2(l,max(0.,v-.56)/.20))+e*.75)*step(0.,sd)*smoothstep(-.002,.012,P.z)*smoothstep(.0045,.016,length(vec2(s-${f(EYE.s)},(P.y-(${f(EYE.y)}))*1.3)))*w*step(part,2.5); }
  { /* white below: its edge washed, without crumbs. On the right it takes the whole lower jaw, on the left the jaw stays dark a third of the way down */
    float rt=smoothstep(-.004,.004,P.z) /* right or left: one runs into the other over the middle of the chin */, bd=mix(bordL(s),bordR(s),rt), bod=smoothstep(.17,.3,s), ew=mix(mix(.045,.007,rt),mix(.085,.055,rt),bod), wob=((nb.g-.5)*.2+(nb.r-.5)*.1)*mix(.12,mix(.45,.75,rt),bod), W=smoothstep(bd+ew,bd-ew,v+wob)*max(w,tl);
-   hide=mix(hide,mix(hide*2.6+.03,pale,smoothstep(.25,.8,W)),smoothstep(0.,.6,W)); hide*=1.-A.a*w*mix(1.,.8,W); }
+   hide=mix(hide,mix(hide*2.6+.03,pale,smoothstep(.25,.8,W)),smoothstep(0.,.6,W)); hide=mix(hide,pale*.60,blz*(1.-W)*(.52+.30*(n1.r-.5)+.2*uVar.y)); hide*=1.-A.a*w*w*w*mix(1.,.8,W); }
  alb=hide;
  if(part>.5&&part<30.){ float u=vB.z, fv=vB.w, under=smoothstep(.15,-.35,vR.y); fin*=.92+.16*n1.r; /* fins: dark as the back above; flippers pale below and along the front edge, the flukes white below inside a dark rim */
   if(part<2.5) fin=mix(fin,pale*.8,max(under*.85*smoothstep(.02,.3,u),.3*smoothstep(.12,.0,fv)*smoothstep(.1,.4,u)));
   else if(part>21.5) fin=mix(fin,pale*.7,under*.8*smoothstep(.97,.72,max(abs(max(fv,.4)*2.-1.),u))*smoothstep(0.,.12,fv+.3*(1.-u)));
-  alb=mix(fin,part<2.5?mix(fin,hide,under):hide,w); /* a flipper's upper face stays dark down to its foot, though it stands in the white */ thin=0.; { float ho=w*(1.-w)*4.*(1.-tl); occ*=mix(1.,.8,ho); rough=mix(rough,.7,ho); } }
+  alb=mix(fin,hide,part<2.5?mix(smoothstep(.55,1.,w),w,under):w); /* a flipper's upper face stays dark nearly down to its foot, though it stands in the white, and fades there without an outline */ thin=0.; { float ho=w*(1.-w)*4.*(1.-tl); occ*=mix(1.,.8,ho); rough=mix(rough,.7,ho); } }
  else if(part>45.5){ /* inside of the mouth: flesh, in the dark while the mouth is shut */ float op=smoothstep(.02,.4,uJaw); alb=mix(vec3(.30,.2,.19),vec3(.46,.42,.38),smoothstep(.4,1.,vB.z))*(.86+.28*n2.r)*mix(.06,1.,op); occ=mix(.1,1.,op); rough=.45; }
  else if(part>30.){ vec2 e=vB.zw*2.-1.; float lid=smoothstep(-.05,.08,abs(e.y+.06*e.x)-.26*(1.-1.2*e.x*e.x)); alb=mix(vec3(.004),vec3(.015,.012,.009),smoothstep(.3,.7,length(e))); alb=mix(alb,fin*.62,lid); rough=mix(.15,.5,lid); /* a dark slit between two lids */ }
  if(part<30.){ rough+=(n2.g-.5)*.04+(n4.r-.5)*.1+(n1.b-.5)*.06;

@@ -1,7 +1,7 @@
 // Sperm whale (Physeter macrocephalus): the body, the head with its narrow lower jaw, flippers, flukes and skin.
 // Lengths are shares of the length from the front of the head to the notch of the flukes; y = 0 is the middle of the head. A cow of 10 to 11 m is the measure:
 // the head a quarter of the length, a wall in front with round corners, level on top to .40; the lower jaw a rod under the head, lying in its groove and hardly seen when closed, the mouth a real cut that ends in a corner below the eye;
-// one blowhole at the very front, left of the middle; the eye small, low and far back; no fin but a low thick hump at .67 and knuckles behind it; long folds along the body from .35 on.
+// one blowhole at the very front, left of the middle; the eye small, low and far back; no fin but a low thick hump at .64 and knuckles behind it; long folds along the body from .35 on.
 import * as THREE from '../../vendor/three.module.min.js';
 import { Build, Loft, curve, sstep, lerp, glslCurve } from './geo.js';
 import { bodyMaterial, plateOf } from './skin.js';
@@ -55,7 +55,7 @@ function geometry(q) { // q: 0 fine, 1 middle, 2 far
   const h = LOFT.hit([-EYE.s, EYE.y, 0], [0, 0, 1]), out = .00125; for (const sd of [1, -1]) b.eye(-EYE.s + h.n[0] * out, EYE.y + h.n[1] * out, sd * (h.p[2] + h.n[2] * out), EYE.r, sd, { part: 40, bulge: .1, n: [h.n[0], h.n[1], sd * h.n[2]], na: n(12, 8, 6), nr: n(4, 3, 2) });
   if (q === 0) for (const sd of [1, -1]) for (let i = 0; i < TEETH; i++) { // the teeth stand in the floor of the mouth and go with it
     const s = lerp(T0, T1, (i + .5 * (sd > 0 ? 0 : .35)) / (TEETH - 1)), y = JAW(s)[0], z = sd * Math.min(JAW(s)[2] * .8, .0092 + Math.max(0, s - .1) * .1), r = .0015 * (1 - .25 * i / TEETH), ht = .0044 * (1 - .3 * (i / TEETH) ** 2) * (.85 + .3 * ((i * 7 + (sd > 0 ? 3 : 5)) % 5) / 5), R = [[], []]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.2832; R[0].push([-s + Math.cos(a) * r, y - .0012, z + Math.sin(a) * r, s, 45, 0, i / TEETH]); R[1].push([-s + Math.cos(a) * r * .68 - .0003, y + ht * .75, z + sd * .0004 + Math.sin(a) * r * .68, s, 45, .7, i / TEETH]); } const i0 = b.p.length / 3, k = share(s, Math.abs(z) / Math.abs(LOFT.at(LOFT.u(s), lip(s)[0])[2])); b.tube([R[0], R[1], [[-s - .0006, y + ht, z + sd * .0006, s, 45, 1, i / TEETH]]], false); for (let k0 = i0; k0 < b.p.length / 3; k0++) b.j[k0] = k; }
-  const g = b.geometry(), a = new Float32Array(b.p.length / 3); for (let i = 0; i < a.length; i++) a[i] = b.j[i] || 0; g.setAttribute('aJ', new THREE.BufferAttribute(a, 1)); return g;
+  const g = b.foot(b.geometry(), LOFT), a = new Float32Array(b.p.length / 3); for (let i = 0; i < a.length; i++) a[i] = b.j[i] || 0; g.setAttribute('aJ', new THREE.BufferAttribute(a, 1)); return g;
 }
 
 // ---- the skin: relief and paint worked out once into two pictures of one flank ----
@@ -71,8 +71,8 @@ float ridge(float z, float w){ return exp(-(sqrt(z*z+.00002)-.0045)/w); }
 float relief(vec2 c, vec3 p, float cut){
  float h=0., s=p.x, v=c.y, z=p.z, L=low(c), top=smoothstep(.55,.82,v);
  vec4 n=noi(vec2(s*2.6,v*.9)), n2=noi(vec2(s*9.,v*2.7+.3));
- { float x=(s-.67)/(s<.67?.064:.043), a=1.09-sqrt(x*x+.0081), hu=.5*(a+sqrt(a*a+.006)); h+=top*.0262*hu*ridge(z,.0105+.006*(1.-hu))*smoothstep(.56,.6,s)*smoothstep(.75,.725,s); }   // the hump: one blunt peak, a long slope before it, a steep one behind
- { vec3 K[5]=vec3[5](vec3(.744,.0100,.0095),vec3(.783,.0080,.0088),vec3(.809,.0060,.0080),vec3(.846,.0050,.0072),vec3(.871,.0032,.0065)); for(int i=0;i<5;i++){ float x=s-K[i].x-.10*z*(i==1||i==3?1.:-1.), w=sqrt(.016*K[i].y); h+=top*K[i].y*G(x,x>0.?w:w*1.45)*G(z,K[i].z*.95); } } // the knuckles behind it, falling in height, unevenly set, round
+ { float x=(s-.640)/(s<.640?.086:.046), a=1.13-sqrt(x*x+.0230), hu=.5*(a+sqrt(a*a+.006)); h+=top*.0236*hu*ridge(z,.0105+.006*(1.-hu))*smoothstep(.50,.56,s)*smoothstep(.725,.695,s); }   // the hump: low, its top rounded, a long rise before it, steeper behind; at .63 to .65 in whole_side_2, whole_side_3 and above_1, .60 in whole_side_6
+ { vec3 K[5]=vec3[5](vec3(.716,.0088,.0095),vec3(.755,.0080,.0090),vec3(.786,.0062,.0082),vec3(.822,.0052,.0074),vec3(.850,.0034,.0066)); for(int i=0;i<5;i++){ float x=s-K[i].x-.10*z*(i==1||i==3?1.:-1.), w=sqrt(.016*K[i].y); h+=top*K[i].y*G(x,x>0.?w:w*1.45)*G(z,K[i].z*.95); } } // the knuckles behind it, falling in height, unevenly set, round
  h+=top*(.0014*G(s-.02,.016)-.0024*G(s-.068,.024));                                                                                          // the bump of the blowhole from the side, the shallow dip behind it
  { float d=lipd(c,p), in_=smoothstep(.042,.05,s)*smoothstep(.2,.19,s)*L; vec2 bd=bend(p);
    h-=cut*in_*.0010*G(d,.0012);                                                                                                              // the line of the mouth
@@ -104,9 +104,13 @@ const PAINT = () => `
 const KINDOF = { K: { eye: EYE }, G: { form: FORM, paint: PAINT }, body: LOFT, baked: null };
 // uWho: x how much of a bull (0 cow or young, 1 old bull), y age (0 calf, 1 old), z and w numbers of its own
 const SKIN = `
- float s=-P.x, sd=vT.z; vec2 c=vT.xy; vec4 A=texture2D(uSkA,c), M=texture2D(uSkB,c); vec3 hide=A.rgb*A.rgb/12.; float w=part<.5?1.:part<30.?vT.w:0., tl=step(21.5,part)*step(part,22.5), sk=part<.5?1.:tl*w /* 1 on the body, fading out over the root of the flukes, which are one skin with it */, mid=mix(1.,smoothstep(.0,.35,abs(2.*w-1.)),tl); occ=mix(1.,.5+.5*mix(M.a,1.,.75*smoothstep(.57,.64,s)*smoothstep(.5,.75,c.y)),w); /* the slopes of the hump and the knuckles are no hollows */ rough=.56;
+ float s=-P.x, sd=vT.z; vec2 c=vT.xy; vec4 A=texture2D(uSkA,c), M=texture2D(uSkB,c); vec3 hide=A.rgb*A.rgb/12.; float w=part<.5?1.:part<30.?vT.w:0., tl=step(21.5,part)*step(part,22.5), sk=part<.5?1.:tl*w /* 1 on the body, fading out over the root of the flukes, which are one skin with it */, mid=mix(1.,smoothstep(.0,.35,abs(2.*w-1.)),tl); occ=mix(1.,.5+.5*mix(M.a,1.,.75*smoothstep(.53,.60,s)*smoothstep(.5,.75,c.y)),w); /* the slopes of the hump and the knuckles are no hollows */ rough=.56;
  vec3 n1=texture2D(uNoise,vec2(P.x*1.7,P.y*2.+P.z*1.3)+uVar.x).rgb, n2=texture2D(uNoise,vec2(P.x*8.,P.y*9.+P.z*6.)+uVar.x).rgb; vec4 n4=mix(texture2D(uNoise,P.zy*2.9+uVar.yz),texture2D(uNoise,vec2(s*2.9+uVar.y*7.,c.y*1.9+sd*.23+uVar.z)),part<.5?smoothstep(.004,.03,s):tl>.5?w:1.);
- if(sk>0.){ vec3 n=normalize(vR), B=normalize(cross(n,vec3(1.,0.,0.))+vec3(0.,1e-5,0.))*sd, T=cross(n,B)*sd; vec2 t=(M.xy*2.-1.)*smoothstep(.004,.02,c.x)*sk; vec3 r=normalize(n*sqrt(max(1.-dot(t,t),.05))+T*t.x+B*t.y); vec4 q=normalize(vQ); N=r+2.*cross(q.xyz,cross(q.xyz,r)+q.w*r); }
+ vec2 bh=vec2(0.); vec3 bg=vec3(0.); if(part<.5&&s<.075&&P.z<.012&&P.y>.02){ /* the blowhole, on the left of the front of the head: one slit shaped like an S, .019 long, its lips a soft raised rim, on a low mound. Slopes are reckoned, not taken from neighbouring pixels: those gave teeth. x how dark, y the rim's hollow */
+  vec2 q=vec2(s-.0245,P.z+.0205); float up=smoothstep(.02,.04,P.y), m=.0052*exp(-pow((s-.024)/.017,2.)-pow(q.y/.014,2.))*up; vec2 g=-2.*m*vec2((s-.024)/.000289,q.y/.000196);
+  vec2 o=vec2(q.x*.88+q.y*.47,q.y*.88-q.x*.47); float t=o.x/.0095, e=max(0.,1.-t*t), b=o.y-.0024*sin(t*2.9), db=-.0024*2.9/.0095*cos(t*2.9), nb=1./sqrt(1.+db*db), d=b*nb, wd=.00105*pow(e,.6), far=length(vec2(max(abs(o.x)-.0088,0.),d)), px1=max(px*.8,.00012);
+  bh.x=smoothstep(wd+px1,wd-px1,abs(d))*step(.001,e)*min(1.,2.*wd/px1)*up; float a=(far-.0030)/.0021, rm=.00125*exp(-a*a)*up; vec2 dd=(abs(o.x)>.0088?vec2(sign(o.x)*(abs(o.x)-.0088),d)/max(far,1e-5):vec2(db,1.)*nb*sign(d)); dd=-2.*a/.0021*rm*dd; g+=vec2(dd.x*.88-dd.y*.47,dd.x*.47+dd.y*.88)*smoothstep(.0002,.0012,far); bh.y=exp(-pow(far/.0022,2.))*up; bg=vec3(-g.x,0.,g.y); }
+ if(sk>0.){ vec3 n=normalize(vR), B=normalize(cross(n,vec3(1.,0.,0.))+vec3(0.,1e-5,0.))*sd, T=cross(n,B)*sd; vec2 t=(M.xy*2.-1.)*smoothstep(.004,.02,c.x)*sk; vec3 r=normalize(n*sqrt(max(1.-dot(t,t),.05))+T*t.x+B*t.y); r=normalize(r-(bg-n*dot(bg,n))); vec4 q=normalize(vQ); N=r+2.*cross(q.xyz,cross(q.xyz,r)+q.w*r); }
  rough=mix(rough,.4,.7*smoothstep(.3,.62,N.y)*smoothstep(.97,.8,N.y)*smoothstep(.47,.62,mix(n1.g*.6+n4.r*.4,.55,tl*smoothstep(1.,.8,w))));
  float wetS=sk>.01?lifeSheet(N,vW,s,c.y,sd,px,uLen,uFresh,uVar.x)*sk:0.; rough=mix(rough,.13,wetS);
  /* every animal its own grey: slate to a brown grey, the bulls and the old paler, in uneven clouds */ vec3 tone=mix(vec3(.98,1.,1.04),vec3(1.1,1.01,.93),smoothstep(.2,.8,uVar.x))*(1.+(n2.r-.5)*.08)*mix(.92,1.18,uWho.y*uVar.w)*(1.+(n1.r-.5)*.16+(n4.r-.5)*.10);
@@ -114,11 +118,11 @@ const SKIN = `
  vec3 fin=vec3(.04,.037,.035)*tone; hide*=tone;
  { /* the pale marks: white lips, ragged; flames on the belly in some */ float fl=smoothstep(.06,.42,A.a)*step(.28,s)*smoothstep(.35,.8,uVar.y); vec3 pale=vec3(.205,.203,.198)*(.8+.4*n2.g); hide=mix(hide,pale,smoothstep(.12,.9,A.a)*(.7+.3*n1.g)*w*step(s,.26)); hide=mix(hide,pale*1.1,fl*(.5+.5*n1.g)*w); }
  alb=hide;
- if(part<.5&&s<.07&&P.z<0.&&P.y>.03){ /* the blowhole: one slit shaped like an S, slanting, on the left of the front of the head; its lips stand up a little */ vec2 q=vec2(s-.0225,P.z+.0205), o=vec2(q.x*.82+q.y*.57,q.y*.82-q.x*.57); float b2=o.y-.0026*sin(o.x*300.), in_=smoothstep(.0105,.0085,abs(o.x)), sl=smoothstep(.0014,.0006,abs(b2))*in_; alb=mix(alb,vec3(.004),sl*.95); bump+=in_*(.0011*exp(-pow((abs(b2)-.0028)/.0018,2.))-.0022*sl); rough=mix(rough,.3,sl); }
+ alb=mix(alb,vec3(.0035),bh.x); rough=mix(rough,.62,bh.x); occ*=1.-.75*bh.x-.22*bh.y;
  if(part>.5&&part<30.){ float u=vB.z, v=vB.w; /* fins: thick and dark as the back, worn paler along the rear edge; the flukes nicked there with age */ fin=mix(fin,fin*1.45+.006,smoothstep(.88,1.,v+(n2.b-.5)*.12)*.5);
   if(part>21.5){ fin*=.95+.25*smoothstep(.3,.7,n1.g); for(int i=0;i<4;i++){ vec2 hn=lh(vec2(float(i)*7.3+uWho.w*91.,uWho.z*57.)); float dp=(.012+.04*hn.y*hn.y)*step(float(i)+.5,uWho.y*5.), wd=.012+.02*hn.x, t=clamp(1.-abs(u-(.15+.8*hn.x))/wd,0.,1.); if(v>1.-dp*t*t*(3.-2.*t)) discard; } }
   else fin=mix(fin,fin*1.45+.012,max(smoothstep(.72,1.,u+(n2.g-.5)*.2),smoothstep(.86,1.,abs(v*2.-1.)+(n2.b-.5)*.1))*.6);
-  alb=mix(fin,hide,w); thin=0.; { float ho=w*(1.-w)*4.*(1.-tl); occ*=mix(1.,.6,ho); rough=mix(rough,.9,ho); } }
+  alb=mix(fin,hide,w); thin=0.; { float ho=w*(1.-w)*4.*(1.-tl); occ*=mix(1.,.86,ho); rough=mix(rough,.75,ho); } }
  else if(part>44.5){ float u=vB.z, v=vB.w; if(part<45.5){ alb=mix(vec3(.5,.46,.38),vec3(.72,.7,.62),smoothstep(.1,.8,u))*mix(.3,1.,smoothstep(.03,.4,uJaw)); rough=.35; } /* teeth: blunt ivory pegs */ else { /* inside of the mouth: whitish, the skin's grey running over the lips in tatters, flesh deeper in; in the dark while the mouth is shut */ float op=smoothstep(.02,.5,uJaw), rg=(n2.g-.5)*.5+(n1.g-.5)*.3+(n2.b-.5)*.3, deep=smoothstep(.13,.19,s); alb=mix(vec3(.40,.385,.36),vec3(.30,.215,.20),deep*.7+.25*smoothstep(.55,.1,u)*(1.-v)); alb*=.86+.28*n2.r; alb=mix(alb,vec3(.05,.047,.045)*tone,smoothstep(.72,.98,u+rg*.5)*(v>.5?.55:.8)); float sh=mix(.10,1.,op)*mix(1.,.45,deep*smoothstep(1.,.5,u)); alb*=mix(sh,1.,.25*op); occ=sh; rough=.45; } }
  else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), lid=smoothstep(-.05,.08,abs(e.y+.08*e.x+.08)-.24*(1.-1.2*e.x*e.x)); alb=mix(vec3(.004),vec3(.016,.012,.009),smoothstep(.3,.7,r)); alb=mix(alb,fin*mix(.34,.36,smoothstep(.6,1.,r)),lid); rough=mix(.2,.45,lid); }
  if(part<30.){ float hd=smoothstep(.36,.2,s); vec2 m=vec2(s,c.y*max(length(P.yz),.02)*3.1+sd*.37)*uLen; if(part>.5&&tl*w<.5) m=vec2(P.x-P.y*.6,P.y+P.z)*uLen; else if(s<.012) m=P.zy*uLen; float sp=px*uLen;
@@ -138,7 +142,7 @@ const hinge = [...span(1).place((PEC.le[0][0] + PEC.te[0][0]) / 2, Y0, 0), PEC.h
 
 export const SPERM = {
   body: BODY, eye: EYE, wet: .3, flukes: flukes(), pec: { at: AT, hinge: PEC.hinge },
-  /* no fin: the hump, given as the fin's outline for whoever asks where the back is highest */ dorsal: [[[-.585, .062], [-.607, .0755], [-.632, .0855], [-.652, .088], [-.664, .0868]], [[-.7, .05], [-.69, .062], [-.682, .071], [-.676, .0785], [-.668, .0852]], .3],
+  /* no fin: the hump, given as the fin's outline for whoever asks where the back is highest */ dorsal: [[[-.545, .064], [-.570, .0745], [-.597, .0830], [-.620, .0865], [-.634, .0858]], [[-.675, .053], [-.665, .064], [-.655, .072], [-.648, .0785], [-.638, .0845]], .3],
   build: geometry,
   material: (shared, life) => bodyMaterial(shared, { fins: [hinge], plate: plateOf(flukes()), skin: SKIN, head: 'uniform sampler2D uSkA, uSkB; uniform vec4 uWho; uniform float uFresh, uJaw;', vary: VARY + ' attribute float aJ; uniform vec4 uWho; uniform float uJaw; ' + TURN, move: MOVE, after: 'vQ=gQ;', extra: { ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, KINDOF), uWho: { value: new THREE.Vector4(.3, .7, .5, .5) }, uFresh: { value: 0 }, uJaw: { value: 0 } } }),
   /** Who this one is, from its length and its number: the long ones are bulls. jaw: how far the mouth is to stand open, 0 shut to 1 widest; it follows slowly. */

@@ -31,7 +31,7 @@ float gSea=-1e9, gCoat=0.; float seaAt(vec3 W){ return gSea>-1e8?gSea:uSea; } //
 vec4 lifeNoise(vec2 p){ vec2 w=fwidth(p)*512.; p=p*512.+.5; vec2 i=floor(p), f=p-i; f=f*f*f*(f*(f*6.-15.)+10.); return textureLod(uNoise,(i+f-.5)/512.,max(log2(max(w.x,w.y)+1e-9)-.6,0.)); }
 vec3 lifeDeep(vec3 dir, float d){ float up=dir.y*.5+.5; return uScatter*(uAmb+uSunPow*.55*max(uSunDir.y,.12))*mix(.22,3.1,up*up*up)*(1.+1.5*pow(max(dot(dir,uSunDir)*.5+.5,0.),6.))*exp(-d*vec3(.09,.032,.027)); }
 // one reading of the net: average 1, meshes .5, lines up to 4
-float NET(vec2 q, float lod){ vec2 t=textureLod(uCausA,q,max(lod,.3)).rg; float c=mix(t.r,t.g,.45); return min(c,2.2+.35*max(c-2.2,0.)); }
+float NET(vec2 q, float lod){ /* the near channel only: the deep one is made of plain facets, which show on a skin close by as diamonds of light */ float c=textureLod(uCausA,q,max(lod,.6)).r; return min(c,2.2+.35*max(c-2.2,0.)); }
 // alb: colour, rough: 0 mirror to 1 matt, sil: how much of a silver mirror the scales are, thin: light let through from behind, occ: shelter from the sky
 vec3 lifeLight(vec3 W, vec3 N, vec3 V, vec3 alb, float rough, float sil, float thin, float occ){
  float d=seaAt(W)-W.y, wet=smoothstep(-.12,.18,d); vec3 air=vec3(0.), sea=vec3(0.);
