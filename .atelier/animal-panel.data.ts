@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T08:36:06+00:00",
+ "updated": "2026-12-27T08:42:55+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -41,7 +41,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Lip of the earlier version",
       "Brighter throat patch"
@@ -100,7 +100,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Smooth folds at the cheek",
       "Patch behind the eye"
@@ -163,7 +163,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Soft edge of the pale lip",
       "Line of the brow"
@@ -216,7 +216,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Pale shoulder that shows from above",
       "Quieter flank"
@@ -270,11 +270,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Mouth ends earlier",
-      "Eye a dark drop",
-      "Patch fades to cream below"
+      "Eye with a lid and a wet eyeball",
+      "Flatter foot of the forehead",
+      "Darker beak and lips"
      ],
      "good": "slim and firm, right from the side in air and under water"
     },
@@ -320,11 +320,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Small soft snout spot",
-      "Cheek stripe",
-      "Smooth rear edge of the fin"
+      "Smaller, rounder eye",
+      "Stripe from mouth to flipper",
+      "Softer border of grey and white"
      ],
      "good": "reads as a porpoise at once"
     },
@@ -1551,6 +1551,20 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "Before: 6.5 of 10, round 5: 6. The pale lip looks like torn paper"
+  },
+  {
+   "at": "2026-12-27T08:42:55+00:00",
+   "who": "Blind comparison, round 2",
+   "title": "Common dolphin",
+   "ok": false,
+   "text": "7 of 10 (before: 6.5). The groove at the forehead is there now. The eye is a flat black drop"
+  },
+  {
+   "at": "2026-12-27T08:42:55+00:00",
+   "who": "Blind comparison, round 2",
+   "title": "Harbour porpoise",
+   "ok": false,
+   "text": "7.5 of 10 (before: 6.5). Soft grey cloud on the flank, one clean mouth line. The eye is too large and flat"
   }
  ]
 };
