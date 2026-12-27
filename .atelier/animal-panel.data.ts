@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T16:36:35+00:00",
+ "updated": "2026-12-27T16:40:24+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -676,7 +676,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Body is a spindle; should be a short barrel",
       "Bill too long",
@@ -686,7 +686,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Too brown, pale wing patches too bright",
       "Underwing should have dark flight feathers"
@@ -695,7 +695,7 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Waits for the camera operator",
       "Does not settle on the water yet",
@@ -720,7 +720,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Wing curved like a scythe",
       "Tail is a stub"
@@ -729,7 +729,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Outer third of the underwing should be dark"
      ],
@@ -737,7 +737,7 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Wing now stays stiff in the beat; to be judged",
       "Does not settle on the water yet"
@@ -761,7 +761,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Waits for the camera operator",
       "Passed under the old rules, to be judged again"
@@ -770,7 +770,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Both repairs made; waits for the camera operator",
       "Passed under the old rules, to be judged again"
@@ -779,7 +779,7 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Feet now touch the water with a ring at each step; to be judged with the other birds"
      ],
@@ -2223,6 +2223,48 @@ export const data = {
    "title": "Compass jellyfish",
    "ok": false,
    "text": "Shape 6.5, skin 6.5 (before 6.5 and 6). Arms like blurred cloth; a torn edge and a darker middle line added since"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Fulmar",
+   "ok": false,
+   "text": "Shape 6, skin 6.5 (before 5 and 5). Body too fat; made slimmer since"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Great shearwater",
+   "ok": false,
+   "text": "Shape 6.5, skin 6.5 (before 5 and 5.5). Upper side a flat brown, pale feather fringes missing"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Shape 5.5, skin 6 (before 5 and 5). Too heavy, tail too short; both changed since"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "Shape 7, skin 6.5 (before 6.5 and 6.5). Tail fin without rays, flank matt"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Mauve stinger",
+   "ok": false,
+   "text": "Shape 7, skin 7 (before 7 and 6.5). Warts look a little printed, arms milky in the sea"
+  },
+  {
+   "at": "2026-12-27T16:40:24+00:00",
+   "who": "Seabird, fish and jellyfish expert, second look",
+   "title": "Compass jellyfish",
+   "ok": false,
+   "text": "Shape 7, skin 6.5 (before 6.5 and 6). Frills still flat strips with even teeth"
   }
  ]
 };
