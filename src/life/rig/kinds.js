@@ -135,7 +135,7 @@ export const KINDS = {
     edge: .004,
     skin: { cf: 0.0095, src: 'set so that the beat and sweep that were measured or estimated give the pace that was measured (Strouhal number .24); .072 Re^-.2 doubled would give .005' },
     muscle: { stress: 250e3, share: .3, fluke: .6, src: 'estimate, as the humpback' },
-    breath: { press: 11.9003, at: 0.2111, start: 0.2, startTwo: 1.1005, beatOn: 0.4392, holdOne: 1.2, clear: .0062, every: 16, scatter: .2, up: 0.2991, down: 0.2955, hold: 0.666, climb: 10.1101, dip: 9.0763, roll: { down: 45.3596, secs: 1.2046 },
+    breath: { press: 11.07, at: .155, start: .4252, startTwo: .875, beatOn: .6909, holdOne: .6023, clear: .0062, every: 16, scatter: .2, up: .2451, down: .255, hold: 0.5278, climb: 14.94, dip: 7.994, roll: { down: 48.02, secs: 1.652 },
       marks: { blow: [1, 6], blowFor: [1.5, 8], back: [.8, 6], backFor: [1.5, 7], order: [2.5, 6], tilt: [3, 12] },
       marksSrc: 'the fin 3 to 5 s after the blow, away at 7 to 9 s (sheet/fin.md; sheet), half a second to a second either side; pitch under 8 degrees at an ordinary breath (sheet), here with half again for the fore body alone; the rest estimate',
       src: 'at: life/fin.js; the rest estimate, found by a search over seeds 5, 14, 23 for a back 3.5 to 4.5 % out and a blowhole that is under .3 to 1 s before the fin shows; press: as in flukesUp, while it rolls over' },
