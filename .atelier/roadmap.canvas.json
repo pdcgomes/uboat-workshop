@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T21:38:23+00:00",
+ "updated": "2026-12-27T21:45:42+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -402,6 +402,70 @@
       {
        "title": "An animal notices the diver: a glance, a small turn away",
        "state": "todo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "name": "Air bubbles and plumes in the blue",
+   "phase": "later",
+   "status": "later",
+   "gate": "believable from the side, from below against the light and from above, filmed and checked without labels against real footage",
+   "groups": [
+    {
+     "name": "The breath of a diver",
+     "items": [
+      {
+       "title": "A burst with every breath out: big wobbling domes ahead, a cloud of small bubbles behind",
+       "state": "todo",
+       "note": "real pace of breathing, silence in between"
+      },
+      {
+       "title": "Bubbles grow as they rise, split and join",
+       "state": "todo",
+       "note": "the pressure falls: twice the size in volume from 10 m to the surface"
+      },
+      {
+       "title": "Mirror skin: silver from the side and below, the sea turned upside down inside",
+       "state": "todo",
+       "note": "light is thrown back at the rim, clear in the middle"
+      },
+      {
+       "title": "Domes spread like jellyfish on the way up and break at the surface in a ring",
+       "state": "todo"
+      },
+      {
+       "title": "Sound: the rush of the breath and the crackle going up",
+       "state": "todo"
+      }
+     ]
+    },
+    {
+     "name": "The same bubbles elsewhere",
+     "items": [
+      {
+       "title": "The boat: tanks blown and flooded, air leaking from a damaged hull",
+       "state": "todo"
+      },
+      {
+       "title": "Whales and dolphins: air let go under water, a humpback's ring of bubbles",
+       "state": "todo"
+      }
+     ]
+    },
+    {
+     "name": "How",
+     "items": [
+      {
+       "title": "Read the research on rising bubbles and on drawing them first",
+       "state": "todo"
+      },
+      {
+       "title": "Its own bench: one bubble, one breath, a whole plume, in slow motion with graphs",
+       "state": "todo",
+       "note": "large bubbles as real shapes near by, small ones as points; must run on a phone"
       }
      ]
     }
@@ -1843,6 +1907,10 @@
   {
    "at": "2026-12-27T21:38:23+00:00",
    "text": "Great white with a head shaped over four real photographs is on the bench: better in all 10 unlabelled pictures. Its eye rolls back at the bite. Next round: teeth that grow out of real gum"
+  },
+  {
+   "at": "2026-12-27T21:45:42+00:00",
+   "text": "Your idea recorded: a diver's bubbles, rising and growing through deep blue water, believable from every side. The same bubbles then serve the boat's tanks and the whales"
   }
  ]
 }
