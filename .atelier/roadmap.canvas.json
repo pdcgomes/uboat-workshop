@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T11:33:52+00:00",
+ "updated": "2026-12-27T11:40:28+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -760,6 +760,12 @@
    "decision": "A hard problem gets its own bench before it goes into a scene",
    "why": "On the animal bench a stiff tail became an angle and a number of seconds, and it could be repaired step by step",
    "by": "You"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "decision": "The skeleton goes to sperm and fin whale now, before the humpback has 8 of 10",
+   "why": "You found the animals on the bench so much better and asked to keep going",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1386,6 +1392,22 @@
   {
    "at": "2026-12-27T11:33:52+00:00",
    "text": "Correction: the humpback on the bench does rest its tail for a second at the bottom of its dive in one of eight whales. The check for it had been run on the version before. A repair (fuller first strokes that ease off) measures 0 s and is in blind comparison"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "text": "You looked at the bench: so much better, keep going. The skeleton moves on: sperm whale and fin whale in progress"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "text": "Humpback: the tail works at the bottom of the dive (rising with a resting tail: 0 s, before up to 1 s in one of eight whales). A draw in the blind comparison, taken for its numbers. On the bench"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "text": "The sheets for the reviewers now show the whale from above as well: lying on its side, its strokes had not shown from the side"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "text": "Porpoise: the darker back fin won (7.5 against 7), with a softer foot. On the bench"
   }
  ]
 }

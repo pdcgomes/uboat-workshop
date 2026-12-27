@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T11:20:27+00:00",
+ "updated": "2026-12-27T11:40:28+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -183,11 +183,11 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Passed under the old rules, to be judged again"
+      "Skeleton: swimming, breathing, dive with the flukes up"
      ],
-     "good": "slow, heavy stroke and one wide rolling turn"
+     "good": ""
     },
     "surface": {
      "passed": 0,
@@ -236,11 +236,11 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Passed under the old rules, to be judged again"
+      "Skeleton: swimming, breathing, high arch before the dive"
      ],
-     "good": "long glides between strokes"
+     "good": ""
     },
     "surface": {
      "passed": 0,
@@ -318,10 +318,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Back fin nearly black",
-      "Edge of the dark hood from ahead softer"
+      "Flipper: soft stripe into the root, not one flat tone",
+      "Light on fin and belly under water"
      ],
-     "good": "snout, flipper, skin over the flipper"
+     "good": "snout, back fin, skin over the flipper"
     },
     "skin": {
      "passed": 0,
@@ -1757,6 +1757,27 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "7.5 of 10, 7.5 close up for the version that stays. Back fin far too pale"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "who": "You, on the bench",
+   "title": "Humpback",
+   "ok": true,
+   "text": "A few animals looked at: so much better, keep going"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "who": "Blind comparison, after the landing (three whales)",
+   "title": "Humpback",
+   "ok": false,
+   "text": "6, 6.5 and 7 of 10, level with the version before. The smaller whales use their tail too little on the way up"
+  },
+  {
+   "at": "2026-12-27T11:40:28+00:00",
+   "who": "Blind comparison, back fin",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "7.5 of 10, 7 close up, 6.5 under water. Flipper looks like a paddle set on, underside dull under water"
   }
  ]
 };
