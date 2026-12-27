@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T01:19:50+00:00",
+ "updated": "2026-12-27T01:41:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -891,6 +891,14 @@
   {
    "at": "2026-12-27T01:19:50+00:00",
    "text": "Great white, third round: 14 corrections from the review started"
+  },
+  {
+   "at": "2026-12-27T01:41:44+00:00",
+   "text": "Sperm whale, second round on the bench: the jaw swings from the corner of a real mouth, bowed tail edges, hump with one peak, brown stripes gone. Open question: the closed mouth looks like a smile"
+  },
+  {
+   "at": "2026-12-27T01:41:44+00:00",
+   "text": "Outside review of the humpback, fin whale and pilot whale bodies started; its list decides what is corrected and what rebuilt"
   }
  ]
 }
