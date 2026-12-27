@@ -1,10 +1,10 @@
 // Whales and dolphins: bodies, markings and the up-and-down stroke. Lengths are shares of the length from snout to the notch of the flukes.
 import * as THREE from '../../vendor/three.module.min.js';
 import { Build, clamp, lerp, rng, glslCurve, sstep } from './geo.js';
-import { bodyMaterial } from './skin.js';
+import { bodyMaterial, plateOf } from './skin.js';
 import { Swimmer, drift, damp } from './swim.js';
 import { HUMPBACK } from './humpback.js';
-import { PILOT } from './pilot.js'; import { DOLPHIN } from './dolphin.js';
+import { PILOT } from './pilot.js'; import { DOLPHIN } from './dolphin.js'; import { SPERM } from './sperm.js'; import { FIN } from './fin.js';
 
 // flukes seen from above, [x, z] from the left tip over the root to the right tip
 const flukes = (span, chord, sweep, notch, x0 = -.905) => { const h = span / 2, le = [], te = []; for (const [u, a, b] of [[-1, 1, 1.02], [-.82, .72, .99], [-.55, .42, .93], [-.26, .13, .93], [-.05, 0, .92 - notch], [.05, 0, .92 - notch], [.26, .13, .93], [.55, .42, .93], [.82, .72, .99], [1, 1, 1.02]]) { le.push([x0 - sweep * a, u * h]); te.push([x0 - Math.max(sweep * a + .001, chord * b), u * h]); } return [le, te]; };
@@ -37,33 +37,14 @@ export const KIND = {
   },
   spermWhale: {
     idle: .66, fmin: .2, rest: [2, 4], row: .33, nod: 0, sway: .12, ease: .72, bank: 1.6, label: 'Sperm whale', rake: ['8.', '.3'], len: [10.5, 15.5], cruise: 1.5, stride: .62, k: .66, turn: 1.3, soft: 1.3, wave: law(.02, .108, .006), blow: 3.4, gait: [3, .8], feather: .35, neck: 0, loll: .17, peek: .55, pecs: 1,
-    body: [[0, .022, .022, 0, 2, 2, .5], [.0025, .0475, -.004, .024, 2.6, 2.4, .5], [.009, .0615, -.0185, .037, 2.8, 2.5, .5], [.025, .0705, -.0315, .0475, 3, 2.6, .5], [.06, .0755, -.041, .0545, 3, 2.7, .52], [.12, .0775, -.0485, .058, 2.8, 2.6, .52], [.19, .079, -.0565, .0605, 2.5, 2.4, .52], [.25, .0785, -.0665, .0645, 2.2, 2.2, .5], [.3, .078, -.0775, .071, 2.05, 2.1, .49], [.37, .0795, -.088, .0785, 2, 2, .48], [.45, .0795, -.0905, .078, 2, 2, .48], [.54, .0745, -.082, .068, 2, 2, .49], [.62, .068, -.0665, .054, 1.9, 1.95, .5], [.7, .0565, -.05, .0395, 1.8, 1.85, .5], [.79, .0435, -.0345, .026, 1.7, 1.7, .5], [.88, .029, -.021, .0155, 1.65, 1.65, .5], [.95, .0165, -.01, .0115, 1.8, 1.8, .5], [.985, .006, -.001, .006, 2, 2, .5]],
-    jaw: [[.058, -.044, -.046, 0, 2, 2, .5], [.062, -.041, -.0515, .006, 2, 2, .5], [.09, -.0425, -.0575, .0085, 2, 2, .5], [.15, -.045, -.0655, .0115, 2, 2, .5], [.21, -.047, -.073, .021, 2, 2, .5], [.26, -.05, -.0785, .036, 2, 2, .5], [.31, -.05, -.078, .05, 2, 2, .5]],
-    dorsal: [[[-.585, .062], [-.607, .0755], [-.632, .0855], [-.652, .088], [-.664, .0868]], [[-.7, .05], [-.69, .062], [-.682, .071], [-.676, .0785], [-.668, .0852]], .3], knuckles: [[-.72, .049, .012], [-.758, .0425, .0105], [-.793, .037, .009], [-.826, .0315, .0075]], flukes: [...flukes(.265, .104, .083, .16, -.885), .095],
-    pec: { at: [-.292, -.055, .056], drop: .85, le: [[0, 0], [-.012, .03], [-.03, .056], [-.05, .073], [-.063, .078]], te: [[-.052, 0], [-.06, .025], [-.069, .047], [-.072, .065], [-.068, .077]], thick: .13, hinge: .318 },
-    eye: { s: .232, y: -.036, r: .0026 }, wet: .3, head: '',
-    skin: `vec3 dark=mix(vec3(.019,.0185,.0188),vec3(.040,.038,.037),n1.r); alb=dark; float az=abs(P.z), body=smoothstep(.31,.37,s+(n1.g-.5)*.03);
- // the hide behind the head is wrinkled like a prune
- float yy=P.y+abs(P.z)*.6, wob=(n1.g-.5)*.42, wr=texture2D(uNoise,vec2(P.x*1.9+uVar.x,yy*8.5+wob)).r, w2=texture2D(uNoise,vec2(P.x*4.6,yy*19.+wob*1.7)).g, w3=texture2D(uNoise,vec2(P.x*11.,yy*40.+wob*2.)).b, fw=smoothstep(.0055,.0015,px); float fold=1.-abs(2.*wr-1.), f2=1.-abs(2.*w2-1.); fold=pow(fold,5.); f2=pow(f2,4.); bump-=body*fw*(fold*.0042+f2*.0019+w3*.0006); alb*=mix(1.,1.18-.55*fold-.32*f2,body*mix(.35,1.,fw)); rough+=body*(.10+.12*w3);
- alb=mix(alb,vec3(.3,.29,.28),step(h,.36)*smoothstep(.045,.03,az)*smoothstep(.28,.2,s)*smoothstep(.05,.09,s)*(.35+.6*n2.g)*.8); alb=mix(alb,vec3(.42,.41,.4),smoothstep(.55,.72,n2.r)*step(h,.3)*smoothstep(.42,.5,s)*smoothstep(.62,.56,s)*.7*uVar.y);
- vec2 bl=vec2(s-.012,P.z+.016); alb*=1.-.8*smoothstep(.0035,.0018,abs(bl.x+bl.y*.5))*smoothstep(.013,.009,length(bl))*step(.8,h); // blowhole: at the very front, on the left
- vec2 sc=vec2(P.x*4.+uVar.z*9.,h*1.3+P.z*2.); float sn=texture2D(uNoise,sc*vec2(.22,1.4)).a*texture2D(uNoise,sc*.31).r; alb=mix(alb,vec3(.2),smoothstep(.45,.6,sn)*mix(.4,.12,body)); // squid and tooth scars, most on the head`,
-    fins: `alb=mix(vec3(.022,.0215,.0215),vec3(.04,.039,.038),n1.r);`,
+    /* its body, head, jaw, fins and skin: sperm.js */
   },
   finWhale: {
     idle: .85, fmin: .2, rest: [2, 4], glide: [5.2, 7], row: .2, nod: .05, sway: .1, bank: 2.4, label: 'Fin whale', rake: ['7.', '.06'], len: [17, 21.5], cruise: 2.4, stride: .52, k: .64, turn: 1.6, soft: 1.5, wave: law(.019, .07, .005), blow: 6, gait: [5, 1], feather: .35, neck: .03, loll: .09, peek: .3, pecs: .6,
-    body: [[0, .002, .002, 0, 2, 2, .5], [.004, .0062, -.0035, .0055, 2, 2, .5], [.02, .0105, -.0135, .0135, 1.45, 2, .46], [.05, .0158, -.0245, .0245, 1.35, 2.1, .44], [.09, .0212, -.0365, .0365, 1.32, 2.2, .44], [.135, .0285, -.0505, .0470, 1.38, 2.3, .45], [.158, .0365, -.0565, .0515, 1.5, 2.3, .46], [.2, .0440, -.0655, .0565, 1.75, 2.3, .48], [.28, .057, -.0755, .0625, 2, 2.2, .5], [.37, .0625, -.0765, .063, 2, 2.1, .5], [.46, .0625, -.0695, .058, 2, 2, .5], [.56, .0575, -.0575, .0485, 2, 2, .5], [.66, .0505, -.0445, .038, 1.9, 1.9, .5], [.75, .0425, -.0335, .0275, 1.75, 1.75, .5], [.84, .032, -.023, .0175, 1.65, 1.65, .5], [.92, .0205, -.0125, .0105, 1.65, 1.65, .5], [.965, .012, -.0055, .0085, 1.8, 1.8, .5], [.985, .006, -.001, .006, 2, 2, .5]],
-    dorsal: [[[-.725, .0425], [-.742, .054], [-.759, .063], [-.775, .0685], [-.785, .0695]], [[-.783, .0375], [-.78, .044], [-.778, .053], [-.781, .062], [-.7865, .0685]], .1], flukes: [...flukes(.215, .067, .062, .16), .1],
-    pec: { at: [-.215, -.045, .052], drop: .6, le: [[0, 0], [-.026, .034], [-.054, .064], [-.08, .087], [-.094, .095]], te: [[-.035, 0], [-.05, .024], [-.068, .051], [-.086, .077], [-.096, .094]], thick: .12, hinge: .235 },
-    eye: { s: .172, y: -.008, r: .0021 }, wet: .17, gloss: 1, head: '',
-    skin: `vec3 dark=mix(vec3(.056,.055,.056),vec3(.090,.087,.082),n1.r), pale=vec3(.6,.61,.6); float az=abs(P.z), e=.37+.05*sin(s*9.)-.12*smoothstep(.5,.8,s), wob=(n1.g-.5)*.12+(n2.g-.5)*.05; if(s<.22&&P.z>0.) e+=.16*smoothstep(.22,.16,s); // the right lower jaw is white, the left one dark
- if(s<.22&&P.z<0.) e-=.12*smoothstep(.22,.16,s); float up=smoothstep(e-.09,e+.1,h+wob); alb=mix(pale,dark,up); float cx=s-.215-.115*(1.-h)-(n1.g-.5)*.03, ch=exp(-cx*cx*3900.)*smoothstep(.45,.65,h)*smoothstep(1.,.9,h); alb=mix(alb,dark*1.9,ch*(.35+.4*n2.r)); if(P.z>0.){ float bz=smoothstep(.13,.19,s)*smoothstep(.31,.22,s+(n2.g-.5)*.05)*smoothstep(.40,.55,h)*smoothstep(.86,.62,h+(n1.g-.5)*.2); alb=mix(alb,vec3(.26,.262,.26),bz*(.35+.5*n1.g)); } // chevrons behind the head, and the pale blaze on the right side only
- float ml=P.y+.004-.004*sin(s*22.)-.02*smoothstep(.12,.17,s)*-1.; alb*=1.-.7*smoothstep(.168,.16,s)*line(ml,.0009); float pl=atan(P.z,.012-P.y)*17.+(n1.r-.5)*.25, gv=pow(.5+.5*cos(pl*6.2832),3.), gr=smoothstep(.44,.36,h)*smoothstep(.02,.07,s)*smoothstep(.56,.46,s)*smoothstep(.45,.12,fwidth(pl)); bump-=gr*gv*.0004; alb*=1.-gr*gv*vec3(.42,.38,.36); // throat pleats
- alb*=1.-.8*smoothstep(.0032,.002,abs(az-.0045-.0*s))*smoothstep(.012,.009,abs(s-.158))*step(.7,h);`,
-    fins: `alb=mix(vec3(.082,.081,.080),vec3(.5),part<4.5?max(smoothstep(.0,-.5,vR.y)*.8,smoothstep(.16,.04,vB.w)*.45):0.);`,
+    /* its body, head, mouth, fins and skin: fin.js */
   },
 };
-KIND.humpback = HUMPBACK; KIND.pilotWhale = { ...PILOT, trim: 1 }; KIND.dolphin = { ...KIND.dolphin, ...DOLPHIN }; /* its own shape and skin; how it moves stays above */
+KIND.humpback = HUMPBACK; KIND.pilotWhale = { ...PILOT, trim: 1 }; KIND.dolphin = { ...KIND.dolphin, ...DOLPHIN }; KIND.spermWhale = { ...KIND.spermWhale, ...SPERM }; KIND.finWhale = { ...KIND.finWhale, ...FIN }; /* its own shape and skin; how it moves stays above */
 function geometry(K, q) {
   const b = new Build(), d = [1, 1, .55, .3][q], n = v => Math.max(3, Math.round(v * d)); b.body(K.body, n(96), n(40)); if (K.jaw) { const f = b.at; b.body(K.jaw, n(30), n(18), { part: 10, from: K.jaw[0][0] }); b.at = f; }
   const [dl, dt, dh] = K.dorsal, [fl, ft, fh] = K.flukes; b.fin(dl, dt, { nu: n(18), nv: n(9), thick: dh, part: 20, flare: .8 }); for (const [x, y, h] of K.knuckles || []) b.fin([[x + .02, y - .006], [x + .012, y + h * .3], [x, y + h * .5]], [[x - .02, y - .009], [x - .012, y + h * .2], [x - .004, y + h * .48]], { nu: n(6), nv: n(6), thick: .4, part: 23 });
@@ -74,7 +55,7 @@ function geometry(K, q) {
 }
 const SKIN = K => ` float s=-P.x; vec3 n1=texture2D(uNoise,vec2(P.x*1.7,P.y*2.+P.z*1.3)+uVar.x).rgb, n2=texture2D(uNoise,vec2(P.x*8.,P.y*9.+P.z*6.)+uVar.x).rgb; float h=vB.z; rough=${K.wet};
  if(part<.5){ ${K.skin}
- } else if(part<30.&&part!=10.){ ${K.fins} thin=.1*vB.w; } else if(part==10.){ alb=mix(vec3(.05,.048,.047),vec3(.4,.39,.38),smoothstep(.5,1.,h)*.8*smoothstep(.3,.2,s)); }
+ } else if(part<30.&&part!=10.){ ${K.fins} thin=.05*vB.w; /* thick black flukes: a tenth let the sun through like glass */ } else if(part==10.){ alb=mix(vec3(.05,.048,.047),vec3(.4,.39,.38),smoothstep(.5,1.,h)*.8*smoothstep(.3,.2,s)); }
  else { vec2 e=vB.zw*2.-1.; float r=length(e); alb=mix(vec3(.02),vec3(.06,.035,.02),smoothstep(.3,.6,r)); alb=mix(alb,vec3(.001),smoothstep(.45,.35,length(e*vec2(.8,1.3)))); alb=mix(alb,vec3(.018),smoothstep(.72,.86,r)); rough=.08; }
  rough+=(n2.g-.5)*.06; bump+=(n2.b-.5)*.00012;
  if(part!=40.){ float rk=rake(P.xy*vec2(1.,1.)+P.z*.31+uVar.z*7.,${K.rake[0]},${K.rake[1]},px)+rake(P.xy+P.z*.27+uVar.w*9.,${(K.rake[0] * 1.9).toFixed(2)},${(K.rake[1] * .7).toFixed(3)},px)*.7; alb=mix(alb,alb*1.35+vec3(.045,.044,.042),clamp(rk,0.,1.)*.62); }
@@ -86,7 +67,7 @@ const parts = {};
 export class Cetacean {
   constructor(shared, name, { seed = 1, detail = 1, len, life } = {}) {
     const K = this.K = KIND[name], C = parts[name] ||= K.build ? [0, 1, 2].map(K.build) : [1, 2, 3].map(q => geometry(K, q)), r = this.r = rng(seed); this.name = name; this.seed = seed; const L = len || lerp(...K.len, r());
-    const mat = K.material ? K.material(shared, life) : bodyMaterial(shared, { fins: [[K.pec.at[0] - .025, K.pec.at[1], K.pec.at[2] - .01, K.pec.hinge]], skin: SKIN(K), head: K.head });
+    const mat = K.material ? K.material(shared, life) : bodyMaterial(shared, { fins: [[K.pec.at[0] - .025, K.pec.at[1], K.pec.at[2] - .01, K.pec.hinge]], skin: SKIN(K), head: K.head, plate: plateOf(K.flukes) });
     const f0 = K.cruise / (K.stride * L); this.body = new Swimmer({ len: L, vertical: true, wave: K.wave, k: K.k, stride: K.stride * lerp(.94, 1.06, r()), turn: K.turn, soft: K.soft, com: .4, bank: K.bank ?? .3 / Math.sqrt(L / 2), maxRoll: .9, drag: .05, push: 1.4 / (K.ease ?? 1) ** 2, vary: 1, coast: true, rigid: K.rigid ?? (K.len[1] > 4 ? .4 : .3), feather: K.feather, flat: K.flat ?? 0, quick: clamp(2.4 * f0, .2, 1), rnd: rng(seed * 3 + 11) }); this.f0 = f0; this.runT = 1 + r() * 4; this.power = lerp(.8, 1.05, r()); this.gl = false; this.glance = 4 + r() * 20; this.look = 0; this.F = [new THREE.Vector4(0, 0, 0, .08), new THREE.Vector4(0, 0, 0, .08)]; const U = this.U = mat.uniforms; U.uP.value = this.body.P; U.uQ.value = this.body.Q; U.uF.value = this.F; U.uLen.value = L; U.uVar.value.set(r(), r(), r(), r()); K.dress?.(this);
     this.geo = C; this.lod = this.minLod = detail - 1; this.mesh = new THREE.Mesh(C[this.lod], mat); this.mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(), L * .75); this.t = r() * 100; this.v0 = K.cruise * lerp(.88, 1.12, r()); this.bladder = 1; /* movement that is seen: a least stroke and a least rate however slowly it goes (fmin is for 12.5 m of whale; a longer one beats slower) */ if (K.idle) { this.body.idle = K.idle; this.body.fmin = K.fmin * (L > 8 ? Math.pow(12.5 / L, .4) : 1); this.body.slowV = [.22 * K.cruise, .72 * K.cruise]; this.body.quick = Math.max(this.body.quick, .8); /* a pause of 2 to 4 s must be seen: the stroke dies and comes back within a second */ }
   }
@@ -102,6 +83,7 @@ export class Cetacean {
     const T = this.U.uTip.value; T.z = damp(T.z, -ts * .034, 14, dt); T.x = -B.yawRate * .004;
     if (K.loll) { /* lolls slowly; now and then, near the boat and under water, it rolls an eye towards it */ let peek = 0; if (E) { const dx = E.cam.x - B.pos.x, dz = E.cam.z - B.pos.z, d2 = dx * dx + dz * dz; this.peekT = (this.peekT ?? 6 + this.r() * 14) - dt; if (this.peekT < 0) { this.peeking = !this.peeking; this.peekT = this.peeking ? 5 + this.r() * 7 : 12 + this.r() * 30; } if (this.peeking && d2 < 2500 && B.pos.y < E.level - .12 * B.len) peek = K.peek * -(Math.sign(Math.cos(B.yaw) * -dz - Math.sin(B.yaw) * dx) || 1) * -1; } B.spin = damp(B.spin, peek + K.loll * (drift(t * .09, this.seed + 2) + .5 * drift(t * .31, this.seed + 5)), .45, dt); }
     if (K.neck) { this.glance -= dt; if (this.glance < 0) { const r = this.r; if (this.look) { this.look = 0; this.glance = 5 + r() * 22; } else { let sd = r() < .5 ? -1 : 1; if (E) { const dx = E.cam.x - B.pos.x, dz = E.cam.z - B.pos.z; if (dx * dx + dz * dz < 2500 && r() < .8) sd = Math.sign(Math.cos(B.yaw) * -dz - Math.sin(B.yaw) * dx) || 1; } this.look = sd * lerp(.5, 1, r()); this.glance = .8 + r() * 2.6; } } B.neck = damp(B.neck, K.neck * clamp(turn * 2.2 + this.look, -1.2, 1.2), 2.5, dt); }
+    K.live?.(this, dt); /* what a kind does of its own each step, e.g. its jaw */
   }
   /** Where a point of the body is now; s along it, up in shares of the length. */
   point(s, up, o) { const P = this.body.P, x = clamp(s, 0, .999) * 19, i = Math.floor(x), t = x - i, a = i * 4, b = a + 4; return o.set(lerp(P[a], P[b], t), lerp(P[a + 1], P[b + 1], t) + up * this.body.len, lerp(P[a + 2], P[b + 2], t)); }

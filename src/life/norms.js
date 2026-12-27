@@ -1,0 +1,24 @@
+// What the living animals do, as data for the bench. Every range is [least, most] with typ (the usual) and src: where it is from, or 'estimate'.
+// hz: beats a second. speed: m/s. sweep: whole way of the tail, shares of the length. stride: lengths a beat. st: Strouhal number. lag: beats from loin to tail root. still: longest rest of the hind body, in its usual beats (a large whale takes 3 to 5 s for one).
+// stillB: longest standstill at a breath, in beats; bow: bend it may hold in it, degrees. limit: sharpest bend between two of twenty joints, limitT: the same at the joint of the tail blade. sheet: the reference sheets of the animals. flow: blade against the water, 95 of 100 moments. radius: lengths. bank: degrees. fin: share of the time a front fin holds still, %.
+const r = (a, b, src = 'estimate', typ = (a + b) / 2) => Object.assign([a, b], { src, typ });
+const RF = 'Rohr and Fish 2004', GO = 'Gough 2019, 2021', E = 'estimate';
+const BASE = { st: r(.2, .4, RF, .28), lag: r(.12, .75, E, .35), stillB: r(0, .5, 'estimate: a beat of 20 degrees rests .2 of its time within 4 at each turn'), bow: r(0, 8), limit: r(0, 15), limitT: r(0, 24), flow: r(0, 40), stride: r(.45, 1.05, RF, .75), fin: r(0, 85, E, 65), snap: null };
+export const NORMS = {
+  blueShark: { ...BASE, hz: r(.24, .6, 'tagged blue sharks .335 (WHOI archive); faster when it swims faster', .335), speed: r(.3, 1.1, 'mean .445, short bursts 1.8 (tags, WHOI archive)', .445), sweep: r(.16, .24), stride: r(.4, .85, '.53 from the tags', .53), still: r(0, 1.7), radius: r(1, 7), bank: r(0, 20) },
+  greatWhite: { ...BASE, hz: r(.28, .6, '.38 at 1.03 m/s (Inter-Res m621p221)', .38), speed: r(.8, 1.4, 'Watanabe 2019', 1.05), sweep: r(.13, .21), stride: r(.4, .85, 'from speed and beat of the tags', .62), still: r(0, 2.3, 'estimate; it rests longer only when it sinks (Watanabe 2019)'), radius: r(1.5, 7), bank: r(5, 32), limitT: r(0, 25, 'sheet: stalk to tail blade 25, an estimate') },
+  scallopedHammerhead: { ...BASE, hz: r(.4, .95, E, .65), speed: r(.6, 1.4), sweep: r(.14, .22), still: r(0, 2.6), radius: r(1, 7), bank: r(5, 45) },
+  smoothHammerhead: { ...BASE, hz: r(.35, .95, E, .55), speed: r(.6, 1.4), sweep: r(.14, .22), still: r(0, 2.2), radius: r(1, 7), bank: r(5, 45) },
+  dolphin: { ...BASE, hz: r(1.1, 3.4, 'speed over .5 to 1 length (' + RF + ')', 2), speed: r(1.6, 4.5, 'estimate: 2 to 3.5 travelling', 3), sweep: r(.15, .25, RF, .2), still: r(0, 4.0), radius: r(.8, 7, 'tightest .1 to .2 (Maresh 2004, Fish 1997), cruising 1 to 4'), bank: r(15, 75), leap: r(1.2, 7), leapV: r(4, 11), leapA: r(25, 75), limit: r(0, 15) },
+  porpoise: { ...BASE, hz: r(.8, 2, 'a near relative 1.13 at 1.3 m/s (Sato 2007)', 1.1), speed: r(.8, 1.8, 'mean .9 (tagged, 1994)', 1), sweep: r(.15, .22, RF, .18), still: r(0, 2.8), radius: r(.5, 6), bank: r(15, 55), limit: r(0, 15) },
+  pilotWhale: { ...BASE, hz: r(.3, .62, E, .45), speed: r(1.2, 2.3, 'tagged, 2017', 1.8), sweep: r(.15, .23, RF, .19), still: r(0, 1.4), radius: r(1.5, 7), bank: r(5, 40), limitT: r(0, 38, 'sheet: fluke joint 35 to 40, an estimate'), stillB: r(0, .3, 'sheet: no part of the hind body stands for more than .6 s, an estimate') },
+  spermWhale: { ...BASE, hz: r(.14, .24, E, .19), speed: r(1.2, 1.9, 'Miller 2004', 1.6), sweep: r(.13, .2, RF, .16), stride: r(.5, .9), still: r(0, 0.9), radius: r(2.5, 9), bank: r(5, 45), limit: r(0, 12), leap: r(2, 9), flukesUp: r(1, 4.5) },
+  humpback: { ...BASE, hz: r(.15, .32, '.25 at 2.6 m/s (' + GO + ')', .22), speed: r(1.2, 2.7, GO, 1.9), sweep: r(.15, .25, GO, .2), stride: r(.5, 1, GO, .85), st: r(.18, .36, GO, .24), still: r(0, 1.1), radius: r(1.3, 8, 'tightest 1.3 (Nemeth 2025)'), bank: r(8, 50), limit: r(0, 12), leap: r(4, 11), leapV: r(6, 7.5, 'sheet, BRIEF.md'), leapA: r(45, 70, 'sheet, BRIEF.md'), limitT: r(0, 35, 'sheet: fluke joint 35, an estimate'), flukesUp: r(1, 4.5), fin: r(0, 45, 'estimate: one is always under way') },
+  finWhale: { ...BASE, hz: r(.15, .31, GO, .22), speed: r(1.6, 3, GO, 2.1), sweep: r(.11, .18, E, .15), stride: r(.4, .9), still: r(0, 1.3), radius: r(2, 10), bank: r(4, 40), limit: r(0, 11) },
+  mackerel: { ...BASE, whip: 400, hz: r(3, 7, E, 4.5), speed: r(.6, 1.5, 'estimate: 2 to 3.5 lengths a second', 1), sweep: r(.15, .24, 'the same at all speeds (Videler and Wardle 1991)', .2), stride: r(.55, .95), still: r(0, 3.6), radius: r(1, 12), bank: r(0, 45), limit: r(0, 14) },
+  bluefin: { ...BASE, hz: r(.5, 1.5, 'Gleiss 2019', 1), speed: r(.8, 2.6, 'mostly under .7 to 1 length a second (Gleiss 2019)', 1.6), sweep: r(.13, .21), stride: r(.55, 1.1), still: r(0, 4.0, 'beats and glides (Gleiss 2019)'), radius: r(4, 16), bank: r(3, 35) },
+  pelagia: { hz: r(.6, 1.15, E, .8), speed: r(1.5, 7), arms: r(.55, .93), snapV: r(0, 1.5) },
+  compass: { hz: r(.28, .62, E, .4), speed: r(2, 12), arms: r(.55, .93), snapV: r(0, 2.5) },
+};
+const none = {};
+export const norm = name => NORMS[name] || none;

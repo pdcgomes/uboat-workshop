@@ -3,7 +3,7 @@
 // eye at .135, flipper root at .225, the fin stands on .40 to .55 and is .1 high, flukes .235 across; the tail stock is a tall narrow blade.
 import * as THREE from '../../vendor/three.module.min.js';
 import { Build, Loft, sstep, lerp, clamp, glslCurve } from './geo.js';
-import { bodyMaterial } from './skin.js';
+import { bodyMaterial, plateOf } from './skin.js';
 import { VARY, bake, f5 as f } from './shark.js';
 
 //     s     top     bottom   half width  roundness up, down  widest at
@@ -111,7 +111,7 @@ export const DOLPHIN = {
   body: BODY, dorsal: [DORSAL.le, DORSAL.te, DORSAL.thick], pec: { at: PEC.at, hinge: PEC.hinge }, eye: EYE, wet: .16, flukes: [both(FLUKE.le), both(FLUKE.te)],
   tuck: [.2, .3, .35], // the flippers lie back against the chest: raised, swept back (radians), share of their trim that is left
   build: geometry,
-  material: (shared, life) => bodyMaterial(shared, { fins: [hinge], skin: SKIN, head: 'uniform sampler2D uSkA, uSkB; uniform vec4 uWho; uniform float uFresh;', vary: VARY + ' uniform vec4 uWho;', move: MOVE, after: 'vQ=gQ;', extra: { ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, KINDOF), uWho: { value: new THREE.Vector4(.5, .7, .5, .5) }, uFresh: { value: 0 } } }),
+  material: (shared, life) => bodyMaterial(shared, { fins: [hinge], plate: plateOf([both(FLUKE.le), both(FLUKE.te)]), skin: SKIN, head: 'uniform sampler2D uSkA, uSkB; uniform vec4 uWho; uniform float uFresh;', vary: VARY + ' uniform vec4 uWho;', move: MOVE, after: 'vQ=gQ;', extra: { ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, KINDOF), uWho: { value: new THREE.Vector4(.5, .7, .5, .5) }, uFresh: { value: 0 } } }),
   /** Who this one is, from its length and its number. */
   dress: S => { const L = S.body.len, h = k => { const x = Math.sin(S.seed * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }; S.U.uWho.value.set(h(1), L < 1.5 ? -1 : sstep(1.75, 2.15, L + (h(2) - .5) * .2), h(3), h(4)); },
 };
