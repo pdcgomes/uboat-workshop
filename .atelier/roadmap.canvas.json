@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T20:49:49+00:00",
+ "updated": "2026-12-27T21:00:13+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -858,6 +858,12 @@
    "at": "2026-12-27T19:24:43+00:00",
    "decision": "Reviews also ask what gives an animal away as a model, not only whether it is correct",
    "why": "The remora was marked 7.5 and still looked blocky and inorganic to you",
+   "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T21:00:13+00:00",
+   "decision": "The great white's head is now shaped by laying it over real photographs from the same angle",
+   "why": "Two rounds worked through lists of measures: each cured one view and spoiled another",
    "by": "The workshop, open to your correction"
   }
  ],
@@ -1817,6 +1823,10 @@
   {
    "at": "2026-12-27T20:49:49+00:00",
    "text": "Tuna and mackerel rebuilt: both clearly better close up in the unlabelled check, but the mackerel shoal got worse, so both go through a second round before they reach the bench. Fish now blend from the plain to the detailed model instead of switching at once"
+  },
+  {
+   "at": "2026-12-27T21:00:13+00:00",
+   "text": "Great white, second mouth round: lost its unlabelled check 3 to 7 against the version on the bench, so it stays out. Gains kept for the next round: eye that rolls back at the bite, thinner gill slits, loading in 5 s instead of 13. Next round lays the model over four real photographs. Humpback skin finished and being compared"
   }
  ]
 }

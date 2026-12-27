@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T20:49:49+00:00",
+ "updated": "2026-12-27T21:00:13+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -86,7 +86,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Second round of the skin is on the bench. Head and calmer movement come next",
+   "now": "Darker, calmer skin being compared with the one on the bench",
    "parts": {
     "shape": {
      "passed": 0,
@@ -382,19 +382,18 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "Mouth being rebuilt; not on the bench until it is right",
+   "now": "Being shaped over four real photographs; the bench keeps the old one",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Teeth as solid triangles in gum",
-      "A real floor to the mouth",
-      "Soft upper lip",
-      "Narrower from ahead, without the grin",
-      "Shorter loading time"
+      "Arch of the mouth and dark gape from the side",
+      "Teeth that rise out of the gum, front ones leaning out",
+      "A lip with thickness",
+      "Skin on chin and throat"
      ],
-     "good": "Real eye, gill flaps and lips",
+     "good": "Side proportions; eye, gills and quick loading ready to go in",
      "mark": 5.5
     },
     "skin": {
@@ -2689,6 +2688,13 @@ export const data = {
    "title": "Mackerel",
    "ok": false,
    "text": "New better in all 9 near pictures, worse in both shoal pictures: the nearest fish look like another species. Correct 6 (before 5.5), alive 5 (before 3.5)"
+  },
+  {
+   "at": "2026-12-27T21:00:13+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Great white",
+   "ok": false,
+   "text": "Second mouth round worse in 7 of 10 pictures: from the side the arch of the mouth became a slit and the snout a grey cap. Better in three: eye that rolls back at the bite, eye close up, gills. Old 5.5 correct, 4 alive; new 4 and 3.5"
   }
  ]
 };
