@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T02:49:02+00:00",
+ "updated": "2026-12-27T02:54:12+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -959,6 +959,10 @@
   {
    "at": "2026-12-27T02:49:02+00:00",
    "text": "Reviewer who did not know which leap was which: tonight's version 6 of 10, the one before 5, the one you rejected 3. Best one still tips over too fast and lands head first; film outlines say the same. Round 5 of the skeleton started for that, a climb that gains speed with each stroke, flippers that fold, and the dive with the tail up"
+  },
+  {
+   "at": "2026-12-27T02:54:12+00:00",
+   "text": "Sperm whale: throat no longer hangs behind the mouth, eye a slit under its fold. Pilot whale: eye a dark slit instead of a button. Both on the bench. Second review of fin whale, pilot whale and great white started"
   }
  ]
 }
