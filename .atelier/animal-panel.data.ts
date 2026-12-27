@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T20:18:30+00:00",
+ "updated": "2026-12-27T20:24:41+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -381,17 +381,20 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "New eye, gills and lips being compared; mouth from ahead comes next",
+   "now": "Mouth being rebuilt; not on the bench until it is right",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "From ahead the mouth still grins",
-      "Teeth too thin and too far apart"
+      "Teeth as solid triangles in gum",
+      "A real floor to the mouth",
+      "Soft upper lip",
+      "Narrower from ahead, without the grin",
+      "Shorter loading time"
      ],
      "good": "Real eye, gill flaps and lips",
-     "mark": 7.5
+     "mark": 5.5
     },
     "skin": {
      "passed": 0,
@@ -822,15 +825,17 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "Rebuilt and on the bench; a round of corrections is being compared",
+   "now": "On the bench, waiting for your eye",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Softer gill edges and higher back fin: made, being compared"
+      "Eye a little like glass",
+      "Tail tips cut square",
+      "Breast fin with a hard root"
      ],
-     "good": "Lips, gill plates and snout",
+     "good": "Lips, gill plates, snout and fins",
      "mark": 7
     },
     "skin": {
@@ -2650,6 +2655,20 @@ export const data = {
    "title": "Pilot fish",
    "ok": true,
    "text": "New better in 11 of 11 pictures. Correct 7 (before 5.5), alive close up 6 (before 3). Still to do: softer gill edges, smoother face, higher back fin, eye without dots"
+  },
+  {
+   "at": "2026-12-27T20:24:41+00:00",
+   "who": "Fish photographer, blind",
+   "title": "Pilot fish",
+   "ok": true,
+   "text": "Corrected version better in 9 of 10 pictures. Correct 7, alive close up 6. Left: eye a little like glass, tail tips cut square, breast fin with a hard root"
+  },
+  {
+   "at": "2026-12-27T20:24:41+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Great white",
+   "ok": false,
+   "text": "New face better in 7 of 10 pictures, worse in 2, level in 1, but only 5.5 for correct and 4.5 for alive: a better finish on the same mouth. Lower teeth like thorns, mouth hollow, upper lip cut with a knife, too wide from ahead"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T20:18:30+00:00",
+ "updated": "2026-12-27T20:24:41+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1805,6 +1805,10 @@
   {
    "at": "2026-12-27T20:18:30+00:00",
    "text": "Pilot fish rebuilt: real lips, two overlapping gill plates, silver scales, the right length of snout. The new one won 11 of 11 unlabelled pictures and is on the bench. Tuna and mackerel started with the same method"
+  },
+  {
+   "at": "2026-12-27T20:24:41+00:00",
+   "text": "Pilot fish corrected and on the bench: higher fins, metal highlights, softer gill edges. Great white: the new face won 7 of 10 unlabelled pictures but is held back, because the mouth is still wrong; its shape is being rebuilt"
   }
  ]
 }
