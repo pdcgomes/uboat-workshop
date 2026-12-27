@@ -34,7 +34,7 @@ export class Moving {
   /** Asked for by the page after each step of the animal: nothing to do, the water follows the frame that is drawn (follow). */
   step() {}
   /** Another animal, or the time line begins again. */
-  reset(leap = null) { this.t0 = null; this.leap = !!leap; if (this.ok) this.patch.clear(); }
+  reset(leap = null) { this.t0 = null; this.leap = !!leap; if (this.ok) this.patch.splash.mFoam.uniforms.uTop.value = leap && /leap|hop/.test(this.src.act) ? 7 : 3; /* solid white is for a body that falls into the sea; what a breath or a dive leaves is lace from the start */ if (this.ok) this.patch.clear(); }
   /** One step of the water with the animal laid out as in frame f, dt seconds after the last. */
   one(f, dt) { const s = this.src, P = this.patch, o = this.who.all[0]; this.stage.lay(f); this.body.pos.set(f.x, f.y, f.z); this.body.len = s.len; this.body.v = f.v || 0; o.mesh = s.S.mesh; o.geo = s.S.geo; P.owed = 0; P.step(dt, this.E, [this.who]); P.run({ posed: true }); this.t0 = f.t; }
   /** Brings the water to the frame that is about to be drawn. f: the frame (it may lie between two); i: its number on the time line. */
