@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T16:19:16+00:00",
+ "updated": "2026-12-27T16:36:35+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -559,7 +559,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Look again at the new tail",
       "Lengths differ too little"
@@ -568,7 +568,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Fish in shade: look again"
      ],
@@ -599,7 +599,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Arms curl up a little too short while it drifts"
      ],
@@ -607,7 +607,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Folded bands inside the bell thicker still"
      ],
@@ -638,7 +638,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Root of the arms: four ribs with folded lace, not a sack"
      ],
@@ -646,7 +646,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Look again at the new cream colour"
      ]
@@ -2202,6 +2202,27 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "Skin 7.5 (before 7): the smaller, streaked patch on the neck won all three pictures"
+  },
+  {
+   "at": "2026-12-27T16:36:35+00:00",
+   "who": "Fish and jellyfish expert",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "Shape 6.5, skin 6.5 (before 6 and 5 with this reviewer). Flank more porcelain than silver, tail lobes not joined; the tail has been changed since"
+  },
+  {
+   "at": "2026-12-27T16:36:35+00:00",
+   "who": "Fish and jellyfish expert",
+   "title": "Mauve stinger",
+   "ok": false,
+   "text": "Shape 7, skin 7 (before 6.5 and 5). One flat pink, warts too pale; both changed since"
+  },
+  {
+   "at": "2026-12-27T16:36:35+00:00",
+   "who": "Fish and jellyfish expert",
+   "title": "Compass jellyfish",
+   "ok": false,
+   "text": "Shape 6.5, skin 6.5 (before 6.5 and 6). Arms like blurred cloth; a torn edge and a darker middle line added since"
   }
  ]
 };

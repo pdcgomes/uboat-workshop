@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T16:19:16+00:00",
+ "updated": "2026-12-27T16:36:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1604,6 +1604,10 @@
   {
    "at": "2026-12-27T16:19:16+00:00",
    "text": "A second blind look at small changes made after earlier reviews: humpback, mackerel and both jellyfish better, tuna worse, so the tuna went back to its version of before. Then mackerel deeper with finer bars, no cut-off warts on the mauve stinger, smaller rim spots on the compass jellyfish: won all ten pictures, on the bench. Seabirds, round five: fulmar and shearwater won 16 of 16, petrel level. Next rounds started for the birds and for mackerel and jellyfish"
+  },
+  {
+   "at": "2026-12-27T16:36:35+00:00",
+   "text": "Fin whale on the new skeleton: it now comes up at about 9 degrees instead of 13 to 14, blows, rolls its back through and shows the fin 2 to 3 seconds after the blow; all marks of the breath green on six seeds, filmed. A first version that brought up fin and blow together, as a sei whale does, was thrown out. Mackerel and mauve stinger won all pictures of a blind comparison, compass jellyfish four to three; torn lace edge, clearer bell and a joined tail added afterwards. All on the bench"
   }
  ]
 }
