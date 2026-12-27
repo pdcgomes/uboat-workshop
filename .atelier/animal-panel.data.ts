@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T03:20:13+00:00",
+ "updated": "2026-12-27T03:51:04+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -410,15 +410,13 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Lower teeth stained brown",
-      "Upper gum too deep, striped like a curtain",
-      "No palate, a black hole",
-      "Step at the corner of the mouth",
-      "Breast fins about 15 percent too short"
+      "Third look after the new mouth",
+      "Bite seen from the side is too narrow"
      ],
      "good": [
-      "4 of 10 parts passed by a strict reviewer",
-      "Outline, eye, back fin, tail"
+      "Teeth unequal and sunk in the gum",
+      "Mouth at rest mostly dark",
+      "Round gape, dark throat"
      ]
     },
     "skin": {
@@ -453,7 +451,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Notch in the front of the head does not show"
      ],
@@ -461,7 +459,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Glows pale mint from below; should be a dark shape",
       "Bronze of the back missing",
@@ -494,7 +492,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Cannot be told from the scalloped one"
      ],
@@ -502,7 +500,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Glows from below",
       "Bronze of the back missing"
