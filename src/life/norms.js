@@ -23,6 +23,6 @@ export const NORMS = {
   compass: { hz: r(.28, .62, E, .4), speed: r(2, 12), arms: r(.55, .93), snapV: r(0, 2.5) },
 };
 /** Companions of a host (act "company"). disc: gap or overlap between disc and skin, cm; hind: least room of the rider's hind body to the skin, cm; host: usual room between a pilot fish and the skin, cm; least, mate: least room to the skin and to the next fish, cm; beat: a second; loose: how much a pilot fish wanders in the host's frame, cm. */
-export const COMPANY = { disc: r(0, .3, 'wanted by the brief'), hind: r(0, 6, 'it never sinks in'), host: r(8, 45, 'estimate: 10 to 40 cm'), least: r(1, 40, 'they do not touch'), mate: r(1, 200, 'they do not touch'), beat: r(1.5, 5.5), loose: r(4, 60, 'estimate: 5 to 10 cm about a place, more with every change'), late: r(0, 1.5, 'estimate: up to a second or so; those before the nose turn with it') };
+export const COMPANY = { disc: r(0, .3, 'wanted by the brief'), hind: r(0, 6, 'it never sinks in'), host: r(8, 45, 'estimate: 10 to 40 cm'), least: r(1, 40, 'they do not touch'), mate: r(1, 200, 'they do not touch'), beat: r(1.5, 5.5), loose: r(8, 90, 'wish of the outside review: a drift of 0.5 to 1.5 of its lengths fore and aft'), apart: r(8, 25, 'wish of the outside review: 10 to 25 degrees'), late: r(0, 1.5, 'estimate: up to a second or so; those before the nose turn with it') };
 const none = {};
 export const norm = name => NORMS[name] || none;
