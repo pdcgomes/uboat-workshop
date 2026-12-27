@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T04:31:28+00:00",
+ "updated": "2026-12-27T04:34:12+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -454,10 +454,12 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review",
-      "Front corner of the hammer a little too far forward"
+      "Mouth and chin",
+      "Neck under the hammer",
+      "Notches in the front edge",
+      "Small fins"
      ],
      "good": "fin, head, long tail"
     },
@@ -492,10 +494,12 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review",
-      "Front corner of the hammer a little too far forward"
+      "Mouth and chin",
+      "Neck under the hammer",
+      "Longer tail lobe",
+      "Small fins"
      ],
      "good": "fin, head, long tail"
     },
@@ -1317,6 +1321,20 @@ export const data = {
    "title": "Humpback, leap",
    "ok": false,
    "text": "4.5 and 5 of 10 for the two newest versions, 2 for the one before. Good until the landing; after it no life, no rest at the surface, no breath. Splash right in size, wrong in form: a pillow instead of sheets to the side, and no white water left behind"
+  },
+  {
+   "at": "2026-12-27T04:34:12+00:00",
+   "who": "Independent shark reviewer",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "6.5 of 10. Good from 10 m, not close up: the mouth is a black hole with a thick lip, the neck under the hammer has a bright edge, the notches in front are too shallow"
+  },
+  {
+   "at": "2026-12-27T04:34:12+00:00",
+   "who": "Independent shark reviewer",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "6 of 10. Mouth and neck as above; upper tail lobe too short, small fins too small; a layman cannot tell it from the scalloped one"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T04:31:28+00:00",
+ "updated": "2026-12-27T04:34:12+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1029,6 +1029,10 @@
   {
    "at": "2026-12-27T04:31:28+00:00",
    "text": "Change of sea checked in the app: the boat no longer hangs in the air as the storm comes in. Unfinished work is now saved on a branch of its own in the repository"
+  },
+  {
+   "at": "2026-12-27T04:34:12+00:00",
+   "text": "Hammerheads reviewed: 6.5 and 6 of 10, not released. The reviewer also found that one of our reference photographs was made by a picture generator; it is thrown out, and the 273 others were searched for the same mark, without a find"
   }
  ]
 }
