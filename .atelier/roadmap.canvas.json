@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T14:51:42+00:00",
+ "updated": "2026-12-27T15:12:11+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -784,6 +784,12 @@
    "decision": "The sperm whale dives on its old movement, not on the skeleton",
    "why": "Two rounds with the skeleton gave better numbers and a worse picture. The old dive has one clear fault, a fold instead of an arch, and that can be mended where it is",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "decision": "Three of four new whale skins were not taken",
+   "why": "The blind comparison preferred the old ones. A newer version only replaces an older one when it wins",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1554,6 +1560,26 @@
   {
    "at": "2026-12-27T14:51:42+00:00",
    "text": "Remoras and pilot fish, round 2: better in 21 of 24 pairs and now on the bench: dark heads, tails that grow out of the body, a loose crowd in place of a formation. The labels in the film strips gave the versions away, so this comparison was only half blind. Round 3 (heads and skin) has started"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "text": "Whale skins, round 8: of four new skins the old one won three times in the blind comparison, so those stayed. From the reviewer's notes a second mix was made and compared blind again: fin whale (soft smoke edge behind the head) and humpback (white with firm, torn edges) are better and taken; the sperm whale keeps its old skin"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "text": "Remora and pilot fish, round 3: new heads better in all 13 blind pairs, taken. Pilot fish shape 8, skin 7.5; remora 7.5 and 7.5"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "text": "Tuna: a sudden jerk of the whole body, up to 41 degrees a second within one frame, found by the marks and cured; the stroke now fades in and out, and it takes two seconds to show its side. Mackerel: the spine no longer stretches by up to 10 percent at each stroke, a startled fish rolls over instead of snapping"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "text": "Porpoise: rolls through the surface like a wheel and is gone in about a second; before, half its back lay flat and dry. Sperm whale: lies calmly while it breathes, no more seesaw. Both wait for the blind review"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "text": "Started: body and skin of tuna and mackerel, body and skin of both jellyfish, round 1 each"
   }
  ]
 }

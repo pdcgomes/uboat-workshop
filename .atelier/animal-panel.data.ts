@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T14:51:42+00:00",
+ "updated": "2026-12-27T15:12:11+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -521,7 +521,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Eye far too small, no mouth line",
       "Finlets too large and too bright"
@@ -530,7 +530,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Needs a mirror flank and bands of light"
      ]
@@ -560,7 +560,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Fins stand up like teeth; should be folded away",
       "A little too deep in the belly"
@@ -569,7 +569,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "No silver: flank should be a mirror and flash when the fish rolls",
       "All alike"
@@ -601,7 +601,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Arms are beaded threads; should be thick frilled ribbons"
      ],
@@ -609,7 +609,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Should be see-through, with a bright rim"
      ],
@@ -640,7 +640,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Arms look like a fish skeleton; should be soft ruffled curtains"
      ],
@@ -648,7 +648,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "An opaque teal ball; should be a clear, milky cream dome with brown V marks"
      ]
@@ -1994,6 +1994,48 @@ export const data = {
    "title": "Pilot fish",
    "ok": false,
    "text": "Shape 7, skin 6.5, behaviour 6.5 (before 6, 5.5, 4.5). Left: rows of white dots on the head, mouth too level, back too pale between the bars"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Skin reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "7.5 (old 7): the edge behind the head now fades like smoke. Left: the dark shoulder is one round lobe, should be broken by thin swirls"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Skin reviewer",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7.5 (old 6.5): white with firm, torn edges. Left: flecks all one size, should be a few larger fields thinning into specks"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Skin reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Old skin kept, 7.5 against 7. Left: should have many short, dense folds"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Skin reviewer",
+   "title": "Pilot whale",
+   "ok": true,
+   "text": "8, old skin kept: throat patch almost as photographed"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Company reviewer",
+   "title": "Pilot fish",
+   "ok": false,
+   "text": "Shape 8, skin 7.5. Left: from the front an egg with eyes like stuck-on discs"
+  },
+  {
+   "at": "2026-12-27T15:12:11+00:00",
+   "who": "Company reviewer",
+   "title": "Remora",
+   "ok": false,
+   "text": "Shape 7.5, skin 7.5. Left: pinched crease in the lips, jaw like a duck's bill"
   }
  ]
 };
