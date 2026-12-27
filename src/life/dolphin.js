@@ -13,7 +13,7 @@ const foot = (L, A, x) => { const F = A(1), o = F.place(0, 0, 0), h = L.hit([o[0
 /** A fin on the body. Its upper points have no place on the body's chart; they take that of the foot under them, else the pictures are read across the pale flank between foot and blade and draw a light band over the root. */
 const stand = (b, L, F, o) => { const n0 = b.p.length / 3; b.graft(L, F.le, F.te, { place: (x, y, t) => [x, y, t], ...o }); const n1 = b.p.length / 3, feet = []; for (let i = n0; i < n1; i++) if (b.o[i]) feet.push(i); for (let i = n0; i < n1; i++) { const t = b.t[i]; if (t[0] || t[1]) continue; let best = feet[0], d = 9; for (const f of feet) { const e = Math.abs(b.b[f * 4 + 3] - b.b[i * 4 + 3]) + (b.t[f][2] * t[2] < 0 ? .5 : 0); if (e < d) { d = e; best = f; } } t[0] = b.t[best][0]; t[1] = b.t[best][1]; } };
 /** The material of a kind with pictures of its own skin. */
-const own = (shared, life, hinge, flukes, skin, move, kind) => bodyMaterial(shared, { fins: [hinge], plate: plateOf(flukes), skin, head: 'uniform sampler2D uSkA, uSkB; uniform vec4 uWho; uniform float uFresh;', vary: VARY + ' uniform vec4 uWho;', move, after: 'vQ=gQ;', extra: { ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, kind), uWho: { value: new THREE.Vector4(.5, .7, .5, .5) }, uFresh: { value: 0 } } });
+const own = (shared, life, hinge, flukes, skin, move, kind) => bodyMaterial(shared, { fins: [hinge], plate: plateOf(flukes), skin, head: 'uniform sampler2D uSkA, uSkB; uniform vec4 uWho; uniform float uFresh; vec3 lidN(vec3 n){ n.z*=vP.z<0.?-1.:1.; vec4 q=normalize(vQ); return n+2.*cross(q.xyz,cross(q.xyz,n)+q.w*n); }', vary: VARY + ' uniform vec4 uWho;', move, after: 'vQ=gQ;', extra: { ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, kind), uWho: { value: new THREE.Vector4(.5, .7, .5, .5) }, uFresh: { value: 0 } } });
 /** Old marks: small round spots and long healed grazes, paler on dark skin, darker on pale skin, in loose groups. few: share of places marked, big: length of the longest in metres. Needs m (metres along the skin), sp (a pixel in metres). */
 const marks = (few, big) => ` { float gr=smoothstep(.25,.55,n4.g*.6+n1.r*.4); for(int k=0;k<2;k++){ float cz=k==0?.075:.23; vec2 g=m/cz+float(k)*3.7, i=floor(g), h=lh(i+uVar.w*29.+sd*7.), j=lh(i+4.4+uVar.z*13.+float(k)), f=(fract(g)-.5-(h-.5)*.6)*cz; float a=(j.y-.5)*1.5, ln=k==0?mix(.003,.0085,j.x*j.x):mix(.02,${f(big)},j.x), wd=k==0?ln*mix(.6,1.,h.y):mix(.0022,.0060,h.y*h.y); f=vec2(cos(a)*f.x+sin(a)*f.y,cos(a)*f.y-sin(a)*f.x); f.y+=(k==0?0.:f.x*f.x*(h.y-.5)*9.)+(n2.b-.5)*.0012; float d=k==0?length(f*vec2(wd/ln,1.)):abs(f.y), on=step(h.x,(k==0?.36:.42)*${f(few)}*gr)*smoothstep(wd*1.15+sp*.5,wd*.15,d)*(k==0?1.:smoothstep(ln,ln*.3,abs(f.x)))*smoothstep(wd*2.6,wd*.8,sp)*sk; alb=mix(alb,j.y>.35?mix(alb*1.55+.010,alb*.84,smoothstep(.10,.24,alb.g)):alb*.72,on*.8); rough+=.08*on; } }`;
 /** The start of the skin text: the pictures read, noises in the body's own frame. w: how much is body skin at a fin's foot; tl: 1 on the tail, which is one skin with the body; sk: 1 on the body, fading out over the root of the flukes. */
@@ -29,7 +29,7 @@ const FOOT = LOFT.hit([-.236, -.012, 0], ARM(1).up).p; // where the middle of th
 /** The flipper as [backwards, outwards] in its own plane: broad at the root, swept, its front edge round, its rear edge a flat S, ending in a point; .16 long from the front of its root to the tip. */
 const pec = l => l.map(([x, y]) => [x, Y0 + y]), PEC = { le: pec([[0, 0], [-.0120, .033], [-.0320, .067], [-.0590, .0965], [-.0865, .1140], [-.1075, .1225]]), te: pec([[-.0560, 0], [-.0660, .021], [-.0815, .049], [-.0985, .0790], [-.1090, .1030], [-.1105, .1205]]), hinge: .24, thick: .2, R: .009 };
 /** The fin: a sickle on a wide foot, rising out of the back in a soft hollow. */
-const DORSAL = { le: [[-.398, .0815], [-.436, .112], [-.474, .145], [-.512, .1705], [-.545, .1805]], te: [[-.553, .0715], [-.533, .087], [-.5255, .115], [-.5305, .147], [-.5475, .178]], thick: .13, R: .009 }, EYE = { s: .135, y: -.003, r: .0031, out: -.0003 };
+const DORSAL = { le: [[-.398, .0815], [-.436, .112], [-.474, .145], [-.512, .1705], [-.545, .1805]], te: [[-.553, .0715], [-.533, .087], [-.5255, .115], [-.5305, .147], [-.5475, .178]], thick: .13, R: .009 }, EYE = { s: .135, y: -.0072, r: .0031, out: -.0003 };
 /** Flukes seen from above: s of the front and the rear edge at a share a of the half span; they sweep back about 40 degrees, end in points, and the rear edge runs in to a notch. Stock and flukes are one skin (Build.tail). Span .235. */
 const JOIN = .858, HALF = .1175, FRONT = (c => a => .9 + c(a)[0])(curve([[0, .0005], [.15, .0100], [.4, .0285], [.65, .0530], [.85, .0800], [.95, .0985], [.985, .1085], [1, .1135]])), REAR = (c => a => .9 + c(a)[0])(curve([[0, .0765], [.04, .0850], [.1, .0888], [.25, .0898], [.5, .0898], [.75, .0950], [.92, .1055], [.97, .1105], [1, .1135]]));
 const plan = (F, R, h) => { const o = [[], []]; for (let i = 0; i <= 40; i++) { const u = i / 20 - 1, a = Math.abs(u); o[0].push([-F(a), u * h]); o[1].push([-R(a), u * h]); } return o; };
@@ -45,7 +45,10 @@ function geometry(q) { // q: 0 fine, 1 middle, 2 far
 const smooth = (name, pts) => { const n = pts.length - 1, m = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); let e = f(pts[n][1]); for (let i = n - 1; i >= 0; i--) { const [a, y] = pts[i], [b, z] = pts[i + 1], h = b - a; e = `x<${f(b)}?herm(clamp((x-${f(a)})/${f(h)},0.,1.),${f(y)},${f(z)},${f(m[i] * h)},${f(m[i + 1] * h)}):${e}`; } return `float ${name}(float x){ return ${e}; }`; };
 const FORM = () => `
 float herm(float t, float a, float b, float p, float q){ float u=t*t, w=u*t; return (2.*w-3.*u+1.)*a+(w-2.*u+t)*p+(3.*u-2.*w)*b+(w-u)*q; }
-${glslCurve('ymo', [[0, -.0102], [.03, -.0112], [.06, -.0125], [.09, -.0135], [.115, -.0128], [.127, -.0112]])}
+${smooth('ymo', [[0, -.0106], [.015, -.0109], [.03, -.0106], [.045, -.0097], [.06, -.0086], [.08, -.0076], [.092, -.0077], [.100, -.0086], [.108, -.0106], [.115, -.0130]])}
+// the crease between beak and forehead: from the middle of the head, where the beak begins, back and down to the point of the drop round the eye
+${smooth('cre', [[.055, .0090], [.062, .0066], [.070, .0043], [.081, .0016], [.094, -.0014], [.108, -.0040], [.122, -.0060], [.135, -.0072], [.148, -.0076]])}
+float creD(vec3 p){ float x=p.x+.0035*exp(-p.z*p.z/5e-5), e=.003, k=(cre(x+e)-cre(x-e))/(2.*e); return (p.y-cre(x))/sqrt(1.+k*k); }
 ${glslCurve('top', BODY.map(r => [r[0], r[1]]))}
 ${glslCurve('bot', BODY.map(r => [r[0], r[2]]))}
 // height above the keel as a share of the body's height there
@@ -54,11 +57,11 @@ float blow(vec3 p){ vec2 q=vec2(p.x-.156,p.z); return G(length(q)-.0042,.0009)*s
 // cut: 1 everything, for the shading; 0 only the broad forms the mesh can follow
 float relief(vec2 c, vec3 p, float cut){
  float h=0., s=p.x, v=c.y, bk=smoothstep(.8,.97,v), L=low(c);
- if(s<.2){ float d=p.y-ymo(s), in_=smoothstep(.129,.121,s);
-  h+=in_*(-cut*.0010*G(d,.0009)+.0004*G(d-.003,.0025)+.0004*G(d+.003,.0025)); // the line of the mouth between two soft lips
-  h-=.0022*G(s-.0608-abs(p.z)*.45,.0034)*smoothstep(.45,.62,v);                 // the crease between beak and forehead, a V seen from above
+ if(s<.2){ float d=p.y-ymo(s), in_=smoothstep(.108,.098,s), dc=creD(p), cr=smoothstep(.132,.118,s);
+  h-=in_*cut*.00045*smoothstep(.0007,-.0003,d)*smoothstep(-.0075,-.0005,d); // the mouth: the upper lip stands a hair over the lower one, which runs out smoothly and catches no light
+  h+=cr*(mix(.0012,.0016,smoothstep(.62,.90,v))*smoothstep(-.0002,.0028,dc)*smoothstep(.0150,.0030,dc)-mix(.0008,.0018,smoothstep(.62,.90,v))*G(dc+.0014,.0027)-cut*.0004*G(dc,.0011)); // the forehead stands over the beak along the crease, a V seen from above
   h-=cut*.0022*blow(p)*bk-.0006*G(s-.168,.006)*G(p.z,.01)*bk;                   // the blowhole, a low rim behind
-  { float r=length(vec2(s-${f(EYE.s)},(p.y-(${f(EYE.y)}))*1.3)); h+=.0007*G(r,.009)-.0008*G(r,.0036)-cut*.0002*G(p.y-(${f(EYE.y)})-.0056+(s-${f(EYE.s)})*(s-${f(EYE.s)})*34.,.0012)*smoothstep(.008,.003,abs(s-${f(EYE.s)})); } }
+  { float r=length(vec2(s-${f(EYE.s)},(p.y-(${f(EYE.y)}))*1.3)); h+=.0005*G(r,.010)-.0005*G(r,.0040); } }
  h+=.0009*G(s-.24,.03)*G(v-.4,.12);                                             // shoulder over the flipper
  h-=.0014*smoothstep(.66,.82,s)*smoothstep(.87,.79,s)*G(v-.5,.17);               // the stock: hollow flanks between the keels
  h-=cut*.0012*G(p.z,.0016)*smoothstep(.62,.63,s)*smoothstep(.69,.68,s)*L;       // slit
@@ -73,50 +76,53 @@ const PAINT = () => `
  float hh=hgt(p), d=p.y-ymo(s), bk=smoothstep(.8,.97,v), st=(texture2D(uNoise,vec2(s*.9,v*2.1),2.5).r-.5)*1.1+(texture2D(uNoise,vec2(s*2.3+.4,v*4.),2.5).g-.5)*.6;
  vec3 dark=vec3(.050,.047,.049), tan=vec3(.345,.268,.160), grey=vec3(.190,.179,.164), white=vec3(.42,.40,.355);
  /* the eye's line: from the drop round the eye down to where the mouth meets the crease; above it the grey side of the forehead, below it a pale band that narrows to nothing */
- float ly=mix(ymo(.0645)+.0016,${f(EYE.y)}+.0002,smoothstep(.058,.15,s)*.75+.25*clamp((s-.0645)/.0705,0.,1.)), hd=smoothstep(.150,.118,s);
- float wa=mix(.026,.075,smoothstep(.485,.535,s)), a1=smoothstep(wa,-wa,hh-arch(s)); a1=mix(a1,smoothstep(.0016,-.0016,p.y-ly+.0006),hd);
+ float dc=creD(p), hd=smoothstep(.150,.118,s);
+ float wa=mix(.026,.075,smoothstep(.485,.535,s)), a1=smoothstep(wa,-wa,hh-arch(s)); a1=mix(a1,smoothstep(.0012,-.0012,dc),hd);
  float wr=mix(.075,.12,smoothstep(.5,.7,s)), a2=smoothstep(wr,-wr,hh-rear(s)+st*.10*smoothstep(.5,.6,s));
- float wh=mix(.030,.10,smoothstep(.42,.56,s)), wa2=(noi(vec2(s*.9+.2,v*1.3)).g-.5)*.07+(noi(vec2(s*2.3+.6,v*5.)).r-.5)*.035, bel=smoothstep(wh,-wh,hh-hem(s)+wa2*smoothstep(.10,.2,s)) /* the patch ends below in a soft but clear edge, a slow wave in it */, root=smoothstep(.70,.90,s);
+ float wh=mix(.050,.10,smoothstep(.42,.56,s)), wa2=(noi(vec2(s*.9+.2,v*1.3)).g-.5)*.07+(noi(vec2(s*2.3+.6,v*5.)).r-.5)*.035, bel=smoothstep(wh,-wh,hh-hem(s)+wa2*smoothstep(.10,.2,s)) /* the patch ends below in a soft but clear edge, a slow wave in it */, root=smoothstep(.70,.90,s);
  vec3 back=grey*(1.+st*.42)*mix(1.,.62,smoothstep(.26,.74,hh)); back=mix(back,white*.50,.22*G(hh-.20-(s-.5)*.55,.17)*smoothstep(.49,.56,s)*smoothstep(.80,.64,s)); /* a pale streak runs up from the belly into the rear flank */
  al=dark*mix(1.,1.25,smoothstep(.55,.72,s)*(1.-root))*(1.-.3*G(s-.47,.07)*smoothstep(.66,.42,hh)); /* darkest in the point of the V */ al=mix(al,back,a2);
- al=mix(al,tan*mix(.90,1.06,smoothstep(.3,.5,hh))*(1.+st*.10),a1);
+ { float q=clamp((hh-hem(s))/max(arch(s)-hem(s),.05),0.,1.); float ct=smoothstep(.02,.50,q+st*.16); al=mix(al,mix(vec3(.390,.345,.258),tan*vec3(1.,.97,.93)*mix(.88,1.04,smoothstep(.25,.85,q+st*.2)),ct)*(1.+st*.12),a1); al=mix(al,vec3(.40,.345,.250),.45*a1*G(q-1.,.07)); } /* ochre along its upper edge, fading to cream below */
  al=mix(al,white,bel*(1.-smoothstep(.70,.84,s))); al=mix(al,dark*1.05,root*.92)*(1.-.35*smoothstep(.84,.93,s)); /* the tail root as dark as the flukes */
  sheen=a1*(1.-bel)*smoothstep(.09,.16,s);
  al=mix(al,vec3(.135,.128,.120),.42*G(hh-hem(s)+.055+wa2,.030)*smoothstep(.33,.331,s)*smoothstep(.60,.40,s));
  if(s<.33){ float beak=smoothstep(.0650,.0580,s-abs(p.z)*.35*step(0.,d)), pale=a1*hd; al=mix(al,mix(vec3(.085,.080,.075),vec3(.165,.153,.135),smoothstep(.112,.170,s)),max(pale*.95,a1*smoothstep(.215,.145,s)*.9)*(1.-bel*.4));
   al=mix(al,mix(vec3(.077,.072,.071),dark*1.1,smoothstep(.55,.95,hh)),(1.-a1)*smoothstep(.185,.100,s)); /* forehead: its side a grey half as light again as the cape, coming in over .085 so that no edge stands over the eye */
-  al=mix(al,dark*1.1,beak*smoothstep(-.001,.001,d));
-  float jaw=smoothstep(.118,.060,s+(n2.g-.5)*.012), lip=smoothstep(-.0075,-.0020,d)*smoothstep(.126,.085,s), jd=smoothstep(.0006,-.0006,d); al=mix(al,mix(vec3(.140,.131,.120),vec3(.060,.057,.055),smoothstep(.108,.062,s)),jaw*jd); al=mix(al,dark,max(lip*jd*.9,.96*max(G(d,.0018),G(d+.0017,.0025))*smoothstep(.131,.119,s))); /* the lower jaw grey, its lips dark */
-  al=mix(al,vec3(.21,.19,.155),.8*smoothstep(-.0012,-.0040,d)*smoothstep(.030,.008,s+(n2.r-.5)*.010)); /* only its tip pale */
-  al=mix(al,al*1.6,.55*G(s-.0670-abs(p.z)*.45,.0045)*smoothstep(.50,.72,v)); /* a lighter V along the crease */
-  vec2 e=vec2(s-${f(EYE.s)},p.y-(${f(EYE.y)})); float ey=max(smoothstep(1.35,.65,length(vec2((e.x+.0016)/.0092,(e.y+.0002)/.0058))),.60*G(length(e*vec2(.72,1.)),.0100)), el=G(p.y-ly,.0019+.0022*smoothstep(.07,.13,s))*smoothstep(.1335,.1275,s)*smoothstep(.054,.062,s);
-  al=mix(al,dark*.34,max(ey,el*.86)); al=mix(al,al*1.3,.4*G(e.y-.0078+max(-e.x,0.)*.10,.0022)*smoothstep(.095,.12,s)*smoothstep(.16,.14,s)); /* the dark drop round the eye, its point to the front, the line to the crease, a pale line above */
+  /* the beak: ridge and lips dark, its sides a paler grey that runs back under the crease to below the eye */ float uw=mix(.0004,.0070,smoothstep(.096,.114,s)), up=smoothstep(-uw,uw,d), side=mix(.60,1.,smoothstep(.02,.06,s));
+  { float rd=smoothstep(.56,.86,v+(n2.g-.5)*.10), q=smoothstep(.0008,-.0008,dc)*smoothstep(.128,.098,s); al=mix(al,mix(vec3(.122,.113,.104)*side,dark*1.0,rd),q*up); }
+  { float jaw=smoothstep(.118,.070,s+(n2.g-.5)*.012)*(1.-up); al=mix(al,mix(vec3(.138,.129,.117)*side,vec3(.075,.070,.067),smoothstep(-.0085,-.0125,d)*smoothstep(.075,.035,s)),jaw); }
+  { float lp=max(G(d-.0008,.0019)*.85,G(d+.0012,.0026)*.85)*smoothstep(.100,.066,s); al=mix(al,dark*.75,lp); al=mix(al,dark*.40,.95*G(d,.00085)*smoothstep(.112,.100,s)); } /* the lips dark, the mouth itself one thin darker line that ends at .72 of the way to the eye */
+  al=mix(al,dark*.9,.85*smoothstep(.020,.007,s+(n2.r-.5)*.008)); al=mix(al,vec3(.17,.15,.12),.6*smoothstep(-.0010,-.0030,d)*smoothstep(.016,.004,s+(n2.r-.5)*.010)); /* its tip dark, the point of the lower jaw paler */
+  al=mix(al,vec3(.185,.176,.168),.50*G(dc-.0044,.0030)*smoothstep(.150,.128,s)*smoothstep(.054,.062,s)); /* a pale line above the crease, from the beak to over the eye */
+  { float t=clamp((s-.115)/.022,0.,1.), hw=.0044*sqrt(t)*(.45+.55*t); vec2 q=vec2(max(s-.1365,0.)/.0068,dc/.0044); float dr=s<.1365?smoothstep(.0010,-.0008,abs(dc)-hw)*smoothstep(.114,.122,s):smoothstep(1.22,.80,length(q)), ln=G(dc+.0002,.00085+.0007*smoothstep(.090,.125,s))*smoothstep(.054,.060,s)*smoothstep(.130,.122,s)*mix(.80,.66,smoothstep(.062,.080,s)); al=mix(al,dark*.30,max(ln,.30*G(dc+.0008,.0030)*smoothstep(.058,.075,s)*smoothstep(.140,.128,s))); al=mix(al,dark*.16,dr); } /* the black drop round the eye, its point to the front; from there a thin soft line runs on along the crease and is sharp again where the beak begins */
   { vec2 r=vec2((s-.236)/.034,(p.y+${f(-FOOT[1])})/.0110); al=mix(al,dark*1.8,.8*smoothstep(1.7,.5,length(r)+(n2.g-.5)*.35)); } /* the skin round the foot of the flipper is as dark as the flipper */
   float sb=p.y-stripe(s), sw=mix(.0028,.0060,smoothstep(.10,.20,s)); al=mix(al,dark*1.7,.62*G(sb+(n2.r-.5)*.002,sw)*smoothstep(.075,.115,s)*smoothstep(.245,.215,s)); /* a second, fainter band from the eye back over the flipper, along the lower edge of the patch */ al=mix(al,vec3(.135,.128,.120),.42*G(hh-hem(s)+.055+wa2,.030)*smoothstep(.15,.20,s)); /* the stripe from the lower jaw to the flipper */
   al*=1.-.8*blow(p)*bk; }`;
 const KINDOF = { K: { eye: EYE }, G: { form: FORM, paint: PAINT }, body: LOFT, baked: null };
+/** The way the skin looks where the eye sits: the lids take it, so that the rim of the eyeball is not seen. */
+const LID_N = LOFT.hit([-EYE.s, EYE.y, 0], [0, 0, 1]).n;
 // uWho: x how yellow its patch is, y age (0 young, 1 old, -1 a calf), z how pale the middle of its fin is, w a number of its own
 const SKIN = READ + `
  rough=mix(rough,.44,mix(.7,.25,smoothstep(.45,.6,s))*smoothstep(.3,.62,N.y)*smoothstep(.97,.8,N.y)*smoothstep(.15,.75,n1.g*.7+n1.r*.3)); /* wet: the sky as a narrow torn sheen where the skin looks up */
  /* just out of the water a sheet still lies on top: a sharp, bright mirror of the sky, torn into a few tongues, gone in a second or two */ float wetS=sk>.01?lifeSheet(N,vW,s,c.y,sd,px,uLen,uFresh,uVar.x)*sk:0.; rough=mix(rough,.13,wetS);
  /* each its own: the patch from cream to ochre, the cape lighter or darker, the young paler and softer, one in ten with a faded pattern */ float pat=A.a*w, young=step(uWho.y,-.5), fade=step(.9,uVar.w)*.45*(1.-young)+.12*(1.-smoothstep(0.,.4,uWho.y));
- hide=mix(hide,mix(hide,vec3(dot(hide,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),.75),pat*.6*(1.-uWho.x)); hide*=mix(1.,mix(1.12,.96,uWho.x),pat); hide*=mix(mix(.82,1.22,uVar.x),1.,smoothstep(.05,.13,hide.g)); hide=mix(hide,vec3(.17,.165,.158),fade*.6); hide=mix(hide,hide*1.15+vec3(.055,.052,.050),young); hide=mix(hide,vec3(dot(hide,vec3(.3,.5,.2)))*vec3(1.05,1.,.92),young*pat*.8); /* a calf: cream without yellow, its cape a middle grey */ hide*=1.+(n1.r-.5)*.26+(n2.r-.5)*.08+(n4.b-.5)*.10; hide*=1.-.05*pat*smoothstep(.05,1.2,seaAt(vW)-vW.y); /* pale skin against the water beside it: about five times as bright in photographs */
+ hide=mix(hide,mix(hide,vec3(dot(hide,vec3(.3,.5,.2)))*vec3(1.04,1.,.93),.75),pat*.6*(1.-uWho.x)); hide*=mix(1.,mix(1.12,.96,uWho.x),pat); hide*=mix(mix(.82,1.22,uVar.x),1.,smoothstep(.05,.13,hide.g)); { float kb=smoothstep(.007,.034,hide.g); /* the black drop of the eye and the mouth stay black in the pale ones too */ hide=mix(hide,vec3(.17,.165,.158),fade*.6*kb); hide=mix(hide,hide*1.15+vec3(.055,.052,.050),young*kb); } hide=mix(hide,vec3(dot(hide,vec3(.3,.5,.2)))*vec3(1.05,1.,.92),young*pat*.8); /* a calf: cream without yellow, its cape a middle grey */ hide*=1.+(n1.r-.5)*.26+(n2.r-.5)*.08+(n4.b-.5)*.10; hide*=1.-.05*pat*smoothstep(.05,1.2,seaAt(vW)-vW.y); /* pale skin against the water beside it: about five times as bright in photographs */
  hide=mix(hide,vec3(dot(hide,vec3(.3,.6,.1)))*vec3(1.08,1.,.86),.7*pat*smoothstep(.2,2.5,seaAt(vW)-vW.y)); /* the yellow is lost within the first metres of water: without this the patch turned lime green */
- { float up=vW.y-seaAt(vW), lit=clamp(dot(N,uSunDir)*2.,0.,1.)*uShade; hide=mix(hide,hide*vec3(1.24,1.,.66),.9*pat*(1.-young)*smoothstep(0.,.03,up)*mix(1.,.25,lit)); /* in the shade the patch has only blue light from the sky and green light from the sea, which turned its ochre olive; the eye, and a camera, take that light for white */
+ { float up=vW.y-seaAt(vW), lit=clamp(dot(N,uSunDir)*2.,0.,1.)*uShade; hide=mix(hide,hide*vec3(1.22,1.,.86),.62*pat*(1.-young)*smoothstep(0.,.03,up)*mix(1.,.25,lit)); /* in the shade the patch has only blue light from the sky and green light from the sea, which turned its ochre olive; the eye, and a camera, take that light for white */
   if(up>0.) gSea-=.13*smoothstep(0.,.025,up); } /* skin that is out carries no tint of the water: the shared light starts it a hand above the sea */
  vec3 fin=vec3(.052,.049,.050)*mix(.82,1.22,uVar.x)*(1.+(n1.r-.5)*.16); fin=mix(fin,vec3(.17,.165,.158),fade*.6); fin=mix(fin,fin*1.15+vec3(.055,.052,.050),young); /* as the skin of the stock, so that the flukes grow out of it without a step */ { float dw=smoothstep(.05,1.2,seaAt(vW)-vW.y); hide*=1.-.62*dw*smoothstep(.17,.07,hide.g); fin*=1.-.45*dw; } /* a dark back under water: in photographs a fifth to a half brighter than the water beside it */ alb=hide;
  if(part>.5&&part<30.){ float u=vB.z, v=vB.w; /* fins: dark at the front edge and the tip; the middle of the dorsal fin pale in about one animal in three */ if(part>19.5&&part<20.5) fin=mix(fin*.78,vec3(.112,.108,.104),smoothstep(.62,.9,uWho.z)*smoothstep(.06,.50,v)*smoothstep(1.02,.55,v)*smoothstep(.85,.30,u)*smoothstep(-.02,.30,u)*(.65+.3*n1.g));
   if(part<2.5) fin=mix(fin,fin*2.1+.015,(.25+.75*uWho.w)*smoothstep(.05,.55,u)*smoothstep(1.02,.80,u)*smoothstep(.03,.40,v)*smoothstep(1.02,.62,v)*.8); /* flippers paler inside a dark edge, more in some */
   if(part<19.5||tl>.5){ float k=part<2.5?1.-w:smoothstep(.03,.35,u)*(1.-w); fin*=1.-.32*k; occ*=1.-.42*k; float dp=smoothstep(.02,.4,seaAt(vW)-vW.y); fin*=1.-(tl>.5?.2:.3)*k*dp; if(tl>.5&&N.y>0.) N=normalize(N+vec3(V.x,0.,V.z)*2.*k*dp); /* a thin dark blade seen nearly edge on: no net of light on it, never brighter than the water behind */ } /* level blades take the full light from above: without this they shine like paper beside the dark flank under water */
   { float ho=w*(1.-w)*4.*(1.-tl), ar=1.-step(2.5,part); alb=mix(fin,hide,mix(w,smoothstep(.45,1.,w),ar))*(1.-.42*ar*smoothstep(1.,.75,w)*smoothstep(-.35,.45,w)); thin=.04*v*(1.-w); occ*=mix(1.,.75,ho); rough=mix(rough,.85,ho); } }
- else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), open=.46*sqrt(max(1.-e.x*e.x*1.9,0.)), lid=smoothstep(-.10,.10,abs(e.y+.06)-open); vec3 R=reflect(-V,N); alb=vec3(.0045,.0042,.0040)+vec3(.15,.17,.18)*smoothstep(.55,.95,R.y)*smoothstep(.5,.2,r)*(1.-lid); alb=mix(alb,mix(vec3(.022,.020,.020),vec3(.016,.015,.015),smoothstep(.05,.45,abs(e.y+.06)-open)),lid); rough=mix(.07,.75,lid); occ=mix(1.,.75,lid); } /* seen as a short dark slit in the drop, never as a round button */
+ else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), open=.46*sqrt(max(1.-e.x*e.x*1.9,0.)), lid=smoothstep(-.10,.10,abs(e.y+.06)-open); vec3 R=reflect(-V,N); alb=vec3(.0045,.0042,.0040)+vec3(.15,.17,.18)*smoothstep(.55,.95,R.y)*smoothstep(.5,.2,r)*(1.-lid); alb=mix(alb,vec3(.0085,.0080,.0082),lid); rough=mix(.07,.55,lid); occ=1.; N=normalize(mix(N,lidN(vec3(${LID_N.map(f)})),lid)); } /* seen as a short dark slit in the drop, never as a round button */
  if(part<30.){ rough+=(n2.g-.5)*.05+(n1.b-.5)*.10;
   /* tooth rakes: three to five thin lines, pale on the cape and dark on the patch, a few groups on a grown animal */ vec2 m=vec2(s,c.y*max(length(P.yz),.02)*3.1+sd*.37)*uLen; if(part>.5&&tl*w<.5) m=vec2(P.x-P.y*.6,P.y+P.z)*uLen; float few=mix(.10,.34,uWho.y), sp=px*uLen; vec2 k1=lifeRakes(m*1.6,.42,few,uVar.z*61.+sd*17.,sp*1.6); float rk=k1.x*(.3+.5*k1.y); alb=mix(alb,mix(alb*1.6+.01,alb*.6,smoothstep(.12,.22,alb.g)),rk*.6);
   sp=px*uLen;${marks(1.25,.085)}
   float dry=vSea-vW.y; if(dry<0.) lifeFilm(N,vW,P,px,uLen,-dry,vec4(1.,.3,rough,0.),alb,rough); /* smooth as a wet tyre: no pores, no beads; a torn film of water */ }
  `;
 const MOVE = `vT=aT; if(part==22) l+=normal*(textureLod(uSkB,aT.xy,2.).b-.5)*.02*aT.w; if(part==0){ l+=normal*((textureLod(uSkB,aT.xy,2.).b-.5)*.02);
- float k=smoothstep(.75,1.,uWho.y)*step(.5,uWho.z), x=(s-.768)/.037; l.y-=.0085*k*exp(-x*x)*smoothstep(.5,.05,aT.y); } /* old males: a hump under the tail stock, behind the vent */
+ float k=smoothstep(.75,1.,uWho.y)*step(.5,uWho.z), x=(s-.745)/.075; l.y-=.0045*k*exp(-x*x)*smoothstep(.855,.79,s)*smoothstep(.5,.05,aT.y); } /* old males: a hump under the tail stock, behind the vent */
  if(uWho.y<-.5&&s<.3){ float q=smoothstep(.3,.06,s); l.x-=.010*smoothstep(.055,0.,s); l.yz*=1.+.10*q; } /* a calf: short beak, large round head */`;
 const hinge = [...ARM(1).place((PEC.le[0][0] + PEC.te[0][0]) / 2, Y0, 0), PEC.hinge];
 
@@ -139,14 +145,14 @@ const P_LOFT = new Loft(P_BODY), P_ARM = arm([-.168, .004, 0], .72), P_Y0 = foot
 /** The flipper: an oval paddle with a round tip, swept back. */
 const P_PEC = { le: [[0, 0], [-.0095, .024], [-.027, .050], [-.050, .0735], [-.071, .0895], [-.086, .0975], [-.0955, .0985]].map(([x, y]) => [x, P_Y0 + y]), te: [[-.046, 0], [-.058, .017], [-.076, .0375], [-.0925, .0585], [-.1025, .076], [-.1048, .0885], [-.1010, .0965]].map(([x, y]) => [x, P_Y0 + y]), hinge: .195, thick: .2, R: .008 };
 /** The fin: a low triangle, its front edge a little hollow below, its tip blunt, its rear edge steep with a shallow hollow. */
-const P_DORSAL = { le: [[-.440, .0890], [-.474, .1060], [-.505, .1265], [-.530, .1435], [-.549, .1545], [-.5600, .1572]], te: [[-.5900, .0710], [-.5765, .0870], [-.5690, .1060], [-.5670, .1265], [-.5685, .1405], [-.5668, .1515]], thick: .15, R: .010 };
-const P_EYE = { s: .101, y: .0030, r: .0038, out: -.0002 }, P_JOIN = .868, P_HALF = .1075;
+const P_DORSAL = { le: [[-.440, .0890], [-.474, .1060], [-.505, .1265], [-.530, .1435], [-.547, .1540], [-.5610, .1580]], te: [[-.5960, .0700], [-.5830, .0830], [-.5745, .0985], [-.5702, .1150], [-.5692, .1310], [-.5700, .1440], [-.5662, .1553]], thick: .15, R: .010 };
+const P_EYE = { s: .101, y: .0030, r: .0060, out: -.0004 }, P_JOIN = .868, P_HALF = .1075;
 const P_FRONT = (c => a => .9 + c(a)[0])(curve([[0, .0015], [.15, .0115], [.4, .0315], [.65, .0555], [.82, .0735], [.92, .0860], [.97, .0945], [1, .1030]])), P_REAR = (c => a => .9 + c(a)[0])(curve([[0, .0850], [.035, .0935], [.1, .0985], [.25, .1010], [.5, .1015], [.75, .1045], [.9, .1085], [.965, .1085], [1, .1030]]));
 function porpoise(q) {
   const b = new Build(), n = (a, c, d) => [a, c, d][q]; b.skin(P_LOFT, n(104, 44, 22), n(20, 11, 6), 0, P_LOFT.u(P_JOIN)); stand(b, P_LOFT, P_DORSAL, { nu: n(20, 9, 4), nv: n(8, 5, 3), thick: P_DORSAL.thick, R: n(P_DORSAL.R, P_DORSAL.R, .003), part: 20, blend: n(.24, .24, .08) });
   for (const sd of [1, -1]) stand(b, P_LOFT, P_PEC, { ...P_ARM(sd), nu: n(20, 9, 4), nv: n(8, 5, 3), thick: P_PEC.thick, R: n(P_PEC.R, P_PEC.R, .004), bone: P_PEC.hinge, camber: .008, part: sd > 0 ? 1 : 2, blend: .16 });
   b.tail(P_LOFT, { s0: P_JOIN, ends: b.ends, h: P_HALF, front: P_FRONT, rear: P_REAR, web: .02, thick: a => .1 * (1 + 1.2 * Math.exp(-a * 6)), lift: () => .003, rings: n(25, 10, 7), split: n(8, 5, 99), seal: q === 2 });
-  const h = P_LOFT.hit([-P_EYE.s, P_EYE.y, 0], [0, 0, 1]); for (const sd of [1, -1]) b.eye(-P_EYE.s + h.n[0] * P_EYE.out, P_EYE.y + h.n[1] * P_EYE.out, sd * (h.p[2] + h.n[2] * P_EYE.out), P_EYE.r, sd, { part: 40, bulge: .42, n: [h.n[0], h.n[1], sd * h.n[2]], na: n(18, 8, 5), nr: n(5, 3, 2) });
+  const h = P_LOFT.hit([-P_EYE.s, P_EYE.y, 0], [0, 0, 1]); for (const sd of [1, -1]) b.eye(-P_EYE.s + h.n[0] * P_EYE.out, P_EYE.y + h.n[1] * P_EYE.out, sd * (h.p[2] + h.n[2] * P_EYE.out), P_EYE.r, sd, { part: 40, bulge: .26, n: [h.n[0], h.n[1], sd * h.n[2]], na: n(18, 8, 5), nr: n(5, 3, 2) });
   return b.foot(b.geometry(), P_LOFT);
 }
 const P_FORM = () => `
@@ -162,11 +168,11 @@ float blow(vec3 p){ vec2 q=vec2(p.x-.112,p.z); return G(length(q)-.0085,.0010)*s
 ${smooth('band', [[.06, -.0165], [.078, -.0180], [.095, -.0275], [.115, -.0370], [.14, -.0420], [.17, -.0440], [.21, -.0450]])}
 float relief(vec2 c, vec3 p, float cut){
  float h=0., s=p.x, v=c.y, bk=smoothstep(.8,.97,v), L=low(c);
- if(s<.2){ float d=lipd(p), in_=smoothstep(.0745,.069,s);
-  h+=in_*(-cut*.0009*G(d,.0007)+.0006*G(d-.0035,.0030)+.0005*G(d+.0035,.0030)); // the line of the mouth between two soft lips
-  h-=cut*.0006*G(length(vec2(s-.0745,p.y+.0043)),.0022);
+ if(s<.2){ float d=lipd(p), in_=smoothstep(.0755,.064,s);
+  h+=in_*(-cut*.00045*smoothstep(.002,.016,s)*smoothstep(.0007,-.0003,d)*smoothstep(-.0070,-.0005,d)+.0003*G(d-.0035,.0030)); // the mouth: the upper lip a flat pad that stands a hair over the lower one
+  h-=cut*.0003*G(length(vec2(s-.0745,p.y+.0043)),.0030);
   h+=.0006*G(s-.128,.008)*G(p.z,.014)*bk-.0008*G(s-.116,.010)*G(p.z,.016)*bk-cut*.0026*blow(p)*bk; // the blowhole, a crescent open to the front, in a shallow dish
-  vec2 e=vec2(s-${f(P_EYE.s)},p.y-(${f(P_EYE.y)})); float r=length(e*vec2(1.,1.2)); h+=.0010*G(r,.011)-.0009*G(r,.0042)+cut*(-.0002*G(e.y-.0066+e.x*e.x*34.,.0014)*smoothstep(.008,.003,abs(e.x))-.00012*G(e.y+.0064-e.x*e.x*30.,.0014)*smoothstep(.007,.002,abs(e.x))); } /* the eye in a low mound, its lids a raised rim, a fold above and below */
+  vec2 e=vec2(s-${f(P_EYE.s)},p.y-(${f(P_EYE.y)})); float r=length(e*vec2(1.,1.2)); h+=.0011*G(r,.013)-.0009*G(r,.0054)+cut*(-.0002*G(e.y-.0080+e.x*e.x*30.,.0014)*smoothstep(.010,.004,abs(e.x))-.00012*G(length(e*vec2(.80,1.))-.0112,.0022)*smoothstep(.002,-.006,e.y-e.x*.6)); } /* the eye in a low mound, its lids a raised rim, a fold above and below */
  h+=.0010*G(s-.215,.03)*G(v-.40,.12); // shoulder over the flipper
  h-=.0016*smoothstep(.62,.8,s)*smoothstep(.96,.88,s)*G(v-.5,.17); // the stock: hollow flanks between the keels
  h-=cut*.0014*G(p.z,.0018)*smoothstep(.61,.62,s)*smoothstep(.68,.67,s)*L; // slit
@@ -177,34 +183,34 @@ ${smooth('cape', [[0, .52], [.03, .60], [.07, .72], [.12, .79], [.2, .76], [.3, 
 ${smooth('hem', [[0, .22], [.04, .27], [.08, .33], [.12, .37], [.18, .37], [.26, .33], [.36, .27], [.5, .23], [.62, .19], [.72, .12], [.82, .01], [.9, -.2], [1, -.6]])}`;
 const P_PAINT = () => `
  float hh=hgt(p), d=lipd(p), bk=smoothstep(.8,.97,v), L=low(c);
- /* flecks drawn out along the body and leaning a little back and down; broad clouds under them */
- vec4 f1=texture2D(uNoise,vec2(s*1.1+v*.35,v*2.2-s*.5),3.6), f2=texture2D(uNoise,vec2(s*3.1+v*1.1+.3,v*6.-s*1.5),3.2), f3=noi(vec2(s*9.+.6,v*24.-s*5.)); float fk=(f1.r-.5)*.36+(texture2D(uNoise,vec2(s*2.3+.1,v*2.7-s*.8),3.6).b-.5)*.24+(f2.g-.5)*.10+(f3.r-.5)*.008, face=smoothstep(.20,.09,s);
- vec3 dark=vec3(.0470,.0405,.0375)*(1.+(n1.g-.5)*.3)*mix(1.,1.6,face), mid=vec3(.170,.155,.144)*(1.+(n1.r-.5)*.3+(f2.r-.5)*.12), pale=vec3(.45,.425,.385);
- float up=smoothstep(-.23,.20,hh-cape(s)+fk*mix(1.,.4,face)), lo=smoothstep(.115,-.115,hh-hem(s)+fk*mix(.7,.3,face));
+ /* broad soft clouds, as wide as they are long */
+ vec2 fq=vec2(s,v*.27); vec4 f1=texture2D(uNoise,fq*vec2(1.7,2.6)+vec2(0.,s*-.3),3.4), f2=texture2D(uNoise,fq*vec2(4.6,7.)+.3,3.2), f3=noi(fq*vec2(11.,19.)+.6); float fk=((f1.r-.5)*.20+(texture2D(uNoise,fq*2.3+.1,4.).b-.5)*.16+(f2.g-.5)*.04)*smoothstep(.01,.08,s), face=smoothstep(.20,.09,s);
+ vec3 dark=vec3(.0470,.0405,.0375)*(1.+(n1.g-.5)*.3*smoothstep(.01,.08,s))*mix(1.,1.6,face), mid=vec3(.170,.155,.144)*(1.+(f1.g-.5)*.3), pale=vec3(.45,.425,.385);
+ float up=smoothstep(mix(-.23,-.36,smoothstep(.26,.12,s)),.20,hh-cape(s)+fk*mix(1.,.4,face)), fle=(smoothstep(.52,.80,f3.r+(f2.r-.5)*.4)-smoothstep(.48,.20,f3.r+(f2.r-.5)*.4))*(1.-face), hw=mix(.150,.105,face), lo=smoothstep(hw,-hw,hh-hem(s)+fk*mix(.7,.3,face)-fle*.022);
  mid*=mix(1.,.72,G(hh-cape(s)+.10,.12))*mix(1.,1.18,smoothstep(.12,.2,s)*smoothstep(.45,.25,s)*G(hh-.52,.13)); /* the cloud is palest between flipper and fin */
  al=mix(mid,dark,up); al=mix(al,pale,lo);
  if(s<.26){ vec3 lipc=vec3(.030,.027,.027);
   float sf=mix(.0004,.010,smoothstep(.066,.088,s)), th=smoothstep(.008,-.008,s-.078-(p.y+.045)*.30)*smoothstep(-.0040,-.0120,d)*smoothstep(.018,.032,s); /* throat: white to a round rear edge under the corner of the mouth */
   al=mix(al,pale*1.04,th*.9); al=mix(al,mid*.92,(1.-th)*smoothstep(-.019,-.0085,d)*smoothstep(sf,-sf,d)*smoothstep(.112,.085,s)*(1.-up)); /* the lower lip grey */
-  { float b=p.y-band(s), w=mix(.0050,.0095,smoothstep(.08,.17,s)); al=mix(al,dark*1.55,.72*G(b,w)*smoothstep(.066,.086,s)*smoothstep(.235,.20,s)); float b2=p.y-band(s)-.0125; al=mix(al,mid*.78,.45*G(b2,.0050)*smoothstep(.09,.11,s)*smoothstep(.20,.16,s)); } /* the soft grey band from the corner of the mouth to the flipper, a fainter one over it */
+  { float b=p.y-band(s), w=mix(.0050,.0085,smoothstep(.08,.17,s)), in1=smoothstep(.064,.080,s); al=mix(al,mid*mix(1.,1.30,smoothstep(.09,.21,s)),smoothstep(-.0050,.0030,b)*in1*smoothstep(.255,.095,s)*(1.-up)); al=mix(al,dark*1.75,.62*G(b,w)*smoothstep(.066,.088,s)*smoothstep(.235,.20,s)); } /* the soft grey band from the corner of the mouth to the flipper: white below it, the grey of the cheek runs into it from above */
   { float ro=length(vec2((s-.192)/.030,(p.y+.0480)/.0100)); al=mix(al,dark*1.7,.75*smoothstep(1.8,.4,ro+(n2.g-.5)*.5)); } /* skin about the foot of the flipper */
-  float en=(noi(vec2(p.y*7.+.2,p.z*7.+s*4.)).r-.5)*.012+(noi(vec2(p.y*22.,p.z*22.)).g-.5)*.005; float sn=max(smoothstep(.0245,.0135,s+max(-.022-p.y,0.)*.55+en)*step(d,0.),smoothstep(.0155,.0085,s+(p.y+.012)*.55+en)*step(0.,d)); al=mix(al,lipc,.94*sn); /* the dark spot on the tip of both jaws */
-  al=mix(al,lipc*.8,.92*max(G(d,.00105),.8*G(d+.0011,.0013))*smoothstep(.0755,.071,s));
-  vec2 e=vec2(s-${f(P_EYE.s)},p.y-(${f(P_EYE.y)})); float r=length(e*vec2(.8,1.)); al=mix(al,al*.55,.8*G(r,.0085)); al=mix(al,al*1.25,.5*G(e.y+.0062-e.x*e.x*30.,.0016)*smoothstep(.009,.003,abs(e.x))); /* a dusky ring that fades into the grey, a paler lower lid */
+  float en=(noi(vec2(p.y*7.+.2,p.z*7.+s*4.)).r-.5)*.35, sn=max(smoothstep(1.45,.55,length(vec2(p.z/.0165,(d+.0050)/.0105))+en)*smoothstep(.040,.025,s),smoothstep(1.45,.45,length(vec2(p.z/.0110,(d-.0020)/.0080))+en)*smoothstep(.030,.015,s)); al=mix(al,lipc*1.15,.90*sn); /* the dark spot on the tip: small over the lip, wider on the chin, its edge soft */
+  al=mix(al,lipc*.8,.92*max(G(d,.00105),.55*G(d+.0011,.0013))*smoothstep(.0765,.063,s));
+  vec2 e=vec2(s-${f(P_EYE.s)},p.y-(${f(P_EYE.y)})); float r=length(e*vec2(.8,1.)); al=mix(al,al*.72,.42*smoothstep(.0190,.0062,r)); al=mix(al,al*.72,.6*G(e.y-.0078+e.x*e.x*30.,.0011)*smoothstep(.010,.004,abs(e.x))); al=mix(al,al*1.18,.5*G(e.y+.0078-e.x*e.x*22.,.0020)*smoothstep(.010,.003,abs(e.x))); /* a dusky ring that fades into the grey, a paler lower lid */
   al*=1.-.85*blow(p)*bk; }
- al=mix(al,al*1.25,.15*smoothstep(.55,.75,f3.g)*smoothstep(.2,.5,hh)); sheen=lo;`;
-const P_KIND = { K: { eye: P_EYE }, G: { form: P_FORM, paint: P_PAINT }, body: P_LOFT, baked: null }, P_LID = (h => [h.u, h.v])(P_LOFT.hit([-P_EYE.s, P_EYE.y, 0], [0, 0, 1]));
+ sheen=lo;`;
+const P_KIND = { K: { eye: P_EYE }, G: { form: P_FORM, paint: P_PAINT }, body: P_LOFT, baked: null }, P_LID = (h => [h.u, h.v])(P_LOFT.hit([-P_EYE.s, P_EYE.y, 0], [0, 0, 1])), P_LN = P_LOFT.hit([-P_EYE.s, P_EYE.y, 0], [0, 0, 1]).n;
 // uWho: x how dark and brown it is, y age, z nicks in the fin, w a number of its own
 const P_SKIN = READ + `
  rough=mix(.52,.40,smoothstep(.3,.62,N.y)*smoothstep(.97,.8,N.y)*smoothstep(.15,.75,n1.g*.7+n1.r*.3));
  float wetS=sk>.01?lifeSheet(N,vW,s,c.y,sd,px,uLen,uFresh,uVar.x)*sk:0.; rough=mix(rough,.13,wetS);
  vec3 tone=mix(vec3(1.18,1.16,1.15),vec3(.82,.79,.76),uWho.x)*(1.+(n1.r-.5)*.18+(n2.r-.5)*.07); hide*=mix(tone,vec3(1.),smoothstep(.12,.35,hide.g));
- vec3 fin=vec3(.0400,.0350,.0330)*tone; { float dw=smoothstep(.05,1.2,seaAt(vW)-vW.y); hide*=1.-.62*dw*smoothstep(.17,.07,hide.g); fin*=1.-.45*dw; } /* a dark back under water: in photographs a fifth to a half brighter than the water beside it */ alb=hide;
+ vec3 fin=vec3(.0400,.0350,.0330)*tone; { float dw=smoothstep(.05,1.2,seaAt(vW)-vW.y); hide*=1.-.62*dw*smoothstep(.110,.035,hide.g); fin*=1.-.45*dw; } /* a dark back under water: in photographs a fifth to a half brighter than the water beside it */ alb=hide;
  if(part>.5&&part<30.){ float u=vB.z, v=vB.w; fin*=1.+(n4.g-.5)*(part<2.5?.08:.25); if(part<2.5) fin=mix(fin,fin*1.6+.008,(.3+.7*uWho.w)*smoothstep(.3,.7,u)*smoothstep(.05,.4,v)*smoothstep(1.,.75,v)*.5); /* the paddle worn a little paler towards its tip */
-  if(part>19.5&&part<20.5){ vec2 hn=lh(vec2(uWho.w*91.,uWho.z*57.)); float dp=(.012+.022*hn.y)*step(.75,uWho.z), t=clamp(1.-abs(u-(.28+.25*hn.x))/.11,0.,1.); if(v>1.-dp*t*t*(3.-2.*t)) discard; }
+  if(part>19.5&&part<20.5){ vec2 hn=lh(vec2(uWho.w*91.,uWho.z*57.)); float dp=(.035+.045*hn.y)*step(.95,uWho.z), t=(u-(.35+.35*hn.x))/.035; if(v>1.-dp*sqrt(max(1.-t*t,0.))) discard; }
   if(part<19.5||tl>.5){ float k=part<2.5?1.-w:smoothstep(.03,.35,u)*(1.-w); fin*=1.-.30*k; occ*=1.-.4*k; float dp=smoothstep(.02,.4,seaAt(vW)-vW.y); fin*=1.-.2*k*dp; if(tl>.5&&N.y>0.) N=normalize(N+vec3(V.x,0.,V.z)*1.6*k*dp); } /* level blades take the full light from above: held back, or they shine like paper under water */
   { float ho=w*(1.-w)*4.*(1.-tl), ar=1.-step(2.5,part); alb=mix(fin,hide,mix(w,smoothstep(.45,1.,w),ar))*(1.-.42*ar*smoothstep(1.,.75,w)*smoothstep(-.35,.45,w)); thin=.04*v*(1.-w); occ*=mix(1.,.8,ho); rough=mix(rough,.8,ho); } }
- else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), open=.56*sqrt(max(1.-e.x*e.x*1.9,0.))*(1.+.25*e.x), lid=smoothstep(-.10,.10,abs(e.y+.06)-open); vec4 a=textureLod(uSkA,vec2(${P_LID.map(f)}),2.); vec3 skn=a.rgb*a.rgb*tone; vec3 R=reflect(-V,N); alb=mix(vec3(.0045,.0040,.0040),vec3(.020,.017,.015),smoothstep(.30,.42,length(e*vec2(.8,1.)))*.7); alb+=vec3(.16,.18,.19)*smoothstep(.55,.95,R.y)*smoothstep(.5,.2,r)*(1.-lid); alb=mix(alb,mix(skn*.45,skn*.95,smoothstep(.05,.45,abs(e.y+.06)-open)),lid); rough=mix(.07,.5,lid); occ=mix(1.,.75,lid); } /* small, dark and shining between two lids of the skin's own colour */
+ else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), ey=e.y+.10+.10*e.x, open=mix(.56,.44,smoothstep(-.02,.02,ey))*sqrt(max(1.-e.x*e.x*1.62,0.)), lid=smoothstep(-.07,.07,abs(ey)-open+.10*smoothstep(.70,.79,abs(e.x))); vec4 a=textureLod(uSkA,vec2(${P_LID.map(f)}),2.5); vec3 skn=a.rgb*a.rgb*tone; skn*=1.-.62*smoothstep(.05,1.2,seaAt(vW)-vW.y)*smoothstep(.110,.035,skn.g); vec3 R=reflect(-V,N); alb=mix(vec3(.0045,.0040,.0040),vec3(.011,.0095,.009),smoothstep(.30,.42,length(e*vec2(.8,1.)))*.7); alb+=vec3(.16,.18,.19)*smoothstep(.55,.95,R.y)*smoothstep(.5,.2,r)*(1.-lid); alb=mix(alb,skn*mix(mix(1.10,.55,smoothstep(-.10,.10,ey)*smoothstep(.70,.40,abs(e.x))),1.,smoothstep(.03,.30,abs(ey)-open)),lid); rough=mix(.07,.5,lid); occ=1.; N=normalize(mix(N,lidN(vec3(${P_LN.map(f)})),lid)); } /* small, dark and shining between two lids of the skin's own colour */
  if(part<30.){ rough+=(n2.g-.5)*.05+(n1.b-.5)*.10; vec2 m=vec2(s,c.y*max(length(P.yz),.02)*3.1+sd*.37)*uLen; if(part>.5&&tl*w<.5) m=vec2(P.x-P.y*.6,P.y+P.z)*uLen; float sp=px*uLen; vec2 k1=lifeRakes(m*1.6,.42,mix(.10,.24,uWho.y),uVar.z*61.+sd*17.,sp*1.6); alb=mix(alb,alb*1.5+.010,k1.x*(.3+.6*k1.y)*.6);
 ${marks(1.,.05)}
   float dry=vSea-vW.y; if(dry<0.) lifeFilm(N,vW,P,px,uLen,-dry,vec4(1.,.3,rough,0.),alb,rough); }
