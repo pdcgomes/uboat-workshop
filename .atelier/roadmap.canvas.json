@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T05:07:47+00:00",
+ "updated": "2026-12-27T05:18:39+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1063,6 +1063,10 @@
   {
    "at": "2026-12-27T05:07:47+00:00",
    "text": "Found the full paper on 187 tagged breaches (Segre 2020). Real adults start the climb at about 1.8 m/s and speed up for 8 seconds with about four strokes. Ours came up at four fifths of its full speed from the start. Round 7 works to the measured numbers"
+  },
+  {
+   "at": "2026-12-27T05:18:39+00:00",
+   "text": "Splash round 5 on the bench: the landing throws sheets and drops outward, and white water stays where the whale fell. Still wrong: up close the pieces look like feathers, the wall is too low for 30 tonnes, and in the open sea the white is gone after a few seconds. Round 6 in progress"
   }
  ]
 }
