@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T21:00:13+00:00",
+ "updated": "2026-12-27T21:01:53+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -86,7 +86,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Darker, calmer skin being compared with the one on the bench",
+   "now": "New darker skin on the bench; a short last round on four small faults",
    "parts": {
     "shape": {
      "passed": 0,
@@ -101,12 +101,12 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Darker, calmer flanks",
-      "Softer white on the upper flipper",
-      "Scratches in the black of the flukes",
-      "Plain knobs without stripes"
+      "Softer change from front to rear",
+      "Smeared pale patch on the flank",
+      "Knobs like beads",
+      "Scars on the flukes like pins"
      ],
-     "good": "torn white with specks and scratches; passes far off in the sea",
+     "good": "Dark, calm flanks and softer white",
      "mark": 7
     },
     "move": {
@@ -2695,6 +2695,13 @@ export const data = {
    "title": "Great white",
    "ok": false,
    "text": "Second mouth round worse in 7 of 10 pictures: from the side the arch of the mouth became a slit and the snout a grey cap. Better in three: eye that rolls back at the bite, eye close up, gills. Old 5.5 correct, 4 alive; new 4 and 3.5"
+  },
+  {
+   "at": "2026-12-27T21:01:53+00:00",
+   "who": "Humpback expert, blind",
+   "title": "Humpback",
+   "ok": true,
+   "text": "Skin: new better in 13 of 14 pictures, one level. 7 at first glance (before 6), alive close up 6.5 (before 5). Left: change from mottled front to plain rear too sudden, a smeared pale patch, knobs like beads, scars on the flukes like pins"
   }
  ]
 };
