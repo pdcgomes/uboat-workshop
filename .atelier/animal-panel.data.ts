@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T15:38:14+00:00",
+ "updated": "2026-12-27T15:52:17+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -2104,6 +2104,27 @@ export const data = {
    "title": "Mauve stinger",
    "ok": false,
    "text": "Shape 7.5, skin 7 (before 5.5 and 3). Warts stood in even rows, changed since; folded bands inside still thin"
+  },
+  {
+   "at": "2026-12-27T15:52:17+00:00",
+   "who": "Seabird and photo expert",
+   "title": "Fulmar",
+   "ok": false,
+   "text": "Shape 6, skin 5 (before 5 and 4). Underwing pattern like a bar code, feathers like fish scales, wing too broad"
+  },
+  {
+   "at": "2026-12-27T15:52:17+00:00",
+   "who": "Seabird and photo expert",
+   "title": "Great shearwater",
+   "ok": false,
+   "text": "Shape 6.5, skin 6 (before 4 and 3.5). Edges of the pattern too hard, white rump band too wide, tail like a paddle"
+  },
+  {
+   "at": "2026-12-27T15:52:17+00:00",
+   "who": "Seabird and photo expert",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Shape 6.5, skin 6 (before 4.5 and 4.5). White bar under the wing has a comb edge, rump and tail do not join"
   }
  ]
 };

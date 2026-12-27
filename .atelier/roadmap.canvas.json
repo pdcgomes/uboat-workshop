@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T15:38:14+00:00",
+ "updated": "2026-12-27T15:52:17+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1592,6 +1592,10 @@
   {
    "at": "2026-12-27T15:38:14+00:00",
    "text": "Compass jellyfish and mauve stinger rebuilt: clear bells, brown V marks and lobes, wart rows, frilled arms, dark at night until touched. Won all 21 pictures of a blind comparison; ground colour and the too even warts changed since. The mauve stinger now shows its arms on the bench as well. Porpoise: a small hump of back now shows under the fin. Whale skins, round ten, started"
+  },
+  {
+   "at": "2026-12-27T15:52:17+00:00",
+   "text": "Seabirds, round four: right outlines, patterns and real feathers; better in 22 of 24 pictures of a blind comparison, but none passes yet (6 to 6.5 in shape). Round five started on the faults named. Birds stay out of the workshop until they pass"
   }
  ]
 }
