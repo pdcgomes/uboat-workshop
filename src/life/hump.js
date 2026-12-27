@@ -9,7 +9,7 @@ import { damp, drift, wrap } from './swim.js';
 const u = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
 export class Humpback extends Cetacean {
   constructor(shared, o) {
-    super(shared, 'humpback', o); const B = this.body, r = this.r; Object.assign(B, { bank: 8, early: 1, rollK: 1.3, rollD: 2.1, maxRoll: .8, drag: .28, rigid: .32, slim: .74, fold: .18 }); this.G = this.U.uG.value; this.calf = B.len < 8.5; B.idle = .8; B.fmin = .22 * Math.pow(12.5 / B.len, .55) * (this.calf ? 1.8 : 1); B.slowV = [.4, 1.3]; /* seen movement: the flukes never rest for long, see fins() for flippers and body */
+    super(shared, 'humpback', o); const B = this.body, r = this.r; Object.assign(B, { bank: 8, early: 1, rollK: 1.3, rollD: 2.1, maxRoll: .8, drag: .28, rigid: .32, slim: .74, fold: .18 }); this.G = this.U.uG.value; this.calf = B.len < 8.5; B.idle = 1; B.fmin = .185 * Math.pow(12.5 / B.len, .55) * (this.calf ? 1.8 : 1); B.slowV = [.4, 1.3]; /* seen movement: the flukes never rest for long, see fins() for flippers and body */
     this.fl = [0, 1].map((_, i) => ({ t: r() * 3, tw: 0, ar: 0, sw: 0, x1: 0, z1: 0, ph: r() * 6.283, hz: lerp(.1, .15, r()) * (i ? .83 : 1), gT: 2 + r() * 6 + i * 4, gx: 0, gz: 0, gy: 0, on: false })); this.show = 0; this.strong = 0; this.wasGl = false;
   }
   /** Beat rate and sweep by pace, after tagged animals: .25 strokes a second at 2.6 m/s for 12.5 m, slower for the longer, and a Strouhal number near .24. Runs of two to six strokes, glides of 3 to 10 s; the stroke after a glide is a large one. */
