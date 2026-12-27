@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T05:07:47+00:00",
+ "updated": "2026-12-27T05:34:38+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -414,11 +414,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Lower teeth at rest",
-      "Root of the tail",
-      "Snout deeper"
+      "Snout a pointed cone",
+      "Mouth slot higher and dark",
+      "Breast fins darker under water"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -458,12 +458,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Mouth and chin",
-      "Neck under the hammer",
-      "Notches in the front edge",
-      "Small fins"
+      "Front edge a thin blade",
+      "Middle notch deepest",
+      "Tail tip sharp"
      ],
      "good": "fin, head, long tail"
     },
@@ -498,12 +497,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Mouth and chin",
-      "Neck under the hammer",
-      "Longer tail lobe",
-      "Small fins"
+      "Tail tip sharp",
+      "Colour a little warmer"
      ],
      "good": "fin, head, long tail"
     },
@@ -1374,6 +1371,34 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "6.5 of 10, the best so far. The landing is now right: plunge, stop, rise. Rises without tail strokes, lands stiff, and the climb does not gain speed"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "who": "Independent shark reviewer, round 2",
+   "title": "Great white",
+   "ok": false,
+   "text": "6.5 of 10, convincing from 10 m. Close up the snout is a round thumb instead of a pointed cone, the mouth a thin smile, the breast fins glow under water"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "who": "Independent shark reviewer, round 2",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "6.5 of 10, convincing from 10 m. The front edge looks like the toes of a paw, the tail tip is round"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "who": "Independent shark reviewer, round 2",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7 of 10, convincing from 10 m. Best hammer outline of the two. The tail tip is round like a spoon"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "who": "Movement, measured against tagged whales",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Climb of the leap now follows the measured speed over the last 5 seconds. Still 3 strokes too many; swim up and fall not done yet"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T05:18:39+00:00",
+ "updated": "2026-12-27T05:34:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1067,6 +1067,18 @@
   {
    "at": "2026-12-27T05:18:39+00:00",
    "text": "Splash round 5 on the bench: the landing throws sheets and drops outward, and white water stays where the whale fell. Still wrong: up close the pieces look like feathers, the wall is too low for 30 tonnes, and in the open sea the white is gone after a few seconds. Round 6 in progress"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "text": "Humpback leap, round 7, on the bench: slow start in the deep, strong strokes first, then speed. Over the last five seconds the speed follows the line measured on tagged whales. Not yet: the swim up after the landing and the stiff fall. Found why the tail was too weak: our whale weighed 14 percent too much and had a third too much friction. Round 8 in progress"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "text": "Great white and both hammerheads, round 2, on the bench. Independent review: 6.5, 6.5 and 7 of 10, all three convincing from 10 m, none close up yet"
+  },
+  {
+   "at": "2026-12-27T05:34:38+00:00",
+   "text": "Bench: a leap is now shown from 14 seconds before to 12 seconds after, and the picture opens after the hit so that the white water stays in it"
   }
  ]
 }
