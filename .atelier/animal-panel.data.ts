@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T07:24:31+00:00",
+ "updated": "2026-12-27T07:38:11+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -41,7 +41,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Flat lip",
       "Throat patch brighter under water"
@@ -100,7 +100,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "White patches thin out like smoke",
       "Broad round folds"
@@ -163,7 +163,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Thin pale lip line",
       "One round curve on the head"
@@ -216,7 +216,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "One strong pale chevron, quiet flank",
       "Root of the flipper"
@@ -270,9 +270,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Passed under the old rules, to be judged again"
+      "Mouth ends earlier",
+      "Eye a dark drop",
+      "Patch fades to cream below"
      ],
      "good": "slim and firm, right from the side in air and under water"
     },
@@ -318,9 +320,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Flipper and its dark stripe cannot be made out"
+      "Small soft snout spot",
+      "Cheek stripe",
+      "Smooth rear edge of the fin"
      ],
      "good": "reads as a porpoise at once"
     },
@@ -1477,6 +1481,20 @@ export const data = {
    "title": "Pilot whale",
    "ok": false,
    "text": "Round 4 was worse (6), round 3 is back (6.5). Lip sits like a button, should be a flat brim"
+  },
+  {
+   "at": "2026-12-27T07:38:11+00:00",
+   "who": "Blind comparison, dolphin and porpoise round 1",
+   "title": "Common dolphin",
+   "ok": false,
+   "text": "7.5 of 10 from 5 to 10 m, 6 close (before: 6.5 and 5). Mouth runs too near the eye, eye too round, yellow patch too even"
+  },
+  {
+   "at": "2026-12-27T07:38:11+00:00",
+   "who": "Blind comparison, dolphin and porpoise round 1",
+   "title": "Harbour porpoise",
+   "ok": false,
+   "text": "7.5 of 10 from 5 to 10 m, 6 close (before: 3.5 and 2.5). Dark snout spot too large and too sharp, cheek stripe reads as a second mouth"
   }
  ]
 };
