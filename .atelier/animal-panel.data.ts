@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:22:03+00:00",
+ "updated": "2026-12-27T09:37:18+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -410,9 +410,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Foot of the breast fin",
-      "Torn, lumpy gum",
-      "Belly darker towards the keel"
+      "Clean edge of the gum",
+      "Root of the tail"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -454,9 +453,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Foot of the breast fin",
-      "Flatter gills",
-      "Smaller mouth from ahead"
+      "Mouth of the earlier version",
+      "Gills with a little more relief"
      ],
      "good": "fin, head, long tail"
     },
@@ -493,9 +491,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Foot of the breast fin",
-      "Flatter gills",
-      "Narrower back fin"
+      "Mouth and pale belly strip",
+      "Gills with a little more relief"
      ],
      "good": "fin, head, long tail"
     },
@@ -1611,6 +1608,27 @@ export const data = {
    "title": "Harbour porpoise",
    "ok": false,
    "text": "7 of 10, from near 6.5 (before: 5). A living eye now. The dark stripe under the chin is too broad, blowhole too far back"
+  },
+  {
+   "at": "2026-12-27T09:37:18+00:00",
+   "who": "Blind comparison, sharks round 5",
+   "title": "Great white",
+   "ok": false,
+   "text": "7.5 of 10, from near 7 (before: 7.3 and 6.6). Fins too dark under water (mended since), a disc at the root of the tail"
+  },
+  {
+   "at": "2026-12-27T09:37:18+00:00",
+   "who": "Blind comparison, sharks round 5",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7.5 of 10 (before: 7). Breast fin grows out of the body now. The mouth was better before"
+  },
+  {
+   "at": "2026-12-27T09:37:18+00:00",
+   "who": "Blind comparison, sharks round 5",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7.5 of 10 (before: 6.9). Mouth and belly under water were better before"
   }
  ]
 };
