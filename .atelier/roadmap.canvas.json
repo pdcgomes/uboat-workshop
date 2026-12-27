@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T17:12:13+00:00",
+ "updated": "2026-12-27T17:24:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1628,6 +1628,14 @@
   {
    "at": "2026-12-27T17:12:13+00:00",
    "text": "Fin whale: the breath made this afternoon lost against the one before (5.5 against 7) and was taken back. A third one is being searched for, with the back fin last and alone in every breath"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "text": "Seabirds, movement: a flight expert found the big two beating too shallowly (30 to 39 degrees; published work gives 50 to 65) and the wings too soft on the way down. Both cured on the bench. In calm air the petrel now flutters while it walks on the water; in a wind it still stands on its wings"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "text": "Seabirds, looks: the new feathers won about 18 of 24 pictures in a blind comparison. The bodies are still too thick at the neck, so the next round takes their outlines from photographs"
   }
  ]
 }

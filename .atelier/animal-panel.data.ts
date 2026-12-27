@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T17:12:13+00:00",
+ "updated": "2026-12-27T17:24:49+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -544,11 +544,11 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "New body, third version today, on the bench",
+   "now": "Next round of looks in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Tail fin without rays",
       "Lengths differ too little"
@@ -558,7 +558,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Flank matt, should be a mirror"
      ],
@@ -586,11 +586,11 @@ export const data = {
     "skin": 6,
     "move": 6
    },
-   "now": "New body, third version today, on the bench",
+   "now": "Next round of looks in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Frills wide and glassy, should be a narrow hem"
      ],
@@ -599,7 +599,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Warts look a little printed",
       "Arms milky in the sea"
@@ -626,11 +626,11 @@ export const data = {
     "skin": 4,
     "move": 5.5
    },
-   "now": "New body, third version today, on the bench",
+   "now": "Next round of looks in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Frills are strips with even teeth, should be folded and torn"
      ],
@@ -639,7 +639,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Arms a little grey, should be cream"
      ],
@@ -665,7 +665,7 @@ export const data = {
     "skin": 4,
     "move": 4.5
    },
-   "now": "On the bench now: choose it, then Beat and glide. Next round of feathers in progress",
+   "now": "New feathers and a fuller stroke are on the bench. In progress: the form of the body, from outlines in photographs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -683,14 +683,13 @@ export const data = {
       "Smudges under the wing faint"
      ],
      "good": "soft grey above, dark wing tips",
-     "mark": 6.5
+     "mark": 6
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "A flight expert is judging it",
-      "Does not settle on the water yet"
+      "Look again by the flight expert after the fuller stroke"
      ],
      "good": "glides and wheels",
      "byNumbers": true
@@ -708,7 +707,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "On the bench now: choose it, then Beat and glide. Next round of feathers in progress",
+   "now": "New feathers and a fuller stroke are on the bench. In progress: the form of the body, from outlines in photographs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -726,14 +725,13 @@ export const data = {
       "Pale feather fringes above missing"
      ],
      "good": "cap, collar, marks under the wing",
-     "mark": 6.5
+     "mark": 7
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "A flight expert is judging it",
-      "Does not settle on the water yet"
+      "Look again by the flight expert after the fuller stroke"
      ],
      "good": "the glide",
      "byNumbers": true
@@ -751,7 +749,7 @@ export const data = {
     "skin": 3.5,
     "move": 5
    },
-   "now": "On the bench now: choose it, then Beat and glide or Walk on the water. Next round of feathers in progress",
+   "now": "New feathers and a fuller stroke are on the bench. In progress: the form of the body, from outlines in photographs",
    "parts": {
     "shape": {
      "passed": 0,
@@ -760,7 +758,7 @@ export const data = {
       "Made lighter, tail longer since; look again"
      ],
      "good": "wing outline, feet",
-     "mark": 5.5
+     "mark": 5
     },
     "skin": {
      "passed": 0,
@@ -774,9 +772,9 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "A flight expert is judging it"
+      "Look again by the flight expert after the fuller stroke"
      ],
      "good": "flutters and walks on the water",
      "byNumbers": true
@@ -2313,6 +2311,48 @@ export const data = {
    "title": "Storm petrel",
    "ok": true,
    "text": "No red marks left: comes down to walk on the water without a snap"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Flight expert, film strips and numbers",
+   "title": "Fulmar",
+   "ok": false,
+   "text": "Beat 6, glide 7, turn 7. Stroke too shallow (cured since)"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Flight expert, film strips and numbers",
+   "title": "Great shearwater",
+   "ok": false,
+   "text": "Beat 6, glide 7, turn 7. Stroke too shallow (cured since)"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Flight expert, film strips and numbers",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Beat 6.5, turn 7, landing 7, walk 5. Wing too soft on the way down (cured since)"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Blind comparison, seabirds",
+   "title": "Fulmar",
+   "ok": false,
+   "text": "Shape 6, skin 6: belly too blue, no neck"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Blind comparison, seabirds",
+   "title": "Great shearwater",
+   "ok": false,
+   "text": "Shape 6.5, skin 7: scaled back is good; belly too blue"
+  },
+  {
+   "at": "2026-12-27T17:24:49+00:00",
+   "who": "Blind comparison, seabirds",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Shape 5, skin 6: head and neck one tube, tail too short"
   }
  ]
 };
