@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T11:40:41+00:00",
+ "updated": "2026-12-27T11:54:21+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -318,10 +318,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flipper: soft stripe into the root, not one flat tone",
+      "More unevenness in the flipper's tone",
       "Light on fin and belly under water"
      ],
-     "good": "snout, back fin, skin over the flipper"
+     "good": "snout, back fin, skin over the flipper, root of the flipper"
     },
     "skin": {
      "passed": 0,
@@ -408,11 +408,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Middle lower teeth",
-      "Blunt nose from ahead",
-      "Tail root"
+      "In the bite: a thick round roll of the upper lip instead of a flat wall"
      ],
-     "good": "snout line, profile"
+     "good": "resting mouth, front teeth, nose from ahead"
     },
     "skin": {
      "passed": 0,
@@ -448,10 +446,10 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Folds of the gills",
-      "Softer shades below"
+      "Deeper notch at the nostril, waves of the front edge",
+      "Eye with a bright rim and iris"
      ],
-     "good": "front edge of the hammer, breast fin"
+     "good": "gills, underside of the hammer"
     },
     "skin": {
      "passed": 0,
@@ -495,8 +493,9 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Plain close up: folds, wet shine, shadow"
-     ]
+      "Check that the pale flank holds from every side"
+     ],
+     "good": "gills, flank above the breast fin"
     },
     "move": {
      "passed": 0,
@@ -1771,6 +1770,34 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "7.5 of 10, 7 close up, 6.5 under water. Flipper looks like a paddle set on, underside dull under water"
+  },
+  {
+   "at": "2026-12-27T11:54:21+00:00",
+   "who": "Blind comparison, round 8",
+   "title": "Great white",
+   "ok": false,
+   "text": "8 of 10 as a whole and from afar, 7 close up, with a resting mouth that grinned. After the mouth was closed: 7.5 and 7, against 6.5 and 5.5 before (another reviewer)"
+  },
+  {
+   "at": "2026-12-27T11:54:21+00:00",
+   "who": "Blind comparison, round 8",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7.5 of 10, 7 close up, 8 from afar. Nostril notch and waves of the hammer a little too shallow, eye a plain black ball"
+  },
+  {
+   "at": "2026-12-27T11:54:21+00:00",
+   "who": "Blind comparison, round 8",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7.5 of 10, 7 close up, 8 from afar. Black patch above the breast fin, since removed: clearly better in a second comparison"
+  },
+  {
+   "at": "2026-12-27T11:54:21+00:00",
+   "who": "Blind comparison, flipper",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "7 of 10, 6 close up, 7 under water; before 6.5, 5.5 and 6. Dark band across the root, since softened"
   }
  ]
 };
