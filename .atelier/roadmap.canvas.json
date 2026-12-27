@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T15:22:35+00:00",
+ "updated": "2026-12-27T15:28:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1584,6 +1584,10 @@
   {
    "at": "2026-12-27T15:22:35+00:00",
    "text": "Breaths reviewed old against new: pilot whale, porpoise and sperm whale all better in the new version (only half blind: the reviewer came across the answer by file size and said so). Dolphin: white balls the size of golf balls beside its fin are gone; drops of small animals are now small"
+  },
+  {
+   "at": "2026-12-27T15:28:06+00:00",
+   "text": "Tuna and mackerel have new bodies and skins: silver mirror flanks, right eyes, mouths and gill covers, folded back fins. The new version won all 21 pictures of a blind comparison; four small faults the reviewer named are cured since. Seabirds, round four, started"
   }
  ]
 }

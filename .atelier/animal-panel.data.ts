@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T15:22:35+00:00",
+ "updated": "2026-12-27T15:28:06+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -521,18 +521,17 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Eye far too small, no mouth line",
-      "Finlets too large and too bright"
+      "Look again at the gill cover"
      ],
      "good": "the best fish: shoulders, fins, tail"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Needs a mirror flank and bands of light"
+      "Light gliding along the flank in a steep bank"
      ]
     },
     "move": {
@@ -560,19 +559,18 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Fins stand up like teeth; should be folded away",
-      "A little too deep in the belly"
+      "Look again at the new tail",
+      "Lengths differ too little"
      ],
      "good": "outline"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "No silver: flank should be a mirror and flash when the fish rolls",
-      "All alike"
+      "Fish in shade: look again"
      ],
      "good": "stripes, blue-green back"
     },
@@ -678,7 +676,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Body is a spindle; should be a short barrel",
       "Bill too long",
@@ -688,7 +686,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Too brown, pale wing patches too bright",
       "Underwing should have dark flight feathers"
@@ -722,7 +720,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Wing curved like a scythe",
       "Tail is a stub"
@@ -731,7 +729,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Outer third of the underwing should be dark"
      ],
@@ -763,7 +761,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Waits for the camera operator",
       "Passed under the old rules, to be judged again"
@@ -772,7 +770,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Both repairs made; waits for the camera operator",
       "Passed under the old rules, to be judged again"
@@ -2078,6 +2076,20 @@ export const data = {
    "title": "Dolphin",
    "ok": false,
    "text": "Blow 6, breath 7.5. White balls beside the fin; cured since"
+  },
+  {
+   "at": "2026-12-27T15:28:06+00:00",
+   "who": "Fish and underwater photo expert",
+   "title": "Bluefin tuna",
+   "ok": false,
+   "text": "Shape 7.5, skin 7 (before 6 and 5.5). Gill cover looked like a helmet, yellow finlets too dim at sea; both changed since"
+  },
+  {
+   "at": "2026-12-27T15:28:06+00:00",
+   "who": "Fish and underwater photo expert",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "Shape 6.5, skin 7.5 (before 5 and 5). Tail lobes too thin, fish in shade nearly black; both changed since"
   }
  ]
 };
