@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T00:21:57+00:00",
+ "updated": "2026-12-27T00:24:01+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -295,8 +295,8 @@
      "items": [
       {
        "title": "Benchmark: checked photographs and a sheet for every kind",
-       "state": "doing",
-       "note": "sheets for 12 kinds written"
+       "state": "done",
+       "note": "16 kinds, 274 photographs; birds later"
       },
       {
        "title": "Animal bench: skeleton, skin, slow motion and live graphs on a page of its own",
@@ -833,6 +833,14 @@
   {
    "at": "2026-12-27T00:21:57+00:00",
    "text": "Simulated water, second round: tail and fins now drag water along; a tail stroke 1 m down presses it 17 cm instead of 6. To see on the bench as Moving water. Better than the old way for dolphins and breaths, not yet for a tail just at the surface, so still off in the main simulation"
+  },
+  {
+   "at": "2026-12-27T00:24:01+00:00",
+   "text": "Benchmark: 274 checked photographs and a sheet with measures for 16 kinds. Joint angles and most widths are estimates, some views have no free photograph"
+  },
+  {
+   "at": "2026-12-27T00:24:01+00:00",
+   "text": "Moving water, third round started: soften hard edges, cover sinking backs in the swell"
   }
  ]
 }

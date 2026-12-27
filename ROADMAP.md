@@ -36,7 +36,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 
 ## Next
 
-1. A benchmark for the animals: checked photographs and a sheet with measures for every kind, and what must be exact, what follows from a rule and what may be faked ([docs/animal-standard.md](docs/animal-standard.md)). In progress; all earlier passes were withdrawn.
+1. A benchmark for the animals: checked photographs and a sheet with measures for every kind, and what must be exact, what follows from a rule and what may be faked ([docs/animal-standard.md](docs/animal-standard.md)). Written for 16 kinds, birds later; all earlier passes were withdrawn.
 2. An animal bench: a page of its own that shows one animal as skeleton or with skin, in slow motion, with live graphs and the range of the real animal behind them; later the water too. First version ready. Animals are finished there before they go into the main simulation.
 3. A skeleton for every animal: joints with limits, stiffness and weight, moved by muscles and the water, and a test bench that measures every movement without pictures.
 4. Water that answers to the whole body of every animal: a small simulated patch of sea, pushed by the real shape with fins and flukes, in place of effects placed by hand. In progress.
