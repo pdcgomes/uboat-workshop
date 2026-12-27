@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T16:10:05+00:00",
+ "updated": "2026-12-27T16:19:16+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -559,7 +559,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Look again at the new tail",
       "Lengths differ too little"
@@ -568,7 +568,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Fish in shade: look again"
      ],
@@ -599,7 +599,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Arms curl up a little too short while it drifts"
      ],
@@ -607,7 +607,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Folded bands inside the bell thicker still"
      ],
@@ -638,7 +638,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Root of the arms: four ribs with folded lace, not a sack"
      ],
@@ -646,7 +646,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Look again at the new cream colour"
      ]
@@ -2146,6 +2146,62 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "Skin 7.5 (before 6.5), far off in the sea it passes. Folds still a little even and stop abruptly behind the flipper"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Fulmar",
+   "ok": false,
+   "text": "Shape 6.5, skin 6 (before 6 and 4.5). Body like porcelain, tail too small"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Great shearwater",
+   "ok": false,
+   "text": "Shape 6.5, skin 6.5 (before 6 and 5). White collar too wide on the nape, tail short"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Storm petrel",
+   "ok": false,
+   "text": "Shape 6, skin 6; level with the version before. White rump too long, wings a little like paddles"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "Shape 6.5, skin 6.5 (before 5.5 and 6 with this reviewer). Eye like a target, border between green and white too hard"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Mauve stinger",
+   "ok": false,
+   "text": "Shape 7, skin 6 (before 7 and 5). Warts too even and too red"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Seabird, fish and jellyfish expert",
+   "title": "Compass jellyfish",
+   "ok": false,
+   "text": "Shape 7.5, skin 7 (before 7.5 and 6.5). Mouth arms like glass splinters"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Whale, fish and jellyfish expert",
+   "title": "Bluefin tuna",
+   "ok": false,
+   "text": "Shape 7.5, skin 7.5. The version of before was better in all four pictures with a difference and is back on the bench"
+  },
+  {
+   "at": "2026-12-27T16:19:16+00:00",
+   "who": "Whale, fish and jellyfish expert",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Skin 7.5 (before 7): the smaller, streaked patch on the neck won all three pictures"
   }
  ]
 };
