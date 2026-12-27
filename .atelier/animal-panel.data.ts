@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T19:29:16+00:00",
+ "updated": "2026-12-27T19:51:29+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -86,7 +86,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Skin with marks from real photographs in progress; calmer flippers on the bench",
+   "now": "Second round of the skin is on the bench. Head and calmer movement come next",
    "parts": {
     "shape": {
      "passed": 0,
@@ -99,11 +99,11 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "White flecks too bright",
-      "Back fin bare",
-      "Hard edges on the white fields"
+      "White on the upper flipper too flat",
+      "Mottling too even over the body",
+      "Knobs striped"
      ],
      "good": "torn white with specks and scratches; passes far off in the sea",
      "mark": 7
@@ -786,26 +786,25 @@ export const data = {
    "id": "remora",
    "name": "Remora",
    "group": 4,
-   "now": "Shape and skin are being rebuilt from photographs",
+   "now": "Rebuilt and on the bench. Four small cures are being judged",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Disc like a shoe sole, head like a capsule",
-      "Fins stuck on"
+      "Cures for eye, disc edge, cheek and fins are being judged"
      ],
      "good": "disc, body, fins",
-     "mark": 5
+     "mark": 7
     },
     "skin": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Even grey, no wet living skin"
+      "Still a model close up: 6 for looking alive"
      ],
      "good": "dark grey-brown",
-     "mark": 5
+     "mark": 6.5
     },
     "move": {
      "passed": 0,
@@ -822,11 +821,11 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head and skin are being rebuilt",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Snout nearly twice too long, mouth too low"
      ],
@@ -2615,6 +2614,20 @@ export const data = {
    "title": "Pilot fish",
    "ok": false,
    "text": "3 out of 10 close up. Snout nearly twice too long, mouth too low"
+  },
+  {
+   "at": "2026-12-27T19:51:29+00:00",
+   "who": "Blind comparison",
+   "title": "Remora",
+   "ok": false,
+   "text": "New one better in 11 of 12. Correct 7 against 5.5, alive 6 against 3.5. Eye too small, disc black when riding, cheek dented, fin edges ragged"
+  },
+  {
+   "at": "2026-12-27T19:51:29+00:00",
+   "who": "Blind comparison, skin 2",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Better in 12 of 14, 7 against 6, alive 6 against 5. White on the flipper too flat, body like marble, black of the flukes empty, knobs striped"
   }
  ]
 };
