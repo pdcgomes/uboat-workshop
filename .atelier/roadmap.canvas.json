@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T07:03:36+00:00",
+ "updated": "2026-12-27T07:24:31+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -72,6 +72,13 @@
    "id": "full-screen",
    "title": "Does full screen come on by itself when you turn the phone?",
    "detail": "Press Done if it does.",
+   "blocking": false
+  },
+  {
+   "id": "water-eye",
+   "title": "Under water: as the eye sees it, or as a photograph?",
+   "detail": "Now everything goes blue-green with distance, as for a diver. Photographs are corrected, so whales look grey in front of blue. The reviewer compares with photographs and marks ours down for it. Tell me in the chat which you prefer.",
+   "unblocks": "The colour of all animals under water",
    "blocking": false
   }
  ],
@@ -671,6 +678,12 @@
    "decision": "The skeleton goes on to other whales only when the humpback's leap has passed",
    "why": "All of them will use the same body in the same water: a fault in how it sinks would be copied eight times",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "decision": "A new body replaces the old one only after a blind comparison",
+   "why": "Two of four whales got worse in round 4 although they looked fine to their maker and to me",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1129,6 +1142,18 @@
   {
    "at": "2026-12-27T07:03:36+00:00",
    "text": "Common dolphin and harbour porpoise: first round of new bodies in progress"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "text": "Whale bodies round 4 compared blind with round 3. Fin whale clearly better (7 of 10, was 6), humpback slightly better close by (6.5). Sperm whale and pilot whale came out worse than before, so these two went back to round 3 on the bench"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "text": "Light under water corrected for pale skin: the great white's back is half as bright as before (2.7 times the water at the middle, was 5.2), with thin bright lines on it"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "text": "Sharks round 4 in progress: teeth, front edge of the scalloped hammerhead, pelvic fins, matt neck"
   }
  ]
 }

@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T07:03:36+00:00",
+ "updated": "2026-12-27T07:24:31+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,9 +43,8 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Lip a low brim",
-      "Fewer dots",
-      "Foot of the back fin"
+      "Flat lip",
+      "Throat patch brighter under water"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -103,8 +102,8 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Lip knobs uneven, 7 to 10 cm",
-      "White scrapes on chin and jaw"
+      "White patches thin out like smoke",
+      "Broad round folds"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -166,9 +165,8 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Forehead level",
-      "Lip band broken up",
-      "Knuckles unequal"
+      "Thin pale lip line",
+      "One round curve on the head"
      ],
      "good": [
       "Level mouth, no smile",
@@ -220,9 +218,8 @@ export const data = {
      "passed": 0,
      "state": "back",
      "left": [
-      "Edge of the white washed out",
-      "Scars and streaks",
-      "Flipper paler and slimmer"
+      "One strong pale chevron, quiet flank",
+      "Root of the flipper"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -410,7 +407,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Upper teeth covered at rest",
       "Darker back under water",
@@ -454,7 +451,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Dents only at the edge",
       "Pelvic fins hang",
@@ -493,7 +490,7 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Matt neck and shoulder",
       "Fuller tip of the back fin",
@@ -1452,6 +1449,34 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "6.5 of 10 (before: 5.5). A metallic sheen on neck and shoulder"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "who": "Blind comparison, whales round 4",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "7 of 10 (before: 6). White jaw and mouth line right; flank too cloudy, needs one strong pale chevron"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "who": "Blind comparison, whales round 4",
+   "title": "Humpback",
+   "ok": false,
+   "text": "6.5 of 10. Knobs right; white patches look like chalk, must thin out and cross the folds"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "who": "Blind comparison, whales round 4",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Round 4 was worse (6), round 3 is back (7). Head and knuckles right; white lip looks like torn paper"
+  },
+  {
+   "at": "2026-12-27T07:24:31+00:00",
+   "who": "Blind comparison, whales round 4",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "Round 4 was worse (6), round 3 is back (6.5). Lip sits like a button, should be a flat brim"
   }
  ]
 };
