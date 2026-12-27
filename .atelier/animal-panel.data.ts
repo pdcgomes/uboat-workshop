@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T10:19:41+00:00",
+ "updated": "2026-12-27T10:23:47+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -269,8 +269,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Forehead with a bulge and a dip at the blowhole",
-      "Root of the flipper"
+      "Neck behind the blowhole",
+      "Skin less even"
      ],
      "good": "slim and firm, right from the side in air and under water"
     },
@@ -318,8 +318,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Eye as an almond, not a button",
-      "Dark forehead against a pale throat"
+      "Snout narrower from above",
+      "Dark cloud over the flipper away"
      ],
      "good": "reads as a porpoise at once"
     },
@@ -1683,6 +1683,20 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "8.2 of 10 as a whole, 7.7 close up. Shine on the back like brushed metal"
+  },
+  {
+   "at": "2026-12-27T10:23:47+00:00",
+   "who": "Blind comparison, round 6",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "7.5 of 10, 6.5 close up. The back climbs too far behind the head, skin too even"
+  },
+  {
+   "at": "2026-12-27T10:23:47+00:00",
+   "who": "Blind comparison, round 6",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "7.5 of 10 (before 6.5), 6.5 close up. Snout too blunt from above, dark cloud over the flipper"
   }
  ]
 };
