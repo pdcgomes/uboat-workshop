@@ -45,10 +45,11 @@ Each animal passes three reviewers, each harder to please than the one before: a
 7. More rare behaviour on request. The buttons are in, for the humpback's leap, the tail-up dive of humpback and sperm whale, and the high leap of dolphins. Next in order of worth: sperm whales asleep upright under water, tuna hunting at the surface, the humpback's flipper slap, a pilot whale looking out. Each kind only does what it really does in the open Atlantic.
 8. Skin that dries with time after an animal has come up.
 9. Water on the lens: when the camera comes up from under water, water runs off the glass in sheets, then rivulets and drops, thins and dries completely within a few seconds. While the camera sits at the waterline, every slosh wets the glass again. A polish step, after the animals.
-10. Sound: each room's own machines and actions.
-11. More sharks: mako, oceanic whitetip, porbeagle, thresher.
-12. Glowing wake at night, where disturbed water sets off bioluminescence.
-13. Whale calls and other sea sounds on the hydrophone.
+10. Small signs of life, up close, as final polish: the great white rolls its eyes back when it bites; blue shark and hammerheads draw a pale third eyelid over the eye; whales and dolphins blink slowly; seabirds blink quickly and shut their eyes as they hit the water; fish cannot blink, so their eyes turn. Only drawn when the camera is near.
+11. Sound: each room's own machines and actions.
+12. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+13. Glowing wake at night, where disturbed water sets off bioluminescence.
+14. Whale calls and other sea sounds on the hydrophone.
 
 ## Later
 

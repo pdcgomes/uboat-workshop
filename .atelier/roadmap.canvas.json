@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T20:11:23+00:00",
+ "updated": "2026-12-27T20:13:12+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -350,6 +350,57 @@
       },
       {
        "title": "Whale calls and other sea sounds on the hydrophone",
+       "state": "todo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "name": "Small signs of life, up close",
+   "phase": "later",
+   "status": "later",
+   "gate": "final polish, once shape, skin and movement are right; only drawn when the camera is near",
+   "groups": [
+    {
+     "name": "Eyes",
+     "items": [
+      {
+       "title": "Great white: rolls its eyes back when it bites",
+       "state": "todo",
+       "note": "it has no lid to close"
+      },
+      {
+       "title": "Blue shark and hammerheads: a pale third eyelid slides up over the eye",
+       "state": "todo",
+       "note": "when biting or when something comes close"
+      },
+      {
+       "title": "Whales, dolphins and porpoise: a slow blink, half closed when resting",
+       "state": "todo"
+      },
+      {
+       "title": "Seabirds: quick blinks, eyes shut as they hit the water",
+       "state": "todo"
+      },
+      {
+       "title": "Fish cannot blink: their eyes turn towards what moves near them",
+       "state": "todo",
+       "note": "tuna, mackerel, pilot fish, remora"
+      }
+     ]
+    },
+    {
+     "name": "Breathing and small movements",
+     "items": [
+      {
+       "title": "Gills and mouths that pump at the right pace",
+       "state": "todo",
+       "note": "some have it already; check them all"
+      },
+      {
+       "title": "An animal notices the diver: a glance, a small turn away",
        "state": "todo"
       }
      ]
@@ -1746,6 +1797,10 @@
   {
    "at": "2026-12-27T20:11:23+00:00",
    "text": "You on the rebuilt remora: looks much better. It is now the standard for the other heads"
+  },
+  {
+   "at": "2026-12-27T20:13:12+00:00",
+   "text": "Your idea recorded as final polish: eyes that blink, roll back or turn, each kind in its own way, seen up close"
   }
  ]
 }
