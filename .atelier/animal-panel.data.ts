@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T01:54:26+00:00",
+ "updated": "2026-12-27T02:08:00+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -43,9 +43,17 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Passed under the old rules, to be judged again"
+      "Front of the lower jaw",
+      "Lip",
+      "Melon from above"
      ],
-     "good": "not told from photos by its shape"
+     "good": [
+      "Flippers",
+      "Back fin",
+      "Flukes",
+      "Light and dark",
+      "Skin"
+     ]
     },
     "skin": {
      "passed": 0,
@@ -94,12 +102,19 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Knobs on the head a third smaller",
-      "Passed under the old rules, to be judged again"
+      "Head from ahead",
+      "Chin, knobs and folds behind the cheek",
+      "Eye",
+      "Back fin, tips of the flukes, flippers' knobs",
+      "Blowholes"
      ],
-     "good": "build and long flippers"
+     "good": [
+      "Straight back and depth",
+      "Length of flippers, span of flukes",
+      "Light and dark"
+     ]
     },
     "skin": {
      "passed": 0,
@@ -154,15 +169,15 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Closed mouth line slants up like a smile",
       "Eye without lids",
       "Scars faint",
-      "No net of light on the back"
+      "Not reviewed again yet"
      ],
      "good": [
       "Outline",
-      "Jaw opens from the corner of the mouth",
+      "Mouth level, jaw opens from its corner",
       "Tail with bowed edges and a deep notch",
+      "Net of sunlight on the back",
       "First glance: a sperm whale"
      ]
     },
@@ -209,9 +224,12 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "White right jaw and chevrons cannot be made out"
+      "New body: jaw, blowholes, flipper roots, flukes, skin"
      ],
-     "good": "long, slim, small fin far back"
+     "good": [
+      "Depth of the body",
+      "Back fin"
+     ]
     },
     "skin": {
      "passed": 0,
@@ -1213,6 +1231,27 @@ export const data = {
    "title": "Great white and sperm whale",
    "ok": false,
    "text": "Both new ones nearer to life, the whale by far. 7 of 11 parts each, 14 corrections each."
+  },
+  {
+   "at": "2026-12-27T02:08:00+00:00",
+   "who": "Outside zoologist",
+   "title": "Humpback, body",
+   "ok": false,
+   "text": "1 of 8 parts passed (light and dark). Chin discs look like eyes, folds behind the cheek missing, from ahead a lid on a bowl. Correct it."
+  },
+  {
+   "at": "2026-12-27T02:08:00+00:00",
+   "who": "Outside zoologist",
+   "title": "Fin whale, body",
+   "ok": false,
+   "text": "1 of 8 parts passed (back fin). Stalk runs through the flukes, blowholes are two rectangles, corner of the mouth too far forward. Rebuild it."
+  },
+  {
+   "at": "2026-12-27T02:08:00+00:00",
+   "who": "Outside zoologist",
+   "title": "Pilot whale, body",
+   "ok": false,
+   "text": "5 of 8 parts passed. Lower jaw square in front, lip hardly stands out, melon a box from above. Correct it."
   }
  ]
 };
