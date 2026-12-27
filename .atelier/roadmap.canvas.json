@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T00:57:19+00:00",
+ "updated": "2026-12-27T01:14:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -879,6 +879,10 @@
   {
    "at": "2026-12-27T00:53:22+00:00",
    "text": "Sperm whale: new body and head on the bench. Known to be wrong: straight tail edge, hump a lump, wide open mouth, eye. With the reviewer"
+  },
+  {
+   "at": "2026-12-27T01:14:58+00:00",
+   "text": "Independent review, old against new without saying which: the new great white is clearly nearer to life, the new sperm whale by far (from a plastic submarine to a sperm whale). Both 7 of 11 parts, neither passes: the shark's teeth go black under water and its open throat folds, the whale's jaw comes out of a closed throat. 14 measured corrections each. The sperm whale's second round started"
   }
  ]
 }

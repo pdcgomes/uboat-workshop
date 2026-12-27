@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T00:53:22+00:00",
+ "updated": "2026-12-27T01:14:58+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -150,14 +150,17 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Rear edge of the tail straight as a ruler",
-      "Hump a lump, knuckles like ribs",
-      "Mouth wide open like a plank",
-      "Eye like a bead"
+      "Jaw swings out of the throat instead of the mouth",
+      "Closed jaw shines like a bar",
+      "Rear edges of the tail straight",
+      "Knuckles like a gear wheel, hump flat on top"
      ],
      "good": [
-      "Box head with the blowhole at the front left",
-      "Thin jaw under the head"
+      "Outline",
+      "Eye",
+      "Flippers",
+      "Dark back, darker belly",
+      "First glance: a sperm whale"
      ]
     },
     "skin": {
@@ -387,14 +390,17 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Head from ahead smaller and rounder than in photos",
-      "Gums flat and pink in the bite",
-      "Tail tip blunt, gills short"
+      "Teeth turn black under water",
+      "Wide open, the throat folds into a notch",
+      "Mouth a little too low",
+      "Blotches like clouds"
      ],
      "good": [
-      "No smile",
-      "Dark mouth, quiet teeth",
-      "Skin with patches, border in lobes"
+      "Outline",
+      "Eye, nostril, gills",
+      "Tail",
+      "Border of grey and white",
+      "First glance: a great white"
      ]
     },
     "skin": {
@@ -1198,6 +1204,13 @@ export const data = {
    "title": "Great white, new body",
    "ok": false,
    "text": "A museum toy: 0 of 8 parts pass, eight corrections with measures."
+  },
+  {
+   "at": "2026-12-27T01:14:58+00:00",
+   "who": "Biologist",
+   "title": "Great white and sperm whale",
+   "ok": false,
+   "text": "Both new ones nearer to life, the whale by far. 7 of 11 parts each, 14 corrections each."
   }
  ]
 };
