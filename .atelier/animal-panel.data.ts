@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T18:07:06+00:00",
+ "updated": "2026-12-27T18:32:07+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -189,7 +189,7 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Bench shows its earlier breath, which won twice. A new search is running: that order, with a flatter rise",
+   "now": "Keeps its earlier breath, which won twice",
    "parts": {
     "shape": {
      "passed": 0,
@@ -380,13 +380,12 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "In progress: a close-up round for skin and small faults of shape",
+   "now": "New skin, snout and teeth on the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Snout a little shallow, teeth too even",
       "Faint ring under the throat in the bite"
      ],
      "good": "resting mouth, bite, nose from ahead",
@@ -394,18 +393,18 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Close up a little plain"
+      "Fins and border changed since: look again"
      ],
      "good": "pale belly, light under water",
-     "mark": 7
+     "mark": 7.5
     },
     "move": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Loses speed a little fast in a glide"
+      "Glide changed since: look again"
      ],
      "good": "inside all limits",
      "mark": 7.5
@@ -422,22 +421,22 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "In progress: a close-up round for skin and small faults of shape",
+   "now": "Larger eye on the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Eye a little small, sits too much in the middle"
+      "Eye still a little small"
      ],
      "good": "hammer with its notches and waves",
-     "mark": 7.5
+     "mark": 7
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Close up a little plain"
+      "Light line where the fins begin"
      ],
      "good": "gills, flank",
      "mark": 7
@@ -463,22 +462,22 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "In progress: a close-up round for skin and small faults of shape",
+   "now": "Longer breast fins on the bench",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Breast fins could be a little longer"
+      "Tail blade begins at a slight corner"
      ],
      "good": "hammer, gills",
-     "mark": 7
+     "mark": 7.5
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Close up a little plain"
+      "Light line where the fins begin"
      ],
      "good": "soft shine, pale flank",
      "mark": 7
@@ -2444,6 +2443,27 @@ export const data = {
    "title": "Mackerel",
    "ok": false,
    "text": "Shape 7.5, skin 7 (before 7 and 6). Under water back too bright, flank too blue: changed since"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "who": "Blind comparison, three sharks close up",
+   "title": "Great white",
+   "ok": false,
+   "text": "Shape 7.5, skin 7.5 (before 6.5). Fins too bare, border to the white too torn: both changed since"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "who": "Blind comparison, three sharks close up",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "Shape 7, skin 7: the old skin stays, larger eye taken. Fins look set on"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "who": "Blind comparison, three sharks close up",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "Shape 7.5, skin 7: the old skin stays, longer fins taken. Fins look set on"
   }
  ]
 };

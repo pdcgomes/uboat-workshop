@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T18:07:06+00:00",
+ "updated": "2026-12-27T18:32:07+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -31,6 +31,10 @@
   {
    "label": "Patrol plan",
    "path": "PATROL_PLAN.md"
+  },
+  {
+   "label": "Fish shoals: references",
+   "href": "https://github.com/pdcgomes/uboat-workshop/blob/main/docs/shoals.md"
   }
  ],
  "now": {
@@ -454,6 +458,16 @@
       {
        "title": "A wreck on sand: first seabed, torch; bench for the seabed",
        "state": "todo"
+      },
+      {
+       "title": "Fish shoals: thousands of fish, with a bench of their own",
+       "state": "todo",
+       "note": "ABZÛ is the benchmark; papers and talks collected in docs/shoals.md"
+      },
+      {
+       "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
+       "state": "todo",
+       "note": "the showpiece; needs no reef, and the hunters are here already"
       },
       {
        "title": "A coral reef: soft life, schools, habits; two more benches",
@@ -1658,6 +1672,18 @@
   {
    "at": "2026-12-27T18:07:06+00:00",
    "text": "The animal bench runs smoothly on the phone. Search for public domain photographs of whale skin has begun; the humpback goes first"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "text": "Fish shoals and a giant bait ball are on the roadmap, before the reef: ABZÛ as the benchmark, with papers on how real shoals move"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "text": "White shark and hammerheads, close up. Blind comparison: the white shark's new skin better in all eight pictures; on the hammerheads the old skin was preferred, only the new eye and longer fins were taken. All sharks now glide without braking"
+  },
+  {
+   "at": "2026-12-27T18:32:07+00:00",
+   "text": "Fin whale's breath: the earlier one stays. 1,600 further variants, none better in every point"
   }
  ]
 }
