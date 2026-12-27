@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T23:01:12+00:00",
+ "updated": "2026-12-27T23:10:30+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,19 +37,20 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Second round lost its check; its better parts are being joined to the head on the bench",
+   "now": "Joined version on the bench; next round waits for a free place",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Join the better parts of both versions",
-      "Skin without smeared streaks",
-      "Lips of uneven width",
-      "Shine broken into threads"
+      "Rounder outline from ahead",
+      "Cheek and chin: fine wrinkles, small pale marks",
+      "Water in short wavy cracks across the flow",
+      "Throat patch with folds and shading",
+      "Mouth line of uneven width"
      ],
-     "good": "Lips, corner of the mouth, blowhole",
-     "mark": 6.5
+     "good": "Lips, blowhole, satin skin, glint in the eye",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -254,13 +255,15 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Beak too short and round, dead eye"
+      "Beak longer and slimmer, lower jaw of its own",
+      "Eye in a small sharp patch",
+      "Back darker, border sharper"
      ],
      "good": "back, beak, groove at the forehead",
      "mark": 7.5
@@ -437,7 +440,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Head being laid over photographs",
+   "now": "New head with a thin hammer finished, with a reviewer",
    "parts": {
     "shape": {
      "passed": 0,
@@ -481,7 +484,7 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Head being laid over photographs",
+   "now": "New head with a thin hammer finished, with a reviewer",
    "parts": {
     "shape": {
      "passed": 0,
@@ -2810,6 +2813,13 @@ export const data = {
    "title": "Pilot whale",
    "ok": false,
    "text": "Second round worse in 9 of 11 pictures (6 correct, 3.5 alive against 6.5 and 4): mouth a slot without lips, pale dots like dust, the sheet of water like a torn sticker. Better only in the eye's glint and the throat patch"
+  },
+  {
+   "at": "2026-12-27T23:10:30+00:00",
+   "who": "Pilot whale expert, blind",
+   "title": "Pilot whale",
+   "ok": true,
+   "text": "Joined version better in 7 of 11, 1 level: 6 correct, 4.5 alive against 6 and 4, a narrow win. Left: cheek and chin empty close up, forehead too dry, water hangs in upright drips, throat patch flat with a toothed edge, mouth an even black cut, straight pieces in the outline from ahead"
   }
  ]
 };

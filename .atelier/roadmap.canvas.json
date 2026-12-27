@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T23:01:12+00:00",
+ "updated": "2026-12-27T23:10:30+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2028,6 +2028,10 @@
   {
    "at": "2026-12-27T23:01:12+00:00",
    "text": "Pilot whale's second round lost its unlabelled check (the head on the bench better in 9 of 11), so it stays off. Its better parts are being joined to the head on the bench: eye glint, mottled skin, throat patch, draining water. Fin whale's second round started"
+  },
+  {
+   "at": "2026-12-27T23:10:30+00:00",
+   "text": "Pilot whale: the joined version is on the bench, better in 7 of 11 unlabelled pictures, 1 level. Both hammerheads finished with a thin hammer and gone to an unlabelled check. Dolphin's head started"
   }
  ]
 }
