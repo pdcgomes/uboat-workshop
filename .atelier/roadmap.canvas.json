@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T04:38:42+00:00",
+ "updated": "2026-12-27T04:56:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1041,6 +1041,14 @@
   {
    "at": "2026-12-27T04:38:42+00:00",
    "text": "Great white and both hammerheads: next round in progress, after the reviewers' lists"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "text": "Fourth independent review of the whales, by another reviewer: humpback 7, pilot whale 6.5, fin whale 6, sperm whale 5.5. Humpback and pilot whale good enough from 15 m, none of them close up. Each new reviewer is stricter than the last, so the marks cannot be compared across rounds"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "text": "Light on animals under water now follows measured photographs: the flank was up to six times too bright and turned every skin into turquoise stone. Changed for all animals at once, on the bench"
   }
  ]
 }

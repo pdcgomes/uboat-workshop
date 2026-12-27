@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T04:38:42+00:00",
+ "updated": "2026-12-27T04:56:35+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -41,9 +41,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review, round 4"
+      "Skin close up: fine scars",
+      "Eye",
+      "Throat patch less bright"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -99,10 +101,11 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review, round 4",
-      "Feet of the knobs from very near"
+      "Knobs irregular, more of them",
+      "Barnacles raised",
+      "Blowholes closed under water"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -163,9 +166,12 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review, round 4"
+      "Lower jaw sunk into its groove",
+      "Front rounder",
+      "Eye",
+      "Flipper shorter and broader"
      ],
      "good": [
       "Level mouth, no smile",
@@ -215,10 +221,12 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Independent review, round 4",
-      "Tips of the flukes perhaps further back"
+      "Pale patch as streaks",
+      "Eye",
+      "Grooves softer",
+      "Rear body a little deeper"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -1331,6 +1339,34 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "6 of 10. Mouth and neck as above; upper tail lobe too short, small fins too small; a layman cannot tell it from the scalloped one"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "who": "Fourth body reviewer",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 of 10, good from 15 m. Close up: knobs too even and too few, barnacles look printed, blowholes stand open under water"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "who": "Fourth body reviewer",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "6.5 of 10, good from 15 m. Close up: skin empty like rubber, eye like a doll's, throat patch too bright"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "who": "Fourth body reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "6 of 10. The pale patch is one cloud instead of soft streaks, dark disc round the eye, throat grooves too regular"
+  },
+  {
+   "at": "2026-12-27T04:56:35+00:00",
+   "who": "Fourth body reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "5.5 of 10. The lower jaw hangs like a plank, the front is too square, the eye is a button"
   }
  ]
 };
