@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T21:54:46+00:00",
+ "updated": "2026-12-27T22:05:30+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -421,6 +421,15 @@
        "title": "A burst with every breath out: big wobbling domes ahead, a cloud of small bubbles behind",
        "state": "todo",
        "note": "real pace of breathing, silence in between"
+      },
+      {
+       "title": "The order of events in one breath: packed froth with a knobbly head, big bubbles joining, two or three domes that run ahead, a gap, a cloud that widens and thins, a tail of single beads",
+       "state": "todo",
+       "note": "read off a film from a dive, picture by picture; about four seconds"
+      },
+      {
+       "title": "Between breaths: a thin string of beads leaking from the kit",
+       "state": "todo"
       },
       {
        "title": "Bubbles grow as they rise, split and join",
@@ -1943,6 +1952,10 @@
   {
    "at": "2026-12-27T21:54:46+00:00",
    "text": "Fin whale's head started, the first one shaped with the overlay tool from the beginning"
+  },
+  {
+   "at": "2026-12-27T22:05:30+00:00",
+   "text": "First film for the bubbles: a whole breath from the burst to the last bead, noted step by step as the pattern to follow"
   }
  ]
 }
