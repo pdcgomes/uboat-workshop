@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T08:42:55+00:00",
+ "updated": "2026-12-27T09:04:16+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1225,6 +1225,14 @@
   {
    "at": "2026-12-27T08:42:55+00:00",
    "text": "Dolphin and porpoise round 2: better in the blind comparison (dolphin 7 of 10, porpoise 7.5), on the bench now. Left in both: the eye. Whale bodies round 6 in progress, only joining the best parts"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "text": "Whale bodies round 6 (best parts joined): better in the blind comparison for all four, 7 of 10 each. On the bench now"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "text": "Humpback leap round 10 finished: less snap of the tail, a harder fall, flipper folds once. A real fault in the physics of the fluke was found too. Three versions are with a blind reviewer"
   }
  ]
 }

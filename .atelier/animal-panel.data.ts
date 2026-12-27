@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T08:42:55+00:00",
+ "updated": "2026-12-27T09:04:16+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -41,10 +41,10 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Lip of the earlier version",
-      "Brighter throat patch"
+      "Foot of the back fin",
+      "Head under water"
      ],
      "good": [
       "6 of 10 parts passed by a strict reviewer",
@@ -100,10 +100,9 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Smooth folds at the cheek",
-      "Patch behind the eye"
+      "Neck folds as broad, unequal rolls"
      ],
      "good": [
       "Pointed head, real lower jaw",
@@ -163,10 +162,9 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Soft edge of the pale lip",
-      "Line of the brow"
+      "Scars, peeling skin and folds on the head"
      ],
      "good": [
       "Level mouth, no smile",
@@ -216,10 +214,9 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Pale shoulder that shows from above",
-      "Quieter flank"
+      "Shoulder band as a tongue of the dark back"
      ],
      "good": [
       "Outline, back fin, skin, under water",
@@ -1565,6 +1562,34 @@ export const data = {
    "title": "Harbour porpoise",
    "ok": false,
    "text": "7.5 of 10 (before: 6.5). Soft grey cloud on the flank, one clean mouth line. The eye is too large and flat"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "who": "Blind comparison, whales round 6",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "7 of 10 (before: 6.5). The dark band at the shoulder is right in idea, but reads as a strap"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "who": "Blind comparison, whales round 6",
+   "title": "Long-finned pilot whale",
+   "ok": false,
+   "text": "7 of 10 (before: 6.5). Back fin looks put on; head too dark under water"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "who": "Blind comparison, whales round 6",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7 of 10, better only from near (folds at the neck). They still look like hoses"
+  },
+  {
+   "at": "2026-12-27T09:04:16+00:00",
+   "who": "Blind comparison, whales round 6",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "7 of 10, better from near. Head too clean: scars, peeling skin and folds round the eye are missing"
   }
  ]
 };
