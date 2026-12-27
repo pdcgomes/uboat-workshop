@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T14:16:12+00:00",
+ "updated": "2026-12-27T14:29:21+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1924,6 +1924,20 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "Dive with the tail up 7.0 (the version before it 5.0). Left: splash and foam too loud as the tail goes in, flukes straighten a little fast, tail leans 10 to 15 degrees too much"
+  },
+  {
+   "at": "2026-12-27T14:29:21+00:00",
+   "who": "Marks on the bench",
+   "title": "Sperm whale",
+   "ok": true,
+   "text": "Turns 2.7 lengths wide and more, sweep of the tail 14 to 15 % (before 1.3 and 11.6)"
+  },
+  {
+   "at": "2026-12-27T14:29:21+00:00",
+   "who": "Marks on the bench",
+   "title": "Fin whale",
+   "ok": true,
+   "text": "Beats its tail again about 6 s into the last dive"
   }
  ]
 };

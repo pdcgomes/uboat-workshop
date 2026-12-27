@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T14:16:12+00:00",
+ "updated": "2026-12-27T14:29:21+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1530,6 +1530,18 @@
   {
    "at": "2026-12-27T14:16:12+00:00",
    "text": "Remoras and pilot fish, first review: remora 6.5 for shape, 5.5 for skin, 5.5 for behaviour; pilot fish 6, 5.5 and 4.5. Pilot fish swim in too stiff a formation, and both tails look glued on. Round 2 has started, and round 8 of the whales' skins"
+  },
+  {
+   "at": "2026-12-27T14:29:21+00:00",
+   "text": "Sperm whale turned on 1.3 body lengths, far too tight for 15 m of whale: now 2.7 at the tightest, the fin whale 2.3. The sperm whale's tail sweeps 14 to 15 % of its length, before 11.6. Both red marks are gone"
+  },
+  {
+   "at": "2026-12-27T14:29:21+00:00",
+   "text": "Fin whale, last dive on the skeleton: it takes up its stroke again about 6 seconds into the dive. Before it slid down stiffly for some 7 seconds. Everything above the water is unchanged"
+  },
+  {
+   "at": "2026-12-27T14:29:21+00:00",
+   "text": "Our own films of the big whales' breaths stopped too early and then showed the same picture again; a reviewer had marked the whales down as frozen for it. Filming repaired, the breaths go to a new review with their blow"
   }
  ]
 }
