@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T12:48:07+00:00",
+ "updated": "2026-12-27T12:50:59+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -772,6 +772,12 @@
    "decision": "Every animal is also judged from film strips of the bench, with its skin, not only from marks",
    "why": "The marks only find what they measure. The strip showed a fold that all marks had missed; sideways bend is a mark of its own now",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T12:50:59+00:00",
+   "decision": "Dolphin, porpoise and sharks get no skeleton of their own for now",
+   "why": "Their faults had plain causes in the shared body and are mended there; the reviewer sees no need for one in the sharks and the porpoise. The work goes to the big whales instead",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1458,6 +1464,10 @@
   {
    "at": "2026-12-27T12:48:07+00:00",
    "text": "Sperm whale and fin whale: a first skeleton for each is built and filmed; a blind review against the present ones is in progress"
+  },
+  {
+   "at": "2026-12-27T12:50:59+00:00",
+   "text": "Sperm whale and fin whale now have a skeleton on the bench (switch: New skeleton). Blind review of the breath: sperm whale 7 against 5.5, fin whale 7.5 against 3.5. The sperm whale's dive lost, 3.5 against 7, and is not offered; a second round on it is in progress"
   }
  ]
 }
