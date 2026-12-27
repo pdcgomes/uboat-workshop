@@ -52,6 +52,6 @@ export function birdGeometry(S, q) {
   for (const sd of [1, -1]) wing(M, S, sd, n(26, 8), n(8, 3));
   tail(M, S, n(S.tail.n, 5), n(3, 1));
   loft(M, B.rows, q ? 1 : 2, n(14, 5), (b, a) => [[b / B.len, 50, a, 0], [0, 0, 1]], put); if (q < 2 && B.tube) loft(M, B.tube, q ? 1 : 2, n(12, 5), (b, a) => [[b / B.len, 51, a, 0], [0, 0, 1]], put);
-  for (const sd of [1, -1]) { eye(M, S, f, sd, n(10, 5), n(3, 2)); leg(M, S, sd, q > 1 ? 3 : 5); }
+  for (const sd of [1, -1]) { eye(M, S, f, sd, n(16, 6), n(4, 2)); leg(M, S, sd, q > 1 ? 3 : 5); }
   return M.geometry();
 }
