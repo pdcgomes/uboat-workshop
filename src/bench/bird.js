@@ -13,7 +13,7 @@ export const BIRD_ACTS = {
   glide: { label: 'Glide', say: 'Wings held out and still. It trades height for speed and back.', only: 'fulmar shearwater' },
   beat: { label: 'Beat', say: 'It beats its wings all the time, at one height.' },
   turn: { label: 'Turn', say: 'A circle to the left, a short straight piece, then a circle to the right.' },
-  patter: { label: 'Walk on the water', say: 'Wings held up, feet down: it treads on the water, one foot after the other.', only: 'petrel' },
+  patter: { label: 'Walk on the water', say: 'Into a fresh wind, wings held up like a kite, feet down: it treads on the water, one foot after the other.', only: 'petrel' },
   free: { label: 'By itself', say: 'It goes where it likes, as in the main scene.' },
 };
 /** What it is let in with. Straight flight is worked out on the spot, like a bird in a wind tunnel, well away from where the boat would be. */
