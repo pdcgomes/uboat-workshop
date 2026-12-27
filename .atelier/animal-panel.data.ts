@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:56:05+00:00",
+ "updated": "2026-12-27T10:19:41+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -126,11 +126,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "A full tail stroke on the way up after the leap",
-      "Dive again right after the breath",
+      "Flipper that bends",
+      "Softer tipping over in the air",
       "Flukes thrown up at the landing"
      ],
-     "good": "climb of the leap 8 of 10, smooth roll at the breath"
+     "good": "tail works on every rise, climb of the leap 8 of 10"
     },
     "surface": {
      "passed": 0,
@@ -408,8 +408,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Clean edge of the gum",
-      "Root of the tail"
+      "Lower teeth broader",
+      "White band over the lip"
      ],
      "good": [
       "Teeth unequal and sunk in the gum",
@@ -451,8 +451,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Mouth of the earlier version",
-      "Gills with a little more relief"
+      "Bowed front edge of the hammer",
+      "Free corner of the breast fin"
      ],
      "good": "fin, head, long tail"
     },
@@ -489,8 +489,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Mouth and pale belly strip",
-      "Gills with a little more relief"
+      "Free corner of the breast fin",
+      "Matt back without stripes in the shine"
      ],
      "good": "fin, head, long tail"
     },
@@ -1655,6 +1655,34 @@ export const data = {
    "title": "Dolphin",
    "ok": false,
    "text": "7.5 of 10 (before: 7). Forehead still a plain cone, root of the flipper looks set in"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "who": "Blind comparison, leap round 12",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Leap 7.5 of 10 (climb 8, air 7.5, after 7.5), breathing 7. Tips over a little too fast in the air, flipper stiff as a pole"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "who": "Blind comparison, sharks round 6",
+   "title": "Great white",
+   "ok": false,
+   "text": "8.2 of 10 as a whole, 7.8 close up. Lower teeth too thin, white band over the lip too narrow from ahead"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "who": "Blind comparison, sharks round 6",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "8 of 10 as a whole, 7.5 close up. Front edge of the hammer too straight"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "who": "Blind comparison, sharks round 6",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "8.2 of 10 as a whole, 7.7 close up. Shine on the back like brushed metal"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T09:56:05+00:00",
+ "updated": "2026-12-27T10:19:41+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -709,6 +709,12 @@
    "decision": "The skeleton goes on from the version with the corrected fluke physics, although more has to be tuned again",
    "why": "It won the blind review, and a push that is right by cause carries over to the other whales",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "decision": "Every whale with a skeleton is measured for 'rises with a still tail' before anyone looks at it",
+   "why": "The user saw it before any expert did; it can be counted, so it no longer depends on a good eye",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1279,6 +1285,14 @@
   {
    "at": "2026-12-27T09:56:05+00:00",
    "text": "The joined dolphin (earlier form, new colours) is better in the blind comparison: 7.5 of 10, before 7. On the bench now with the new porpoise. Round 6 in progress: forehead, eye, root of the flipper"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "text": "Humpback skeleton round 12: best in the blind comparison (leap 7.5 of 10, none of the four faults named by the user left; breathing 7). Measured on eight whales: it never rises with a still tail for more than half a second, before up to 3.5 s. On the bench now"
+  },
+  {
+   "at": "2026-12-27T10:19:41+00:00",
+   "text": "Sharks round 6: better in all three, for the first time 8 and more as a whole animal (great white 8.2, scalloped 8.0, smooth 8.2). Close up 7.5 to 7.8, so not finished. On the bench now, fins a little darker under water than in the judged version"
   }
  ]
 }
