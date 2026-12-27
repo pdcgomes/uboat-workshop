@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T00:24:01+00:00",
+ "updated": "2026-12-27T00:29:13+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -40,6 +40,13 @@
   "next": "The first animal that passes goes into the private preview, with pictures from before and after."
  },
  "needsYou": [
+  {
+   "id": "new-sea",
+   "title": "Humpback leap with the new skeleton",
+   "detail": "On the bench: Humpback, Animal tab, New skeleton, then Leap. Does it look right to you?",
+   "unblocks": "The new sea in the workshop",
+   "blocking": false
+  },
   {
    "id": "new-sea",
    "title": "Which sea do you prefer: the workshop's or the preview's?",
@@ -841,6 +848,10 @@
   {
    "at": "2026-12-27T00:24:01+00:00",
    "text": "Moving water, third round started: soften hard edges, cover sinking backs in the swell"
+  },
+  {
+   "at": "2026-12-27T00:29:13+00:00",
+   "text": "Humpback with its skeleton on the bench: the leap comes from muscles, weight and water alone. 63 percent of its length out, 81 percent of its weight (the entry before meant weight); photographs say 60 to 70 percent. Dive with the tail up is still wrong, a new idea for it is written down"
   }
  ]
 }
