@@ -7,7 +7,7 @@ const N = 20, TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x,
 /** Points of f.W, x y z each, counted from the place of the bird (f.x, f.y, f.z), so that they stay exact far out: shoulder, elbow, wrist, tip on the right, the same on the left, then hip and toes, right and left. */
 export const POINTS = 12;
 /** Numbers kept to draw a bird again: 8 bones, then these. */
-const SIZE = 128 + 4 + 4 + 4 + 2 + 6 + 6 + 4 + 4 + 3 + 4 + 3;
+const SIZE = 128 + 4 + 4 + 4 + 2 + 6 + 6 + 4 + 4 + 3 + 4 + 3 + 2;
 export const BIRD_ACTS = {
   mix: { label: 'Beat and glide', say: 'Its usual flight: a few beats, then a glide.' },
   glide: { label: 'Glide', say: 'Wings held out and still. It trades height for speed and back.', only: 'fulmar shearwater' },
@@ -29,12 +29,12 @@ export function driveBird(src, dt) {
 
 /** All that a bird's shader is given, as plain numbers. run: how far it has really come in x while it was worked out on the spot. */
 export function packBird(S, o, run = 0) {
-  if (o?.length !== SIZE) o = new Float32Array(SIZE); const U = S.U, m = S.mesh; let i = 0; for (const b of U.uJ.value) { o.set(b.elements, i); i += 16; } for (const k of ['uHead', 'uX', 'uFlex']) { U[k].value.toArray(o, i); i += 4; } U.uLeg.value.toArray(o, i); i += 2; for (const k of ['uWa', 'uWc']) for (const v of U[k].value) { v.toArray(o, i); i += 3; }
+  if (o?.length !== SIZE) o = new Float32Array(SIZE); const U = S.U, m = S.mesh; let i = 0; for (const b of U.uJ.value) { o.set(b.elements, i); i += 16; } for (const k of ['uHead', 'uX', 'uFlex']) { U[k].value.toArray(o, i); i += 4; } U.uLeg.value.toArray(o, i); i += 4; for (const k of ['uWa', 'uWc']) for (const v of U[k].value) { v.toArray(o, i); i += 3; }
   U.uGap.value.toArray(o, i); o[i] += run; i += 4; U.uTip.value.toArray(o, i); i += 4; m.position.toArray(o, i); o[i] += run; i += 3; m.quaternion.toArray(o, i); i += 4; S.pos.toArray(o, i); o[i] += run; return o;
 }
 /** And back again. */
 export function layBird(S, o) {
-  const U = S.U, m = S.mesh; let i = 0; for (const b of U.uJ.value) { b.fromArray(o, i); i += 16; } for (const k of ['uHead', 'uX', 'uFlex']) { U[k].value.fromArray(o, i); i += 4; } U.uHead.value.normalize(); U.uLeg.value.fromArray(o, i); i += 2; for (const k of ['uWa', 'uWc']) for (const v of U[k].value) { v.fromArray(o, i); i += 3; }
+  const U = S.U, m = S.mesh; let i = 0; for (const b of U.uJ.value) { b.fromArray(o, i); i += 16; } for (const k of ['uHead', 'uX', 'uFlex']) { U[k].value.fromArray(o, i); i += 4; } U.uHead.value.normalize(); U.uLeg.value.fromArray(o, i); i += 4; for (const k of ['uWa', 'uWc']) for (const v of U[k].value) { v.fromArray(o, i); i += 3; }
   U.uGap.value.fromArray(o, i); i += 4; U.uTip.value.fromArray(o, i); i += 4; m.position.fromArray(o, i); i += 3; m.quaternion.fromArray(o, i).normalize(); i += 4; S.pos.fromArray(o, i); m.updateMatrixWorld();
 }
 
