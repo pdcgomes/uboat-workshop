@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T23:10:30+00:00",
+ "updated": "2026-12-27T23:13:03+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -440,19 +440,20 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head with a thin hammer finished, with a reviewer",
+   "now": "New head on the bench; second round waits for a free place",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Hammer a thin blade, not a slab",
-      "Real nostril and mouth",
-      "Gill flaps like slats",
-      "Mesh faults"
+      "End of the hammer thinner round the eye",
+      "Eye with iris, pale rim and glint",
+      "Lower jaw melting into the throat",
+      "Dusky hind corner below",
+      "Nostril as a nick, gills uneven"
      ],
-     "good": "hammer with its notches and waves",
-     "mark": 7
+     "good": "Hammer as a thin blade",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -484,19 +485,20 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head with a thin hammer finished, with a reviewer",
+   "now": "New head on the bench; second round waits for a free place",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Hammer a thin blade, not a slab",
-      "Real nostril and mouth",
-      "Gill flaps like slats",
-      "Mesh faults"
+      "End of the hammer thinner round the eye",
+      "Eye with iris, pale rim and glint",
+      "Lower jaw melting into the throat",
+      "Dusky hind corner below",
+      "Nostril as a nick, gills uneven"
      ],
-     "good": "hammer, gills",
-     "mark": 7.5
+     "good": "Hammer as a thin blade",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -2820,6 +2822,20 @@ export const data = {
    "title": "Pilot whale",
    "ok": true,
    "text": "Joined version better in 7 of 11, 1 level: 6 correct, 4.5 alive against 6 and 4, a narrow win. Left: cheek and chin empty close up, forehead too dry, water hangs in upright drips, throat patch flat with a toothed edge, mouth an even black cut, straight pieces in the outline from ahead"
+  },
+  {
+   "at": "2026-12-27T23:13:03+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Scalloped hammerhead",
+   "ok": true,
+   "text": "Thin hammer better in every picture (14 of 14 for both kinds): 6 correct, 4.5 alive against 4.5 and 3.5. Left: eye in a swollen knob, no glint; lower jaw like a puppet's from ahead; hind corner white below where it should be dusky; nostril a black tab; underside flat and empty"
+  },
+  {
+   "at": "2026-12-27T23:13:03+00:00",
+   "who": "Shark biologist, blind",
+   "title": "Smooth hammerhead",
+   "ok": true,
+   "text": "Thin hammer better in every picture (14 of 14 for both kinds): 6 correct, 4 alive against 4.5 and 3.5; eye, mouth and thickness judged from knowledge, no near photograph of a living one. Left: eye in a swollen knob, no glint; lower jaw like a puppet's from ahead; hind corner white below where it should be dusky; nostril a black tab; underside flat and empty"
   }
  ]
 };
