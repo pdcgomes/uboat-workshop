@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T13:08:44+00:00",
+ "updated": "2026-12-27T13:22:05+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -55,7 +55,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
       "Flukes let light through like glass",
@@ -114,7 +114,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "back",
+     "state": "doing",
      "left": [
       "In the air too smooth, like satin",
       "White of the flippers cut like paper",
@@ -228,7 +228,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "Black; should be brownish grey satin",
       "No white water along the body"
@@ -798,19 +798,19 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "To be built"
      ]
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": []
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": []
     }
    }
@@ -823,19 +823,19 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "To be built"
      ]
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": []
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": []
     }
    }

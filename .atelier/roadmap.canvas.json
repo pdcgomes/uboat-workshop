@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T13:15:48+00:00",
+ "updated": "2026-12-27T13:22:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1484,6 +1484,18 @@
   {
    "at": "2026-12-27T13:15:48+00:00",
    "text": "Started a document on a typical coral reef in Thailand: what lives there, the place, and how large the job of building it would be. Nothing is built from it yet"
+  },
+  {
+   "at": "2026-12-27T13:22:05+00:00",
+   "text": "Porpoise: at a breath the blowhole now stands 10 to 14 cm out of the water, not 13 to 21; the eye stays near the water line and the back rolls through like a wheel. On the bench; measured and looked at on film"
+  },
+  {
+   "at": "2026-12-27T13:22:05+00:00",
+   "text": "The reef document is written: six zones, 16 growth forms, 79 kinds of animal in 20 body plans, what is hard, and a smallest first version. Many depths, group sizes and conditions in it are estimates still to be checked"
+  },
+  {
+   "at": "2026-12-27T13:22:05+00:00",
+   "text": "Started: remoras and pilot fish, round 1 (bench only), and round 7 of the whales' skins (one fault each on fin, pilot, humpback and sperm whale)"
   }
  ]
 }
