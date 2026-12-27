@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T19:24:52+00:00",
+ "updated": "2026-12-27T19:29:16+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,14 +37,13 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "Waits for you: breath on the new skeleton is on the bench",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Foot of the back fin looks put on",
-      "Lip should be a flat brim"
+      "No lips, eye hardly to be found"
      ],
      "good": "body, eye, throat",
      "mark": 7
@@ -142,13 +141,13 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "Its dive with the tail up is the one to look at; it stays on its old movement, which won",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Head a little clean: scars and peeling skin"
+      "Lower jaw like a peeled strip, eye like a pin-prick"
      ],
      "good": "forehead, mouth, eye, hump and knuckles",
      "mark": 7
@@ -193,13 +192,13 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "Keeps its earlier breath, which won twice",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Dark band at the shoulder reads as a strap"
+      "Step on the head, square eye"
      ],
      "good": "outline, jaw, blowholes, back fin",
      "mark": 7
@@ -243,13 +242,13 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "New looks on the bench",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Flipper a little airbrushed, dark rim"
+      "Beak too short and round, dead eye"
      ],
      "good": "back, beak, groove at the forehead",
      "mark": 7.5
@@ -293,14 +292,13 @@ export const data = {
     "move": 6,
     "surface": 6
    },
-   "now": "New looks on the bench",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Forehead a little upright",
-      "Smudge at the root of the flipper"
+      "Looks out of focus, head like an egg"
      ],
      "good": "blended flipper, small chin spot",
      "mark": 7
@@ -344,14 +342,13 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New looks on the bench: a mix of old and new that won all nine pictures",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Tip of the breast fin ends in a small flat plate",
-      "Eye ring a little like a button"
+      "Eye like a button"
      ],
      "good": "long narrow fins, eye at its height, blue to the tip",
      "mark": 7
@@ -384,13 +381,13 @@ export const data = {
     "skin": 5,
     "move": 5.5
    },
-   "now": "New skin, snout and teeth on the bench",
+   "now": "Trial piece for the shared parts of all faces",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Faint ring under the throat in the bite"
+      "White and grey meet like torn paper, mouth without flesh"
      ],
      "good": "resting mouth, bite, nose from ahead",
      "mark": 7.5
@@ -466,13 +463,13 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "Longer breast fins on the bench",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Tail blade begins at a slight corner"
+      "Hammer thick as clay, no nostril"
      ],
      "good": "hammer, gills",
      "mark": 7.5
@@ -505,13 +502,13 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "New body on the bench; this afternoon's changes lost and were taken back",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Gill lines look drawn"
+      "Jaw and gill cover drawn like ink lines"
      ],
      "good": "shoulders, sickle fins, finlets, tail",
      "mark": 7.5
@@ -547,13 +544,13 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Swept tail and new light under water on the bench",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Dark patch behind the head"
+      "Face without bones"
      ],
      "good": "deeper body, forked tail",
      "mark": 7.5
@@ -776,7 +773,7 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "No bend at the ankle"
+      "Ankles and flat feet are in, not yet reviewed"
      ],
      "good": "flutters and walks on the water",
      "byNumbers": true,
@@ -825,13 +822,13 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "Finished its rounds for now; swims with the sharks: choose With company",
+   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "todo",
      "left": [
-      "From the front an egg with eyes stuck on"
+      "Snout nearly twice too long, mouth too low"
      ],
      "good": "side view",
      "mark": 8
@@ -2541,6 +2538,83 @@ export const data = {
    "title": "Storm petrel",
    "ok": false,
    "text": "Clearly better, 6.5 against 4. Legs still like straight scissors, no bend at the ankle"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "6 out of 10 close up. Lower jaw like a peeled strip, eye like a pin-prick"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Great white",
+   "ok": false,
+   "text": "5.5 out of 10 close up. White and grey meet like torn paper, mouth without flesh"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "5.5 out of 10 close up. Beak too short and round, dead eye"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "5 out of 10 close up. Looks out of focus, head like an egg"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "5 out of 10 close up. No lips, eye hardly to be found"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Blue shark",
+   "ok": false,
+   "text": "5 out of 10 close up. Eye like a button"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "4.5 out of 10 close up. Step on the head, square eye"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "4 out of 10 close up. Hammer thick as clay, no nostril"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Mackerel",
+   "ok": false,
+   "text": "4 out of 10 close up. Face without bones"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Bluefin tuna",
+   "ok": false,
+   "text": "3.5 out of 10 close up. Jaw and gill cover drawn like ink lines"
+  },
+  {
+   "at": "2026-12-27T19:29:16+00:00",
+   "who": "Reviewer: does it look alive?",
+   "title": "Pilot fish",
+   "ok": false,
+   "text": "3 out of 10 close up. Snout nearly twice too long, mouth too low"
   }
  ]
 };
