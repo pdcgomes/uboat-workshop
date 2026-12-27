@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T13:22:05+00:00",
+ "updated": "2026-12-27T13:58:19+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -55,7 +55,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Seen from behind or above, and closer than 3 m: pale contour lines on the wet back",
       "Flukes let light through like glass",
@@ -114,7 +114,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "In the air too smooth, like satin",
       "White of the flippers cut like paper",
@@ -175,7 +175,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Folds look like computer camouflage instead of long soft waves",
       "Flukes like glass"
@@ -228,7 +228,7 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
       "Black; should be brownish grey satin",
       "No white water along the body"
@@ -1882,6 +1882,41 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": false,
    "text": "7 and 7 (before 6.5 and 6). Left: the breast fins could still be a little longer"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "who": "Movement reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "Breath 7.0 and last dive 6.5, both better than before. Left: thin blow a little late, chin a little high, a burst of spray at the dive, no tail beat for some seconds"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "who": "Movement reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Dive 7.0, breath 6.0 (old movement; the new one lost). Left: the back folds in one place instead of arching, flukes stiff, whole animal goes under again after surfacing"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "who": "Skin reviewer",
+   "title": "Humpback",
+   "ok": false,
+   "text": "7.0. Neck folds much better. Left: white patches like cotton clouds, eye like a button"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "who": "Skin reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "6.0. Left: too little contrast at the shoulder, blue-grey instead of brown-grey"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "who": "Skin reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "6.0. Left: head too even, body folds too weak"
   }
  ]
 };

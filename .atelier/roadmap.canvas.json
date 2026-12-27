@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T13:22:05+00:00",
+ "updated": "2026-12-27T13:58:19+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -778,6 +778,12 @@
    "decision": "Dolphin, porpoise and sharks get no skeleton of their own for now",
    "why": "Their faults had plain causes in the shared body and are mended there; the reviewer sees no need for one in the sharks and the porpoise. The work goes to the big whales instead",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "decision": "The sperm whale dives on its old movement, not on the skeleton",
+   "why": "Two rounds with the skeleton gave better numbers and a worse picture. The old dive has one clear fault, a fold instead of an arch, and that can be mended where it is",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1496,6 +1502,22 @@
   {
    "at": "2026-12-27T13:22:05+00:00",
    "text": "Started: remoras and pilot fish, round 1 (bench only), and round 7 of the whales' skins (one fault each on fin, pilot, humpback and sperm whale)"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "text": "Fin whale with the new skeleton, round 2: its breath (7.0 against 5.5) and its last dive (6.5 against 5.5) won the blind comparison and are on the bench"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "text": "Sperm whale with the new skeleton, round 2: better in the numbers, worse to look at (dive 4.5 against 7.0, breath 5.5 against 6.0). Not taken; the present versions stay"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "text": "Whale skins, round 7: all four new versions won. Humpback's neck folds 7.0 against 6.0; fin 6.0, pilot 6.5, sperm 6.0, each half a mark to one mark better. A ring round the pilot whale's fin and two hard flakes on the sperm whale were taken out afterwards, seen in pictures only"
+  },
+  {
+   "at": "2026-12-27T13:58:19+00:00",
+   "text": "Remoras and pilot fish are on the bench: alone, and With company on the blue shark and the great white. Marks all green on the usual run; a few other runs of the blue shark are just over the limit for jerk. The reviewers have not seen them yet"
   }
  ]
 }
