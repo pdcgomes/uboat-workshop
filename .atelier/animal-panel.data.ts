@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T21:01:53+00:00",
+ "updated": "2026-12-27T21:25:19+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -37,13 +37,16 @@ export const data = {
    "group": 0,
    "img": "docs/panel/pilot.jpg",
    "imgNote": "fifth version, 26 Dec",
-   "now": "The head is next in line for the shared parts: edges, eyes, swellings",
+   "now": "Head being rebuilt with lips and a real eye",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "No lips, eye hardly to be found"
+      "Lips",
+      "Eye found at once",
+      "Broken shine and wrinkles",
+      "Throat patch as an anchor"
      ],
      "good": "body, eye, throat",
      "mark": 7
@@ -86,7 +89,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "New darker skin on the bench; a short last round on four small faults",
+   "now": "New skin on the bench, ready for your eye",
    "parts": {
     "shape": {
      "passed": 0,
@@ -99,14 +102,12 @@ export const data = {
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Softer change from front to rear",
-      "Smeared pale patch on the flank",
-      "Knobs like beads",
-      "Scars on the flukes like pins"
+      "Calmer dark fields between the mottling",
+      "Softer edges of the white"
      ],
-     "good": "Dark, calm flanks and softer white",
+     "good": "Dark flanks, soft white, no smeared patch",
      "mark": 7
     },
     "move": {
@@ -506,19 +507,19 @@ export const data = {
     "skin": 5,
     "move": 5
    },
-   "now": "Second round, then the bench",
+   "now": "New head on the bench; short third round on fin, skin and eye",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Calmer streaks",
-      "Clean border of blue and silver",
+      "Breast fin like a board",
+      "Metal instead of painted cloud",
       "Smooth gill edge",
-      "Breast fin seated in its groove"
+      "Uneven eye ring"
      ],
-     "good": "Jaw plate, eye in its socket, scuffed metal skin",
-     "mark": 6.5
+     "good": "Real head up close, on the bench",
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -551,17 +552,18 @@ export const data = {
     "skin": 3.5,
     "move": 6
    },
-   "now": "Held back until the shoal is at least as good as before",
+   "now": "New head on the bench; short third round on belly, eye and back",
    "parts": {
     "shape": {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Shoal: near fish must match their neighbours",
-      "Soft border of green and silver",
-      "Darker, fine-rayed breast fin"
+      "Silver round to the belly",
+      "Eye without spokes",
+      "Jaw plate in the cheek's tone",
+      "Bars and green of the back"
      ],
-     "good": "Jaw, gill plate and silver cheek",
+     "good": "Real head up close, on the bench; shoal no worse",
      "mark": 6
     },
     "skin": {
@@ -2702,6 +2704,27 @@ export const data = {
    "title": "Humpback",
    "ok": true,
    "text": "Skin: new better in 13 of 14 pictures, one level. 7 at first glance (before 6), alive close up 6.5 (before 5). Left: change from mottled front to plain rear too sudden, a smeared pale patch, knobs like beads, scars on the flukes like pins"
+  },
+  {
+   "at": "2026-12-27T21:25:19+00:00",
+   "who": "Fish expert, blind",
+   "title": "Bluefin tuna",
+   "ok": true,
+   "text": "Detailed head better in 10 of 10 pictures. 6 correct, 4.5 alive (before 5 and 2.5). Left: breast fin like a black board, skin more painted cloud than metal, stepped gill edge, eye ring too regular"
+  },
+  {
+   "at": "2026-12-27T21:25:19+00:00",
+   "who": "Fish expert, blind",
+   "title": "Mackerel",
+   "ok": true,
+   "text": "Detailed head better in 11 of 11 pictures, shoal included. 6 correct, 4.5 alive (before 5 and 3). Left: dull strip along the belly, eye like a cogwheel, white jaw plate, flat green back"
+  },
+  {
+   "at": "2026-12-27T21:25:19+00:00",
+   "who": "Humpback expert, blind",
+   "title": "Humpback",
+   "ok": true,
+   "text": "Last skin round better in 13 of 14 pictures, one level. This reviewer was stricter: 7 at first glance, 5.5 alive (the version before 6 and 4.5). Left: flank a little too even, white fields with hard edges, scars alike"
   }
  ]
 };
