@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:52:51+00:00",
+ "updated": "2026-12-27T09:56:05+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -269,9 +269,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Flipper with a hollow edge and a soft root",
-      "Rounded lip of the forehead",
-      "Darker drop round the eye"
+      "Forehead with a bulge and a dip at the blowhole",
+      "Root of the flipper"
      ],
      "good": "slim and firm, right from the side in air and under water"
     },
@@ -319,9 +318,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Narrower, softer chin stripe",
-      "Blowhole further forward",
-      "Slope of the chin"
+      "Eye as an almond, not a button",
+      "Dark forehead against a pale throat"
      ],
      "good": "reads as a porpoise at once"
     },
@@ -1650,6 +1648,13 @@ export const data = {
    "title": "Porpoise",
    "ok": false,
    "text": "6.5 of 10 (before 6): better chin, blowhole and stripe. Forehead too pale, eye too round"
+  },
+  {
+   "at": "2026-12-27T09:56:05+00:00",
+   "who": "Blind comparison, joined version",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "7.5 of 10 (before: 7). Forehead still a plain cone, root of the flipper looks set in"
   }
  ]
 };

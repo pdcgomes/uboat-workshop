@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T09:52:35+00:00",
+ "updated": "2026-12-27T09:56:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1275,6 +1275,10 @@
   {
    "at": "2026-12-27T09:52:35+00:00",
    "text": "Dolphin and porpoise round 4: the porpoise is better (6.5, before 6), the dolphin is not (6, before 6.5). The dolphin gets its earlier form back with the new colours, blind comparison next"
+  },
+  {
+   "at": "2026-12-27T09:56:05+00:00",
+   "text": "The joined dolphin (earlier form, new colours) is better in the blind comparison: 7.5 of 10, before 7. On the bench now with the new porpoise. Round 6 in progress: forehead, eye, root of the flipper"
   }
  ]
 }
