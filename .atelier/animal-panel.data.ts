@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T23:26:40+00:00",
+ "updated": "2026-12-27T23:27:46+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -202,19 +202,20 @@ export const data = {
     "move": 5.5,
     "surface": 5.5
    },
-   "now": "New head on the bench; second round in progress",
+   "now": "Second round on the bench; the next waits for a free place",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Eye smaller, lids softer",
-      "Head from above: narrower behind, fuller near the tip",
-      "Pale streaks as one or two curved plumes",
-      "Ridge as a soft fold, grooves on the chin"
+      "Blowholes on a raised mound",
+      "Pale patch as a sweep with a sharp rear edge",
+      "Skin with fine relief close up",
+      "Grooves as soft folds",
+      "Eye with a heavier lid"
      ],
-     "good": "Blowholes in a V, line of the mouth, closed snout tip",
-     "mark": 5.5
+     "good": "Outline from above, small eye, chin",
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
@@ -440,11 +441,11 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head on the bench; second round waits for a free place",
+   "now": "New head on the bench; second round in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "End of the hammer thinner round the eye",
       "Eye with iris, pale rim and glint",
@@ -485,11 +486,11 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head on the bench; second round waits for a free place",
+   "now": "New head on the bench; second round in progress",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
       "End of the hammer thinner round the eye",
       "Eye with iris, pale rim and glint",
@@ -2836,6 +2837,13 @@ export const data = {
    "title": "Smooth hammerhead",
    "ok": true,
    "text": "Thin hammer better in every picture (14 of 14 for both kinds): 6 correct, 4 alive against 4.5 and 3.5; eye, mouth and thickness judged from knowledge, no near photograph of a living one. Left: eye in a swollen knob, no glint; lower jaw like a puppet's from ahead; hind corner white below where it should be dusky; nostril a black tab; underside flat and empty"
+  },
+  {
+   "at": "2026-12-27T23:27:46+00:00",
+   "who": "Rorqual expert, blind",
+   "title": "Fin whale",
+   "ok": true,
+   "text": "Second round better in 11 of 11: 6.5 correct, 4.5 alive against 5 and 3. Left: blowholes without a raised mound; the pale patch a round puff instead of a sweep with a sharp dark edge; skin blurred close up; grooves like pencil lines; eye too neat"
   }
  ]
 };
