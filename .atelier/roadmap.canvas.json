@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T04:23:15+00:00",
+ "updated": "2026-12-27T04:31:28+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1017,6 +1017,18 @@
   {
    "at": "2026-12-27T04:23:15+00:00",
    "text": "Bench camera: follows the whole leap from the belly side and keeps the whale in the picture for some seconds after the landing. Goes up together with the new leap"
+  },
+  {
+   "at": "2026-12-27T04:31:28+00:00",
+   "text": "Both hammerheads rebuilt from photographs: thin rounded hammer, eyes set into its ends, nostrils, a mouth with depth, gills. On the bench. The jerks in their movement are still there and an independent review is still to come"
+  },
+  {
+   "at": "2026-12-27T04:31:28+00:00",
+   "text": "Splash, fifth round in progress: sheets thrown to the side, water carried up on leaving, white water that stays where the whale fell"
+  },
+  {
+   "at": "2026-12-27T04:31:28+00:00",
+   "text": "Change of sea checked in the app: the boat no longer hangs in the air as the storm comes in. Unfinished work is now saved on a branch of its own in the repository"
   }
  ]
 }

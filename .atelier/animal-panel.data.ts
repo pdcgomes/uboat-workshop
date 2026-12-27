@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T04:23:15+00:00",
+ "updated": "2026-12-27T04:31:28+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -456,7 +456,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Notch in the front of the head does not show"
+      "Independent review",
+      "Front corner of the hammer a little too far forward"
      ],
      "good": "fin, head, long tail"
     },
@@ -464,18 +465,14 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Glows pale mint from below; should be a dark shape",
-      "Bronze of the back missing",
-      "Light on the back falls in large white blotches"
+      "Plain close up: folds, wet shine, shadow"
      ]
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Waits for the camera operator",
-      "Spacing passed on measurements; the whole school still to be watched",
-      "Passed under the old rules, to be judged again"
+      "Jerks when it turns and dives"
      ],
      "good": "head swings once for each beat; room between the sharks"
     }
@@ -497,7 +494,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Cannot be told from the scalloped one"
+      "Independent review",
+      "Front corner of the hammer a little too far forward"
      ],
      "good": "fin, head, long tail"
     },
@@ -505,16 +503,14 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Glows from below",
-      "Bronze of the back missing"
+      "Plain close up: folds, wet shine, shadow"
      ]
     },
     "move": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Waits for the camera operator",
-      "Passed under the old rules, to be judged again"
+      "Jerks when it turns and dives"
      ],
      "good": "head swings once for each beat, slow wide turns"
     }
