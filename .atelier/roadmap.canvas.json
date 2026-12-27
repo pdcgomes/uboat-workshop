@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T21:45:42+00:00",
+ "updated": "2026-12-27T21:50:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,10 +38,10 @@
   }
  ],
  "now": {
-  "doing": "The humpback's movement is being rebuilt; the pilot whale is with the third reviewer.",
-  "detail": "The animal bench is ready to try: skeleton, skin, slow motion, live graphs. In progress: the skeleton (pilot whale swims on it, humpback next), a new body and mouth for the great white, photographs and sheets for the other kinds, water that answers to the whole body.",
+  "doing": "Heads and skins that hold up close: great white, pilot whale, tuna and mackerel.",
+  "detail": "Each new version is compared without labels against the old one, and only a winner goes on the bench. On the bench since today: remora, pilot fish, humpback skin, tuna, mackerel and the great white's new head.",
   "waiting": "nothing that holds up the work; a few questions below.",
-  "next": "The first animal that passes goes into the private preview, with pictures from before and after."
+  "next": "The other whales' and sharks' heads, shaped over real photographs with the new overlay tool."
  },
  "needsYou": [
   {
@@ -98,7 +98,7 @@
   {
    "id": "later",
    "name": "Later",
-   "note": "Bigger steps, order still open"
+   "note": "In this order: the rich ocean first, the war patrol last"
   }
  ],
  "milestones": [
@@ -472,28 +472,6 @@
    ]
   },
   {
-   "id": "6",
-   "name": "A whole patrol",
-   "phase": "later",
-   "status": "later",
-   "groups": [
-    {
-     "name": "Steps",
-     "items": [
-      {
-       "title": "You as commander, free to take over any station",
-       "state": "todo",
-       "note": "the plan is written"
-      },
-      {
-       "title": "Travel in fast time, attack, being hunted, coming home",
-       "state": "todo"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "7",
    "name": "Destruction",
    "phase": "later",
@@ -522,31 +500,6 @@
       },
       {
        "title": "The sinking, and what is left on the sea",
-       "state": "todo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "8",
-   "name": "Encyclopaedia and more boats",
-   "phase": "later",
-   "status": "later",
-   "groups": [
-    {
-     "name": "Steps",
-     "items": [
-      {
-       "title": "Interiors of the other three boats",
-       "state": "todo"
-      },
-      {
-       "title": "The encyclopaedia, built on the research already collected",
-       "state": "todo"
-      },
-      {
-       "title": "Overcast and storm skies with the new clouds",
        "state": "todo"
       }
      ]
@@ -590,6 +543,53 @@
       },
       {
        "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
+       "state": "todo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "name": "A whole patrol",
+   "phase": "later",
+   "status": "later",
+   "groups": [
+    {
+     "name": "Steps",
+     "items": [
+      {
+       "title": "You as commander, free to take over any station",
+       "state": "todo",
+       "note": "the plan is written"
+      },
+      {
+       "title": "Travel in fast time, attack, being hunted, coming home",
+       "state": "todo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "name": "Encyclopaedia and more boats",
+   "phase": "later",
+   "status": "later",
+   "groups": [
+    {
+     "name": "Steps",
+     "items": [
+      {
+       "title": "Interiors of the other three boats",
+       "state": "todo"
+      },
+      {
+       "title": "The encyclopaedia, built on the research already collected",
+       "state": "todo"
+      },
+      {
+       "title": "Overcast and storm skies with the new clouds",
        "state": "todo"
       }
      ]
@@ -929,6 +929,12 @@
    "decision": "The great white's head is now shaped by laying it over real photographs from the same angle",
    "why": "Two rounds worked through lists of measures: each cured one view and spoiled another",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T21:50:45+00:00",
+   "decision": "Destruction moves up, then the ocean habitats; the patrol and the encyclopaedia go last",
+   "why": "You are keener on the rich ocean simulation",
+   "by": "you"
   }
  ],
  "log": [
@@ -1911,6 +1917,10 @@
   {
    "at": "2026-12-27T21:45:42+00:00",
    "text": "Your idea recorded: a diver's bubbles, rising and growing through deep blue water, believable from every side. The same bubbles then serve the boat's tanks and the whales"
+  },
+  {
+   "at": "2026-12-27T21:50:45+00:00",
+   "text": "Order of the later steps changed at your wish: small signs of life, bubbles, destruction, ocean habitats, then patrol and encyclopaedia"
   }
  ]
 }
