@@ -6,6 +6,7 @@ import { Build, Loft, curve, clamp, lerp, rng, sstep } from './geo.js';
 import { bodyMaterial, JOINTS as N, SPINE_GLSL } from './skin.js';
 import { Swimmer, damp, drift, heading, wrap } from './swim.js';
 import { Visit } from './visit.js';
+import { bell, rays, hem, side, socket, HEAD, WIN, TOOLS, FACET, seeThrough } from './scale.js';
 
 const TAU = Math.PI * 2, PI = Math.PI, DS = 1 / (N - 1), f = v => Number(v).toFixed(5);
 const mirror = (half, mid) => [...half, ...(mid ? [mid] : []), ...half.slice().reverse().map(([x, y]) => [x, -y])];
@@ -36,7 +37,7 @@ const PILOT = {
   fold: .026, eye: { s: .085, y: .0100, r: .0265, bulge: .40, hole: [.0250, .0238] },
 };
 /** The remora's body: the plain loft with the forms that bones and gill cover press into the skin of the head. Everything that stands on the body asks this one. */
-const bell = (x, w) => Math.exp(-((x / w) ** 2)), gillAt = y => .206 - 13 * (y + .004) ** 2, mouthAt = s => { const m = Math.max(s - .016, 0); return .0078 - .05 * m - 2.3 * m * m; };
+const gillAt = y => .206 - 13 * (y + .004) ** 2, mouthAt = s => { const m = Math.max(s - .016, 0); return .0078 - .05 * m - 2.3 * m * m; };
 class Shaped extends Loft {
   at(u, v, side = 1) { const p = super.at(u, v, side), s = -p[0], y = p[1], z = Math.abs(p[2]); if (s > .42 || s < .004) return p; const f = this.f(u), flat = sstep(.15, .7, z / Math.max(1e-5, f[2])), g = s - gillAt(y), mo = y - mouthAt(s), mw = sstep(.082, .056, s) * sstep(.010, .020, s);
     /* swellings and hollows of a head: jaw muscle, the hollow under the eye, brow, snout, the crease from the corner of the mouth, bone of the lower jaw, gill cover and the hollows before and behind it */
@@ -67,11 +68,6 @@ const FAN = {
   pelvic: (v, u, F) => { const l = F.long * (.94 + .34 * v - .86 * v * v) * (1 - .12 * bell(v, .06)), a = -.04 + .52 * v + .08 * u * u; return [-F.foot * v - l * u * Math.sin(a), .004 + l * u * Math.cos(a)]; },
   back: v => [.05 + .98 * sstep(-.02, .40, v) * (1 - .66 * sstep(.20, .92, v)) * (1 - .20 * sstep(.88, 1, v)), .45 + .55 * v],
 };
-/** A fin of rays on a body: b.graft in plain numbers (x across the foot, y along the rays), bent into shape by to(v, u, t). The last row lies on the free edge itself. */
-function rays(b, L, { foot, long, nu, nv, part, bone, up, to, thick = .045, blend = .16, R = .003 }) {
-  const n0 = b.p.length / 3, A = [[0, 0], [0, long]], B = [[-foot, 0], [-foot, long]]; let uR = .001; while (uR * long < R && uR < .5) uR += .002; const end = uR + (1 - uR) * (1 - Math.pow(1 / nu, 1.35)), U = y => Math.min(1, y / long / end);
-  b.graft(L, A, B, { nu, nv, thick, R, up, part, bone, blend, swell: .9, place: (x, y, t) => { const u = U(y); return to(-x / foot, u, t * (1 - .82 * u)); } }); for (let i = n0; i < b.p.length / 3; i++) b.b[i * 4 + 2] = Math.min(1, b.b[i * 4 + 2] / end);
-}
 /** The disc. Its plates are read off a photograph from above: seventeen pairs, bent forward at the front end, straight in the middle, bent far back at the rear. t: share of the disc's length. */
 const DISC = { x0: .026, L: .28, n: 17, t: i => .104 + .0430 * i, half: t => t < .055 || t > .872 ? 0 : .306 * curve([[.04, .046], [.10, .076], [.16, .104], [.24, .132], [.34, .152], [.5, .162], [.62, .148], [.72, .124], [.80, .090], [.86, .054]])(clamp(t, .04, .86))[0], back: t => .28 * (-.030 + .060 * sstep(.12, .45, t) + .052 * sstep(.6, .82, t)) };
 const rim = (a, r) => { const c = Math.cos(a), si = Math.sin(a), k = r * (1 + .012 * Math.sin(3 * a + .6) * sstep(.8, 1, r) + .008 * Math.sin(7 * a + 2) * sstep(.9, 1, r)); return [.166 - .140 * c * k, .0650 * Math.sign(si) * Math.pow(Math.abs(si), .90) * (1 - .13 * c) * k]; };
@@ -85,14 +81,6 @@ function disc(b, q) {
       rows.push([[-.46, .0046], [-.14, lerp(.0044, .0029, top)], [.26, lerp(.0040, .0006, top)], [.38, lerp(.0040, .0009, top)], [.22, .0047]].map(([x, low], c) => { low = Math.max(Math.min(low, .0009 + .0004 * c), low - .0024 * sstep(.75, 1, e)); low = Math.max(low, .0021 * sstep(.86, 1, e)); /* the outer end runs up into the soft rim */ const s1 = s + x * w; return b.v(-s1, discTop(s1) - low, sd * z, s1, 30, 2 + c / 5, i * 2 + (sd > 0 ? 0 : 1) + e * .98); })); }
     for (let k = 0; k < K; k++) for (let c = 0; c < 4; c++) { const A = rows[k][c], B = rows[k][c + 1], C = rows[k + 1][c], D = rows[k + 1][c + 1]; sd > 0 ? b.i.push(A, B, C, B, D, C) : b.i.push(A, C, B, B, C, D); } }
 }
-/** Edges that truly lie over what is behind them. A band of skin along a line of the head: its root lies in the skin, it swells to a rounded rim and turns in under itself, thicker here and thinner there, and runs out to nothing at both ends.
- *  line: points [x, y, z] with the normal of the skin; dir: 1 or -1, on which side of the line the root is; wide: root to rim; high(k): how far the rim stands off, for a share k of the line. */
-function hem(b, L, line, dir, wide, high, over = .0004, gap = 0) { /* gap: left open round the middle */
-  const n = line.length, rows = [], T = b.t, O = b.o, cross = (a, c) => [a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
-  line.forEach(({ p, n: N }, i) => { const A = line[Math.max(0, i - 1)].p, B = line[Math.min(n - 1, i + 1)].p, t = unit(B.map((x, j) => x - A[j])), out = unit(cross(N, t)).map(x => x * dir), k = i / (n - 1), h = high(k), w = wide * (.10 + .90 * Math.min(1, h / .0014)); rows.push([[1, -.00025], [.62, .30 * h], [.30, .82 * h], [.07, h], [-over / wide, .55 * h], [.04, -.0012]].map(([a, up], c) => { let q = p.map((x, j) => x + out[j] * a * w), m = N; if (a > .2 && Math.abs(q[2]) > .012) { const e = L.hit([q[0], q[1], 0], [0, 0, 1]); if (e && Math.hypot(e.p[0] - q[0], Math.abs(e.p[2]) - Math.abs(q[2])) < .004) { m = [e.n[0], e.n[1], e.n[2] * Math.sign(q[2])]; q = [e.p[0], e.p[1], e.p[2] * Math.sign(q[2])]; } } q = q.map((x, j) => x + m[j] * up); const v = b.v(...q, -q[0], 0, .5, 0); T[v] = [0, .5, Math.sign(q[2]) || 1, 1]; if (!c) O[v] = m; return v; })); });
-  for (let i = 0; i < n - 1; i++) if (Math.abs((i + .5) / (n - 1) - .5) >= gap) for (let c = 0; c < 5; c++) { const A = rows[i][c], B = rows[i][c + 1], C = rows[i + 1][c], D = rows[i + 1][c + 1]; dir > 0 ? b.i.push(A, C, B, B, C, D) : b.i.push(A, B, C, B, D, C); }
-}
-const side = (L, s, y, sd) => { const h = L.hit([-s, y, 0], [0, 0, 1]); return h && { p: [h.p[0], h.p[1], sd * h.p[2]], n: [h.n[0], h.n[1], sd * h.n[2]] }; };
 function edges(b, L) {
   const rough = (k, a) => 1 + .32 * Math.sin(k * 17 + a) + .20 * Math.sin(k * 41 + 2 * a);
   for (const sd of [1, -1]) { const G = []; for (let i = 0; i <= 18; i++) { const y = lerp(.034, -.052, i / 18), e = side(L, gillAt(y) + .0011 * Math.sin(y * 105 + 1), y, sd); if (e) G.push(e); } hem(b, L, G, -sd, .0095, k => .0027 * rough(k, 1 + sd) * Math.pow(Math.sin(PI * clamp(k, 0, 1)), .6)); }
@@ -126,26 +114,17 @@ function pilotFish(S, q) { // q: 0 near, 1 middle, 2 far
   for (const F of [K.dorsal, K.anal]) rays(b, L, { foot: F.from[1] - F.from[0], long: F.high, nu: n(6, 3, 2), nv: n(14, 5, 3), part: F.part, up: [0, F.up, 0], thick: .010, blend: .12, to: (v, u, t) => { v = clamp(v, 0, 1); const s = lerp(...F.from, v), h = F.high * crest(v) * u; return [-(s + h * (.75 + .35 * v)), L.f(L.u(s))[F.up > 0 ? 0 : 1] + F.up * (h - .001), t]; } });
   for (const sd of [1, -1]) { const o = sd < 0 ? 1 : 0, P = pecPlace(K.pec)(w, sd), Q = pelPlace(K.pelvic)(sd); rays(b, L, { foot: K.pec.foot, long: K.pec.long, nu: n(9, 5, 2), nv: n(8, 4, 2), part: 1 + o, bone: K.pec.hinge, up: P.up, blend: .2, to: (v, u, t) => P.place(...BLADE.pec(v, u, K.pec), t) }); rays(b, L, { foot: K.pelvic.foot, long: K.pelvic.long, nu: n(6, 3, 2), nv: n(5, 3, 2), part: 3 + o, bone: K.pelvic.hinge, up: Q.up, thick: .06, blend: .25, R: .0025, to: (v, u, t) => Q.place(...BLADE.pelvic(v, u, K.pelvic), t) }); }
   b.fin(K.tail.le, K.tail.te, { nu: n(28, 16, 8), nv: n(7, 4, 2), thick: K.tail.thick, part: 21, both: true });
-  const first = b.p.length / 3; { const E = K.eye, len = a => Math.hypot(...a), sub = (a, c) => a.map((x, j) => x - c[j]);
-    for (const sd of [1, -1]) { /* the ball looks along the middle of the plane in which its opening lies */ const [f0, f1, u0, u1] = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([a, c]) => side(L, E.s + a * E.hole[0], E.y + c * E.hole[1], sd).p), C = f0.map((_, j) => (f0[j] + f1[j] + u0[j] + u1[j]) / 4), d = sub(f0, f1), F = d.map(x => x / len(d)), e0 = sub(u0, u1), k0 = e0[0] * F[0] + e0[1] * F[1] + e0[2] * F[2], e1 = e0.map((x, j) => x - F[j] * k0), Y = e1.map(x => x / len(e1)), N = [F[1] * Y[2] - F[2] * Y[1], F[2] * Y[0] - F[0] * Y[2], F[0] * Y[1] - F[1] * Y[0]].map(x => x * sd), at = (x, y, h) => C.map((o, j) => o + F[j] * x + Y[j] * y + N[j] * h); const sink = -.0036; b.eye(...at(0, 0, q ? -.0024 : sink), q ? .0275 : E.r, sd, { part: 40, bulge: q ? .27 : E.bulge, n: N, na: n(24, 10, 6), nr: n(5, 3, 2) });
-      if (!q) { /* the lid: a low rim with thickness round an opening that is not a circle and lies a little aslant */ const R = [], m = 32, prof = [[1.27, -.0003], [1.15, .0007], [1.05, .0014], [.985, .0009], [.955, -.0005], [.97, -.0050]]; prof.forEach(([k, hgt], c) => { const ring = []; for (let j = 0; j < m; j++) { const a = j / m * TAU, ca = Math.cos(a), sa = Math.sin(a), th = hgt > 0 ? .75 + .55 * Math.max(0, sa) + .20 * Math.sin(3 * a + 1) + .12 * Math.sin(7 * a) : 1, x0 = E.hole[0] * ca * k * (1 + .035 * Math.max(0, ca) + .012 * Math.sin(4 * a + 2)), y0 = E.hole[1] * sa * k, x = x0 * .985 - y0 * .17, y = x0 * .17 + y0 * .985; let p = at(x, y, 0); const e = side(L, -p[0], p[1], sd); if (e) p = e.p.map((o, i) => o + N[i] * hgt * th); if (c > 2) p = at(x, y, sink + Math.sqrt(1 - .96 * (x * x + y * y) / E.r ** 2) * E.bulge * E.r + hgt * th); /* the inner edge rests on the ball itself */ ring.push([...p, -p[0], 0, .5, 0]); } R.push(ring); }); const i0 = b.p.length / 3; b.tube(R, sd < 0); for (let i = i0; i < b.p.length / 3; i++) { b.t[i] = [0, .5, sd, 1]; b.b[i * 4 + 2] = 0; b.b[i * 4 + 3] = 4 + Math.max(0, Math.floor((i - i0) / m) - 3); if (i < i0 + m) { const e = side(L, -b.p[i * 3], b.p[i * 3 + 1], sd); if (e) b.o[i] = e.n; } } } } }
+  const first = b.p.length / 3; { for (const sd of [1, -1]) socket(b, L, K.eye, sd, q); }
   if (!q) plates(b, L); for (let i = first; i < b.p.length / 3; i++) if (!b.b[i * 4 + 1]) { /* these bands of skin get the chart of the body under them, so that the scales run on over them */ const [x, y, z] = b.p.slice(i * 3, i * 3 + 3), u = L.u(-x), [T, B, W, , , m] = L.f(u), c = lerp(B, T, m); b.t[i][0] = u; b.t[i][1] = .5 + Math.atan2((y - c) / (y > c ? T - c : c - B), Math.abs(z) / Math.max(W, 1e-5)) / PI; }
   return b.geometry();
 }
 
 // ---- skins: worked out in the drawing itself, two readings of the shared noise ----
 const VARY = 'attribute vec4 aT; varying vec4 vT; uniform vec4 uCo;';
-const HEAD = `float G(float x, float w){ x/=w; return exp(-x*x); }`;
-/** The remora's fins let the water behind them show: the share a pixel covers goes to the samples of the edge smoothing, so nothing has to be sorted. The picture's own alpha stays as it was. */
-const seeThrough = m => { m.fragmentShader = m.fragmentShader.replace(/gl_FragColor=vec4\((max\(lifeLight\(.*\),0\.\)),1\.\); \}\s*$/, 'if(gSee<.2) discard; gl_FragColor=vec4($1,gSee); }'); m.alphaToCoverage = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.ZeroFactor; m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor; };
 const REMORA_MOVE = `vT=aT; /* uCo: how far the back fins are folded, how round the host is under the disc, gills open, own number */
  if(part==20||part==23){ float e=uCo.x*aB.z*smoothstep(-.02,.40,aB.w)*(1.-.66*smoothstep(.20,.92,aB.w)); l.y+=part==20?-e:e*.75; } if(part==0){ float e=smoothstep(.79,.855,s); n=mix(n,vec3(0.,0.,sign(p.z)*step(1e-5,abs(p.z))),e*.9); } /* towards its end the body is lit as flat as the fin it runs into */
  if(part==0){ float gy=.206-13.*(p.y+.004)*(p.y+.004), o=uCo.z*smoothstep(gy-.075,gy-.004,s)*smoothstep(gy+.010,gy-.002,s)*smoothstep(-.058,-.035,p.y)*smoothstep(.042,.024,p.y); l.z+=sign(p.z)*o*.0050*smoothstep(.0,.012,abs(p.z)); l.y-=uCo.z*.0035*smoothstep(.075,.0,s)*smoothstep(.0105-.10*s,.0065-.10*s,p.y); }
  if(part==30||part==0) l.y+=uCo.y*p.z*p.z*(part==30?1.:smoothstep(.02,.07,p.y)*smoothstep(.36,.28,s));`;
-const WIN = 'float win(float x, float a, float b, float e){ return smoothstep(a-e,a+e,x)*smoothstep(b+e,b-e,x); }', TOOLS = `/* tilts the normal by the slope g of a height known in the rest shape */
-vec3 tilt3(vec3 N, vec3 W, vec3 P, vec3 g){ vec3 sx=dFdx(W), sy=dFdy(W), r1=cross(sy,N), r2=cross(N,sx); float det=dot(sx,r1); vec3 q=sign(det)*uLen*(dot(g,dFdx(P))*r1+dot(g,dFdy(P))*r2); return normalize(abs(det)*N-q); }
-/* the rays of a fin: q which ray, u how far along it. Each splits in two and the halves part further out. x: on a ray, y: a number of its own, z: middle of the skin between two rays */
-vec3 rayed(float q, float u, float own){ float i=floor(q), c=fract(q)-.5; vec2 h=lh(vec2(i,own)); c+=(h.y-.5)*.16; float sp=smoothstep(.22+.30*h.x,1.,u)*.27, d=min(abs(c-sp),abs(c+sp)), f=fwidth(q)*.8, w=mix(.20,.085,smoothstep(0.,.8,u)); float r=smoothstep(w+f+.05,max(w-f,.0),d); return vec3(mix(r,.45,smoothstep(.30,.75,f)),h.x,smoothstep(.30,.5,abs(c))); }`;
 /* Relief of the head and body in the rest shape: x height (body lengths), y how far a place lies in a fold. Read four times for its slope, so its light has no facets. */
 const REMORA_HEAD = `
 float gSee=1.; float discT(float s){ float t=clamp((s-.026)/.28,0.,1.); return .0330+.0500*t+.010*4.*t*(1.-t); }
@@ -215,10 +194,7 @@ vec2 relief(vec3 P, vec3 q){ float s=-P.x, y=P.y+q.x*.0005, h=0., d=0., k, th=ma
  { float w=win(P.y,-.027,.004,.004); k=s-.246-.25*(.004-P.y); d+=w*.60*smoothstep(-.0045,.0005,k)*smoothstep(.034,.002,k); } /* shade at the foot of the breast fin and under it */
  return vec2(h,min(d,1.)); }
 ${TOOLS}
-/* scales and specks of metal: uneven cells, each with two numbers of its own; z: 0 in a seam, w: away from the middle */
-vec4 facet(vec2 p, float jit){ vec2 i=floor(p), f=p-i, id=i; float a=9., b=9.; for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 g=vec2(x,y), c=g+.5+(lh(i+g+7.)-.5)*jit-f; float d=dot(c,c); if(d<a){ b=a; a=d; id=i+g; } else if(d<b) b=d; } return vec4(lh(id+31.),sqrt(b)-sqrt(a),sqrt(a)); }
-/* what silver shows: a bright sea above, a dark one below */
-float sheen(float up){ return mix(.36,1.05,smoothstep(-.80,.30,up))+.75*smoothstep(.25,.95,up); }`;
+${FACET}`;
 const PILOT_SKIN = ` float s=-P.x, side=sign(P.z), w=part<.5?1.:part<29.5?clamp(vT.w,0.,1.):0. /* at the edge of a triangle it can run past its ends */, near=1.-smoothstep(.0007,.0030,px); vec4 n1=lifeNoise(vec2(P.x*1.7+uVar.x*5.,P.y*1.9+P.z*side*1.1+uVar.y+.04*clamp(P.z*25.,-1.,1.))), n2=lifeNoise(vec2(P.x*9.+uVar.z,P.y*8.+P.z*side*5.)), n3=lifeNoise(vec2(P.x*4.1+P.y*1.3+uVar.y*3.,P.y*3.7-P.x*1.1+P.z*side*3.5+uVar.x));
  float hd=smoothstep(.232,.205,s+4.*P.y*P.y), er=length(vec2(s-.085,P.y-.010)), back=max(s-.4,0.), gi=.27*(1.-exp(-s*18.))*(1.-.95*back-2.6*back*back); if(part<.5&&vB.w<3.5&&length(vec2(s-.085,P.y-.010)/vec2(.0250,.0238))<1.02) discard; /* the opening in which the eye lies */
  vec2 ch=vec2(s,(vT.y-.5)*gi); vec4 fc=vec4(.5,.5,.3,.5); float fs=(1.-smoothstep(.0005,.0016,px))*w*step(s,.86)*smoothstep(.004,.024,s); /* the chart along the skin; scales, gone before they are smaller than a pixel */
