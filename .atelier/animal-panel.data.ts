@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T12:50:59+00:00",
+ "updated": "2026-12-27T13:08:44+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1861,6 +1861,27 @@ export const data = {
    "title": "Fin whale",
    "ok": false,
    "text": "On the skeleton: breath 7.5 (present one 3.5), last dive 6.5. Left: too little back shows in the last dive"
+  },
+  {
+   "at": "2026-12-27T13:08:44+00:00",
+   "who": "Blind review, shape and skin",
+   "title": "Great white",
+   "ok": false,
+   "text": "7.5 and 7 (before 6.5 and 6.5). Left: a snout a little too shallow, teeth too even, a faint ring under the throat in the bite"
+  },
+  {
+   "at": "2026-12-27T13:08:44+00:00",
+   "who": "Blind review, shape and skin",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "7.5 and 7 (before 6 and 6). Left: the eye is a little small and sits too much in the middle"
+  },
+  {
+   "at": "2026-12-27T13:08:44+00:00",
+   "who": "Blind review, shape and skin",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "7 and 7 (before 6.5 and 6). Left: the breast fins could still be a little longer"
   }
  ]
 };
