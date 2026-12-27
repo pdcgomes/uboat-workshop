@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T00:01:40+00:00",
+ "updated": "2026-12-27T00:19:05+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -381,13 +381,16 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "From ahead the mouth still smiles",
-      "Snout too long and slim",
-      "Gills like ruled lines"
+      "Teeth shine too brightly",
+      "White band over the lip breaks off",
+      "Mouth corner too far back, still smiles",
+      "Breast fins sit too low",
+      "Gills like ink strokes",
+      "Tail without a real keel"
      ],
      "good": [
-      "Deep white chin",
-      "Dark mouth with single teeth"
+      "Chin, dark mouth and snout from the side",
+      "Height of the border"
      ]
     },
     "skin": {
@@ -1184,6 +1187,13 @@ export const data = {
    "title": "The reviews themselves",
    "ok": false,
    "text": "Experts said yes to glaring mistakes. All earlier passes no longer count."
+  },
+  {
+   "at": "2026-12-27T00:19:05+00:00",
+   "who": "Biologist",
+   "title": "Great white, new body",
+   "ok": false,
+   "text": "A museum toy: 0 of 8 parts pass, eight corrections with measures."
   }
  ]
 };
