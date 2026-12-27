@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T22:14:49+00:00",
+ "updated": "2026-12-27T22:31:06+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -89,7 +89,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Second step of the flippers being compared",
+   "now": "Resting; movement better twice in a row, small things left",
    "parts": {
     "shape": {
      "passed": 0,
@@ -112,13 +112,14 @@ export const data = {
     },
     "move": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
-      "Flippers: smaller, slower sweeps, one after the other (being compared)",
+      "Flippers still a little tied to the tail beat",
+      "The bend behind the back fin, spread forward",
       "Head nods a little too much",
       "A jerk in the leap"
      ],
-     "good": "Calm flippers, a tail beat that looks right",
+     "good": "Calm, slow flippers that no longer move as a pair",
      "byNumbers": true,
      "mark": 6
     },
@@ -2764,6 +2765,13 @@ export const data = {
    "title": "Humpback",
    "ok": true,
    "text": "Calmer flippers better in 2 of 3 strips, 1 level. 6 of 10 against 5, slow cruise 7 for both; the tail beat looks right. Judged from stills, so quick jerks were not covered. Left: flippers sweep too far and in step, head nods a little too much"
+  },
+  {
+   "at": "2026-12-27T22:31:06+00:00",
+   "who": "Second humpback cameraperson, blind",
+   "title": "Humpback",
+   "ok": true,
+   "text": "Slower flippers better in 3 of 4 strips, 1 level, by a little (1 to 1.5 of 3). 6 of 10 against 5. Left: near flipper still sweeps a bit like a stroke, both move within one tail beat; the tail bends rather suddenly behind the back fin. Its advice to cut the tail swing was not taken: the swing is at the low end of what was measured on living whales"
   }
  ]
 };
