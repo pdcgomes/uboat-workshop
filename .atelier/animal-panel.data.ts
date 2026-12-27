@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T09:04:16+00:00",
+ "updated": "2026-12-27T09:05:21+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -126,8 +126,8 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "First stroke after the landing without a snap",
-      "Falls harder, sinks deeper",
+      "Tail wakes earlier after the landing",
+      "Softer fall onto the water",
       "Slower strokes in the climb"
      ],
      "good": "slow stroke, seen in pictures"
@@ -1590,6 +1590,13 @@ export const data = {
    "title": "Sperm whale",
    "ok": false,
    "text": "7 of 10, better from near. Head too clean: scars, peeling skin and folds round the eye are missing"
+  },
+  {
+   "at": "2026-12-27T09:05:21+00:00",
+   "who": "Blind review, leap round 10",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Best of three: 7 of 10 (climb 7.5, air 6.5, after the landing 7). Sinks to 6 m without a jerk. Left: tail wakes too late, falls over too stiffly, strokes a little fast"
   }
  ]
 };

@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T09:04:16+00:00",
+ "updated": "2026-12-27T09:05:21+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -703,6 +703,12 @@
    "decision": "After the joining round no more skin rounds for the whales with the present method",
    "why": "Two rounds in a row changed much and gained nothing in the blind comparison: 6 to 7 of 10 looks like the ceiling of skin painted by formula. More needs another source of detail",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2026-12-27T09:05:21+00:00",
+   "decision": "The skeleton goes on from the version with the corrected fluke physics, although more has to be tuned again",
+   "why": "It won the blind review, and a push that is right by cause carries over to the other whales",
+   "by": "The workshop, open to your correction"
   }
  ],
  "log": [
@@ -1233,6 +1239,14 @@
   {
    "at": "2026-12-27T09:04:16+00:00",
    "text": "Humpback leap round 10 finished: less snap of the tail, a harder fall, flipper folds once. A real fault in the physics of the fluke was found too. Three versions are with a blind reviewer"
+  },
+  {
+   "at": "2026-12-27T09:05:21+00:00",
+   "text": "Blind review of three leaps: the version with the corrected fluke physics is best, 7 of 10, and the only one without a jerk. Not passed (8 needed). The bench keeps round 9 until the other strokes are tuned to the corrected fluke"
+  },
+  {
+   "at": "2026-12-27T09:05:21+00:00",
+   "text": "Humpback skeleton round 11 in progress on the corrected physics: cruising and breathing first, then an earlier first stroke after the landing, a softer fall and slower strokes in the climb"
   }
  ]
 }
