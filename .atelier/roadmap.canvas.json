@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T13:08:44+00:00",
+ "updated": "2026-12-27T13:15:48+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1476,6 +1476,14 @@
   {
    "at": "2026-12-27T13:08:44+00:00",
    "text": "After the review, looked at in pictures only: no bright ring round the hammerheads' eyes, the dark end of the hammer fades out, the inside of the great white's mouth is red and no longer black"
+  },
+  {
+   "at": "2026-12-27T13:15:48+00:00",
+   "text": "Dolphin: it blows as soon as its blowhole is clear of the water (.02 to .07 s, before up to .23 s), and the breast fins stay against the chest in the arc of the breath. Great white: breast fins swept back further, as in the photographs. On the bench; seen in pictures and measured, no blind review"
+  },
+  {
+   "at": "2026-12-27T13:15:48+00:00",
+   "text": "Started a document on a typical coral reef in Thailand: what lives there, the place, and how large the job of building it would be. Nothing is built from it yet"
   }
  ]
 }
