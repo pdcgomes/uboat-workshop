@@ -48,6 +48,7 @@ const WHITE = {
   hull: whiteHull,
 };
 for (const r of WHITE.body) if (r[0] > .31) { const g = Math.max(0, Math.sin(Math.min(1, Math.max(0, (r[0] - .1) / .62)) * Math.PI)); r[1] *= 1 + .09 * g; r[2] *= 1 + .16 * g; r[3] *= 1 + .15 * g; } // a well-fed adult
+{ const G = WHITE.pec; for (const p of [...G.le, ...G.te]) p[0] -= .20 * Math.max(0, p[1] - .060); } /* the breast fins are swept back: the front edge 36 degrees */
 { const D = WHITE.dorsal; for (const p of [...D.le, ...D.te]) { p[1] += .016; p[0] = -.349 + (p[0] + .362) * 1.114; } /* the back fin stands .09 to .10 above the back, its foot at .36 */ const T = WHITE.tail, low = p => { if (p[1] < -.004) { const k = 1 + .17 * Math.min(1, (-.004 - p[1]) / .05); p[0] = -.8105 + (p[0] + .8105) * k; p[1] = -.004 + (p[1] + .004) * k; } }; const all = p => { p[0] = -.8105 + (p[0] + .8105) * 1.04; p[1] = -.004 + (p[1] + .004) * 1.28; }; T.le.forEach(low); T.te.forEach(low); T.le.forEach(all); T.te.forEach(all); /* the lower lobe is nearly as long as the upper; lobes .27 and .23 from the thinnest of the stalk */
   const P = WHITE.pec; for (const p of [...P.le, ...P.te]) { p[0] *= p[1] > .06 ? 1.08 : 1; p[1] = .1085 + (p[1] - .048) * 1.27; } /* breast fin .23 from the middle of the body, its root a quarter of the body's height above the belly */ WHITE.pelvic.at[0] = -.582; for (const p of [...WHITE.dorsal2.le, ...WHITE.dorsal2.te]) p[0] += .008; }
 
