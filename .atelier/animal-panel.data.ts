@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T14:29:21+00:00",
+ "updated": "2026-12-27T14:51:42+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -1938,6 +1938,62 @@ export const data = {
    "title": "Fin whale",
    "ok": true,
    "text": "Beats its tail again about 6 s into the last dive"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Fin whale",
+   "ok": false,
+   "text": "Blow 7, breath 7, last dive 7. Splash at the snout looked like a second blow; calmed since"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Humpback",
+   "ok": false,
+   "text": "Blow 5, breath 7.5. The blow was a sheaf of rays; since made one bush"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "Blow 8, breath 6.5. Left: it seesaws, the tail swings too far while it lies there"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Pilot whale",
+   "ok": false,
+   "text": "Blow 5.5, breath 4.5. Fin before the head, then flat for 3 seconds; rebuilt since"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Dolphin",
+   "ok": false,
+   "text": "Blow 6, breath 7.5. The blow was too thick; thinner since"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Breath reviewer",
+   "title": "Porpoise",
+   "ok": false,
+   "text": "Blow 8, breath 6. Left: half the back lies flat and dry, should be a short round hump"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Company reviewer",
+   "title": "Remora",
+   "ok": false,
+   "text": "Shape 6.5, skin 7, behaviour 7 (before 6.5, 5.5, 5.5). Left: snout too blunt, disc sits on like a cap"
+  },
+  {
+   "at": "2026-12-27T14:51:42+00:00",
+   "who": "Company reviewer",
+   "title": "Pilot fish",
+   "ok": false,
+   "text": "Shape 7, skin 6.5, behaviour 6.5 (before 6, 5.5, 4.5). Left: rows of white dots on the head, mouth too level, back too pale between the bars"
   }
  ]
 };
