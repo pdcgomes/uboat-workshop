@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T19:09:45+00:00",
+ "updated": "2026-12-27T19:14:49+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -787,23 +787,26 @@ export const data = {
    "id": "remora",
    "name": "Remora",
    "group": 4,
-   "now": "Finished its rounds for now; rides on blue and white shark: choose With company",
+   "now": "Shape and skin are being rebuilt from photographs",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "todo",
+     "state": "doing",
      "left": [
-      "Pinched crease in the lips"
+      "Disc like a shoe sole, head like a capsule",
+      "Fins stuck on"
      ],
      "good": "disc, body, fins",
-     "mark": 7.5
+     "mark": 5
     },
     "skin": {
      "passed": 0,
-     "state": "todo",
-     "left": [],
+     "state": "doing",
+     "left": [
+      "Even grey, no wet living skin"
+     ],
      "good": "dark grey-brown",
-     "mark": 7.5
+     "mark": 5
     },
     "move": {
      "passed": 0,
@@ -2501,6 +2504,13 @@ export const data = {
    "title": "Humpback",
    "ok": false,
    "text": "Slow climb 6, turn 7: the flippers row, the body is stiff in the turn. Changed since"
+  },
+  {
+   "at": "2026-12-27T19:14:49+00:00",
+   "who": "You",
+   "title": "Remora",
+   "ok": false,
+   "text": "Blocky and inorganic"
   }
  ]
 };

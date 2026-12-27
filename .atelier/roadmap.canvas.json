@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T19:09:45+00:00",
+ "updated": "2026-12-27T19:14:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1696,6 +1696,10 @@
   {
    "at": "2026-12-27T19:09:45+00:00",
    "text": "Movement review of five animals. Cured since: humpback rowed with its flippers, a pilot fish stood glued to a fin, the petrel dragged its tail and never lifted a foot"
+  },
+  {
+   "at": "2026-12-27T19:14:49+00:00",
+   "text": "Remora: you found it blocky and inorganic, and beside photographs it is. Shape and skin are being rebuilt: disc, head, skin, fins"
   }
  ]
 }
