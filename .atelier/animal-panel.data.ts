@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T02:45:53+00:00",
+ "updated": "2026-12-27T02:49:02+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -139,10 +139,11 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "Verdict on the new leap",
+      "Tips over too fast, lands head first",
+      "Climb should gain speed with each stroke",
+      "Upper flipper sticks out too long",
       "Splash and white water",
-      "Tail raised high before a deep dive",
-      "Breath of the largest whales: back fin not shown"
+      "Tail raised high before a deep dive"
      ],
      "good": [
       "No speed out of nothing at the hit",
@@ -224,11 +225,16 @@ export const data = {
      "passed": 0,
      "state": "doing",
      "left": [
-      "New body: jaw, blowholes, flipper roots, flukes, skin"
+      "To be reviewed",
+      "Jaw not longer than the snout",
+      "Eye with a dark ring from very near"
      ],
      "good": [
-      "Depth of the body",
-      "Back fin"
+      "Flat pointed head with one ridge",
+      "Right jaw white, left jaw dark",
+      "Throat grooves",
+      "Flippers with a shoulder",
+      "Flukes with a notch"
      ]
     },
     "skin": {
@@ -1252,6 +1258,13 @@ export const data = {
    "title": "Pilot whale, body",
    "ok": false,
    "text": "5 of 8 parts passed. Lower jaw square in front, lip hardly stands out, melon a box from above. Correct it."
+  },
+  {
+   "at": "2026-12-27T02:49:02+00:00",
+   "who": "Blind reviewer",
+   "title": "Humpback's leap, three versions as outlines",
+   "ok": false,
+   "text": "Tonight's version best with 6 of 10; the one you rejected got 3. Tips over too fast in the air, head goes in before the tail. Right order of versions without knowing them, but the reviewer missed most rows made wrong on purpose"
   }
  ]
 };
