@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T15:28:06+00:00",
+ "updated": "2026-12-27T15:38:14+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -599,17 +599,17 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Arms are beaded threads; should be thick frilled ribbons"
+      "Arms curl up a little too short while it drifts"
      ],
      "good": "tentacles, warts"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Should be see-through, with a bright rim"
+      "Folded bands inside the bell thicker still"
      ],
      "good": "colour"
     },
@@ -638,17 +638,17 @@ export const data = {
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "Arms look like a fish skeleton; should be soft ruffled curtains"
+      "Root of the arms: four ribs with folded lace, not a sack"
      ],
      "good": "outline of the bell"
     },
     "skin": {
      "passed": 0,
-     "state": "doing",
+     "state": "back",
      "left": [
-      "An opaque teal ball; should be a clear, milky cream dome with brown V marks"
+      "Look again at the new cream colour"
      ]
     },
     "move": {
@@ -2090,6 +2090,20 @@ export const data = {
    "title": "Mackerel",
    "ok": false,
    "text": "Shape 6.5, skin 7.5 (before 5 and 5). Tail lobes too thin, fish in shade nearly black; both changed since"
+  },
+  {
+   "at": "2026-12-27T15:38:14+00:00",
+   "who": "Jellyfish and underwater photo expert",
+   "title": "Compass jellyfish",
+   "ok": false,
+   "text": "Shape 7, skin 7 (before 5 and 4). Bell was silver grey instead of cream, changed since; root of the arms is a smooth sack"
+  },
+  {
+   "at": "2026-12-27T15:38:14+00:00",
+   "who": "Jellyfish and underwater photo expert",
+   "title": "Mauve stinger",
+   "ok": false,
+   "text": "Shape 7.5, skin 7 (before 5.5 and 3). Warts stood in even rows, changed since; folded bands inside still thin"
   }
  ]
 };
