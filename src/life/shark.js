@@ -17,9 +17,9 @@ const BLUE = {
   anal: { le: [[-.648, -.0393], [-.664, -.046], [-.678, -.0535], [-.69, -.058], [-.697, -.0586]], te: [[-.699, -.031], [-.7225, -.0345], [-.709, -.0385], [-.7035, -.046], [-.7, -.0573]], thick: .1, R: .003, part: 24, up: [0, -1, 0] },
   tail: { le: [[-.8545, -.0885], [-.8465, -.0868], [-.8344, -.0775], [-.8172, -.0615], [-.8, -.0425], [-.785, -.0265], [-.7745, -.014], [-.7725, .001], [-.7765, .0145], [-.79, .029], [-.8172, .0482], [-.851, .071], [-.886, .096], [-.92, .1215], [-.9548, .146], [-.98, .1602], [-.995, .1638]], te: [[-.8575, -.0862], [-.8562, -.076], [-.854, -.0605], [-.8505, -.0425], [-.8465, -.025], [-.8462, -.011], [-.85, -.0015], [-.8575, .0072], [-.868, .0185], [-.8815, .034], [-.8985, .053], [-.918, .0735], [-.9345, .0925], [-.944, .104], [-.9615, .1105], [-.9815, .139], [-.9985, .1615]], thick: .05 },
   // paired fins: place of the front of the foot, then the blade as [backwards, outwards]
-  pec: { at: [-.222, -.041, 0], drop: .36, set: .1, le: [[0, .035], [-.01, .07], [-.026, .112], [-.046, .154], [-.071, .196], [-.096, .231], [-.118, .2495]], te: [[-.064, .035], [-.0835, .0475], [-.0835, .088], [-.0935, .136], [-.1105, .188], [-.1275, .229], [-.1285, .2475]], thick: .1, R: .0085, hinge: .25, part: 1 },
+  pec: { at: [-.222, -.041, 0], drop: .36, set: .1, le: [[0, .035], [-0.0101, 0.0705], [-0.0266, 0.1151], [-0.0477, 0.1620], [-0.0746, 0.2113], [-0.1021, 0.2541], [-0.1262, 0.2773]], te: [[-.064, .035], [-0.0835, 0.0475], [-0.0846, 0.0893], [-0.0963, 0.1416], [-0.1158, 0.2017], [-0.1355, 0.2516], [-0.1374, 0.2748]], thick: .1, R: .0085, hinge: .25, part: 1 },
   pelvic: { at: [-.546, -.03, 0], drop: .95, set: .05, le: [[0, .024], [-.012, .037], [-.026, .05], [-.036, .058], [-.0415, .0605]], te: [[-.038, .024], [-.0585, .0275], [-.052, .038], [-.048, .049], [-.0445, .0597]], thick: .1, R: .0035, hinge: .565, part: 3 },
-  eye: { s: .0735, y: -.0085, r: .0064 },
+  eye: { s: .0785, y: -.0030, r: .0065 },
 };
 const span = F => { const c = Math.cos(F.drop), s = Math.sin(F.drop); return sd => ({ up: [0, -s, sd * c], place: (x, y, t) => [F.at[0] + x, F.at[1] - y * s + t * c + x * F.set, sd * (F.at[2] + y * c + t * s)] }); };
 function geometry(S, q) { // q: 0 fine, 1 middle, 2 far
@@ -46,7 +46,7 @@ float eyeR(vec3 p){ vec2 e=vec2(p.x-${f(K.eye.s)},p.y-(${f(K.eye.y)})); return l
 vec3 pores(vec2 q, float r){ vec2 i=floor(q), g=fract(q); float d=9.; for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 o=vec2(float(x),float(y)); vec2 k=i+o; vec2 w=vec2(hash(k),hash(k+7.7)); d=min(d,length(o+w*.8+.1-g)+step(.72,hash(k+3.1))*9.); } return vec3(smoothstep(r,r*.45,d)); }
 `;
 const BLUE_FORM = K => `// signed way behind the line of the mouth, how far inside its corners
-vec2 mouth(vec3 p){ float z=p.z/.0365; return vec2(p.x-.0855-.0285*z*z*(.72+.28*z*z),1.-z); }
+vec2 mouth(vec3 p){ float z=p.z/.0365; return vec2(p.x-.0885-.0285*z*z*(.72+.28*z*z),1.-z); }
 float gill(vec3 p, int i, out float in_){ float k=float(i), y=p.y+.0275+.0010*k, h=.0172-.0016*abs(k-1.2); in_=smoothstep(h+.002,h-.0085,abs(y)); return p.x-(.1755+.0128*k)-7.5*y*y+y*(.10-.035*k); }
 vec2 nostril(vec3 p){ vec2 q=vec2(p.x-.0445,p.z-.0205); return vec2(q.x*.80+q.y*.6,q.y*.80-q.x*.6); } // on the underside, slanting back and out
 // cut: 1 everything, for the shading; 0 only the broad forms the mesh can follow
@@ -54,8 +54,8 @@ float relief(vec2 c, vec3 p, float cut){
  float h=0., L=low(c); vec2 m=mouth(p); float in_=smoothstep(-.02,.16,m.y)*L;
  h+=cut*in_*(-.0058*smoothstep(-.0014,.0004,m.x)*smoothstep(.0050,.0018,m.x)*smoothstep(.0,.35,m.y)-.0020*G(m.x-.0006,.0013)+.0011*G(m.x+.0032,.0028)); // the gape, and the upper lip hanging over it
  h+=L*.0036*mix(smoothstep(-.006,.017,m.x),smoothstep(.0015,.0075,m.x),cut)*smoothstep(.055,.012,m.x)*smoothstep(-.12,.3,m.y);         // lower jaw
- h+=L*.0016*G(p.x-.124,.011)*G(p.z-.041,.010);                                                     // muscle behind the corner
- { vec2 q=vec2(p.x-.1135,p.z-.0372); float a=q.x*.5+q.y*.87, d=-q.x*.87+q.y*.5; h-=cut*L*.0011*G(d,.0014)*smoothstep(-.004,.001,a+.002)*smoothstep(.0062,.003,a); } // furrow at the corner
+ h+=L*.0016*G(p.x-.127,.011)*G(p.z-.041,.010);                                                     // muscle behind the corner
+ { vec2 q=vec2(p.x-.1165,p.z-.0372); float a=q.x*.5+q.y*.87, d=-q.x*.87+q.y*.5; h-=cut*L*.0011*G(d,.0014)*smoothstep(-.004,.001,a+.002)*smoothstep(.0062,.003,a); } // furrow at the corner
  { vec2 q=nostril(p); float s=smoothstep(.0062,.0036,abs(q.x)); h+=cut*L*(-.0018*s*G(q.y+.0009*sin(q.x*520.),.00125)+.0004*s*G(q.y-.0024,.0018)*G(q.x+.0012,.0036)); } // S-shaped slit with its flap
  { float r=eyeR(p)/${f(K.eye.r)}; h+=cut*.0008*G(r-1.16,.14)-mix(.0007*smoothstep(1.8,.6,r),.0016*smoothstep(1.12,.95,r),cut)+.0007*G(r-1.6,.35)*smoothstep(${f(K.eye.y)}+.007,${f(K.eye.y)}-.002,p.y); }
  for(int i=0;i<5;i++){ float w, d=gill(p,i,w); h+=w*(.0009*smoothstep(-.0105,-.0010,d)*(1.-step(0.,d))+cut*.0009*smoothstep(.0002,.0,d)*step(0.,d)-cut*.0014*smoothstep(-.0002,.0005,d)*smoothstep(.0068,.0006,d)); }
@@ -79,17 +79,17 @@ void main(){
  float s=p.x, v=c.y, sheen=0.; vec3 al=vec3(.5);`;
 const BLUE_PAINT = K => `
  // indigo back, bright blue flank, white belly; the border between blue and white is quite sharp but wanders
- float ed=mix(.485,.43,smoothstep(.1,.24,s)); ed=mix(ed,.385,smoothstep(.24,.5,s)); ed=mix(ed,.30,smoothstep(.55,.78,s)); ed=mix(ed,.12,smoothstep(.8,.9,s)); ed+=(n1.g-.5)*.085+(n2.r-.5)*.045+(n3.g-.5)*.02;
+ float ed=mix(.485,.43,smoothstep(.1,.24,s)); ed=mix(ed,.385,smoothstep(.24,.5,s)); ed=mix(ed,.30,smoothstep(.55,.78,s)); ed=mix(ed,.12,smoothstep(.8,.9,s)); ed+=(n1.g-.5)*.085+(n2.r-.5)*.035+(n3.g-.5)*.012;
  float k=v-ed; vec3 white=vec3(.74,.76,.76), pale=vec3(.34,.43,.55), flank=vec3(.096,.166,.310), back=vec3(.028,.046,.112);
  al=mix(white,pale,smoothstep(-.035,.03,k)); al=mix(al,flank,smoothstep(.0,.13,k)); al=mix(al,back,smoothstep(.10,.36,k+(n1.r-.5)*.08)); al*=1.+((n2.g-.5)*.22+(n3.r-.5)*.16)*smoothstep(-.02,.1,k);
- al=mix(al,vec3(.42,.46,.50),.75*smoothstep(.040,.006,s+(n2.g-.5)*.012));                                  // rubbed tip of the snout
+ al=mix(al,vec3(.42,.46,.50),.40*smoothstep(.016,.002,s+(n2.g-.5)*.008));                                  // rubbed tip of the snout
  al*=1.-.30*smoothstep(-.02,-.2,k)*smoothstep(.45,.7,n1.b)*.5;                                      // dull patches on the belly
  al*=mix(1.,.72+.28*smoothstep(.2,.9,oc),1.);
  vec2 mo=mouth(p); float L=low(c), in_=smoothstep(-.01,.12,mo.y)*L; float gape=in_*smoothstep(-.0010,.0002,mo.x)*smoothstep(mix(.0012,.0044,smoothstep(.05,.7,mo.y)),mix(.0006,.0026,smoothstep(.05,.7,mo.y)),mo.x); al=mix(al,vec3(.035,.012,.014),gape*.95);
  { float t=abs(fract(p.z/.0021)-.5)*2.; al=mix(al,vec3(.72,.70,.64),in_*smoothstep(-.0003,.0002,mo.x)*smoothstep(.0,-.0005,mo.x-.0010*(1.-t))*.38*smoothstep(.15,.45,mo.y)); } // upper teeth just showing
  { vec2 q=nostril(p); al*=1.-.9*L*smoothstep(.0052,.0034,abs(q.x))*G(q.y+.0009*sin(q.x*520.),.00085); }
  for(int i=0;i<5;i++){ float w, d=gill(p,i,w); al*=1.-.62*w*w*smoothstep(-.0004,.0003,d)*smoothstep(.0024,.0005,d); al*=1.-.16*w*smoothstep(.0085,.001,d)*step(0.,d); }
- { float r=eyeR(p)/${f(K.eye.r)}; al=mix(al,vec3(.86,.88,.88),smoothstep(1.30,1.20,r)); al=mix(al,vec3(.02),smoothstep(.99,.95,r)); al*=1.-.30*G(r-1.36,.06); }
+ { float r=eyeR(p)/${f(K.eye.r)}; al=mix(al,vec3(.50,.54,.57),smoothstep(1.24,1.10,r)); al=mix(al,vec3(.02),smoothstep(.99,.95,r)); al*=1.-.30*G(r-1.36,.06); }
  { float w=smoothstep(.145,.05,s)*smoothstep(.004,.02,s)*smoothstep(.93,.6,v); al*=1.-.42*w*smoothstep(.78,.5,v)*(.4+.6*n1.g*1.6)*pores(vec2(s,v*.135)*300.,.15).x*step(1.7,eyeR(p)/${f(K.eye.r)}); } // sense pores
  { float y=v-(.60+.04*smoothstep(.2,.5,s)-.10*smoothstep(.5,.75,s)); al*=1.-.12*G(y,.0032)*smoothstep(.16,.2,s)*smoothstep(.78,.7,s)*(.6+.4*sin(s*1500.)); }        // side line
  sheen=smoothstep(-.03,.10,k)*smoothstep(.40,.16,k)*(.75+.5*(n1.r-.5));`;
@@ -104,16 +104,16 @@ const BLUE_SKIN = `
  vec2 wp=vec2(P.x*3.1+P.z*.7+uVar.x*5.,P.y*3.1+sd*(P.z*2.3+uVar.y)); vec4 n1=texture2D(uNoise,wp*.6), n2=texture2D(uNoise,wp*5.), n3=texture2D(uNoise,vec2(P.x*70.,(P.y+P.z*sd)*44.));
  if(part<.5){ vec3 n=normalize(vR), B=normalize(cross(n,vec3(1.,0.,0.))+vec3(0.,1e-5,0.))*sd, T=cross(n,B)*sd; vec2 t=(M.xy*2.-1.)*smoothstep(.02,.06,c.x); vec3 r=normalize(n*sqrt(max(1.-dot(t,t),.05))+T*t.x+B*t.y); vec4 q=normalize(vQ); N=r+2.*cross(q.xyz,cross(q.xyz,r)+q.w*r); }
  float blue=1.-smoothstep(.10,.42,hide.r); hide*=1.+(n1.r-.5)*.35*blue+(n2.g-.5)*.16; hide=mix(hide,vec3(dot(hide,vec3(.35,.45,.2)))*vec3(.92,1.,1.12),.10+.30*uVar.z*blue);
- rough=mix(.42,.50,blue)+(n3.r-.5)*.12*near;
+ rough=mix(.50,.64,blue)+(n3.r-.5)*.12*near;
  // old scratches and mating scars, different on every animal
  for(int i=0;i<5;i++){ vec4 h=fract(sin((uVar+float(i)*.37)*vec4(127.1,311.7,74.7,269.5))*4375.85); if(h.w*sd<-.0||h.w>.5&&sd<0.) continue; vec2 q=vec2(s-.2-.5*h.x,P.y-.02+.045*h.y); float a=(h.z-.5)*1.6; q=mat2(cos(a),sin(a),-sin(a),cos(a))*q; q.y+=q.x*q.x*6.*(h.y-.5); float l=.012+.03*h.w; hide=mix(hide,vec3(.34,.39,.45),.45*blue*w*line(q.y,.00022+.0005*h.x*h.x*(.4+n2.g))*smoothstep(l,l*.3,abs(q.x))*smoothstep(.3,.55,n2.r+.15)*step(.14,s)); }
- alb=hide; sil=.34*sheen*w;
+ alb=hide; sil=.09*sheen*w;
  float tail=smoothstep(.768,.805,s);
  if(part>.5&&part<30.){ float u=vB.z, v=vB.w; vec3 skinTop=vec3(.062,.094,.165), fin; float edge=smoothstep(.80,1.,v+(n2.r-.5)*.08), tip=smoothstep(.70,1.,u+(n2.g-.5)*.10), ray=sin((v*34.+u*3.+n2.r*.8)*6.2832);
   if(part<4.5){ float dn=smoothstep(.22,-.22,vR.y); vec3 below=mix(vec3(.62,.65,.68),vec3(.085,.105,.145),clamp(tip*.9+edge*.5,0.,1.)); vec3 above=mix(mix(skinTop,vec3(.15,.19,.26),.6*smoothstep(.1,.5,u)*smoothstep(.05,.3,v)),vec3(.024,.038,.075),clamp(tip*.75+edge*.6,0.,1.)); fin=mix(above,below,dn); }
   else if(part<20.5||part>22.5){ fin=mix(skinTop,vec3(.15,.195,.265),.55*smoothstep(.1,.5,u)*(1.-edge)); if(part>23.5) fin=mix(vec3(.42,.50,.60),vec3(.07,.10,.16),clamp(u*.7+edge*.5,0.,1.)); fin=mix(fin,vec3(.016,.024,.048),clamp(edge*.85+tip*.55,0.,1.)); }
   else fin=mix(tailPaint(P,s),vec3(.018,.028,.055),edge*.85);
-  fin*=1.+(n1.r-.5)*.3+(n2.g-.5)*.15; float web=smoothstep(.45,.95,v)*(1.-w); fin*=1.+ray*.05*web*(1.-smoothstep(.0008,.0024,px)); alb=mix(fin,hide,w); thin=(.12+.55*smoothstep(.35,1.,v)+.25*u)*(1.-w); occ*=mix(1.,.82,w*(1.-w)*4.); rough=.46; sil=.10*(1.-w)*smoothstep(.0,.3,vR.y)+.34*sheen*w; }
+  fin*=1.+(n1.r-.5)*.3+(n2.g-.5)*.15; float web=smoothstep(.45,.95,v)*(1.-w); fin*=1.+ray*.05*web*(1.-smoothstep(.0008,.0024,px)); alb=mix(fin,hide,part<2.5?smoothstep(.80,1.,w):w); thin=(.12+.55*smoothstep(.35,1.,v)+.25*u)*(1.-w); occ*=mix(1.,.82,w*(1.-w)*4.); rough=.46; sil=.10*(1.-w)*smoothstep(.0,.3,vR.y)+.34*sheen*w; }
  else if(part<.5&&tail>0.){ alb=mix(alb,tailPaint(P,s)*(1.+(n1.r-.5)*.3+(n2.g-.5)*.15),tail); sil*=1.-tail; }
  else if(part>30.){ vec2 e=vB.zw*2.-1.; float r=length(e), g=atan(e.y,e.x); vec3 ir=mix(vec3(.06,.08,.10),vec3(.20,.25,.28),smoothstep(.66,.86,r)*(.8+.2*sin(g*37.+n2.r*4.))); { vec3 R=reflect(-V,N); glint=vec3(.75,1.,1.)*(.35*smoothstep(.70,.95,R.y)+.9*smoothstep(.955,.985,dot(R,normalize(vec3(uSunDir.x,2.,uSunDir.z))))); } alb=mix(ir,vec3(.0012),smoothstep(.76,.70,r)); alb=mix(alb,vec3(.01),smoothstep(.90,.95,r)); rough=.05; sil=.0; occ=mix(1.,.55,smoothstep(.6,1.,r)*step(0.,e.y)+.3*smoothstep(.8,1.,r)); }
  alb+=glint*.6;
