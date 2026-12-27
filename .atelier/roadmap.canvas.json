@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T01:54:26+00:00",
+ "updated": "2026-12-27T01:56:30+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -629,6 +629,12 @@
    "decision": "If the humpback passes, go on with the other animals without asking",
    "why": "Order: sperm and fin whale, dolphin and porpoise, sharks, tuna and mackerel",
    "by": "you"
+  },
+  {
+   "at": "2026-12-27T01:56:30+00:00",
+   "decision": "Movement is compared with traced films and picture sequences of real animals before anyone judges it by eye",
+   "why": "The comparison found faults no reviewer had named, and it is the same every time it is run",
+   "by": "you"
   }
  ],
  "log": [
@@ -907,6 +913,10 @@
   {
    "at": "2026-12-27T01:54:26+00:00",
    "text": "Great white, third round on the bench: eleven of fourteen measured corrections done, three partly. Teeth now lighter than the gum under water, the bite lifts the head by 34 degrees. Not reviewed yet"
+  },
+  {
+   "at": "2026-12-27T01:56:30+00:00",
+   "text": "Comparison with real leaps ready: two films, two picture sequences, six stills. It finds by itself what was seen by eye (held pose, floating) and one more: after the hit our whale gets faster without a stroke. Fourth round of the skeleton started: spine that bends sideways and twists, landing that costs speed"
   }
  ]
 }
