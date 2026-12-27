@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-27T17:24:49+00:00",
+ "updated": "2026-12-27T17:58:28+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1636,6 +1636,18 @@
   {
    "at": "2026-12-27T17:24:49+00:00",
    "text": "Seabirds, looks: the new feathers won about 18 of 24 pictures in a blind comparison. The bodies are still too thick at the neck, so the next round takes their outlines from photographs"
+  },
+  {
+   "at": "2026-12-27T17:58:28+00:00",
+   "text": "Seabirds: bodies set to outlines traced from photographs. Blind comparison: the new ones better in 20 of 24 pictures, worse in none; marks now 7 to 7.5 where they were 5.5 to 6.5. Tail lifted a little since, as the reviewer asked"
+  },
+  {
+   "at": "2026-12-27T17:58:28+00:00",
+   "text": "Mackerel, compass jellyfish, mauve stinger: next round on the bench. The jellyfish keep their colour under water now; the mackerel gained only a little, a dark smear on its flank was taken out again"
+  },
+  {
+   "at": "2026-12-27T17:58:28+00:00",
+   "text": "Movement: seabirds' beat 7 to 7.5. The petrel's legs did not keep time with its steps, and pilot fish turned their noses where they did not go: both cured. The bench camera now lets the bob of a flying bird be seen"
   }
  ]
 }
