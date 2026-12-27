@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T23:13:03+00:00",
+ "updated": "2026-12-27T23:26:40+00:00",
  "reviewers": [
   {
    "n": 1,
