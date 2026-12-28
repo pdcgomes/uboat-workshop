@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T04:10:01+00:00",
+ "updated": "2026-12-28T04:59:01+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,7 +494,7 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "fourth version is on the page, 5.5 to 7 out of 10; next: two or three domes that run ahead, a dense middle"
+       "note": "fourth version is on the page, 5 to 7 out of 10, waiting for your look; next: finer water round the cloud so that it stays compact"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2124,6 +2124,10 @@
   {
    "at": "2026-12-28T04:10:01+00:00",
    "text": "Breath, fourth round, on its page: the big domes now crown the cloud and are smooth from below. Names hidden, on breaths nobody had tuned: close 7 to 4, beside 6 to 5, from below 5.5 to 6 (a little worse: many small domes, no leader). Last round of the night: let the domes join into two or three and run ahead, keep the cloud's dense middle"
+  },
+  {
+   "at": "2026-12-28T04:59:01+00:00",
+   "text": "Breath, fifth round: domes lead better, but the cloud falls apart into puffs; names hidden it lost beside (4.5 to 6) and close (5.5 to 6), won from below (5.5 to 5). It does not go on the page; the fourth stays. More tuning does not help: a compact cloud needs finer water around it. That is the next step, after your look"
   }
  ]
 }
