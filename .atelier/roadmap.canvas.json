@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T13:01:16+00:00",
+ "updated": "2026-12-28T13:59:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Whale skeletons into the main simulation; a bench for single corals; bubbles seen from above.",
+  "doing": "Reef: block of ground, and the look at the first three corals. Humpback leap and tail dive on the skeleton. Bubbles from above: comparison",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -566,7 +566,7 @@
       {
        "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
        "state": "doing",
-       "note": "research done in a first round, design agreed: a place is a card of numbers, tools turn it into ground, corals and homes for animals. In progress: a bench for single corals (staghorn, dome, table), with a first speed test for the phone"
+       "note": "a place is a card of numbers, tools turn it into ground, corals and homes for animals. Coral bench stands with staghorn, dome and table; in progress: a block of reef ground with ledges, holes and rippled sand"
       },
       {
        "title": "The U-boat's water for every body that meets the surface: wash, run-off, thrown-back waves, spray and foam on hull, rocks, reef crests, wrecks, ice and on animals that breach",
@@ -2267,6 +2267,14 @@
   {
    "at": "2026-12-28T13:01:16+00:00",
    "text": "Whale skeletons swim in the main simulation, in a trial copy. Unlabelled comparison for the humpback: the skeleton won both breaths (5.5 to 4 and 3.5), lost the leaps (4.5 to 6) and clearly the tail dives (2 to 6 and 5.5). So the old movement stays for now; a round for leap and dive has started. Fin whale: its flukes come out in ordinary breaths, to be mended after Saturday"
+  },
+  {
+   "at": "2026-12-28T13:59:37+00:00",
+   "text": "Coral bench stands: staghorn, dome and table grow by rules from young to old, 20 of 20 colonies of each inside the measured ranges we have. Speed test with 300, 1000 and 3000 corals waits for a phone. An independent look at them is in progress. The block of reef ground has started. Bubbles: froth of single bubbles from above, being compared unlabelled"
+  },
+  {
+   "at": "2026-12-28T13:59:45+00:00",
+   "text": "Coral bench stands: staghorn, dome and table grow by rules from young to old, 20 of 20 colonies of each inside the measured ranges we have. Speed test with 300, 1000 and 3000 corals waits for a phone. An independent look at them is in progress. The block of reef ground has started. Bubbles: froth of single bubbles from above, being compared unlabelled"
   }
  ]
 }
