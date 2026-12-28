@@ -152,7 +152,7 @@ The world stands with the sea; the boat lies at its origin and turns about it, a
 
 ## Whales on their skeleton
 
-Humpback and fin whale are carried by `rig/rig.js` when they come to a boat at the surface (the fin whale under water too). The switch is `SKELETON` in `rig/body.js`; `?bones=0` in the address, or `life.bones = false`, brings the earlier movement back for all of them. A visit is on one law from its first step to its last.
+The humpback is carried by `rig/rig.js` when it comes to a boat at the surface. The fin whale can be too, but is switched off: its flukes still come out of the water in ordinary breaths. The switch is `SKELETON` in `rig/body.js`; `?bones=0` in the address, or `life.bones = false`, brings the earlier movement back for all of them. A visit is on one law from its first step to its last.
 
 - `rig/body.js`, `Bones`: the skeleton with the face of `Swimmer` (`pos`, `vel`, `yaw`, `P`, `Q`, `point`, `phase`, `amp` ...). It swims in a piece of water of its own that the stream takes past the boat and the swell carries about; `swing` and `shift` move that piece, never the animal in it. The sea over it is read once a frame at nine places along the body.
 - `rig/will.js`: `will` turns the visit's course into wishes before the step, `felt` reads afterwards what the animal did and sets `S.breath`, `S.left`, `S.dv`, `S.over`, `S.br`, `S.air` as before. `S.bone` tells such an animal; it has no `S.pk`, no `B.hp`.
