@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T15:18:57+00:00",
+ "updated": "2026-12-28T15:24:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: second round for the first three corals, independent look at the ground; then corals settle on it",
+  "doing": "Reef: corals settle on the ground; second round for the ground; staghorn once more",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -2294,6 +2294,14 @@
   {
    "at": "2026-12-28T15:18:47+00:00",
    "text": "Reef ground: a place of 48 by 48 m grows from a card of numbers: mounds of old reef rock, ledges with real space under them, holes, rubble, rippled sand. All marks met on 10 seeds. The same tool made a wide room under a roof with daylight falling in, a first sketch for the cenotes. Both on a new private page, Ground bench"
+  },
+  {
+   "at": "2026-12-28T15:24:44+00:00",
+   "text": "Reef ground looked at beside eleven sets of real pictures: 7 of 10 for form from 20 m, 6 from 5 m, 4 from 1 m; turf reads as a lawn, rubble as a print. Second round started"
+  },
+  {
+   "at": "2026-12-28T15:24:44+00:00",
+   "text": "Corals, second version against the first: dome and table clearly nearer to real ones, ready for a reef from 2 m; staghorn split, its branches bend into loops. Page updated, ready in seconds; third round for the staghorn started"
   }
  ]
 }
