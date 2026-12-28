@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T02:53:58+00:00",
+ "updated": "2026-12-28T03:22:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,7 +494,7 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "reviewed: 4 to 6 out of 10; third round: the start at the mouth, the pale veil, domes that differ, the tail"
+       "note": "third version is on the page, 5.5 to 6 out of 10; next: a head of big touching bubbles, two or three thin domes"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2116,6 +2116,10 @@
   {
    "at": "2026-12-28T02:53:58+00:00",
    "text": "Breath, third round: the start at the mouth, the outline and the trailing tail are better, but the pale veil looks like fog from below and some domes look cut. It stays off your page; a short correction is in progress. Also checked: after the mended white edge a leaping humpback still lands in full white water (same whale, before and after)"
+  },
+  {
+   "at": "2026-12-28T03:22:05+00:00",
+   "text": "Breath, new version on its page. Judged with the names hidden against the last one: beside 6 to 4.5, from below 6 to 4, close 5.5 to 4.5 (after mending: small ones no longer streak like rain, no dome stands up like an egg). Still open: the head should be 6 to 10 big bubbles touching, not a spray of fine dots; two or three thin domes instead of one thick one; a soft haze behind the sparkle"
   }
  ]
 }
