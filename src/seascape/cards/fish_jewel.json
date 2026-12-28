@@ -5,7 +5,7 @@
  "species": "Plectroglyphidodon lacrymatus",
  "way": "hover",
  "note": "Dark, with a few bright blue dots; keeps a lawn of algae and drives all others off. Lengths of the body are shares of the whole length. Colours as in white light. No picture was measured: outline and colours are from general knowledge unless src says otherwise.",
- "count": [20, 20],
+ "count": [42, 42],
  "groups": 1,
  "home": "patch",
  "bench": 4,
@@ -69,14 +69,6 @@
      "on": ["body"]
     },
     {
-     "c": [0.14, 0.42, 0.85],
-     "dots": [0.085, 0.19, 0.45],
-     "h": [0.25, 0.5],
-     "s2": [0.8, 0.6],
-     "k": 0.95,
-     "on": ["body", "back"]
-    },
-    {
      "by": [0.55, 0.52, 0.52],
      "band": [[0.215, 0.86], [0.247, 0.6], [0.241, 0.34], [0.19999999999999998, 0.14]],
      "w": 0.006,
@@ -106,6 +98,21 @@
      "c": [0.32, 0.24, 0.16],
      "on": ["arm", "foot"],
      "solid": 0.35
+    },
+    {
+     "c": [0.18, 0.5, 0.95],
+     "dots": [0.086, 0.07, 0.24, 0.75],
+     "h": [0.22, 0.34],
+     "s2": [0.88, 0.8],
+     "k": 0.95,
+     "on": ["body", "back"]
+    },
+    {
+     "c": [0.18, 0.5, 0.95],
+     "dots": [0.086, 0.07, 0.24, 0.75],
+     "s2": [0.88, 0.8],
+     "k": 0.95,
+     "on": ["low"]
     }
    ],
    "silver": 0.06,

@@ -9,7 +9,12 @@
  "groups": 2,
  "home": "station",
  "bench": 2,
- "view": [[2.7, 1.5, -0.6], -0.6, 0.2, 1.3],
+ "view": [
+  [2.7, 1.5, -0.6],
+  -0.6,
+  0.2,
+  1.3
+ ],
  "forms": [
   {
    "id": "all",
@@ -107,12 +112,12 @@
     {
      "c": [0.2, 0.5, 0.85],
      "on": ["tail"],
-     "y": [0.055, 0.07]
+     "y": [0.038, 0.046]
     },
     {
      "c": [0.2, 0.5, 0.85],
      "on": ["tail"],
-     "y": [-0.055, -0.07]
+     "y": [-0.038, -0.046]
     },
     {
      "c": [0.7, 0.75, 0.8],
@@ -142,7 +147,7 @@
   "grow": 6,
   "burst": 4,
   "steep": 45,
-  "slip": 0.7,
+  "slip": 1.8,
   "wag": 1
  },
  "live": {
@@ -183,5 +188,9 @@
   "colour": "general knowledge, not looked up",
   "way": "order; stations 4 to 5 m apart, science.md 6"
  },
- "guesses": ["colours", "outline", "how long one is cleaned: 14 to 30 s"]
+ "guesses": [
+  "colours",
+  "outline",
+  "how long one is cleaned: 14 to 30 s"
+ ]
 }

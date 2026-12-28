@@ -1,7 +1,7 @@
 // Draws the fish: four calls for all of them, one for each level. Which level a fish gets goes by how large it looks; it melts from one into the next.
 import * as THREE from '../../vendor/three.module.min.js';
 import { shape, NETS } from './fishform.js'; import { tables, pictures, fishMaterial, FLOATS } from './fishskin.js';
-const CLOSE = .75, NEAR = 1.6, MID = 8, MASK = 6, FINE = 14, SOME = 150, END = 27, ROOM = 1700; // how near each level begins (for a fish of 8 cm; larger ones earlier), and how many may have it
+const CLOSE = .75, NEAR = 1.6, MID = 8, MASK = 6, FINE = 12, SOME = 130, END = 27, ROOM = 1700; // how near each level begins (for a fish of 8 cm; larger ones earlier), and how many may have it
 /** 1, and less where a fish comes so close to the eye that the picture would cut into it: at 2 cm it is gone. */
 const close = (S, i, e) => { const a = i * 3, l = S.L[i], c = Math.cos(S.pit[i]), u = [Math.cos(S.yaw[i]) * c, Math.sin(S.pit[i]), Math.sin(S.yaw[i]) * c], x = e.x - S.P[a], y = e.y - S.P[a + 1], z = e.z - S.P[a + 2], t = Math.max(-.5 * l, Math.min(.5 * l, x * u[0] + y * u[1] + z * u[2])), d = Math.hypot(x - u[0] * t, y - u[1] * t, z - u[2] * t) - .24 * l; return Math.max(0, Math.min(1, (d - .022) / .022));  };
 export class FishView {
