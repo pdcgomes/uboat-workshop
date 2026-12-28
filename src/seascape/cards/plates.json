@@ -2,7 +2,7 @@
   "form": { "kind": "whorl", "plates": 3 },
   "age": { "min": 3.5, "start": 7, "max": 14, "unit": "years" },
   "growth": { "speed": 0.032, "thick": 0.006, "wave": 0.115, "excess": 0.30, "lobes": 0.42, "uneven": 16, "tier": [0.045, 0.05] },
-  "colour": { "main": [0.30, 0.205, 0.095], "second": [0.225, 0.190, 0.080], "pale": [0.66, 0.60, 0.47], "deep": [0.10, 0.066, 0.036], "tints": [[1, 1, 1], [0.82, 1.06, 0.72], [1.12, 0.86, 0.95], [0.80, 0.82, 0.86]] },
+  "colour": { "far": [1.06, 1.24], "main": [0.30, 0.205, 0.095], "second": [0.225, 0.190, 0.080], "pale": [0.66, 0.60, 0.47], "deep": [0.10, 0.066, 0.036], "tints": [[1, 1, 1], [0.86, 0.98, 0.82], [1.08, 0.88, 0.95], [0.80, 0.82, 0.86]] },
   "pattern": { "ridge": 0.0052, "say": "ridges run round the plate, about 5 mm apart: read off PMC4141178 fig. 1 f and 11 a" },
   "check": { "width": { "range": [8, null, 100], "unit": "cm", "say": "Width", "src": "forms.json worms_turbinaria: usually under 1 m; least: order" }, "surface": { "range": [2.5, 4.43, 7], "unit": "", "say": "Skin over ground covered, both sides", "src": "forms.json jantzen2013: 4.43; the span round it is ours" }, "thick": { "range": [2, null, 10], "unit": "mm", "say": "Plate thickness", "src": "guess, no figure found", "set": true } },
   "guesses": ["rim moves 3.2 cm a year", "thickness 6 mm", "length and height of the folds", "distance between tiers 6 cm", "colours, by eye from PMC4141178"] }

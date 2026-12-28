@@ -8,12 +8,22 @@ export const FIRM = 0, PIECE = 1, FLOOR = 2, CELL = .1, BIN = .25;
 export function survey(blocks, { size, seed = 1, per = 46, level = 0 }) {
   const cap = { n: 0 }; let P = new Float32Array(1 << 16), k = 0; // x y z nx ny nz open kind
   const push = (...v) => { if (k + 8 > P.length) { const q = new Float32Array(P.length * 2); q.set(P); P = q; } for (let i = 0; i < 8; i++) P[k++] = v[i]; };
+  const whole = anchored(blocks, level, size);
   for (const s of blocks) { const I = s.idx[Math.min(level, s.idx.length - 1)], ox = s.at[0] - BACK.EDGE * STEP, oz = s.at[1] - BACK.EDGE * STEP; let left = hash3(s.i, s.j, 1, seed), c = 0;
-    for (let t = 0; t < I.length; t += 3) { const a = I[t] * 4, b = I[t + 1] * 4, d = I[t + 2] * 4, p = s.p, n = s.n, m = s.m, ax = p[a] * STEP, ay = p[a + 1] * STEP, az = p[a + 2] * STEP, ux = p[b] * STEP - ax, uy = p[b + 1] * STEP - ay, uz = p[b + 2] * STEP - az, vx = p[d] * STEP - ax, vy = p[d + 1] * STEP - ay, vz = p[d + 2] * STEP - az, X = uy * vz - uz * vy, Y = uz * vx - ux * vz, Z = ux * vy - uy * vx, A = Math.sqrt(X * X + Y * Y + Z * Z) / 2;
+    for (let t = 0; t < I.length; t += 3) { if (!whole(s, I[t])) continue; const a = I[t] * 4, b = I[t + 1] * 4, d = I[t + 2] * 4, p = s.p, n = s.n, m = s.m, ax = p[a] * STEP, ay = p[a + 1] * STEP, az = p[a + 2] * STEP, ux = p[b] * STEP - ax, uy = p[b + 1] * STEP - ay, uz = p[b + 2] * STEP - az, vx = p[d] * STEP - ax, vy = p[d + 1] * STEP - ay, vz = p[d + 2] * STEP - az, X = uy * vz - uz * vy, Y = uz * vx - ux * vz, Z = ux * vy - uy * vx, A = Math.sqrt(X * X + Y * Y + Z * Z) / 2;
       const floor = (m[a] > 128) + (m[b] > 128) + (m[d] > 128) > 1, loose = !floor && (m[a + 1] + m[b + 1] + m[d + 1]) > 380; left += A * per * (floor ? .1 : 1);
       while (left >= 1) { left -= 1; let r = hash3(c, s.i, s.j, seed + 2), q = hash3(c++, s.i, s.j, seed + 3); if (r + q > 1) { r = 1 - r; q = 1 - q; } const w = 1 - r - q, g = i => { let x = n[i] / 63, z = n[i + 1] / 63, y = 1 - Math.abs(x) - Math.abs(z); if (y < 0) { const e = (1 - Math.abs(z)) * (x < 0 ? -1 : 1), f = (1 - Math.abs(x)) * (z < 0 ? -1 : 1); x = e; z = f; } return [x, y, z]; }, na = g(a), nb = g(b), nd = g(d), nx = na[0] * w + nb[0] * r + nd[0] * q, ny = na[1] * w + nb[1] * r + nd[1] * q, nz = na[2] * w + nb[2] * r + nd[2] * q, l = Math.hypot(nx, ny, nz) || 1;
-        push(ox + ax + ux * r + vx * q, ay + uy * r + vy * q - BACK.LOW, oz + az + uz * r + vz * q, nx / l, ny / l, nz / l, (n[a + 2] * w + n[b + 2] * r + n[d + 2] * q) / 63, floor ? FLOOR : loose ? PIECE : FIRM); } } }
+        push(ox + ax + ux * r + vx * q, ay + uy * r + vy * q - BACK.LOW, oz + az + uz * r + vz * q, nx / l, ny / l, nz / l, (n[a + 2] * w + n[b + 2] * r + n[d + 2] * q) / 63, floor || (m[a] > 128) * w + (m[b] > 128) * r + (m[d] > 128) * q > .3 /* near the one sandy corner */ ? FLOOR : loose ? PIECE : FIRM); } } }
   const S = finish(P.slice(0, k), size); S.skin = facesOf(blocks, size, level); S.per = per; return S;
+}
+/** Which points belong to the largest connected part of the drawn ground. Loose bits get nothing set on them: they may hang, or roll. */
+function anchored(blocks, level, size) {
+  const A = BACK.EDGE, E = A + Math.round(size / Math.sqrt(blocks.length) / STEP), W = .3 / STEP, rim = v => Math.abs(v - A) < W || Math.abs(v - E) < W;
+  const at = new Map(), up = [], to = new Map(), find = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+  for (const s of blocks) { const I = s.idx[Math.min(level, s.idx.length - 1)], n = s.p.length / 4, own = new Int32Array(n), X = Math.round(s.at[0] / STEP) + 1e6, Z = Math.round(s.at[1] / STEP) + 1e6;
+    for (let i = 0; i < n; i++) { const x = s.p[i * 4], z = s.p[i * 4 + 2], v = up.length; own[i] = v; up.push(v); if (!rim(x) && !rim(z)) continue; /* only points close to the border are shared between blocks */ const k = `${X + x},${s.p[i * 4 + 1]},${Z + z}`, u = at.get(k); if (u === undefined) at.set(k, v); else up[v] = find(u); }
+    for (let t = 0; t < I.length; t += 3) { const a = find(own[I[t]]); up[find(own[I[t + 1]])] = a; up[find(own[I[t + 2]])] = a; } to.set(s, own); }
+  const n = new Map(); let best = -1, most = 0; for (let i = 0; i < up.length; i++) { const r = find(i), c = (n.get(r) || 0) + 1; n.set(r, c); if (c > most) { most = c; best = r; } } return (s, i) => find(to.get(s)[i]) === best;
 }
 /** From bare points (8 numbers each: place, lean, openness 0 to 1, what lies there) to a survey. */
 export function finish(P, size) {
