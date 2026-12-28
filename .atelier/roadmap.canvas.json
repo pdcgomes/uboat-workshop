@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T15:18:47+00:00",
+ "updated": "2026-12-28T15:18:57+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -586,8 +586,8 @@
       },
       {
        "title": "The coral reef, first place with solid ground: small patch, then a slope with sand channels, then the whole reef",
-       "state": "todo",
-       "note": "corals and sea fans in the swell, shoals, reef fish with habits"
+       "state": "doing",
+       "note": "the ground without corals stands on the ground bench; next: corals settle where light, slope and shelter suit them"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -602,7 +602,7 @@
       {
        "title": "Cenotes and other wide overhead places: light falling in, still clear water, blurred layer where fresh meets salt water, bubbles gathering under the ceiling",
        "state": "todo",
-       "note": "after the reef: wide and beautiful, not tight caves"
+       "note": "a first rough room, 20 m across with one opening, came out of the reef ground tool; the real work follows after the reef"
       },
       {
        "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
