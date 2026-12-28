@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T12:19:48+00:00",
+ "updated": "2026-12-28T12:44:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Three things side by side: one body of froth with leading domes; whale skeletons into the main simulation; research for the reef and the seascape workshop.",
+  "doing": "Whale skeletons into the main simulation; a bench for single corals; the bubbles' new froth is being judged.",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -566,12 +566,12 @@
       {
        "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
        "state": "doing",
-       "note": "started: research first (how reefs are built and grow; how to make and draw ground on a phone), then the design. Made to serve every later place"
+       "note": "research done in a first round, design agreed: a place is a card of numbers, tools turn it into ground, corals and homes for animals. In progress: a bench for single corals (staghorn, dome, table), with a first speed test for the phone"
       },
       {
        "title": "The U-boat's water for every body that meets the surface: wash, run-off, thrown-back waves, spray and foam on hull, rocks, reef crests, wrecks, ice and on animals that breach",
        "state": "todo",
-       "note": "sea, spray, breakers, light and bubbles are free of the boat already; the wash along the hull must learn other shapes. Test: one rock in a swell"
+       "note": "the sums of the deck water, tried on a round rock, carry over; they need a new border and one common description of a body: seen from above, shoreline, line of contact, map of the skin. Test: one rock in a swell"
       },
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
@@ -1091,6 +1091,12 @@
    "decision": "The water built for the U-boat is used again everywhere, including how it meets surfaces",
    "why": "rocks will stand out of the sea; one water for hull, rock, reef, wreck and ice",
    "by": "you"
+  },
+  {
+   "at": "2026-12-28T12:44:23+00:00",
+   "decision": "Ground and corals are made beforehand from rules and sent as finished meshes; the browser only sets them out from a seed, sways and lights them",
+   "why": "building takes minutes, drawing must take milliseconds on a phone",
+   "by": "me"
   }
  ],
  "log": [
@@ -2245,6 +2251,14 @@
   {
    "at": "2026-12-28T12:19:48+00:00",
    "text": "The same water is to serve animals that break the surface: water streaming off a whale's back as it does off the hull"
+  },
+  {
+   "at": "2026-12-28T12:44:23+00:00",
+   "text": "Froth as one body with two or three leading domes is ready and with an independent judge. First round of reef research done; the key papers are now read in full from official open copies"
+  },
+  {
+   "at": "2026-12-28T12:44:23+00:00",
+   "text": "Started: a bench for single corals grown by rules"
   }
  ]
 }
