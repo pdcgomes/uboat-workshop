@@ -245,3 +245,72 @@ All of b0, b1, bw, lf, g0, g1, fb, cr, cn, wr, wm1, ah, dn, sd, tm, nf, ed, eg, 
 ## Again
 `bash tmp/old5.sh`, `bash tmp/new5.sh 5 side close below` (and 7), then `python3 tmp/v5.py strips/b_side.jpg r5old_side5 r5new_side5 r5old_side7 r5new_side7`. Rows: old 5, new 5, old 7, new 7. Checks: `tmp/last_r5.txt`, fresh breaths `tmp/last_r5_fresh.txt`.
 The three-row strips b_side, b_close, b_below of the round before were overwritten before they had been copied; put together again from their kept rows into `strips/round4/` (same recipe gives b_close2 and b_below2 byte for byte).
+
+# Step 2, fifth round (28 Dec): joining, the gap, the body of the cloud
+`src_r6/` is the state before it; its strips are in `strips/round5/`. Orders: the judge's five faults (no gap; no leader; cloud loses its body; head at .5 s not packed; froth like grit).
+
+## The cause, counted before anything was changed (`SRC=src_r6 node tmp/join6.mjs 20 24`, breaths 20 to 43, per breath in each half second)
+| from s | .5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 |
+|---|---|---|---|---|---|---|---|
+| joinings among large ones of the leading group | 4.3 | 4.5 | 2.0 | 1.0 | .6 | .25 | .17 |
+| tearings from above (Rayleigh-Taylor) | .8 | .9 | 1.5 | 1.8 | 1.7 | 1.4 | 1.0 |
+| time leaders spend touching, s | 3.4 | 2.4 | .9 | .4 | .3 | .1 | .1 |
+| air lost from edges of the leaders, cm3 | 59 | 59 | 56 | 48 | 47 | 30 | 28 |
+
+Largest three at 1.5 / 2.5 / 4 s: 72 60 54 / 72 61 53 / 66 55 49 mm. Share of all air in the leading .25 m: 36 % at 1.5 s, 16 % at 4 s.
+- **Too little draw, first of all.** After 1.5 s they hardly touch; three quarters of what touching there is happens side by side. A wake draws only what is under it; nothing in the model draws bodies that rise abreast.
+- **Tearing from above beats joining from 2 s on**: a dome of 60 mm lived .7 s on the average (own estimate of the pace, too fast).
+- **Loss at the edges** takes a fifth of the group's air each second (guessed share, three times that of step 1).
+- **Not** the cause: tearing straight after joining (rejoining of torn pieces .08 per breath) and bouncing.
+
+## Changed (src/breath.js; two numbers in src/breathview.js; water, page and mouth's face not touched)
+1. **Bodies abreast draw each other** (`at .18`): potential flow, pull 4.5 U2 a3/L4 (Biesheuvel & van Wijngaarden 1982), times a fitted share. Works on clipped rise speeds; with full speeds it fed on itself.
+2. **Slower tearing** (`rt .15`, was .3), **less loss at the edge** (`es 1.8`, was 3), faster thinning of the film side by side (`sd 2.5`, was 1.4), push outwards for bodies a little lower (`so .2`, was .15).
+3. **A lone dome lifts little froth** (`wm1 .04`, was .22), **a packed head carries its froth** (`pk2 .5` times how crowded it is; `fb 0`, was .3; the water going down beside a big one counts less in a crowd). This makes the gap late and not early.
+4. **Breath curve**: shorter full flow, longer dying off (`mn .12 fa .6 fp 1.5`; the sway's middle time follows, `tm = .5 main + .54`). More air at the start, a thinner tail.
+5. Eddies `ed 2.85 el .42 wa1 .25` (were 2.4, .36, .5), nozzle `g0 .047 b0 .74 cr .47` (were .042, .8, .52).
+6. **Sizes**: slope below 3.5 mm -1.5 (was -2; the published -3/2), above -3.2 (was -3.5). **Softness** of small ones .55 of a point (was .18), least fleck .75 of a point (was .55). No streaks, no change of wobble.
+
+## Numbers, old (src_r6) and now. Breaths 501 to 524: never used for choosing (20 to 43 were tuned on; 201, 301 and 401 on were looked at between settings, so they are not fresh)
+| | old | now |
+|---|---|---|
+| largest three at 2.5 s, mm | 74 62 54 | 83 70 59 |
+| largest three at 4 s, mm | 66 57 51 | 79 66 57 |
+| ones over 30 mm in the top .25 m at 4 s | 4.3 | 3.5 |
+| gap at 4 s, m (flow) | .23 | .33 |
+| from the top down to 3 % / 10 % of the froth at 4 s, m | .16 / .34 | .21 / .53 |
+| joinings in the leading group, 1.5 to 3 s | 3.3 | 3.3 |
+| tearings from above, 1.5 to 3 s | 3.8 | 3.1 |
+| froth among the leaders at .5 s, cm3 | 122 | 168 |
+| entrainment | .161 | .175 |
+| width at 4 s over 1 s | 2.74 | 2.62 |
+| **share of froth within .3 m of the middle at 4 s** | 25 % | **21 %, worse** |
+| **height of the froth at 4 s, m** | 1.38 | **1.46, worse** |
+
+The leaders are larger because they lose and tear less and start larger, **not** because more joinings happen after 1.5 s: that count did not rise.
+
+Red now: slope 6 to 40 mm -5.01 (limit -4.5; old -4.57, was red too, now worse). Number over 45 mm at 4 s 4.2 in the first ten breaths (limit 4), 3.6 and 3.9 in the two sets of 24. Ones touching at 1 s 10.3 to 11 (limit 10; old also red on the fresh set) and at 1.5 s 5.4 to 5.8 (limit 6; 6.04 on the fresh set). No limit moved.
+Eggs over 45 mm: 6 of 4256 (old 7 of 3864). Domes in 200 pictures: 5 under 4 mm (old 4), clean .90 (old .90). Mouth: step 4.6 mm, turn .77 degrees.
+
+**Computing** (this machine, not a phone): 3.8 to 4.2 ms, breath after breath 6.3, 6.3, 6.9, 7.0 in four runs (old, same hour: 6.5, 6.6, 7.8), so at the edge of 7.
+**Drawing**, rays per point, mean of ten breaths, old and now (`bash tmp/draw7.sh`, a count, not a time): beside 2.87, 2.56; close 4.95, 4.61; beside Light .56, .45; **close Light 1.05, 1.20: dearer**.
+
+## Fitted or guessed in this round
+All of at, rt, es, sd, so, wm1, pk2, fb, ed, el, wa1, g0, b0, cr, mn, fa, fp, tm, both softness numbers and the upper slope. Published: form of the pull, slope -3/2.
+Tried and dropped: eddies of .5 to .6 m (numbers better, but froth in clumps that left the picture); stirring by share of air (`ep`, off); wake width and inflow for bodies (`wb wd nl2`, neutral); `pk2 .8 fb -.5` (more froth in the head, but it hid the caps at 1 s: 12 to 22 cm3 over each of the top four, now 6 to 7.5, old 1.6 to 5.5: `tmp/cover.mjs`).
+
+## The five worst now (seen by me, breaths 5, 7, 11, 12, 13; no judge has seen this round)
+1. Cloud after 3 s: still tall, wide and thin, no compact middle; on the count worse than before. No eddy setting changed it. Next: froth's own drag on the water of the grid, not eddies.
+2. From below: breaths 5 and 13 still have five to eight discs of like size; one wide leader in 7, 11, 12 for part of the time only.
+3. At 1 s froth covers the caps in places (11, 13).
+4. Gap uneven: clear in 5, 12, 13, small in 7 and 11 till 3.5 s.
+5. Froth close up still fine and speckled in dense parts; middle sizes show only at the edges.
+Puffs in 7 and 11 reach the side of their strip picture from 2.5 s on; that is the strip's edge, not a cut in the breath.
+
+## Again
+`node breath.mjs flow|sizes|jump|cost`, `S0=500 [SRC=src_r6] node breath.mjs flow 24`, `[SRC=src_r6] node tmp/join6.mjs 501 24`, `node tmp/egg.mjs 24`, `bash tmp/draw7.sh`. Results: `tmp/last_r6.txt`, `last_r6_fresh.txt`, `last_r6_old.txt`, `join6_fresh.txt`. Rows: `bash tmp/new6.sh <breath> side close below`. Strips, old above new: `strips/b_side.jpg b_close.jpg b_below.jpg` (5, 7) and `b_side_11_13.jpg b_close_11_13.jpg b_below_11_13.jpg` (11, 12, 13). The other strips are of earlier rounds.
+
+## Where it stands: round four is the version in use (src = src_r6); round five is kept in src_round5
+Shuffled pictures of fresh breaths (51, 52, 53), an independent diver's eye, round four against five: beside 6 against 4.5, close 6 against 5.5, from below 5 against 5.5. Round five's domes lead better, but its stronger eddies tear the cloud into puffs and arms.
+Tried after that: round five's domes with calmer eddies (ed 2.2, el .34, wa1 .25). Froth near the middle at 4 s 29 % (round five 20 %), the gap stays, but the cloud becomes a tall column and the growth of its radius with height falls to .106 (limit .15, published about .18). So width and a compact body cannot both be had by the strength of made-up eddies.
+Next, by cause and not by setting: the water moved by the froth itself. A compact cloud is a ring of water carried up by its own bubbles; on cells of 4 to 5 cm that ring is washed out within a second. Either finer cells round the cloud (moving with it) or the ring put in as such (vortex elements shed by the froth). Then the domes of round five on top.
