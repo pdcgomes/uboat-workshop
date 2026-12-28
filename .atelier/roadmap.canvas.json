@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T18:33:05+00:00",
+ "updated": "2026-12-28T19:32:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: third round of the ground, last mends on three corals; then everything together on the Coral reef page",
+  "doing": "Reef: independent look at the whole, then its worst faults; next fish, sway and current",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -587,7 +587,7 @@
       {
        "title": "The coral reef, first place with solid ground: small patch, then a slope with sand channels, then the whole reef",
        "state": "doing",
-       "note": "first version to swim in stands: ground with staghorn, domes and tables. In progress: finer ground, straighter staghorn, six more forms. Then fish, sway and current"
+       "note": "second version to swim in stands: third ground, ten kinds of life. Being judged as a whole; then fish, sway and current"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -2326,6 +2326,10 @@
   {
    "at": "2026-12-28T18:33:05+00:00",
    "text": "Six more kinds of reef life stand on the reef: crusts, leafy plates, bushes, barrel sponge, sea fan, soft corals; heaviest view within the limit. Corals, repair, unlabelled: new table ahead in both pairs, staghorn a tie, but the earlier dome is clearly better, so it comes back with only its dead patch mended"
+  },
+  {
+   "at": "2026-12-28T19:32:44+00:00",
+   "text": "Reef ground, third version: ahead in all 14 unlabelled pairs; rubble of real branches to the back, no hanging stones, close views about a third cheaper to draw. Together with the mended corals and ten kinds of life it is now on the Coral reef page. A look at the whole reef by an independent reviewer is running"
   }
  ]
 }
