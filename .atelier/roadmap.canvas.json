@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T13:59:56+00:00",
+ "updated": "2026-12-28T14:04:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: block of ground, and the look at the first three corals. Humpback leap and tail dive on the skeleton. Bubbles from above: comparison",
+  "doing": "Reef: block of ground, and the second round for the first three corals. Humpback leap and tail dive on the skeleton",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -2271,6 +2271,14 @@
   {
    "at": "2026-12-28T13:59:37+00:00",
    "text": "Coral bench stands: staghorn, dome and table grow by rules from young to old, 20 of 20 colonies of each inside the measured ranges we have. Speed test with 300, 1000 and 3000 corals waits for a phone. An independent look at them is in progress. The block of reef ground has started. Bubbles: froth of single bubbles from above, being compared unlabelled"
+  },
+  {
+   "at": "2026-12-28T14:04:49+00:00",
+   "text": "One breath: seen from above, the froth is now single glinting bubbles that open into holes and drift outward, with small drops where big ones burst; undersides and flecks livelier. Unlabelled it is ahead in all five views (above 6 to 4, the others by half a point), after a repair for the views from below. On the private page"
+  },
+  {
+   "at": "2026-12-28T14:04:49+00:00",
+   "text": "First look at the corals by an independent reviewer: dome 4 to 7 of 10, staghorn 3 to 6, table 4 to 6. Second round started with real photographs from open papers: funnel foot for the table, leading cups for the staghorn, raised edges round dead patches on the dome, faster first growing"
   }
  ]
 }
