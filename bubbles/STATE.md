@@ -10,7 +10,7 @@ Check: `node check.mjs`. Pictures: `node strips.mjs name mm view count dt start`
 Impulse and spin with the added mass of the momentary shape; drag law of Tomiyama on the momentary width; wake as an oscillator the motion acts back on; mode 2,0 against the momentary Weber number (Loth); 76 further modes with own frequency and damping; for domes also a 64 x 64 field of gravity-capillary waves on the underside and waves round the edge, both pushed by a random pressure with a turbulent spectrum. Beads leave where the edge wave is highest and their air is taken from the dome.
 
 ## What the green table does and does not prove
-- **Not independent**: Davies-Taylor speed, Loth shape and Lunde-Perkins frequency are inputs, so agreement there shows only that the whole does not spoil them. The real tests are the reference runs (2, 6, 20 mm).
+- **Not independent**: Davies-Taylor speed, Loth shape and Lunde-Perkins frequency are inputs, so agreement there shows only that the whole does not spoil them. The real tests are the reference runs (2, 6, 20 mm) and the photographs.
 - **Fitted by hand**: side force of the wake, its frequency against size, onset width/height, strength of the random pressure, damping by the wake, bead rate and size. The side force at 4 mm and the edge and underside waves at 20 mm were lowered until the table was green; both now sit at the edge of their range.
 - Path amplitudes and dome wobble are held against own estimates, not measurements.
 - Air is exact because every shape is scaled to its volume; it is not a result.
@@ -22,13 +22,13 @@ Impulse and spin with the added mass of the momentary shape; drag law of Tomiyam
 1. **5 to 12 mm look like soft putty.** Lobes and waists of mode 3 and 4 too rounded and too separate; real ones are flatter, with a crisp edge and quick small ripples running over them. Next: narrower mode set round a flatter body, capillary ripples (l 9 to 16) by surface wave field as for the domes.
 2. **The dome never tears.** Real ones dent from above, split in two, lose a strip of the edge. Here only beads leave. Next: break-up in step 2, dome into two bodies with a smooth neck.
 3. **Beads are too tidy.** Smooth ellipsoids of nearly one size, thinly spread; a real wake has a dense veil of fine ones and pairs. Next: sizes over two decades, many more below .5 mm as points, swirl from the wake instead of random pushes.
-4. **From below the sky is a pale smoky blur**, too even; the bubble there lacks the hard black and white of real ones. Next: take the sea light and the surface from the app itself.
+4. **From below the sky is a pale smoky blur**, too even; the bubble there lacks the hard black and white of the photographs. Next: take the sea light and the surface from the app itself.
 5. **Refraction gives out at thin edges.** Fine comb lines near the rim and in the small windows on the underside when close; only one pass through the air, no beads seen through the dome. Next: finer back picture or a thickness fall-off near the rim.
 
 ## Cost
 Step and surface about 1.4 to 1.6 ms a picture on this machine (four cores shared), drawing not counted. The surface mesh (88 x 112) is 70 % of it. Not tried on a phone. To give up there first: mesh 48 x 64, underside field 32 x 32, 100 beads, back picture at half size.
 
-# Step 2, one breath: where it stands (first round; what the second changed is at the end)
+# Step 2, one breath: where it stands (first round; the second and third are at the end, the correction after the third is what holds now)
 Look: serve this folder, open `breath.html` (`?view=beside|below|close|domes&v=1.8&seed=2&slow=.1&light&depth=12`). Check: `node breath.mjs flow|sizes|jump|cost` (last run: `tmp/last.txt`). Pictures: `node bstrips.mjs name view start dt frames w h seed litres cols`; start may be `join:0:2` or `tear:0:2.3` (first such event after that second, camera on it). Page as on a phone: `node tmp/phone.mjs`.
 
 - `src/breathwater.js` water: 24 x 24 x 92 cells (4 to 14 cm wide, 5 cm high), open sides, pressure by over-relaxation, one equation for turbulence. A step is split over two pictures.
@@ -45,7 +45,7 @@ Order of events (packed froth, head, domes ahead, gap with veil, wide cloud, tai
 - A follower may be inside a leader's wake twice (near flow and grid); it is capped.
 
 ## The five worst after the first round (new list below)
-1. **Too many middling domes.** 4 to 5 over 45 mm at 4 s, beside footage with 2 or 3; they stay strewn over the head instead of gathering behind one leader. Next: stronger inward flow behind a dome, joining from the side.
+1. **Too many middling domes.** 4 to 5 over 45 mm at 4 s, beside a clip with 2 or 3; they stay strewn over the head instead of gathering behind one leader. Next: stronger inward flow behind a dome, joining from the side.
 2. **Cloud too even and too round after 3 s.** Real footage has a dense middle and frayed bays. Cells of 4 to 5 cm wash out the small eddies. Next: vorticity confinement or a less smearing transport (MacCormack).
 3. **Froth is even in tint, a little milky and flat**; real footage has hard white flecks beside black gaps. Next: shadow between bubbles, sun flecks by the size of the bubble, sea light from the app.
 4. **Domes too clean.** Fine lines where the far edge is seen through the top; bubbles behind a dome are not seen through it, only their glow. Next: picture of the froth as background for the refraction.
@@ -69,7 +69,7 @@ Order of events (packed froth, head, domes ahead, gap with veil, wide cloud, tai
 ## Numbers, old and new (ten breaths each, first two from one picture)
 | | old | new | held against |
 |---|---|---|---|
-| brightness 5 / 50 / 95 of 100 in the cloud, b_close | 62 / 78 / 159 | 61 / 87 / 203 | photograph 81 / 126 / 213 dense, 64 / 85 / 149 thin |
+| brightness 5 / 50 / 95 of 100 in the cloud, b_close | 62 / 78 / 159 | 61 / 87 / 203 | a real photograph 81 / 126 / 213 dense, 64 / 85 / 149 thin |
 | local contrast | .17 | .38 | photograph .25 to .28: ours .21 when blurred by .8 of a point, about as soft as a real photograph |
 | over 45 mm at 4 s | 4.5 | 3.1 | 2 to 4 |
 | over 45 mm at 1.5 s | 4.2 | 5.2 | 4 to 10 |
@@ -96,3 +96,94 @@ Strength of the eddies (1.6 times what the grid keeps) and their time to grow (1
 5. **Beads in domes are not the real ones**; a dome in dense froth shows its flecks smaller than those round it. From below the leaving bubbles still shrink away at 4.4 m.
 
 Not tried on a phone; software drawing 1.6 to 3 pictures a second, which says nothing about one.
+
+# Step 2, third round (28 Dec): from the mouth to the tail
+`src_r3/` is the state before it. Old above new: strips/b_side, b_mouth (.05 to .6 s), b_close, b_below; the pictures of round two are in `strips/round2/`; b_slow3 is new only, .1 s from picture to picture. Again: `bash tmp/pair3.sh name view start dt frames w h seed litres cols`, `bash tmp/v15.sh` for three of them, `python3 tmp/mid.py file width` for brightness. Checks: `node breath.mjs flow|sizes|jump|cost`, last run `tmp/last_r3.txt`. Drawing: `CAM=1 node tmp/samples3.mjs` (`OLD=1` for before).
+
+## Changed
+1. **Source**: two torn streams round an unseen head, big bodies carried off with a neck to the next one, froth torn off about each. Flow rises, wavers, fades, then dribbles 2 to 3 s. Curve, sides, yaw and drift with shear (.05 to .15 m/s) come from the seed; no seed given: another breath each time.
+2. **Veil**: air too fine for a parcel is carried on the water grid and counted in the balance. Marched at a third of the picture size, under the bubbles. Packed froth is drawn with it, whiter.
+3. **Domes**: bend, a longer side, dents from above, an arm that trails and tears off, height/width wandering for each.
+4. **From below**: froth light no longer cut, sea flashes softened (only in breathview.js; view.js is untouched).
+5. **Shutter**: streak by the way moved in 1/100 s, seen from a camera that follows the cloud; none in slow motion (1/100 s times the speed shown). Both rays are put where the outline really covers the point, so no grain. Softness grows with distance.
+6. **Small ones**: bent flakes. No wobble of shape under 2.5 mm, at most 3 % at 3 to 8 mm, 6 to 12 Hz (twice the pace of the path).
+7. Faults found on the way: bubbles read the water after the forces but before the pressure (jerk .146); fog of an older picture shown when steps are left out (strips only); fog hanging under the last cell of a crowd.
+
+## Numbers, before and now (flow: ten breaths)
+| | before | now | wanted |
+|---|---|---|---|
+| cloud over water beside, picture, seed 1, at 1 / 1.5 / 2.5 / 4 / 4.5 s | 3.24 / 2.70 / 1.94 / 1.59 / 1.44 | 3.09 / 1.84 / 1.61 / 1.59 / 1.50 | 1.5 to 1.65 at 4 to 5 s |
+| the same from below, 1.2 to 4.2 s | .86 to .95 | 1.62 to 1.54 | 1.7 |
+| share of air under 1 m at 4 s | - | .077 | .03 to .15, own |
+| number of 16 to 45 mm at 2.5 s | 18 | 50 | 25 to 90, own |
+| height/width of domes, spread | .002 | .10 | .05 to .13, own |
+| middle of the air at .5 s, spread between breaths, m | 0 | .053 | .04 to .15, own |
+| largest at 2.5 s, mm / over 45 mm at 1.5 and 4 s | - / 5.2 / 3.1 | 85 / 4.1 / 3.2 | 49 to 90 / 4 to 10 / 2 to 4 |
+| widening / width 4 s over 1 s | .17 / 2.78 | .158 / 2.75 | .15 to .30 / 1.6 to 2.8, both at the edge |
+| jerk | .028 | .076 | under .1 |
+| slope 6 to 40 mm | -4.97 RED | -4.67 RED | -4.5 to -2.5 |
+| computing, one breath / breath after breath, ms | 3.8 / 5.2 | 4.2 / 6.6 | 7 |
+| rays per point, beside / close | 2.26 / 5.48 | 2.58 / 5.69 (+14 %, +4 %) | +15 % |
+| the same in Light | .60 / 2.73 | .57 / 1.84 | less |
+
+- The way of measuring brightness (tmp/mid.py: median of the middle of the cloud, flecks in it) is new in this round, so "before" differs from the review's own numbers (1.0 at 2.5 s).
+- Other seeds at 4 / 4.5 s, measured just before the last change to the froth: 1.61 / 1.61, 1.46 / 1.38, 1.63 / 1.47. Seed 3 is too dark.
+- **At 1.5 s the froth is darker than before** (seeds 1 to 3: 1.84, 1.89, 2.36 for 2.70, 2.12, 2.49), though it was on the list of things not to touch.
+- Rays do not count the veil pass (16 steps on a ninth of the points) or the emptier squares (.8 to 2.8 per point beside, 3.5 to 5.5 close). The true cost may be over 15 %.
+- No old limit was moved. The checks no longer leave out bodies held at the mouth: nothing is held there now. All limits of the new lines are mine; the veil line leaves the flecks out, so it has its own (1.25 to 1.6 at 4 s).
+
+## Fitted or guessed
+Set by eye or until a number was right, so these prove nothing: brightness of veil (VL) and packed froth (PACK), share of fine air, size of the dribble, weight of the froth, exponent of small sizes, pace of tearing (cp, rt: until 4 or more were over 45 mm at 1.5 s), pace and depth of dents, bend and arm, flatness of flakes, softness.
+
+## The five worst now
+1. **Froth at .3 to 1.5 s not white and packed enough**: bubbles there are fewer and larger than in real footage, and thinner than in our own last round.
+2. **Domes sometimes look cut**: angular ends, an arm like a ramp, straight ridges (b_close, last two; b_slow3, first two).
+3. **Sizes of 20 to 40 mm still too few** (slope red); widening at the low edge of its range.
+4. **Veil is smooth at the size of a cell** (4 to 5 cm): soft edges and spots by themselves, and its brightness swings from breath to breath.
+5. **From below** the surface keeps its smoky swirls and the cloud is a little even. The mouth jumps back to its place at each new breath, while the water keeps the last one.
+
+Not tried on a phone. The page runs by itself without errors, normal, Light and at 1/10 (software drawing, where the guard turns Light on by itself), so the full drawing was seen only in the strips.
+
+# Step 2, correction after round three (28 Dec)
+`src_r3new/` is the state of round three. Strips now have three rows, round two (`src_r3/`), round three, now: b_side, b_mouth, b_close, b_close2 (seed 1), b_below, b_below2 (seed 2). Pictures of round three: `strips/round3/`. Again: `bash tmp/tri.sh name view start dt frames w h seed litres cols`, `bash tmp/tall.sh` for the main four with brightness. Domes: `OLD=folder node tmp/dome.mjs 200`, then `python3 tmp/dome.py folder`. Mouth: `node tmp/mj.mjs`. Checks: `tmp/last_r4.txt`.
+
+## Changed
+1. **Fine air is flecks now, not fog.** Each parcel carries up to 24 points of .3 to 1 mm that go with it; how much light each stands for comes from the fine air of its cell, shared among the parcels there. No parcel, no light. A weaker haze is left, only in cells with bubbles on all six sides, broken by noise of 2 to 4 cm that rises with the cloud. The flecks are drawing only: they are not in the balance of air as bubbles, they stand for the share the grid already counts.
+2. **Domes**: bend without kinks and weaker, dent a wide shallow bowl, arm a tapering strand with a round end (at least 4 mm) that breaks into beads. Only a third of the bodies bend fully or trail an arm.
+3. **Early froth** white again through the same flecks. No glass balls came back.
+4. **Mouth**: one place for all breaths. It swims back in the pause and what is left of the way is eased out: at most 4.6 mm and .65 degrees from picture to picture over five breaths.
+
+## Numbers
+| | round 2 | round 3 | now | wanted |
+|---|---|---|---|---|
+| beside, seed 1, .5 / 1 / 1.5 s | 4.31 / 3.24 / 2.70 | 4.32 / 3.08 / 1.83 | 4.42 / 3.21 / 2.33 | 2.3 to 2.7 at 1.5 s |
+| beside, 4 / 4.5 s | 1.59 / 1.44 | 1.59 / 1.51 | 1.51 / 1.42 | 1.3 to 1.5 at 4 s |
+| from below, seed 1, 1.2 to 4.2 s | .90 .86 .95 .90 | 1.62 1.62 1.59 1.53 | 1.47 1.27 1.23 1.11 | 1.25 to 1.4 |
+| from below, seed 2 | .91 .93 1.01 .98 | - | 1.75 1.83 1.44 1.25 | 1.25 to 1.4 |
+| domes, 200 pictures: upper outline under 4 mm radius | 2 | 25 | 8 | 0 |
+| least / middle radius, mm | 2.9 / 7.9 | 1.7 / 7.7 | 2.5 / 8.3 | 4 |
+| clean caps (outline fills .93 of its hull) | .79 | .70 | .74 | .67 |
+| breath after breath, ms | 5.2 | 6.6 | 6.4 | 7 |
+| slope 6 to 40 mm | -4.97 RED | -4.67 RED | -4.71 RED | -4.5 to -2.5 |
+
+- All other lines are in; widening .151 is at its very edge (.15).
+- The dome check looks at single bodies over 30 mm, not joined ones, and only at the upper outline without the two rim ends; the ragged underside is sharper than 4 mm in all three rounds.
+- The veil lines of breath.mjs still work out an even veil from the grid. They no longer describe what is drawn; the pictures do.
+- Drawing, estimated: rays beside 2.61, close 4.66 (round two 2.26, 5.48). New: 1.5 squares per point of flecks (no rays) and twice as many points to place, 150000 at most. Light less than before.
+- Fitted by eye and to the brightness: FV, FP, HV, HP, FSIDE, FUP, VL, and that flecks looking up are dimmed in thick froth (.85).
+
+## The five worst now
+1. **From below uneven from breath to breath**: seed 2 too bright to 2.2 s, seed 1 too dark at 4.2 s.
+2. **Groups of joining domes** make odd winged shapes (b_close, last picture); 8 of 200 single ones still have a curve that is too tight.
+3. **Close up at full speed the streaks are strong**: like rain under a dome, the largest as small bars with square ends.
+4. **Flecks bunch by the cell** (4 to 5 cm): bright patches at 2 to 3 s.
+5. **Sizes 20 to 40 mm too few** (red); smoky swirls of the surface from below.
+
+Not tried on a phone. The page runs here without errors, in Light and at 1/10; full quality was seen in the strips only.
+
+## Lead's tuning after the correction round
+Fresh pictures, shuffled, judged by an independent diver's eye: beside new 6 against 4.5, from below new 6 against 4, close new 4.5 against 6 (streaks like rain, flakes like shards, one dome upright as an egg). Changed after that:
+- exposure 1/320 s instead of 1/100 (bright water; real footage shows hardly any streak); bend of the flakes .8 instead of 2.2; spread of flatness smaller
+- light of the finest flecks: beside 1.25 (was 1.60), from below 3.60 (was 6.00)
+- a large bubble that has swallowed another no longer springs back beyond nearly round (floor on its height, extra damping near it: a guess, the ragged wake is not calculated)
+Open: number over 45 mm at 1.5 s is 3.7 (limit 4, not moved); slope of 6 to 40 mm still red; head at .5 to 1.5 s has too few big round lumps; domes from below look like cracked pebbles; joining groups winged.
