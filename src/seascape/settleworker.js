@@ -1,0 +1,12 @@
+// Works away from the picture: fetches or grows the shapes, walks over the ground as it comes in, settles, and lays the path for a slow swim.
+import { survey, lee } from './survey.js'; import { settle, flat } from './settle.js'; import { route } from './route.js'; import { openKinds, growKind, markOf } from './kinds.js'; import { place } from './ground.js';
+let mix = null, cards = null, card = null, kinds = null, S = null, L = null, holes = [], B = [], wish = 0, last = null; const send = (o, t = []) => postMessage(o, t);
+const slim = k => ({ ...k, levels: undefined });
+async function shapes(q) { const t = performance.now(), want = markOf(mix, cards); if (!q.fresh) try { const r = await fetch(q.file); if (r.ok) { const H = await openKinds(new Uint8Array(await r.arrayBuffer())); if (H.kinds.length === mix.kinds.reduce((a, k) => a + k.grow.length, 0)) { kinds = H.kinds; send({ did: 'kinds', kinds, stale: H.mark !== want, ms: performance.now() - t }); } } } catch (e) { console.warn('shapes not fetched: ' + e); }
+  if (!kinds) { const l = []; for (const k of mix.kinds) for (let i = 0; i < k.grow.length; i++) { l.push(await growKind(k, i, cards[k.card])); send({ did: 'step', n: l.length, of: mix.kinds.reduce((a, k) => a + k.grow.length, 0) }); } kinds = l; send({ did: 'kinds', kinds, grown: true, ms: performance.now() - t }); }
+  for (const k of kinds) k.tints = cards[k.card].colour?.tints; run(); }
+function run() { if (!kinds || !S || last === null) return; const t = performance.now(), r = settle(S, mix, kinds.map(slim), last, { deep: card.deep, lee: L, holes }), a = flat(r.list), hist = {}; for (const h of r.homes) hist[h.kind] = (hist[h.kind] || 0) + 1; const ms = performance.now() - t; send({ did: 'list', id: wish, seed: last, a, size: S.size, homes: r.homes, stands: r.stands, count: hist, numbers: r.numbers, ms }, [a.buffer]); if (!run.path) { run.path = true; send({ did: 'path', id: wish, path: route(S) }); } }
+onmessage = async e => { const q = e.data; if (q.do === 'start') { mix = q.mix; cards = q.cards; return shapes(q); }
+  if (q.do === 'ground') { card = q.card; wish = q.id; S = null; B = []; run.path = false; holes = place(card, q.seed).homes; return; }
+  if (q.do === 'blocks') { if (q.id !== wish) return; const t = performance.now(); S = survey(q.blocks, { size: card.size }); L = lee(S, card.swell.toward, card.deep); send({ did: 'survey', points: S.n, firm: S.area, ms: performance.now() - t }); return run(); }
+  if (q.do === 'seed') { last = q.seed; return run(); } };
