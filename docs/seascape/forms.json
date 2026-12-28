@@ -1,0 +1,3083 @@
+{
+ "about": "Growth forms for a tropical reef, first place Thailand. Ranges are [low, typical, high]. null means not found, not zero. Sources with read_in_full true were read in full. The other papers are known only from search extracts: check those values against the paper before they become a test.",
+ "normal_elevation_window": "share of 90 degrees between the horizontal and the surface normal, measured in the frame of the branch. A point grows only if its normal lies inside the window.",
+ "forms": [
+  {
+   "id": "staghorn",
+   "name": "Open branching (staghorn)",
+   "examples": [
+    "Acropora muricata"
+   ],
+   "numbers": {
+    "thicket_width": {
+     "range": [
+      null,
+      null,
+      1000
+     ],
+     "unit": "cm",
+     "src": [
+      "w_muricata"
+     ]
+    },
+    "branch_diameter": {
+     "range": [
+      10,
+      null,
+      19.9
+     ],
+     "unit": "mm",
+     "src": [
+      "acropora_groups"
+     ],
+     "note": "species group, not this species alone"
+    },
+    "branch_spacing_along_parent": {
+     "range": [
+      null,
+      8.73,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "modular2026"
+     ],
+     "note": "Acropora fragments; which species and which paper the extract quotes is not certain"
+    },
+    "branch_angle": {
+     "range": [
+      54,
+      66,
+      78
+     ],
+     "unit": "deg",
+     "src": [
+      "modular2026"
+     ],
+     "note": "66 with a spread of 12; same doubt as above"
+    },
+    "axial_corallite_outer": {
+     "range": [
+      1.9,
+      null,
+      2.2
+     ],
+     "unit": "mm",
+     "src": [
+      "vamizi"
+     ]
+    },
+    "share_of_live_coral_koh_phangan": {
+     "range": [
+      2.3,
+      null,
+      8.8
+     ],
+     "unit": "%",
+     "src": [
+      "phangan_reef2023"
+     ],
+     "note": "all branching corals, share of the living coral, not of the seabed; 8.8 in 2014, 2.3 in 2022, 4 to 6 m"
+    },
+    "colonies_over_1_m2": {
+     "range": [
+      null,
+      31,
+      null
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "maldives2016"
+     ],
+     "note": "living area over 10,000 cm2; read by eye from the figure, the text says 62; Maldives, 5 and 10 m"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     5,
+     null,
+     30
+    ],
+    "unit": "m",
+    "src": [
+     "w_muricata"
+    ]
+   },
+   "light": {
+    "text": "short compact branches in shallow water, more open ones deeper",
+    "src": [
+     "cotw_muricata"
+    ]
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "blue",
+     "brown",
+     "cream",
+     "pale tips"
+    ],
+    "src": [
+     "w_muricata"
+    ]
+   },
+   "growth": {
+    "method": "axial growth: tips advance, side branches start at a set distance",
+    "model": {
+     "normal_elevation_window": [
+      0.375,
+      1
+     ],
+     "branch_angle_deg": [
+      30,
+      60,
+      80
+     ],
+     "node_distance_in_polyp_steps": [
+      4,
+      6
+     ],
+     "node_tolerance_share": 0.25
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ],
+    "note": "the code uses 0.38; the paper has no check for branches that meet"
+   },
+   "variants": [],
+   "missing": [
+    "height of a colony",
+    "distance between neighbouring branches",
+    "colonies per m2"
+   ]
+  },
+  {
+   "id": "bushy",
+   "name": "Bushy clump (cauliflower)",
+   "examples": [
+    "Pocillopora verrucosa",
+    "Pocillopora damicornis"
+   ],
+   "numbers": {
+    "colony_width": {
+     "range": [
+      null,
+      null,
+      30
+     ],
+     "unit": "cm",
+     "src": [
+      "w_verrucosa"
+     ]
+    },
+    "colony_height_sample": {
+     "range": [
+      null,
+      10,
+      null
+     ],
+     "unit": "cm",
+     "src": [
+      "pocillo_flow_sim"
+     ],
+     "note": "two scanned colonies, 17 and 12 cm wide"
+    },
+    "gap_to_branch_width": {
+     "range": [
+      3,
+      null,
+      4
+     ],
+     "unit": "ratio",
+     "src": [
+      "pocillo_flow_sim"
+     ],
+     "note": "dense P. meandrina; about double in the open P. eydouxi"
+    },
+    "colonies_under_500_cm2": {
+     "range": [
+      null,
+      43,
+      null
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "maldives2016"
+     ],
+     "note": "under about 25 cm wide; read by eye from the figure; Maldives"
+    },
+    "branch_diameter": {
+     "range": [
+      10,
+      null,
+      20
+     ],
+     "unit": "mm",
+     "src": [
+      "w_verrucosa"
+     ]
+    },
+    "branch_diameter_exposed_acuta": {
+     "range": [
+      null,
+      6,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "pocillo_singapore"
+     ],
+     "note": "P. acuta, exposed sites"
+    },
+    "wart_height": {
+     "range": [
+      null,
+      null,
+      6
+     ],
+     "unit": "mm",
+     "src": [
+      "w_verrucosa"
+     ]
+    },
+    "corallite_diameter": {
+     "range": [
+      null,
+      1,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "w_verrucosa"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     1,
+     null,
+     54
+    ],
+    "unit": "m",
+    "src": [
+     "w_verrucosa"
+    ],
+    "note": "most common 1 to 15; P. acuta at Singapore common at 0 to 4, hardly beyond 6 (pocillo_singapore)"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": "strong flow: thicker branches, closer together; weak flow: thin and open",
+    "src": [
+     "pocillo_flow2014",
+     "pocillo_singapore"
+    ]
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "greenish",
+     "pink",
+     "yellow-brown",
+     "pale brown",
+     "blue-brown"
+    ],
+    "src": [
+     "w_damicornis",
+     "w_verrucosa"
+    ]
+   },
+   "growth": {
+    "method": "surface growth that starves in its own hollows",
+    "model": {
+     "normal_elevation_window": [
+      0.01,
+      1
+     ]
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ],
+    "note": "the paper says this rule cannot make open colonies with clear branches"
+   },
+   "variants": [],
+   "missing": [
+    "colonies per m2"
+   ]
+  },
+  {
+   "id": "table",
+   "name": "Table and corymbose",
+   "examples": [
+    "Acropora hyacinthus",
+    "variant: Acropora digitifera, Acropora nasuta"
+   ],
+   "numbers": {
+    "table_width": {
+     "range": [
+      10,
+      null,
+      180
+     ],
+     "unit": "cm",
+     "src": [
+      "hyacinthus_3d2017"
+     ],
+     "note": "24 colonies picked for study, Lizard Island, 0 to 6 m; not a maximum"
+    },
+    "colonies_over_1_m2": {
+     "range": [
+      null,
+      47,
+      null
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "maldives2016"
+     ],
+     "note": "living area over 10,000 cm2, so wider than about 113 cm; read by eye from the figure; Maldives, 5 and 10 m"
+    },
+    "canopy_gap": {
+     "range": [
+      20,
+      null,
+      null
+     ],
+     "unit": "cm",
+     "src": [
+      "table_shelter"
+     ],
+     "note": "gap under the tables that large fish used; a lower bound"
+    },
+    "branchlet_diameter": {
+     "range": [
+      2.5,
+      null,
+      5
+     ],
+     "unit": "mm",
+     "src": [
+      "hyacinthus_plazi",
+      "hyacinthus_revision"
+     ]
+    },
+    "branchlet_length": {
+     "range": [
+      5,
+      null,
+      25
+     ],
+     "unit": "mm",
+     "src": [
+      "hyacinthus_revision",
+      "hyacinthus_plazi"
+     ]
+    },
+    "axial_corallite_outer": {
+     "range": [
+      1,
+      null,
+      2
+     ],
+     "unit": "mm",
+     "src": [
+      "hyacinthus_plazi"
+     ]
+    },
+    "radius_growth": {
+     "range": [
+      1.1,
+      5.6,
+      10.5
+     ],
+     "unit": "cm/year",
+     "src": [
+      "hyacinthus_3d2017"
+     ],
+     "note": "centre to edge, so the width grows twice as fast; typical value from 6 colonies, standard error 1.8; low and high from other studies the paper lists"
+    },
+    "yearly_loss_without_cyclone": {
+     "range": [
+      null,
+      6.6,
+      null
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "dislodge"
+     ]
+    },
+    "stalk_growth": {
+     "range": [
+      null,
+      1.51,
+      null
+     ],
+     "unit": "cm/year",
+     "src": [
+      "hyacinthus_3d2017"
+     ],
+     "note": "mostly thicker, hardly longer; the colony height did not change"
+    },
+    "dead_table_volume_loss": {
+     "range": [
+      null,
+      52,
+      null
+     ],
+     "unit": "%/year",
+     "src": [
+      "hyacinthus_3d2017"
+     ],
+     "note": "7 dead colonies"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     1,
+     null,
+     25
+    ],
+    "unit": "m",
+    "src": [
+     "w_hyacinthus"
+    ]
+   },
+   "light": {
+    "text": "upper slope, full light",
+    "src": [
+     "w_hyacinthus"
+    ]
+   },
+   "flow": {
+    "text": "rare where waves are extreme; top-heavy with a small foot, so storms take them first; it is the ground under the foot that breaks, not the coral",
+    "src": [
+     "dislodge"
+    ]
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [],
+    "src": []
+   },
+   "growth": {
+    "method": "grow a stalk upwards, then only sideways; clothe the top with small upright branchlets",
+    "model": {
+     "normal_elevation_window_phase1": [
+      0.3,
+      1
+     ],
+     "normal_elevation_window_phase2": [
+      0,
+      0.24
+     ],
+     "switch_after_steps": 30
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ],
+    "note": "30 steps are 3 years; the code uses 0.295"
+   },
+   "variants": [
+    {
+     "name": "corymbose cushion",
+     "branch_diameter": {
+      "range": [
+       10,
+       null,
+       19.9
+      ],
+      "unit": "mm",
+      "src": [
+       "digitifera_plazi"
+      ]
+     },
+     "branch_length": {
+      "range": [
+       null,
+       null,
+       30
+      ],
+      "unit": "mm",
+      "src": [
+       "digitifera_plazi"
+      ],
+      "note": "another treatment of the species gives 12 to 16 mm diameter and up to 30 mm length"
+     },
+     "axial_corallite_outer": {
+      "range": [
+       2.2,
+       null,
+       3.8
+      ],
+      "unit": "mm",
+      "src": [
+       "digitifera_plazi"
+      ]
+     },
+     "method": "same, without the sideways phase"
+    },
+    {
+     "name": "nasuta",
+     "branch_diameter": {
+      "range": [
+       null,
+       null,
+       12
+      ],
+      "unit": "mm",
+      "src": [
+       "w_nasuta"
+      ]
+     },
+     "axial_corallite_outer": {
+      "range": [
+       2.1,
+       null,
+       2.7
+      ],
+      "unit": "mm",
+      "src": [
+       "vamizi"
+      ]
+     }
+    }
+   ],
+   "missing": [
+    "largest width",
+    "plate thickness",
+    "stalk height and thickness",
+    "colours"
+   ]
+  },
+  {
+   "id": "massive",
+   "name": "Massive dome",
+   "examples": [
+    "Porites lutea",
+    "Porites lobata"
+   ],
+   "numbers": {
+    "colony_width": {
+     "range": [
+      null,
+      null,
+      400
+     ],
+     "unit": "cm",
+     "src": [
+      "w_lutea"
+     ],
+     "note": "lutea; lobata to 600 (w_lobata); one measured colony 1040 wide and 530 high (porites_goolboodi)"
+    },
+    "height_to_width": {
+     "range": [
+      0.65,
+      0.82,
+      0.99
+     ],
+     "unit": "ratio",
+     "src": [
+      "porites_env1999"
+     ],
+     "note": "mean 0.82, SD 0.17, 245 colonies 0.2 to 0.5 m high; 0.51 for the 10.4 m colony (porites_goolboodi)"
+    },
+    "corallite_diameter": {
+     "range": [
+      1,
+      null,
+      1.5
+     ],
+     "unit": "mm",
+     "src": [
+      "w_lutea"
+     ]
+    },
+    "growth": {
+     "range": [
+      0.7,
+      null,
+      1.21
+     ],
+     "unit": "cm/year",
+     "src": [
+      "llabres2024",
+      "porites_goolboodi"
+     ],
+     "note": "of the radius; 0.7 is a mean rate cited by the growth model paper, 1.21 the rate used to date one colony 10.4 m wide to 421 to 438 years; lobata \"sometimes as little as 1\" (w_lobata)"
+    },
+    "share_of_live_coral_koh_phangan": {
+     "range": [
+      69.9,
+      null,
+      84.2
+     ],
+     "unit": "%",
+     "src": [
+      "phangan_reef2023"
+     ],
+     "note": "share of the living coral; 84.2 in 2014, 69.9 in 2022"
+    },
+    "colonies_under_500_cm2": {
+     "range": [
+      null,
+      33,
+      null
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "maldives2016"
+     ],
+     "note": "under about 25 cm wide; read by eye from the figure; Maldives"
+    },
+    "living_surface_per_flat_area": {
+     "range": [
+      null,
+      2.31,
+      null
+     ],
+     "unit": "ratio",
+     "src": [
+      "jantzen2013"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     30
+    ],
+    "unit": "m",
+    "src": [
+     "w_lobata"
+    ]
+   },
+   "light": {
+    "text": "flatter with depth, plates by about 29 m in one photographed case",
+    "src": [
+     "light_shape"
+    ]
+   },
+   "flow": {
+    "text": "encrusting on exposed slopes, large domes in calm water (lobata)",
+    "src": [
+     "w_lobata"
+    ]
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "cream",
+     "yellow",
+     "tan",
+     "greenish"
+    ],
+    "src": [
+     "w_lutea",
+     "w_lobata",
+     "porites_goolboodi"
+    ]
+   },
+   "growth": {
+    "method": "every surface point grows along its normal at the same speed",
+    "model": {
+     "normal_elevation_window": [
+      0,
+      1
+     ]
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ]
+   },
+   "variants": [
+    {
+     "name": "microatoll",
+     "text": "on the flat growth stops at low tide level: flat dead top, living rim; up to 600 cm wide",
+     "src": [
+      "https://en.wikipedia.org/wiki/Microatoll"
+     ]
+    }
+   ],
+   "missing": [
+    "colonies per m2"
+   ]
+  },
+  {
+   "id": "brain",
+   "name": "Brain and honeycomb",
+   "examples": [
+    "Platygyra daedalea",
+    "Leptoria",
+    "Goniastrea",
+    "Dipsastraea speciosa"
+   ],
+   "numbers": {
+    "colony_width": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "cm",
+     "src": []
+    },
+    "valley_width_platygyra": {
+     "range": [
+      null,
+      5,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "oman_guide"
+     ]
+    },
+    "valley_width_leptoria": {
+     "range": [
+      3,
+      null,
+      4
+     ],
+     "unit": "mm",
+     "src": [
+      "reefs_guide"
+     ]
+    },
+    "corallite_diameter_favites": {
+     "range": [
+      6,
+      null,
+      20
+     ],
+     "unit": "mm",
+     "src": [
+      "wa_guide"
+     ]
+    },
+    "corallite_diameter_dipsastraea": {
+     "range": [
+      10,
+      null,
+      15
+     ],
+     "unit": "mm",
+     "src": [
+      "w_dipsastraea"
+     ]
+    },
+    "wall_between_corallites_dipsastraea": {
+     "range": [
+      3,
+      null,
+      6
+     ],
+     "unit": "mm",
+     "src": [
+      "w_dipsastraea"
+     ]
+    },
+    "sweeper_tentacle_length": {
+     "range": [
+      20,
+      39,
+      65
+     ],
+     "unit": "mm",
+     "src": [
+      "platygyra_sweep"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     30
+    ],
+    "unit": "m",
+    "src": [
+     "w_platygyra"
+    ]
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [],
+    "src": []
+   },
+   "growth": {
+    "method": "dome as for massive; pattern by reaction and diffusion on the surface",
+    "model": {
+     "gray_scott": {
+      "diff_a": 0.18,
+      "diff_b": 0.09,
+      "steps": 1000,
+      "dt": 1.0,
+      "mesh_scale": 0.5
+     },
+     "labyrinth_feed_kill": [
+      0.055,
+      0.0623
+     ],
+     "honeycomb_feed_kill": [
+      0.07,
+      0.0613
+     ]
+    },
+    "src": [
+     "infinigen"
+    ],
+    "note": "kill = sqrt(feed)/2 - feed, less 0.001 for the honeycomb; computed from the code. An artist's setting, not fitted to a coral"
+   },
+   "variants": [],
+   "missing": [
+    "colony width",
+    "depth of the valleys",
+    "colours",
+    "colonies per m2"
+   ]
+  },
+  {
+   "id": "column",
+   "name": "Columns",
+   "examples": [
+    "Pavona clavus",
+    "Porites cylindrica",
+    "Heliopora coerulea"
+   ],
+   "numbers": {
+    "colony_width": {
+     "range": [
+      10,
+      null,
+      1000
+     ],
+     "unit": "cm",
+     "src": [
+      "w_pavona"
+     ]
+    },
+    "column_height": {
+     "range": [
+      null,
+      null,
+      20
+     ],
+     "unit": "cm",
+     "src": [
+      "w_pavona"
+     ]
+    },
+    "column_diameter": {
+     "range": [
+      30,
+      null,
+      50
+     ],
+     "unit": "mm",
+     "src": [
+      "w_pavona"
+     ]
+    },
+    "column_diameter_cylindrica": {
+     "range": [
+      null,
+      13,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "w_cylindrica"
+     ],
+     "note": "\"about half an inch\""
+    },
+    "corallite_diameter": {
+     "range": [
+      2.5,
+      null,
+      3.5
+     ],
+     "unit": "mm",
+     "src": [
+      "w_pavona"
+     ]
+    },
+    "growth": {
+     "range": [
+      0.9,
+      null,
+      1.3
+     ],
+     "unit": "cm/year",
+     "src": [
+      "w_pavona"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     2,
+     null,
+     40
+    ],
+    "unit": "m",
+    "src": [
+     "w_pavona"
+    ],
+    "note": "cylindrica 1 to 11, seen to 20 (w_cylindrica)"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": "often where there is current",
+    "src": [
+     "w_pavona"
+    ]
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "cream",
+     "yellow",
+     "brown",
+     "pale grey",
+     "blue",
+     "green"
+    ],
+    "src": [
+     "w_pavona",
+     "w_cylindrica"
+    ]
+   },
+   "growth": {
+    "method": "only steep-facing parts grow",
+    "model": {
+     "normal_elevation_window": [
+      0.375,
+      1
+     ]
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ],
+    "note": "the code uses 0.378"
+   },
+   "variants": [],
+   "missing": [
+    "colonies per m2",
+    "gap between columns"
+   ]
+  },
+  {
+   "id": "encrusting",
+   "name": "Encrusting sheet",
+   "examples": [
+    "Montipora capitata (also plates and branches)",
+    "crustose coralline algae"
+   ],
+   "numbers": {
+    "patch_width": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "cm",
+     "src": []
+    },
+    "thickness": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "mm",
+     "src": []
+    },
+    "wart_width_montipora": {
+     "range": [
+      null,
+      3,
+      null
+     ],
+     "unit": "mm",
+     "src": [
+      "pocillo_flow_sim"
+     ]
+    },
+    "wart_height_montipora": {
+     "range": [
+      3,
+      null,
+      4
+     ],
+     "unit": "mm",
+     "src": [
+      "pocillo_flow_sim"
+     ],
+     "note": "the paper gives it as length"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     20
+    ],
+    "unit": "m",
+    "src": [
+     "w_capitata"
+    ],
+    "note": "Montipora capitata, a central Pacific species"
+   },
+   "light": {
+    "text": "coralline crusts also live in deep shade",
+    "src": [
+     "w_coralline"
+    ]
+   },
+   "flow": {
+    "text": "the usual form of Porites lobata on exposed slopes",
+    "src": [
+     "w_lobata"
+    ]
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "pale brown with white bumps",
+     "pink (coralline crusts)"
+    ],
+    "src": [
+     "w_capitata",
+     "w_coralline"
+    ]
+   },
+   "growth": {
+    "method": "grows sideways over the ground, a paint of the terrain rather than a mesh",
+    "model": {
+     "normal_elevation_window_tested": [
+      [
+       0,
+       0.9
+      ],
+      [
+       0,
+       0.81
+      ],
+      [
+       0,
+       0.75
+      ],
+      [
+       0,
+       0.72
+      ]
+     ]
+    },
+    "src": [
+     "llabres2024",
+     "gcgm_code"
+    ]
+   },
+   "variants": [],
+   "missing": [
+    "patch width",
+    "thickness"
+   ]
+  },
+  {
+   "id": "foliose",
+   "name": "Plates and whorls",
+   "examples": [
+    "Montipora foliosa",
+    "Turbinaria mesenterina",
+    "Turbinaria reniformis",
+    "Pachyseris speciosa"
+   ],
+   "numbers": {
+    "colony_width_turbinaria": {
+     "range": [
+      null,
+      null,
+      100
+     ],
+     "unit": "cm",
+     "src": [
+      "worms_turbinaria"
+     ],
+     "note": "\"usually under 1 m\", larger on fringing reefs"
+    },
+    "colony_width_pachyseris": {
+     "range": [
+      null,
+      null,
+      200
+     ],
+     "unit": "cm",
+     "src": [
+      "traits_foliosa"
+     ]
+    },
+    "plate_thickness": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "mm",
+     "src": []
+    },
+    "corallite_diameter_turbinaria": {
+     "range": [
+      1.5,
+      null,
+      3.5
+     ],
+     "unit": "mm",
+     "src": [
+      "w_turbinaria",
+      "traits_foliosa"
+     ]
+    },
+    "corallite_width_foliosa": {
+     "range": [
+      0.6,
+      null,
+      0.9
+     ],
+     "unit": "mm",
+     "src": [
+      "traits_foliosa"
+     ]
+    },
+    "share_of_live_coral_koh_phangan": {
+     "range": [
+      6.8,
+      null,
+      27.6
+     ],
+     "unit": "%",
+     "src": [
+      "phangan_reef2023"
+     ],
+     "note": "share of the living coral, not of the seabed; 6.8 in 2014, 27.6 in 2022, 4 to 6 m"
+    },
+    "living_surface_per_flat_area": {
+     "range": [
+      null,
+      4.43,
+      null
+     ],
+     "unit": "ratio",
+     "src": [
+      "jantzen2013"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     null
+    ],
+    "unit": "m",
+    "src": []
+   },
+   "light": {
+    "text": "flatter and less upright in weak light",
+    "src": [
+     "light_shape"
+    ]
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "rigid",
+    "basis": "stone skeleton; no visible bending"
+   },
+   "colours": {
+    "list": [
+     "yellow-green (Turbinaria reniformis)"
+    ],
+    "src": [
+     "w_turbinaria"
+    ]
+   },
+   "growth": {
+    "method": "edge growth: a sheet lengthens at its rim and buckles",
+    "model": {
+     "differential_growth": {
+      "max_polygons": 400,
+      "repulsion_radius": 2,
+      "inhibit_shell": 1
+     }
+    },
+    "src": [
+     "infinigen"
+    ],
+    "note": "artist's setting"
+   },
+   "variants": [],
+   "missing": [
+    "plate thickness",
+    "distance between whorls",
+    "depth range"
+   ]
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom coral (free-living)",
+   "examples": [
+    "Fungia fungites"
+   ],
+   "numbers": {
+    "disc_width": {
+     "range": [
+      null,
+      null,
+      30
+     ],
+     "unit": "cm",
+     "src": [
+      "w_fungia"
+     ]
+    },
+    "share_of_hard_coral_koh_tao": {
+     "range": [
+      null,
+      13.7,
+      null
+     ],
+     "unit": "%",
+     "src": [
+      "kohtao_scott2017"
+     ],
+     "note": "97 transects, 2014"
+    },
+    "share_of_live_coral_koh_phangan": {
+     "range": [
+      0.2,
+      null,
+      0.3
+     ],
+     "unit": "%",
+     "src": [
+      "phangan_reef2023"
+     ],
+     "note": "share of the living coral, not of the seabed"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     8
+    ],
+    "unit": "m",
+    "src": [
+     "kohtao_bleach2010"
+    ],
+    "note": "Koh Tao; flats and upper slopes, 3 to 8 on the slope; another extract says shallower than 7"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "loose",
+    "basis": "lies free on the ground"
+   },
+   "colours": {
+    "list": [
+     "white",
+     "pink",
+     "red",
+     "purple",
+     "blue",
+     "yellow"
+    ],
+    "src": [
+     "w_fungia"
+    ]
+   },
+   "growth": {
+    "method": "a single disc with radial ribs; scatter in groups",
+    "model": null,
+    "src": []
+   },
+   "variants": [],
+   "missing": [
+    "typical width",
+    "colonies per m2 in a group"
+   ]
+  },
+  {
+   "id": "leather",
+   "name": "Leather coral",
+   "examples": [
+    "Sarcophyton glaucum",
+    "Sinularia",
+    "Lobophytum"
+   ],
+   "numbers": {
+    "colony_width": {
+     "range": [
+      null,
+      null,
+      80
+     ],
+     "unit": "cm",
+     "src": [
+      "sarco_guide"
+     ]
+    },
+    "colony_height": {
+     "range": [
+      null,
+      null,
+      40
+     ],
+     "unit": "cm",
+     "src": [
+      "sarco_guide"
+     ]
+    },
+    "cap_width_collected": {
+     "range": [
+      18,
+      null,
+      20
+     ],
+     "unit": "cm",
+     "src": [
+      "sarco_guide"
+     ],
+     "note": "colonies taken for one culture study"
+    },
+    "polyp_length": {
+     "range": [
+      8,
+      null,
+      9
+     ],
+     "unit": "mm",
+     "src": [
+      "sarco_growth"
+     ]
+    },
+    "polyp_diameter": {
+     "range": [
+      0.8,
+      null,
+      0.9
+     ],
+     "unit": "mm",
+     "src": [
+      "sarco_growth"
+     ]
+    },
+    "best_flow_sinularia_flexibilis": {
+     "range": [
+      null,
+      11,
+      null
+     ],
+     "unit": "cm/s",
+     "src": [
+      "sinularia_flow2007"
+     ]
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     null
+    ],
+    "unit": "m",
+    "src": []
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": "flat rigid Lobophytum and Sinularia in strong surge; upright pliable Sarcophyton sheds sand",
+    "src": [
+     "softcoral_thai2010"
+    ]
+   },
+   "stiffness_class": {
+    "class": "soft body, stiff to pliable by genus",
+    "basis": "described in the Thai survey; no stiffness measured"
+   },
+   "colours": {
+    "list": [],
+    "src": []
+   },
+   "growth": {
+    "method": "stalk plus a cap whose rim grows faster than its middle",
+    "model": {
+     "differential_growth": {
+      "max_polygons": 1000,
+      "noise": 2.0,
+      "dt": 0.25
+     }
+    },
+    "src": [
+     "infinigen"
+    ],
+    "note": "artist's setting"
+   },
+   "variants": [
+    {
+     "name": "pulsing Xenia",
+     "polyp_width": {
+      "range": [
+       1.3,
+       null,
+       1.85
+      ],
+      "unit": "cm",
+      "src": [
+       "xenia_pulse"
+      ],
+      "note": "examples in the paper"
+     },
+     "pulse_period_in_colony": {
+      "range": [
+       1.79,
+       1.89,
+       1.99
+      ],
+      "unit": "s",
+      "src": [
+       "xenia_pulse"
+      ],
+      "note": "mean and spread; single polyps 2.26 with a spread of 0.42; goes on at night"
+     },
+     "method": "eight tentacles that open and close, each polyp with its own phase"
+    }
+   ],
+   "missing": [
+    "depth range",
+    "typical size",
+    "natural frequency",
+    "colours"
+   ]
+  },
+  {
+   "id": "soft_tree",
+   "name": "Soft coral tree",
+   "examples": [
+    "Dendronephthya"
+   ],
+   "numbers": {
+    "height_australis": {
+     "range": [
+      32,
+      null,
+      67
+     ],
+     "unit": "cm",
+     "src": [
+      "dendro_australis"
+     ],
+     "note": "largest heights of the watched colonies; an Australian species"
+    },
+    "extension": {
+     "range": [
+      null,
+      null,
+      360
+     ],
+     "unit": "%",
+     "src": [
+      "dendro_australis"
+     ],
+     "note": "grows with the current, later than it"
+    },
+    "flow_for_feeding": {
+     "range": [
+      10,
+      null,
+      25
+     ],
+     "unit": "cm/s",
+     "src": [
+      "dendro_flow"
+     ]
+    },
+    "flow_polyps_open": {
+     "range": [
+      3,
+      null,
+      25
+     ],
+     "unit": "cm/s",
+     "src": [
+      "w_hemprichi"
+     ]
+    },
+    "cover_similan": {
+     "range": [
+      null,
+      null,
+      3.8
+     ],
+     "unit": "%",
+     "src": [
+      "softcoral_similan"
+     ],
+     "note": "West of Eden, 2011"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     15,
+     null,
+     20
+    ],
+    "unit": "m",
+    "src": [
+     "softcoral_similan"
+    ],
+    "note": "where cover was highest at Similan; hemprichi 1 to 32 in the Red Sea (w_hemprichi)"
+   },
+   "light": {
+    "text": "lives without light",
+    "src": [
+     "dendro_flow"
+    ]
+   },
+   "flow": {
+    "text": "rock and dead coral, in current",
+    "src": [
+     "softcoral_similan"
+    ]
+   },
+   "stiffness_class": {
+    "class": "limp",
+    "basis": "held up by water inside; deformed above 25 cm/s"
+   },
+   "colours": {
+    "list": [
+     "pink",
+     "orange",
+     "clear trunk"
+    ],
+    "src": [
+     "w_hemprichi"
+    ]
+   },
+   "growth": {
+    "method": "branching tree with bunches at the tips; size is a slow state driven by the current",
+    "model": null,
+    "src": []
+   },
+   "variants": [],
+   "missing": [
+    "size of the Andaman species",
+    "colonies per m2"
+   ]
+  },
+  {
+   "id": "fan",
+   "name": "Sea fan",
+   "examples": [
+    "Annella reticulata",
+    "Annella mollis",
+    "Melithaea",
+    "comparison: Gorgonia ventalina"
+   ],
+   "numbers": {
+    "height_annella": {
+     "range": [
+      30,
+      null,
+      100
+     ],
+     "unit": "cm",
+     "src": [
+      "annella_seahorse"
+     ],
+     "note": "only fans that carried pygmy seahorses, judged by eye; not a maximum"
+    },
+    "height_muricella": {
+     "range": [
+      25,
+      null,
+      100
+     ],
+     "unit": "cm",
+     "src": [
+      "annella_seahorse"
+     ],
+     "note": "same"
+    },
+    "mesh_size": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "mm",
+     "src": [],
+     "note": "long meshes in the middle of A. mollis, small many-sided ones in A. reticulata (annella_seahorse)"
+    },
+    "branch_diameter": {
+     "range": [
+      0.25,
+      null,
+      0.5
+     ],
+     "unit": "mm",
+     "src": [
+      "gorgonian_leak2023"
+     ],
+     "note": "values used in a model for a small and a larger fan; not measured on Annella"
+    },
+    "gap_to_branch_width": {
+     "range": [
+      1.3,
+      null,
+      4
+     ],
+     "unit": "ratio",
+     "src": [
+      "gorgonian_leak2023"
+     ],
+     "note": "gorgonians in general"
+    },
+    "flow_for_feeding_subergorgia": {
+     "range": [
+      7,
+      8,
+      9
+     ],
+     "unit": "cm/s",
+     "src": [
+      "gorgonian_leak2023"
+     ],
+     "note": "cited there; Melithaea 4 to 40, Acanthogorgia 2 to 22"
+    },
+    "height_ventalina": {
+     "range": [
+      24,
+      null,
+      40
+     ],
+     "unit": "cm",
+     "src": [
+      "ventalina_stjohn2020"
+     ],
+     "note": "yearly means; Caribbean, 9 and 14 m; largest 60 to 100"
+    },
+    "density_ventalina": {
+     "range": [
+      0.64,
+      null,
+      1.51
+     ],
+     "unit": "colonies/m2",
+     "src": [
+      "ventalina_stjohn2020"
+     ],
+     "note": "Caribbean; for comparison only"
+    },
+    "growth_ventalina": {
+     "range": [
+      2.8,
+      null,
+      4.9
+     ],
+     "unit": "cm/year",
+     "src": [
+      "ventalina_stjohn2020"
+     ]
+    },
+    "ragged_share_ventalina": {
+     "range": [
+      7,
+      null,
+      20
+     ],
+     "unit": "% of colonies",
+     "src": [
+      "ventalina_stjohn2020"
+     ],
+     "note": "7 to 10 in calm years, 16 to 20 after two hurricanes"
+    },
+    "branch_tremble_sea_plume": {
+     "range": [
+      7,
+      null,
+      9
+     ],
+     "unit": "Hz",
+     "src": [
+      "sea_plume_viv"
+     ],
+     "note": "Antillogorgia, 2 mm branches at about 10 cm/s; the colony as a whole follows the waves, about 0.4 Hz there"
+    },
+    "drag_exponent": {
+     "range": [
+      null,
+      1,
+      null
+     ],
+     "unit": "power of speed",
+     "src": [
+      "ventalina_drag"
+     ],
+     "note": "Gorgonia ventalina"
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     12,
+     null,
+     24
+    ],
+    "unit": "m",
+    "src": [
+     "w_annella",
+     "annella_seahorse"
+    ]
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": "stands across the current; more colonies with depth and on rubble, fewer where hard coral is thick",
+    "src": [
+     "ventalina_drag",
+     "gorgonian_palm"
+    ]
+   },
+   "stiffness_class": {
+    "class": "springy, stiff foot and soft rim",
+    "basis": "Gorgonia ventalina (ventalina_stiff1990)"
+   },
+   "colours": {
+    "list": [
+     "pink to orange (Annella reticulata)",
+     "yellow",
+     "orange",
+     "red",
+     "brown (Melithaea)"
+    ],
+    "src": [
+     "annella_seahorse",
+     "w_melithaea"
+    ]
+   },
+   "growth": {
+    "method": "network in a plane: shortest paths to a few roots on a random mesh, or side branches at a constant ratio",
+    "model": {
+     "roots": 5,
+     "thickness_rule": "constant twigs, then 1 + k ln(number of twigs upstream / threshold)"
+    },
+    "src": [
+     "infinigen",
+     "gorgonian_model2004"
+    ]
+   },
+   "variants": [],
+   "missing": [
+    "mesh size",
+    "branch thickness of Annella and Melithaea",
+    "large sizes",
+    "natural frequency",
+    "colonies per m2 in Thailand"
+   ]
+  },
+  {
+   "id": "whip",
+   "name": "Sea whip and wire coral",
+   "examples": [
+    "Junceella",
+    "Ellisella",
+    "Cirrhipathes"
+   ],
+   "numbers": {
+    "length_junceella": {
+     "range": [
+      20,
+      null,
+      200
+     ],
+     "unit": "cm",
+     "src": [
+      "whip_singapore"
+     ],
+     "note": "\"can be over 2 m\""
+    },
+    "length_cirrhipathes": {
+     "range": [
+      null,
+      null,
+      500
+     ],
+     "unit": "cm",
+     "src": [
+      "whip_bunaken"
+     ],
+     "note": "only where the current is very slow"
+    },
+    "stem_diameter": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "mm",
+     "src": []
+    },
+    "density": {
+     "range": [
+      null,
+      null,
+      null
+     ],
+     "unit": "colonies/m2",
+     "src": []
+    }
+   },
+   "depth_m": {
+    "range": [
+     15,
+     null,
+     null
+    ],
+    "unit": "m",
+    "src": [
+     "w_cirrhipathes"
+    ],
+    "note": "Cirrhipathes, \"sometimes as shallow as 15\""
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": "longest in very slow water",
+    "src": [
+     "whip_bunaken"
+    ]
+   },
+   "stiffness_class": {
+    "class": "springy rod",
+    "basis": "form; no stiffness found for these genera"
+   },
+   "colours": {
+    "list": [
+     "yellow",
+     "red",
+     "blue",
+     "green"
+    ],
+    "src": [
+     "w_cirrhipathes"
+    ]
+   },
+   "growth": {
+    "method": "one curve, curled by a slow helix",
+    "model": null,
+    "src": [
+     "whip_bunaken"
+    ]
+   },
+   "variants": [],
+   "missing": [
+    "thickness",
+    "colonies per m2",
+    "natural frequency"
+   ]
+  },
+  {
+   "id": "barrel",
+   "name": "Barrel sponge",
+   "examples": [
+    "Xestospongia testudinaria"
+   ],
+   "numbers": {
+    "height": {
+     "range": [
+      10,
+      null,
+      100
+     ],
+     "unit": "cm",
+     "src": [
+      "w_testudinaria",
+      "sponge_sitaro"
+     ],
+     "note": "10 to 20 between the tides; near 100 at Sitaro"
+    },
+    "width": {
+     "range": [
+      10,
+      null,
+      180
+     ],
+     "unit": "cm",
+     "src": [
+      "w_testudinaria",
+      "w_barrel"
+     ],
+     "note": "180 is for the giant barrel sponge page"
+    },
+    "mouth_width": {
+     "range": [
+      null,
+      null,
+      63
+     ],
+     "unit": "cm",
+     "src": [
+      "sponge_sitaro"
+     ],
+     "note": "extract was garbled"
+    },
+    "commonest_volume": {
+     "range": [
+      1.3,
+      null,
+      10
+     ],
+     "unit": "litres",
+     "src": [
+      "phangan_sponge2023"
+     ],
+     "note": "the middle size class; the largest class is 100 to 300"
+    },
+    "density": {
+     "range": [
+      0.02,
+      null,
+      0.09
+     ],
+     "unit": "colonies/m2",
+     "src": [
+      "phangan_sponge2023"
+     ],
+     "note": "healthy: 0.02 at Koh Phangan, 0.05 to 0.09 at Ang Thong; after a mass death 0.0003 to 0.004"
+    }
+   },
+   "depth_m": {
+    "range": [
+     4,
+     null,
+     6
+    ],
+    "unit": "m",
+    "src": [
+     "phangan_sponge2023"
+    ],
+    "note": "only the depths that were counted, no difference between them; not a limit"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "rigid to the eye",
+    "basis": "no movement reported"
+   },
+   "colours": {
+    "list": [
+     "reddish brown",
+     "brown",
+     "maroon",
+     "pink",
+     "pale rim",
+     "creamy white when bleached"
+    ],
+    "src": [
+     "phangan_sponge2023",
+     "w_testudinaria"
+    ]
+   },
+   "growth": {
+    "method": "lathe with upright ribs",
+    "model": null,
+    "src": []
+   },
+   "variants": [],
+   "missing": [
+    "depth limits"
+   ]
+  },
+  {
+   "id": "anemone",
+   "name": "Host anemone",
+   "examples": [
+    "Heteractis magnifica",
+    "Heteractis crispa"
+   ],
+   "numbers": {
+    "disc_width_magnifica": {
+     "range": [
+      20,
+      null,
+      100
+     ],
+     "unit": "cm",
+     "src": [
+      "w_magnifica"
+     ],
+     "note": "20 to 50 usual"
+    },
+    "disc_width_crispa": {
+     "range": [
+      20,
+      null,
+      50
+     ],
+     "unit": "cm",
+     "src": [
+      "w_crispa"
+     ]
+    },
+    "fish_per_anemone": {
+     "range": [
+      2,
+      3,
+      5
+     ],
+     "unit": "fish",
+     "src": [
+      "anemonefish2018"
+     ],
+     "note": "Amphiprion percula on 98 H. magnifica; only the two smallest had one; fish = 0.98 log10(area in cm2) + 0.04"
+    },
+    "largest_fish_length": {
+     "range": [
+      2.5,
+      null,
+      8.8
+     ],
+     "unit": "cm",
+     "src": [
+      "anemonefish2018"
+     ],
+     "note": "read by eye; mm = 27.61 log10(area in cm2) - 20.6"
+    },
+    "tentacle_length_magnifica": {
+     "range": [
+      8,
+      null,
+      null
+     ],
+     "unit": "cm",
+     "src": [
+      "w_magnifica"
+     ]
+    },
+    "tentacle_length_crispa": {
+     "range": [
+      10,
+      null,
+      15
+     ],
+     "unit": "cm",
+     "src": [
+      "w_crispa"
+     ]
+    },
+    "density": {
+     "range": [
+      0.09,
+      null,
+      5.15
+     ],
+     "unit": "per m2",
+     "src": [
+      "anemone_chumphon"
+     ],
+     "note": "lowest and highest of eight sites at Mu Ko Chumphon"
+    }
+   },
+   "depth_m": {
+    "range": [
+     null,
+     null,
+     40
+    ],
+    "unit": "m",
+    "src": [
+     "w_crispa"
+    ],
+    "note": "magnifica was counted at 3.3 to 19 at Kimbe Bay, larger with depth (anemonefish2018)"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "limp",
+    "basis": "soft body; no measurement for these species"
+   },
+   "colours": {
+    "list": [
+     "beige to white base",
+     "brighter tentacle tips"
+    ],
+    "src": [
+     "w_magnifica"
+    ]
+   },
+   "growth": {
+    "method": "disc with instanced tentacles",
+    "model": null,
+    "src": []
+   },
+   "variants": [],
+   "missing": [
+    "tentacle count and thickness",
+    "behaviour against flow speed"
+   ]
+  },
+  {
+   "id": "clam",
+   "name": "Giant clam",
+   "examples": [
+    "Tridacna crocea",
+    "Tridacna maxima",
+    "Tridacna squamosa"
+   ],
+   "numbers": {
+    "shell_length_crocea": {
+     "range": [
+      null,
+      null,
+      15
+     ],
+     "unit": "cm",
+     "src": [
+      "sealifebase",
+      "w_crocea"
+     ]
+    },
+    "shell_length_maxima": {
+     "range": [
+      null,
+      null,
+      41.7
+     ],
+     "unit": "cm",
+     "src": [
+      "sealifebase"
+     ]
+    },
+    "shell_length_squamosa": {
+     "range": [
+      null,
+      null,
+      45
+     ],
+     "unit": "cm",
+     "src": [
+      "sealifebase"
+     ]
+    },
+    "density_squamosa_koh_tao": {
+     "range": [
+      0.0078,
+      null,
+      0.0207
+     ],
+     "unit": "per m2",
+     "src": [
+      "clam_kohtao"
+     ],
+     "note": "3 to 5 m, 2009 and 2019"
+    },
+    "density_crocea_koh_tao": {
+     "range": [
+      0.0059,
+      null,
+      0.0141
+     ],
+     "unit": "per m2",
+     "src": [
+      "clam_kohtao"
+     ],
+     "note": "6 to 8 m, 2019 and 2010"
+    },
+    "density_gulf_squamosa": {
+     "range": [
+      0.2,
+      null,
+      0.96
+     ],
+     "unit": "per m2",
+     "src": [
+      "clam_gulf2019"
+     ],
+     "note": "a hundred times the Koh Tao values; unit may be wrong, check"
+    }
+   },
+   "depth_m": {
+    "range": [
+     0,
+     null,
+     42
+    ],
+    "unit": "m",
+    "src": [
+     "sealifebase"
+    ],
+    "note": "squamosa; maxima 0 to 35"
+   },
+   "light": {
+    "text": null,
+    "src": []
+   },
+   "flow": {
+    "text": null,
+    "src": []
+   },
+   "stiffness_class": {
+    "class": "rigid shell, mantle that closes",
+    "basis": "form"
+   },
+   "colours": {
+    "list": [
+     "blue",
+     "green",
+     "brown",
+     "purple",
+     "gold"
+    ],
+    "src": [
+     "w_maxima",
+     "w_crocea"
+    ]
+   },
+   "growth": {
+    "method": "one mesh, many mantle patterns",
+    "model": null,
+    "src": []
+   },
+   "variants": [],
+   "missing": [
+    "typical size"
+   ]
+  }
+ ],
+ "sources": {
+  "gcgm_code": {
+   "title": "Code and data for the five-number clonal growth model (Llabres and others 2024)",
+   "url": "https://github.com/evallabres/coral_colony_simulations",
+   "read_in_full": false,
+   "what_was_read": "the growth function of one branching notebook read in full; parameter cells of the notebooks for the other forms read",
+   "licence": null
+  },
+  "infinigen": {
+   "title": "Infinigen, coral generators (Princeton)",
+   "url": "https://github.com/princeton-vl/infinigen",
+   "read_in_full": true,
+   "what_was_read": "all files in assets/objects/corals except tentacles, plus reaction_diffusion, laplacian, shortest_path and coral_reef, read",
+   "licence": "BSD-3-Clause"
+  },
+  "habtools": {
+   "title": "habtools, R package for 3D habitat metrics, with the Horseshoe reef height map",
+   "url": "https://github.com/jmadinlab/habtools",
+   "read_in_full": false,
+   "what_was_read": "functions for rugosity, height range, fractal dimension and the plane relation read; the 8 x 8 m height map was measured here",
+   "licence": "MIT"
+  },
+  "jerlov_tables": {
+   "title": "jerlov 1.45.6, tables of optical water types",
+   "url": "https://pypi.org/project/jerlov/",
+   "read_in_full": false,
+   "what_was_read": "package notes read; table of Kd from Jerlov 1976 used",
+   "licence": "Apache-2.0 (package); see its NOTICE for the data"
+  },
+  "llabres2024": {
+   "title": "A generalized numerical model for clonal growth in scleractinian coral colonies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11463216/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "modular2026": {
+   "title": "Intrinsic modular growth rules predict key features of coral colony architecture",
+   "url": "https://royalsocietypublishing.org/rsos/article/13/11/261359/484311/Intrinsic-modular-growth-rules-predict-key",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "merks2004": {
+   "title": "Polyp oriented modelling of coral growth",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15178203/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "madracis2010": {
+   "title": "A comparison between coral colonies of the genus Madracis and simulated forms",
+   "url": "https://royalsocietypublishing.org/doi/10.1098/rspb.2010.0957",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "zawada2019": {
+   "title": "Quantifying coral morphology",
+   "url": "https://link.springer.com/article/10.1007/s00338-019-01842-4",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "schmidt2012": {
+   "title": "Coral community composition and reef development at the Similan Islands",
+   "url": "https://www.int-res.com/abstracts/meps/v456/meps09682",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "jantzen2013": {
+   "title": "Benthic reef primary production in response to large amplitude internal waves at the Similan Islands",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3843706/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "phangan_reef2023": {
+   "title": "Recent and rapid reef recovery around Koh Phangan Island",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10640840/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "phangan_sponge2023": {
+   "title": "Mass mortality event of the giant barrel sponge, Koh Phangan",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10722979/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "sponge_sitaro": {
+   "title": "Morphological plasticity of Xestospongia testudinaria, Sitaro and Sangihe",
+   "url": "https://www.researchgate.net/publication/366484352_BERBEDA_TAPI_SAMA_PLASTISITAS_MORFOLOGI_SPONGE_XESTOSPONGIA_TESTUDINARIA_DARI_PERAIRAN_KABUPATEN_SITARO_DAN_SANGIHE",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "softcoral_thai2010": {
+   "title": "Soft coral (Alcyonacea) distribution patterns in Thai waters",
+   "url": "https://zoolstud.sinica.edu.tw/issue.php?id=1170",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "softcoral_similan": {
+   "title": "Long-term changes and restoration measures of soft corals (Similan)",
+   "url": "https://coralreefs.org/wp-content/uploads/2019/01/Session-72-4-13th-ICRS-Putthayakool-et-al-NS-session-72-1-1.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "kohtao_scott2017": {
+   "title": "Changes in hard coral abundance and composition on Koh Tao, 2006-2014",
+   "url": "https://www.scesap.org/ce_archive/ce2017/scott2017a.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "kohtao_bleach2010": {
+   "title": "Contrasting bleaching patterns in mushroom coral assemblages at Koh Tao",
+   "url": "https://link.springer.com/article/10.1007/s00338-010-0675-5",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "hyacinthus_plazi": {
+   "title": "Acropora hyacinthus, taxonomic treatment",
+   "url": "https://treatment.plazi.org/GgServer/html/03AA87CAFFB6FFE2FE53FF30FC654E9E",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "hyacinthus_revision": {
+   "title": "The tables have turned: the Acropora hyacinthus complex",
+   "url": "https://doi.org/10.1071/is24049",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "hyacinthus_3d2017": {
+   "title": "3D photogrammetry quantifies growth and external erosion of individual coral colonies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711843/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "hyacinthus_samoa": {
+   "title": "Long-term growth rates and effects of bleaching in Acropora hyacinthus",
+   "url": "https://www.researchgate.net/publication/322441715_Long-term_growth_rates_and_effects_of_bleaching_in_Acropora_hyacinthus",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "digitifera_plazi": {
+   "title": "Acropora digitifera, taxonomic treatment",
+   "url": "http://treatment.plazi.org/id/03AA87CAFFDEFF8AFE45FF30FC654D52",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "florida_zenodo": {
+   "title": "Acropora florida, taxonomic treatment",
+   "url": "https://zenodo.org/records/10543395",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "acropora_groups": {
+   "title": "Acropora Oken 1815, species groups",
+   "url": "https://zenodo.org/records/6168787",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "vamizi": {
+   "title": "Checklist of Acropora from Vamizi Island, Mozambique",
+   "url": "https://bioone.org/journals/african-invertebrates/volume-56/issue-3/afin.056.0320/An-Annotated-and-Illustrated-Checklist-of-Species-of-the-Coral/10.5733/afin.056.0320.full",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "cotw_muricata": {
+   "title": "Corals of the World, Acropora muricata",
+   "url": "https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-muricata/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "pocillo_flow2014": {
+   "title": "Morphological variation across contrasting flow conditions in Pocillopora",
+   "url": "https://link.springer.com/article/10.1007/s00442-014-3199-9",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "pocillo_singapore": {
+   "title": "Pocillopora acuta in Singapore",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5345112/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "porites_env1999": {
+   "title": "Environmental controls on growth of the massive coral Porites",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022098199001689",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "porites_goolboodi": {
+   "title": "Field measurements of a massive Porites coral at Goolboodi",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376919/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "oman_guide": {
+   "title": "Corals of Oman, chapter 3",
+   "url": "https://pbs.bishopmuseum.org/Oman-coral-book/Chap3/CorBkCh3htm.htm",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "reefs_guide": {
+   "title": "Coral identification guide, reefs.com",
+   "url": "https://reefs.com/coral-identification-guide/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "wa_guide": {
+   "title": "Hard Coral Genus Identification Guide, Western Australian Museum",
+   "url": "https://museum.wa.gov.au/kimberley/sites/default/files/WA%20Coral%20CompactusV2_May2018.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "platygyra_sweep": {
+   "title": "Sweeper tentacles of the brain coral Platygyra daedalea",
+   "url": "https://scispace.com/pdf/sweeper-tentacles-of-the-brain-coral-platygyra-daedalea-3lf0intq7r.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "traits_foliosa": {
+   "title": "Coral Trait Database, foliose species",
+   "url": "https://www.coraltraits.org/species/1118",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "worms_turbinaria": {
+   "title": "World Register, Turbinaria mesenterina",
+   "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=207511",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "sarco_guide": {
+   "title": "Sarcophyton glaucum, species page",
+   "url": "https://www.pierrewildlife.com/searchspecies/marineinvert/polyps/softcorals/sarcophytonglaucum/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "sarco_growth": {
+   "title": "Growth of Sarcophyton glaucum, Hurghada",
+   "url": "https://www.scirp.org/journal/paperinformation?paperid=67771",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "sinularia_flow2007": {
+   "title": "Flow-dependent growth in Sinularia flexibilis",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S002209810700281X",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "dendro_australis": {
+   "title": "Extension of Dendronephthya australis in tidal current flows",
+   "url": "https://link.springer.com/article/10.1007/s00227-015-2732-7",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "dendro_flow": {
+   "title": "Experimental aquaculture of Dendronephthya (reports Fabricius and others 1995)",
+   "url": "https://reefs.com/magazine/experimental-aquaculture-of-dendronephthya-corals/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "annella_seahorse": {
+   "title": "Fish, fans and hydroids: host species of pygmy seahorses",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3131065/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 3.0"
+  },
+  "ventalina_drag": {
+   "title": "Drag reduction by reconfiguration in gorgonians (abstract)",
+   "url": "https://meetings-archive.aps.org/dfd/2015/r40/8/",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "ventalina_stiff1990": {
+   "title": "Stiffness of the sea fan Gorgonia ventalina (MEPS 67: 189-200)",
+   "url": "https://www.int-res.com/articles/meps/67/m067p189.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "gorgonian_model2004": {
+   "title": "Branching and self-organization in marine modular colonial organisms: a model",
+   "url": "https://mural.maynoothuniversity.ie/id/eprint/16839/1/EN_branching.pdf",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "gorgonian_palm": {
+   "title": "Gorgonian abundance by depth, 16 places at 5, 10 and 15 m (which paper the extract belongs to is uncertain)",
+   "url": "https://www.researchgate.net/figure/Study-site-Kimbe-Bay-Papua-New-Guinea-Reef-type-for-each-site-is-indicated-by-the_fig2_362724297",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "whip_singapore": {
+   "title": "Sea whip on the shores of Singapore",
+   "url": "https://www.wildsingapore.com/wildfacts/cnidaria/others/gorgonacea/whip.htm",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "whip_bunaken": {
+   "title": "Helicospiral growth in the whip black coral Cirrhipathes",
+   "url": "https://doi.org/10.1086/bblv222n1p17",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "anemone_chumphon": {
+   "title": "Abundance of Heteractis magnifica at Mu Ko Chumphon",
+   "url": "https://ph02.tci-thaijo.org/index.php/RIST/article/view/244569",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "clam_kohtao": {
+   "title": "Giant clam densities at Koh Tao",
+   "url": "https://www.researchgate.net/publication/366213892_Recruitment_of_hard_coral_communities_on_giant_clam_shells_Cardiidae_Tridacna_differ_from_surrounding_reef_habitats_at_a_tourist_destination_in_the_Gulf_of_Thailand",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "clam_gulf2019": {
+   "title": "Giant clams on shallow reefs of the western Gulf of Thailand",
+   "url": "https://ph02.tci-thaijo.org/index.php/RIST/article/download/245006/166141/860055",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "sealifebase": {
+   "title": "SeaLifeBase, Tridacna species pages",
+   "url": "https://www.sealifebase.org/summary/83870",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "table_shelter": {
+   "title": "Shelter of large reef fishes under tabular corals",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0025326X17307075",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "light_shape": {
+   "title": "Interactions between morphological and physiological plasticity in corals",
+   "url": "https://www.researchgate.net/publication/5369165_Interactions_between_morphological_and_physiological_plasticity_optimize_energy_acquisition_in_corals",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "hochberg2004": {
+   "title": "Spectral reflectance of coral",
+   "url": "https://link.springer.com/article/10.1007/s00338-003-0350-1",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": null
+  },
+  "dislodge": {
+   "title": "Calcification, storm damage and population resilience of tabular corals",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3464260/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "flow_framework2023": {
+   "title": "A general framework for flow through coral reefs (canopy flow ratio)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9847983/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "pocillo_flow_sim": {
+   "title": "Flow inside Pocillopora colonies and over Montipora warts (simulation)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540866/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "maldives2016": {
+   "title": "Coral recovery in the central Maldives since the last major mass bleaching",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5046149/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "gorgonian_leak2023": {
+   "title": "Water flow between the branches and polyps of gorgonians (model)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10038146/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "ventalina_stjohn2020": {
+   "title": "Sea fans Gorgonia ventalina at St. John, 2013 to 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7666550/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "anemonefish2018": {
+   "title": "Anemone size and social groups of Amphiprion percula, Kimbe Bay",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6225843/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "coral_geometry2024": {
+   "title": "Coral geometry and why it matters",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10909345/",
+   "read_in_full": true,
+   "what_was_read": "article text and tables read in full",
+   "licence": "CC BY 4.0"
+  },
+  "sea_plume_viv": {
+   "title": "Vortex-induced vibrations: a soft coral feeding strategy?",
+   "url": "https://arxiv.org/abs/2009.11764",
+   "read_in_full": false,
+   "what_was_read": "introduction, stiffness and vibration sections read; particle results only skimmed",
+   "licence": null
+  },
+  "xenia_pulse": {
+   "title": "Pulsing of Xenia, single polyps and colonies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377810/",
+   "read_in_full": false,
+   "what_was_read": "introduction, methods and main results read; about the first half",
+   "licence": "CC BY 4.0"
+  },
+  "w_hyacinthus": {
+   "title": "Acropora hyacinthus, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Acropora_hyacinthus",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_muricata": {
+   "title": "Acropora muricata, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Acropora_muricata",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_nasuta": {
+   "title": "Acropora nasuta, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Acropora_nasuta",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_verrucosa": {
+   "title": "Pocillopora verrucosa, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pocillopora_verrucosa",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_damicornis": {
+   "title": "Pocillopora damicornis, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pocillopora_damicornis",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_lutea": {
+   "title": "Porites lutea, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Porites_lutea",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_lobata": {
+   "title": "Porites lobata, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Porites_lobata",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_cylindrica": {
+   "title": "Porites cylindrica, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Porites_cylindrica",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_platygyra": {
+   "title": "Platygyra daedalea, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Platygyra_daedalea",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_dipsastraea": {
+   "title": "Dipsastraea speciosa, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dipsastraea_speciosa",
+   "read_in_full": false,
+   "what_was_read": "search extract only",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_pavona": {
+   "title": "Pavona clavus, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pavona_clavus",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_capitata": {
+   "title": "Montipora capitata, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Montipora_capitata",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_turbinaria": {
+   "title": "Turbinaria reniformis, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Turbinaria_reniformis",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_fungia": {
+   "title": "Fungia fungites, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fungia_fungites",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_hemprichi": {
+   "title": "Dendronephthya hemprichi, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dendronephthya_hemprichi",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_annella": {
+   "title": "Annella mollis, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Annella_mollis",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_melithaea": {
+   "title": "Melithaea, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Melithaea",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_cirrhipathes": {
+   "title": "Cirrhipathes, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cirrhipathes",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_testudinaria": {
+   "title": "Xestospongia testudinaria, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xestospongia_testudinaria",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_barrel": {
+   "title": "Giant barrel sponge, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Giant_barrel_sponge",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_magnifica": {
+   "title": "Heteractis magnifica, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heteractis_magnifica",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_crispa": {
+   "title": "Heteractis crispa, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heteractis_crispa",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_maxima": {
+   "title": "Tridacna maxima, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tridacna_maxima",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_crocea": {
+   "title": "Tridacna crocea, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tridacna_crocea",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_coralline": {
+   "title": "Coralline algae, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coralline_algae",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  },
+  "w_galaxea": {
+   "title": "Galaxea fascicularis, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Galaxea_fascicularis",
+   "read_in_full": false,
+   "what_was_read": "encyclopedia page fetched; only the lines with sizes, depths and colours were read",
+   "licence": "CC BY-SA 4.0"
+  }
+ }
+}
