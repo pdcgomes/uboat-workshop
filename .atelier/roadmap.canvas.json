@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T23:12:16+00:00",
+ "updated": "2026-12-28T23:26:32+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -596,8 +596,8 @@
       },
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
-       "state": "todo",
-       "note": "polyps, tube worms that shut, shrimps in a hole, gobies, feather stars, algae; same guests in the same places, and they notice the diver. Next after the first fish. Rule: docs/closeup.md"
+       "state": "doing",
+       "note": "Researched and planned: ten things in order of gain, with numbers to check each. Building starts when the rock is free"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -1131,6 +1131,12 @@
    "at": "2026-12-28T20:06:45+00:00",
    "decision": "The camera has a body everywhere: no clipping into corals, rocks, boat or animals, swimming or roaming",
    "why": "looking into the inside of a model breaks the illusion; full physics is not needed",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T23:26:32+00:00",
+   "decision": "Square metre: a ledge with top, lip, shade and sand. First come worms that shut, turf with real height and floating bits",
+   "why": "Half of the life on a reef sits under and inside the rock. These three give the most for the effort, and every later animal stands on them",
    "by": "you"
   }
  ],
@@ -2414,6 +2420,10 @@
   {
    "at": "2026-12-28T23:12:16+00:00",
    "text": "New rock close up, third unlabelled comparison: better in all 7 views, also at 30 cm in three places. By the reviewer's marks still only about 5 of 10 against real rock at arm's length. One dark triangle has to go, then it replaces the old rock on the Coral reef and the Ground bench"
+  },
+  {
+   "at": "2026-12-28T23:26:32+00:00",
+   "text": "Mended corals: better in 15 of 18 unlabelled views, one tie, two lost. Together with the new rock they run without errors, and the camera stayed outside everything in 300 moves on 28 grown reefs. Research and plan for the square metre done: one ledge, 40 to 50 living things, 8 to 12 of them moving"
   }
  ]
 }
