@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;background:rgba(8,28,36,.62);border:1px solid 
 #wait{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(6,24,31,.72);padding:6px 14px;border-radius:10px;pointer-events:none;white-space:nowrap;font-size:14px}[hidden]{display:none!important}
 @media(min-width:760px){#low{max-width:520px;background:none}}body.bare>:not(canvas){display:none!important}
 </style></head><body>
-<canvas id="gl" aria-label="The ground. Drag to turn, two fingers to come closer and move, tap twice to go to a place."></canvas>
+<canvas id="gl" aria-label="The ground. Drag to look round, two fingers to move and come closer, tap twice to go to a place."></canvas>
 <div id="top"><div id="name"><span id="who"></span><span id="tiny"></span></div><button type="button" id="nums" aria-expanded="false">Numbers</button></div>
 <div id="mapbox" hidden><canvas id="map"></canvas><p id="mapname"></p></div><div id="panel" hidden><table id="marks"></table><p id="more"></p><p id="guess"></p></div><div id="wait">One moment</div>
 <div id="low"><div class="row"><button type="button" id="place">Room</button><button type="button" id="new">Another</button><button type="button" id="maps">Maps</button><button type="button" id="wire">Wires</button><button type="button" id="lamp">Lamp</button><button type="button" id="white">White</button></div>

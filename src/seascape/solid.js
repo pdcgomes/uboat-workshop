@@ -50,3 +50,18 @@ export class Solids {
   inside(p) { const by = new Map(); for (const d of LOOK) { const l = []; for (const s of this.src) s.along(p, d, 12, l); const f = new Map(); for (const i of l) { if (i.open) continue; const k = i.group || i, o = f.get(k) || { t: 12, front: true }, t = rayItem(i, p, d, o.t); if (t) { o.t = t; o.front = HIT.front; f.set(k, o); } } for (const [k, o] of f) if (!o.front) by.set(k, (by.get(k) || 0) + 1); } for (const n of by.values()) if (n >= 3) return true; return false; }
 }
 const LOOK = [[.02, .9993, .03], [.85, .45, .27], [-.75, .5, .43], [.08, .45, -.889]];
+const made = new WeakMap(), of = (key, f) => { let o = made.get(key); if (!o) made.set(key, o = f()); return o; };
+/** Plain meshes that stand at the middle of the world. list(): three.js meshes, or { pos, idx } as the growers give them. */
+export class MeshTouch {
+  constructor(list) { this.list = list; }
+  all() { return this.list().filter(Boolean).map(m => { const g = m.geometry, k = g || m; return of(k, () => ({ shape: g ? new Shape(g.attributes.position.array, g.index.array, g.attributes.position.itemSize) : new Shape(m.pos, m.idx), x: 0, y: 0, z: 0, q: null, s: 1 })); }); }
+  gather(x, y, z, r, out) { for (const i of this.all()) out.push(i); return out; }
+  along(p, d, far, out) { return this.gather(0, 0, 0, 0, out); }
+}
+/** Copies of a few shapes, upright and turned: list(): [{ m: { pos, idx }, x, y, z, s, a }]. The same list gives the same heap. */
+export class CopyTouch {
+  constructor(list) { this.list = list; }
+  heap() { const l = this.list(); return l && of(l, () => new Heap(l.map(o => ({ shape: of(o.m, () => new Shape(o.m.pos, o.m.idx)), x: o.x, y: o.y, z: o.z, q: [0, -Math.sin(o.a / 2), 0, Math.cos(o.a / 2)], s: o.s })))); }
+  gather(x, y, z, r, out) { this.heap()?.gather(x, y, z, r, out); return out; }
+  along(p, d, far, out) { this.heap()?.along(p, d, far, out); return out; }
+}
