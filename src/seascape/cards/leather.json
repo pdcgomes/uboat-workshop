@@ -1,6 +1,6 @@
 { "id": "leather", "name": "Leather coral", "species": "Sarcophyton, Lobophytum", "engine": "cap", "skin": "leather",
   "age": { "min": 3, "start": 8, "max": 15, "unit": "years" },
   "growth": { "speed": 0.022, "stalk": [0.02, 0.12], "wave": 0.15, "excess": 1.0, "droop": 0.12, "dome": 0.12 },
-  "colour": { "far": [1.04, 1.16], "main": [0.285, 0.172, 0.080], "second": [0.215, 0.145, 0.074], "pale": [0.60, 0.48, 0.30], "deep": [0.135, 0.100, 0.062], "stem": [0.47, 0.39, 0.26], "tints": [[1, 1, 1], [0.94, 0.98, 0.84], [1.06, 0.95, 0.86]] },
+  "colour": { "far": [1.04, 1.16], "main": [0.250, 0.138, 0.070], "second": [0.200, 0.122, 0.066], "pale": [0.60, 0.48, 0.30], "deep": [0.135, 0.100, 0.062], "stem": [0.47, 0.39, 0.26], "tints": [[1, 1, 1], [0.94, 0.98, 0.84], [1.06, 0.95, 0.86]] },
   "check": { "width": { "range": [10, null, 80], "unit": "cm", "say": "Width", "src": "forms.json sarco_guide; least: guess" }, "height": { "range": [null, null, 40], "unit": "cm", "say": "Height", "src": "forms.json sarco_guide" } },
   "guesses": ["speed of growth", "length and height of the folds, by eye from PMC3260304 fig. 3", "stalk", "colours"] }
