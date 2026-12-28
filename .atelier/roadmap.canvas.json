@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T00:56:46+00:00",
+ "updated": "2026-12-28T01:07:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -490,6 +490,11 @@
        "title": "One bubble from 0.5 mm to 15 cm that rises, tilts and wobbles by its forces",
        "state": "done",
        "note": "first version: large domes convincing, 5 to 12 mm still look like putty, domes do not tear yet"
+      },
+      {
+       "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
+       "state": "doing",
+       "note": "the order of events has to come from the forces, not from a script"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2091,6 +2096,10 @@
   {
    "at": "2026-12-28T00:56:46+00:00",
    "text": "First bubble is there to try, in slow motion and at any size. Large domes look right; middle sizes are too soft, and domes do not split yet. Stopped here so that you can check your allowance"
+  },
+  {
+   "at": "2026-12-28T01:07:52+00:00",
+   "text": "First bubble, your two remarks: small ones trembled because the push behind the wobble was too jittery (6 mm: 22 % of its width from one picture to the next, now 4 %), and the silver was one broad highlight (now clear glass with small sharp sparkles). Step 2 begun: one whole breath"
   }
  ]
 }
