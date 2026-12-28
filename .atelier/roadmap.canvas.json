@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T00:26:53+00:00",
+ "updated": "2026-12-28T00:36:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -483,7 +483,8 @@
      "items": [
       {
        "title": "Read the research first: rise, shape, joining and splitting of bubbles, plumes, and how to draw them",
-       "state": "todo"
+       "state": "doing",
+       "note": "with one bubble, in slow motion, as the first test"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2073,6 +2074,14 @@
   {
    "at": "2026-12-28T00:26:53+00:00",
    "text": "New heads of the sperm whale, both hammerheads and the dolphin won all 22 unlabelled pictures (6 to 6.5 for correct, 4.5 to 5 for alive) and are in main. Animals pause here until the weekly allowance resets on Saturday"
+  },
+  {
+   "at": "2026-12-28T00:29:12+00:00",
+   "text": "Bubbles begun. First step: the research and one single bubble that rises, flattens and wobbles as measured ones do. Then a stop, so that you can look at your allowance"
+  },
+  {
+   "at": "2026-12-28T00:36:38+00:00",
+   "text": "You saw a white line at the waterline. Compared old and new version from the same places: the line on the lens and the foam along the boat are as before; the solid white edge round a whale at the surface is new. Waiting for which one you mean"
   }
  ]
 }
