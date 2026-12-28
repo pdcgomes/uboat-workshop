@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T15:24:44+00:00",
+ "updated": "2026-12-28T16:22:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: corals settle on the ground; second round for the ground; staghorn once more",
+  "doing": "Reef: six more forms of life, second round for the ground, staghorn once more",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -587,7 +587,7 @@
       {
        "title": "The coral reef, first place with solid ground: small patch, then a slope with sand channels, then the whole reef",
        "state": "doing",
-       "note": "the ground without corals stands on the ground bench; next: corals settle where light, slope and shelter suit them"
+       "note": "first version to swim in stands: ground with staghorn, domes and tables. In progress: finer ground, straighter staghorn, six more forms. Then fish, sway and current"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -2302,6 +2302,10 @@
   {
    "at": "2026-12-28T15:24:44+00:00",
    "text": "Corals, second version against the first: dome and table clearly nearer to real ones, ready for a reef from 2 m; staghorn split, its branches bend into loops. Page updated, ready in seconds; third round for the staghorn started"
+  },
+  {
+   "at": "2026-12-28T16:22:05+00:00",
+   "text": "First reef one can swim in, on a new private page: some thousand corals settle on the ground by a contest for space, big ones first. All marks met on 10 seeds: cover within 1.6 points of the card, 3 cm between neighbours, none floating. At most 386,000 triangles in view. Still too much bare rock and too few forms; six more started: crusts, leafy plates, bushes, barrel sponges, sea fans, soft and leather corals"
   }
  ]
 }
