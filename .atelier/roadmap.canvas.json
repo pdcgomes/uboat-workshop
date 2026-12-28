@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T10:54:58+00:00",
+ "updated": "2026-12-28T10:57:20+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -594,7 +594,17 @@
        "note": "ours is greener and has far less difference from top to bottom"
       },
       {
-       "title": "A wreck on sand: first seabed, torch; bench for the seabed",
+       "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
+       "state": "todo",
+       "note": "proposed: shape the ground, let things grow on it by rules, measure it against real reefs, prepare it for the phone"
+      },
+      {
+       "title": "Cenotes and other wide overhead places: light falling in, still clear water, blurred layer where fresh meets salt water, bubbles gathering under the ceiling",
+       "state": "todo",
+       "note": "wish: wide and beautiful, not tight caves. Suggested as the first place with solid ground"
+      },
+      {
+       "title": "A wreck on sand: first growth on steel, torch, poor visibility",
        "state": "todo"
       },
       {
@@ -606,6 +616,11 @@
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
        "state": "todo",
        "note": "the showpiece; needs no reef, and the hunters are here already"
+      },
+      {
+       "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
+       "state": "todo",
+       "note": "rays, turtles, octopus, reef fish each need a new kind of body"
       },
       {
        "title": "A coral reef: soft life, schools, habits; two more benches",
@@ -1028,6 +1043,12 @@
    "at": "2026-12-28T10:54:58+00:00",
    "decision": "Bring the skeletons into the main simulation now, before Saturday",
    "why": "asked for after the overview of the plan; only this part of the animal work, the rest of the pause stays",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T10:57:20+00:00",
+   "decision": "The animal bench grows into the one tool for every animal: model, skin, movement and behaviour, extended with each new type of body",
+   "why": "problems are solved there alone, by measurement, before an animal goes into a scene",
    "by": "you"
   }
  ],
@@ -2155,6 +2176,10 @@
   {
    "at": "2026-12-28T10:54:44+00:00",
    "text": "You decided: the skeletons go into the main simulation. In progress, in a separate copy: humpback first (swimming, breath, tail dive, leap), then fin whale, then pilot whale if a whole pod runs well on a phone. The sperm whale stays on its present movement, which still beats its skeleton. The other animals have no skeleton yet"
+  },
+  {
+   "at": "2026-12-28T10:57:20+00:00",
+   "text": "Added to the ocean plan: the animal bench as the one tool for every animal, a seascape workshop for ground, coral and caves (proposed), and cenotes as wide overhead places"
   }
  ]
 }
