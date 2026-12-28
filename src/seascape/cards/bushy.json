@@ -1,0 +1,6 @@
+{ "id": "bushy", "name": "Bushy clump", "species": "Pocillopora verrucosa, P. damicornis", "engine": "bush", "skin": "bush",
+  "age": { "min": 1.5, "start": 4, "max": 6.5, "unit": "years" },
+  "growth": { "speed": 0.030, "first": 6, "width": 0.0088, "ratio": 2.5, "fork": 62, "knobs": 0.13, "uneven": 0.22 },
+  "colour": { "main": [0.36, 0.215, 0.125], "second": [0.285, 0.205, 0.085], "pale": [0.60, 0.45, 0.33], "deep": [0.085, 0.062, 0.038], "tints": [[1, 1, 1], [1.22, 0.78, 0.98], [0.82, 1.02, 0.66], [1.12, 1.06, 0.62]] },
+  "check": { "width": { "range": [10, null, 40], "unit": "cm", "say": "Width", "src": "forms.json w_verrucosa: to 30; order: to 40" }, "branch": { "range": [10, null, 20], "unit": "mm", "say": "Branch thickness", "src": "forms.json w_verrucosa" }, "ratio": { "range": [3, null, 4], "unit": "", "say": "Branch distance over branch thickness", "src": "forms.json pocillo_flow_sim (dense P. meandrina, PMC7540866)" } },
+  "guesses": ["3 cm of growth a year", "angle of a fork", "number of side knobs", "colours, by eye from PMC5345112"] }
