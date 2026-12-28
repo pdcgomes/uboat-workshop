@@ -38,7 +38,7 @@ export class Source {
   /** Life and SPECIES come from outside, so that the test can hold older copies of the animals against the same measures. */
   constructor({ Life, SPECIES, water, ocean, renderer = null, level = 'high' }) {
     this.SPECIES = SPECIES; ocean.waves = null; // still water: Life.surf() then gives the plain level
-    const life = this.life = new Life({ water, ocean, spray: null, level, director: false, renderer }); life.hull.set(.1, .001); this.eye = new THREE.PerspectiveCamera(36, 1, .1, 9000);
+    const life = this.life = new Life({ water, ocean, spray: null, level, director: false, renderer }); life.bones = false; /* the present animal is shown as it is; the skeleton has a switch of its own here */ life.hull.set(.1, .001); this.eye = new THREE.PerspectiveCamera(36, 1, .1, 9000);
     this.ring = Array.from({ length: KEEP }, blank); this.n = 0; this.t = 0; this.name = null;
   }
   /** Whether this kind has a skeleton of its own, and what it can do with it. */

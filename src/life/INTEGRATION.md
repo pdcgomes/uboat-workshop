@@ -149,3 +149,13 @@ The world stands with the sea; the boat lies at its origin and turns about it, a
 - `E.spin` is her heading while in her axes (0 otherwise), for directions that belong to the world (the wind for the birds).
 - With head 0 and no slip nothing is turned and every number is as before.
 
+
+## Whales on their skeleton
+
+Humpback and fin whale are carried by `rig/rig.js` when they come to a boat at the surface (the fin whale under water too). The switch is `SKELETON` in `rig/body.js`; `?bones=0` in the address, or `life.bones = false`, brings the earlier movement back for all of them. A visit is on one law from its first step to its last.
+
+- `rig/body.js`, `Bones`: the skeleton with the face of `Swimmer` (`pos`, `vel`, `yaw`, `P`, `Q`, `point`, `phase`, `amp` ...). It swims in a piece of water of its own that the stream takes past the boat and the swell carries about; `swing` and `shift` move that piece, never the animal in it. The sea over it is read once a frame at nine places along the body.
+- `rig/will.js`: `will` turns the visit's course into wishes before the step, `felt` reads afterwards what the animal did and sets `S.breath`, `S.left`, `S.dv`, `S.over`, `S.br`, `S.air` as before. `S.bone` tells such an animal; it has no `S.pk`, no `B.hp`.
+- Wishes the main scene adds to those of the bench: `gap` (seconds from the last breath to the next rise) and `side` (which way it comes round in a leap). Without them the skeleton is as on the bench.
+- A leap has a run-up of thirty to forty seconds before the snout shows; `HumpbackVisit.lane` looks along the whole of it for the boat.
+- `node tools/seawhales.mjs` judges whole visits in the real sea state without a page.

@@ -11,7 +11,7 @@ export class Visit {
   /** Everything the visit keeps in the water (places, headings, speeds) turned about the vertical by a: between the world's axes and the boat's. What belongs to the boat (a place beside her, a slot at the bow) is left alone. */
   swing(a) { for (const m of this.all) { const B = m.body; if (m.swing) m.swing(a); else if (B?.swing) B.swing(a); else if (B) { rotY(B.pos, a); if (B.yaw != null) B.yaw += a; } else if (m.pos) rotY(m.pos, a); if (typeof m.out === 'number') m.out -= a; /* the way it has chosen to leave by */ } if (this.course != null) this.course += a; }
   /** Carried sideways by the water. */
-  shift(dx, dz) { for (const m of this.all) { const p = m.body ? m.body.pos : m.pos; p.x += dx; p.z += dz; } }
+  shift(dx, dz) { for (const m of this.all) { if (m.body?.rig) { m.body.shift(dx, dz); continue; } const p = m.body ? m.body.pos : m.pos; p.x += dx; p.z += dz; } }
   centre(v) { v.set(0, 0, 0); for (const m of this.all) v.add(m.body ? m.body.pos : m.pos); return v.multiplyScalar(1 / Math.max(1, this.all.length)); }
   size() { return this.all[0]?.body?.len || 1; }
   /** Everything of this visit that is drawn, for building its shader programs ahead of time. */
