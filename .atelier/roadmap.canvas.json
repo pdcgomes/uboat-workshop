@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T19:35:58+00:00",
+ "updated": "2026-12-28T20:02:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -576,8 +576,8 @@
       },
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
-       "state": "todo",
-       "note": "ABZÛ is the benchmark; papers and talks collected in docs/shoals.md"
+       "state": "doing",
+       "note": "first five kinds for the reef in progress, on a test page of their own"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -588,6 +588,11 @@
        "title": "The coral reef, first place with solid ground: small patch, then a slope with sand channels, then the whole reef",
        "state": "doing",
        "note": "second version to swim in stands: third ground, ten kinds of life. Being judged as a whole; then fish, sway and current"
+      },
+      {
+       "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
+       "state": "todo",
+       "note": "polyps, tube worms that shut, shrimps in a hole, gobies, feather stars, algae; same guests in the same places, and they notice the diver. Next after the first fish. Rule: docs/closeup.md"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -1104,6 +1109,18 @@
    "decision": "Humpback on its skeleton in the main simulation; fin whale stays on the old movement",
    "why": "The humpback now wins in breath, leap and tail dive. The fin whale still lifts its flukes out of the water in ordinary breaths, which a fin whale does not do",
    "by": "you"
+  },
+  {
+   "at": "2026-12-28T20:02:58+00:00",
+   "decision": "The closer, the more there is: far away may be faked, near by must be full of life down to 20 cm",
+   "why": "the experience of exploring a reef up close is the point of this world; the same care as for the boat, its water and the bubbles",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T20:02:58+00:00",
+   "decision": "One square metre of reef is taken all the way first, right after the first fish, before sway and current for the whole reef",
+   "why": "it shows what close-up life costs on a phone and becomes the pattern for the whole reef, wrecks and caves",
+   "by": "me"
   }
  ],
  "log": [
@@ -2334,6 +2351,10 @@
   {
    "at": "2026-12-28T19:35:58+00:00",
    "text": "Whole reef, independent look: 6.5 of 10 from 12 m, 5.5 from 4 m, 4.5 from 1.5 m. Worst: bare painted rock, domes like cobble walls, life stuck on and sprinkled evenly. Mostly paint and placing. The last small coral mends lost six unlabelled pairs by a little, so the versions before come back. Two helpers on the cures, one on the first fish"
+  },
+  {
+   "at": "2026-12-28T20:02:58+00:00",
+   "text": "Direction set: the closer one comes to a coral, a rock or a hole, the more there must be to discover: shrimps, small fish, anemones, algae, polyps. Written down as the rule for every living place (docs/closeup.md)"
   }
  ]
 }
