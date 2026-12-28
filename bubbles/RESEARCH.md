@@ -64,3 +64,12 @@ No paper could be opened (arxiv, ifremer, aidic are outside the allowed network;
 - **Waves in real time**: the height of the water and its potential turned in Fourier space by the true omega(k), exact for any step (Airy; Tessendorf; Canabal 2016 and Jeschke 2018 for local versions) [S for the last two].
 
 **Numbers to check against**: hump .5 to 1.2 of V^2/2g with V measured .3 m under the surface; quiet life by size within 15 % of the law; rings within 5 % of the dispersion; patch dies with 1.4 to 4.8 s; air that came up = burst + waiting to 1e-4.
+
+## 7. The wake under a large cap (28 Dec, for the stem)
+Read only as abstracts or search extracts, none in full; the thesis that would settle most could not be opened.
+- Closed wake about 5 times the volume of the bubble (Davies and Taylor; Slaughter and Wraith; cap angle 50 degrees) [S]. Completing the sphere gives about 11 (own calculation).
+- About 26 times for solid caps in a turbulent wake, Re 70 to 20 000 (Coppus, Rietema, Ottengraf 1977) [S].
+- Wake open above Re 110 (Bhaga and Weber 1981) [S]. Shedding at Strouhal .08 to .13 for large caps (work after Brücker) [S].
+- Caps over Bond number 40 rise straight (Wegener and Parlange 1973, cited by others) [S].
+- A bubble in the wake of another is stretched upwards (studies of pairs in line) [S].
+- Not found: how much froth such a wake holds, or how fast it loses it. The grip, the turning and the loss in `breath.js` are own estimates.

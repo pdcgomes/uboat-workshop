@@ -360,3 +360,59 @@ Mended: chequered window edge (two waves crossing), black domes in a trough of t
 
 ## Again
 `node breath.mjs surface` · `Q='&surf' node bstrips.mjs s_under surface 5.4 .5 6 390 700 7 1.8 6` · the same with `s_above above 5.4 .9` and `s_far far 3.5 1.1` (s_under and s_above hold breath 7 over breath 3, put together by `tmp/pairup.py`) · any place: `tmp/shot.mjs` · page as on a phone: `node tmp/phone.mjs breath.html 9000 s_phone2 '[data-v=surface]'`
+
+# Step 3, second round (28 Dec, ORDER7): domes like mushrooms, a boil instead of crumbs (before it: src_r9)
+Strips, old above new, breaths 5, 7, 61: `strips/b_side.jpg`, `b_close.jpg`, `b_below.jpg`. Surface, breath 7, above old/new and from below old/new: `strips/s_round9.jpg`. Earlier strips: `strips/round8/`.
+
+## The cause, measured before anything was changed (src_r9)
+- **No stem.** Small ones within one width under a dome .92 % of the volume, beside it .89 %. In the wake their rise was held at .22 m/s, so the dome left them behind.
+- **Dents** over .11 of the height in about 25 % of the time, over .3 in 11 %: dents that never became a tear were started nearly once a second.
+- **Tilt** 18 to 19 degrees, alone or not: the swinging wake of a wobbling small bubble was also driving the caps.
+- **Not the cause:** the middle height of old lone domes (.24, published .23). Only the lowest tenth was too flat (.17).
+- Speed against the water does NOT explain tall young domes: it stays .51 to .53 m/s. Crowding and fresh joining are used instead (E).
+
+## Changed
+- `breath.js`: closed wake 1.6 widths long that takes small ones along and turns them over, then a fading train; its loss feeds the column. Domes in company or just joined are taller. Aborted dents rare, tearing ones quicker. Tilt from the wake fades out between 17 and 30 mm.
+- `breathview.js`: base flat to hollow, rim more ragged, less bending; from the air, bubbles under the boil are partly hidden.
+- `seatop.js`, `surface.js`: even pale glow with a soft rim in place of the crumbs, streaks when thin, a little lace; large domes push the foam aside; short waves calmed over the boil; window edge narrower, with ripples of 7 to 14 cm.
+- `breath.mjs`: new mode `domes`. **The hump check was changed**: it now takes the water speed round the middle, averaged over 4 s, instead of one peak (one arriving dome had made it 3.38). Limit unchanged.
+
+## Numbers, old and now. Breaths from 900, 1000, 1100 on (flow 24, domes 16 each); not used for choosing
+| | old | now | limits |
+|---|---|---|---|
+| height/width young, in company | .43 .44 .44 | .48 .47 .48 | .4 to .6 |
+| height/width old, alone | .25 .24 .24 | .26 .26 .26 | .21 to .3 |
+| time with a dent over .11 | .25 .25 .24 | .08 .09 .08 | under .1 |
+| over .3 | .12 .11 .11 | .053 .058 .046 | under .06 |
+| froth under / beside, young | 1.2 1.3 1.2 | 1.7 1.8 1.7 | over 1.5 |
+| the same, alone | 1.1 1.1 1.1 | 1.8 2.0 2.3 | over 1.8 |
+| froth 1 to 2 widths under, % | .28 .23 .25 | .88 .64 1.04 | over .3 |
+| gap at 4 s, m | .21 .22 .21 | .19 .18 .20 | over .15 |
+| width 4 s / 1 s | 2.75 2.71 2.81 | **2.87 2.82 2.94** | under 2.8 |
+| big air in the top .15 m at 1 s | .69 .72 .67 | **.64** .66 **.61** | over .65 |
+| big ones touching at 1.5 s | 7.2 7.2 8.0 | **5.8** 6.0 6.0 | 6 to 10 |
+
+Bold is OUT. Number over 45 mm at 1.5 s was also OUT once (3.88, limit 4; from 900). Tilt now: alone 5.1, in company 13 to 14 degrees. Slope of sizes 6 to 40 mm -4.54, OUT (limit -4.5; about the same before).
+Surface: all in; hump 1.15 (limit 1.2), patch falls to 1/e in 4.2 s. Computing: full 6.7 ms, Light 4.8 ms (limit 5; single runs before the last speed-up reached 5.14). Jerk .031. Eggs 1 of 1242.
+Trembling (`tmp/flick9.mjs`, one run each; mean change of a picture, old / now): close, breath 5, 2.70 / 2.77; surface from below, breath 3, .73 / .75, worst single block 17 / 21; above .172 / .177.
+
+## Fitted or guessed
+Grip .7, turning .4 of the speed, length 1.6 widths, all heights for company and joining, rate and speed of dents: E, chosen by hand. Grip and slip were set last on breaths 640 and 800, giving up some stem to win back the gap. All of the look of the boil, the lace and the ripples: by eye. Published and used: height .23, straight rise of large caps. Published but only held beside it: volume of the wake.
+
+## Tried and dropped
+Wake grip from above the base: carried froth over the caps. Grip .8: denser stem, but gap down to .15. Shorter wake (1.3 widths), weaker turning, slower tearing: no clear gain. Threshold noise for lace over the whole patch: white worms.
+
+## The five worst now (seen by me only, no judge)
+1. **From below the domes are still ovals, not clearly caps.** The strip looks up steeply; a view from only a little below was not drawn on its own.
+2. **The hump cannot be seen.** It is 3 to 6 mm high over half a metre; the check is in, the eye finds only the rings.
+3. **Boil still speckled** while bubbles arrive, and mottled later; not the even patch that was asked for. Lace hardly shows.
+4. **Leading group looser and cloud wider** than before (the three bold lines).
+5. **Single flat or banana-shaped side domes**, and loose beads of 10 to 16 mm beside the caps.
+Not tried on a phone; Light was not judged by eye beyond one page picture.
+
+## Again
+`S0=900 node breath.mjs domes 16`, `S0=900 node breath.mjs flow 24`, `node breath.mjs surface`; `SRC=src_r9` for the old state; `bash tmp/gap9.sh 640 '{"cw":0.8}'` one line of the numbers that pull against each other; `bash tmp/row9.sh src n9 5 7 61` pictures; `OLD=src_r9 node tmp/flick9.mjs surface 3 5 70` trembling.
+
+## Unlabelled comparison of this round (fresh breaths 84 to 87), old / new out of 10
+side 4.5 / 5.5 · close 5 / 6.5 (clearly) · below 6.5 / 4.5 (old clearly; on 88 and 89 about equal by the maker's eye, the judged one had one big leader in the old version) · from the air 4 / 5. Discs among the large ones: side 21 of 48 to 9 of 43, close 11 of 42 to 4 of 36. Speed of drawing unchanged. In use since then; copy in src_r10.
+Asked for next by the judge: two or three domes that LEAD with a gap; one body of froth with a dense middle, not separate paws; clean water ahead of the domes; from the air crisp fizz, a raised smooth boil, visible bursts.
