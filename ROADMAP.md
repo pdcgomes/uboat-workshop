@@ -56,8 +56,8 @@ Each animal passes three reviewers, each harder to please than the one before: a
 
 In this order: the rich ocean first, the war patrol last.
 
-1. **Destruction:** depth charges and torpedo hits that damage the boat the way they really did, up to her loss. See below.
-2. **Ocean habitats:** the engine as a general ocean simulation, with real places around the globe, their animals and seabeds, and the U-boat as its first experience. In order: loosen the engine from the boat, place cards and night, a wreck on sand, a coral reef, the globe. Every hard part gets a bench of its own first.
+1. **Ocean habitats:** the engine as a general ocean simulation, with real places around the globe, their animals and seabeds, and the U-boat as its first experience. In order: the foundation (research, then a seascape workshop that makes ground, coral and growth by rules, for every later place), place cards with their water colour, a coral reef from a small patch to a whole reef, first calm and clear, later with currents; then cenotes; the globe last. Every hard part gets a bench of its own first. The foundation has started. References: [shoals](docs/shoals.md), [moving water](docs/currents.md).
+2. **Destruction, sinking and the wreck it leaves:** depth charges, torpedo hits or a storm damage a ship the way they really did, up to her loss. The wreck habitat is made from the outcome, not modelled backwards from a sunken ship: she sinks in the simulation, lies on the sand as she fell, and years of rust, growth and life follow. See below.
 3. **A whole patrol** with a sea of its own: see [`PATROL_PLAN.md`](PATROL_PLAN.md).
 4. **The encyclopaedia,** built on the data in `research/`, and the interiors of the other three boats.
 
@@ -77,4 +77,4 @@ The cause decides the damage, and the damage decides how she sinks. No canned an
 
 Checked against sources: the Royal Navy's and US Navy's reports on damaged and captured boats, war-time trials with charges against test hulls, and the types' own strength figures.
 
-In steps that each stand alone: the explosion by itself, then shaking and small damage, then flooding and trim, then torn plating, then the sinking. Flooding and trim are also what the patrol needs later in its hunted stage, and a sunken boat on the sea bed is what the wreck habitat needs. The plating is the hardest part: a phone cannot compute a hull breaking, so it has to be worked out beforehand in pieces and patterns and then driven by the actual hit.
+In steps that each stand alone: the explosion by itself, then shaking and small damage, then flooding and trim, then torn plating, then the sinking. Flooding and trim are also what the patrol needs later in its hunted stage, and the boat on the sea bed, as the sinking left her, becomes the wreck habitat. The plating is the hardest part: a phone cannot compute a hull breaking, so it has to be worked out beforehand in pieces and patterns and then driven by the actual hit.
