@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T18:12:40+00:00",
+ "updated": "2026-12-28T18:33:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: six more forms of life, second round for the ground, staghorn once more",
+  "doing": "Reef: third round of the ground, last mends on three corals; then everything together on the Coral reef page",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -2322,6 +2322,10 @@
   {
    "at": "2026-12-28T18:12:40+00:00",
    "text": "Asked: when do animals and sea really act on each other? Plan: the humpback's landing, run-off and blow are the first animal work from Saturday; the shared water for hull, rocks and animals comes with the reef's first swell; currents that carry animals and sand after that"
+  },
+  {
+   "at": "2026-12-28T18:33:05+00:00",
+   "text": "Six more kinds of reef life stand on the reef: crusts, leafy plates, bushes, barrel sponge, sea fan, soft corals; heaviest view within the limit. Corals, repair, unlabelled: new table ahead in both pairs, staghorn a tie, but the earlier dome is clearly better, so it comes back with only its dead patch mended"
   }
  ]
 }
