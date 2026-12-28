@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T01:07:52+00:00",
+ "updated": "2026-12-28T01:37:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,21 +494,21 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "the order of events has to come from the forces, not from a script"
+       "note": "first version there to try; second round: glass, one leading dome, a livelier cloud"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
-       "state": "todo",
+       "state": "done",
        "note": "small ones round, middling ones flat and zigzagging, large ones as domes: the shape follows from size, gravity and surface tension"
       },
       {
        "title": "The water moves too: a small simulated volume that the bubbles push up and that carries them in turn",
-       "state": "todo",
+       "state": "done",
        "note": "this is what makes a plume a plume"
       },
       {
        "title": "Joining, tearing and growing by rule: collisions and turbulence, and gas that expands as the pressure falls",
-       "state": "todo"
+       "state": "done"
       },
       {
        "title": "Domes with a skin that wobbles; light bent and thrown back at a real surface",
@@ -2100,6 +2100,14 @@
   {
    "at": "2026-12-28T01:07:52+00:00",
    "text": "First bubble, your two remarks: small ones trembled because the push behind the wobble was too jittery (6 mm: 22 % of its width from one picture to the next, now 4 %), and the silver was one broad highlight (now clear glass with small sharp sparkles). Step 2 begun: one whole breath"
+  },
+  {
+   "at": "2026-12-28T01:37:35+00:00",
+   "text": "White edge round whales mended and in the workshop: ordinary swimming now makes torn foam, only a fall stays solid white. Also gone: a pale rope on the skin above the water, and the hard line on the lens is now an uneven thread"
+  },
+  {
+   "at": "2026-12-28T01:37:35+00:00",
+   "text": "First whole breath runs: froth, big bubbles, domes ahead, widening cloud and stray beads come from the forces alone. Not right yet: small bubbles look like pebbles instead of glass, too many domes, cloud too even. Second round begun"
   }
  ]
 }
