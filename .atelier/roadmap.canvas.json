@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T13:59:45+00:00",
+ "updated": "2026-12-28T13:59:56+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2270,10 +2270,6 @@
   },
   {
    "at": "2026-12-28T13:59:37+00:00",
-   "text": "Coral bench stands: staghorn, dome and table grow by rules from young to old, 20 of 20 colonies of each inside the measured ranges we have. Speed test with 300, 1000 and 3000 corals waits for a phone. An independent look at them is in progress. The block of reef ground has started. Bubbles: froth of single bubbles from above, being compared unlabelled"
-  },
-  {
-   "at": "2026-12-28T13:59:45+00:00",
    "text": "Coral bench stands: staghorn, dome and table grow by rules from young to old, 20 of 20 colonies of each inside the measured ranges we have. Speed test with 300, 1000 and 3000 corals waits for a phone. An independent look at them is in progress. The block of reef ground has started. Bubbles: froth of single bubbles from above, being compared unlabelled"
   }
  ]
