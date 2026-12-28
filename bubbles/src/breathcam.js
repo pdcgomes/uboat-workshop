@@ -9,7 +9,7 @@ const FOV = 38, FREE = 56, GLIDE = 1.5, TOP = 3; // m: here the leader is let go
 
 export class Camera {
   constructor(v, el) {
-    this.v = v; this.view = 'beside'; this.id = -1; this.lim = 9; this.p = [0, .5, 0]; this.pv = [0, 0, 0]; this.c0 = [0, 0, 0]; this.ct = 1; this.cd = 1; this.t = [0, 1.3, 0]; this.tv = [0, 0, 0]; this.g = null; this.fov = FOV;
+    this.v = v; this.view = 'beside'; this.id = -1; this.lim = 9; this.p = [0, .5, 0]; this.pv = [0, 0, 0]; this.c0 = [0, 0, 0]; this.ct = 1; this.cd = 1; this.t = [0, 1.3, 0]; this.tv = [0, 0, 0]; this.g = null; this.fov = FOV; this.pan = [0, 0, 0]; /* how far two fingers have slid the view aside */
     this.pos = [0, 0, 0]; this.vel = [0, 0, 0]; this.yaw = 0; this.pit = 0; this.dy = 0; this.dp = 0; this.wy = 0; this.wp = 0; this.stick = [0, 0]; this.lift = 0; this.keys = {}; this.touch = new Map();
     this.hands(el);
   }
@@ -23,9 +23,9 @@ export class Camera {
     else if (i >= 0) { const q = [B.Lx[i], B.Ly[i], B.Lz[i]]; for (let k = 0; k < 3; k++) p[k] = q[k] + c[k] * f; this.ct += dt / this.cd; }
     this.id = i; const u = i >= 0 ? [B.Lxv ? B.Lxv[i] * .5 : 0, B.Lyv[i], 0] : [0, 0, 0], w = 1 - Math.exp(-dt * 3); for (let k = 0; k < 3; k++) this.pv[k] += (u[k] * rate - this.pv[k]) * w;
   }
-  want() { const s = VIEWS[this.view]; return s.follow ? [this.p[0], Math.max(.25, this.p[1] + s.y), this.p[2]] : [0, s.y, 0]; }
+  want() { const s = VIEWS[this.view]; const q = this.pan; return s.follow ? [this.p[0] + q[0], Math.max(.25, this.p[1] + s.y) + q[1], this.p[2] + q[2]] : [q[0], s.y + q[1], q[2]]; }
   set(name, now) {
-    const was = this.free, c = this.v.cam.position; if (name === 'free') { if (!was) { const t = this.v.tg, d = [t.x - c.x, t.y - c.y, t.z - c.z], l = Math.hypot(...d); this.pos = [c.x, c.y, c.z]; this.vel = [0, 0, 0]; this.yaw = Math.atan2(d[0], d[2]); this.pit = Math.asin(cl(d[1] / l, -1, 1)); this.dy = this.dp = this.wy = this.wp = 0; } this.view = name; this.g = null; this.v.ctl.enabled = false; return; }
+    const was = this.free, c = this.v.cam.position; this.pan = [0, 0, 0]; if (name === 'free') { if (!was) { const t = this.v.tg, d = [t.x - c.x, t.y - c.y, t.z - c.z], l = Math.hypot(...d); this.pos = [c.x, c.y, c.z]; this.vel = [0, 0, 0]; this.yaw = Math.atan2(d[0], d[2]); this.pit = Math.asin(cl(d[1] / l, -1, 1)); this.dy = this.dp = this.wy = this.wp = 0; } this.view = name; this.g = null; this.v.ctl.enabled = false; return; }
     if (was) { const l = cl(Math.hypot(c.x, c.z), .6, 3), d = this.dir(); for (let k = 0; k < 3; k++) { this.t[k] = this.pos[k] + d[k] * l; this.tv[k] = 0; } }
     this.view = name; const s = VIEWS[name], o = [c.x - this.t[0], c.y - this.t[1], c.z - this.t[2]], r = Math.hypot(...o); const w = this.want();
     if (now) { this.t = w; this.tv = [0, 0, 0]; this.put(s.a, s.e, s.r); this.g = null; this.v.ctl.enabled = true; this.sync(); return; }
@@ -37,6 +37,7 @@ export class Camera {
   step(B, rate, dt) {
     if (dt <= 0) return; this.leader(B, rate, rate > 0 ? dt : 0); const F = this.free ? FREE : FOV, cam = this.v.cam; this.fov += (F - this.fov) * (1 - Math.exp(-dt * 3)); cam.fov = this.fov; if (this.free) return this.swim(dt);
     // the point looked at: a damped spring that knows how fast the leader rises
+    if (!this.g) { const a = this.v.ctl.target, b = this.v.tg, d = [a.x - b.x, a.y - b.y, a.z - b.z]; for (let k = 0; k < 3; k++) { const q = cl(this.pan[k] + d[k], -4, 4), e = q - this.pan[k]; this.pan[k] = q; this.t[k] += e; if (e !== d[k]) this.v.cam.position.setComponent(k, this.v.cam.position.getComponent(k) + e - d[k]); } }
     const n = Math.ceil(dt * 120), h = dt / n, K = 3, t = this.t, o = [...t], w = this.want(), fol = VIEWS[this.view].follow ? 1 : 0;
     if (this.g) { const g = this.g; g.t += dt / GLIDE; const x = sm(g.t); for (let k = 0; k < 3; k++) { t[k] = g.t0[k] + (w[k] - g.t0[k]) * x; this.tv[k] = this.pv[k] * fol * x; } this.put(g.a + g.da * x, g.e + (g.s.e - g.e) * x, g.r + (g.s.r - g.r) * x); if (g.t >= 1) { this.g = null; this.v.ctl.enabled = true; } return this.sync(); }
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { this.tv[k] += (K * K * (w[k] - t[k]) + 2 * K * (this.pv[k] * fol - this.tv[k])) * h; t[k] += this.tv[k] * h; }
