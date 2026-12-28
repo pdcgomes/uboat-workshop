@@ -1,6 +1,6 @@
 # Moving water on a reef: what to simulate, what to fake
 
-For the coral reef and every later place with solid ground. Rule: fake what we can, simulate what we must. The test is the eye: does everything move together, and does each thing answer in its own way?
+For the coral reef and every later place with solid ground. More, with the flow formula and numbers: [`seascape/science.md`](seascape/science.md), sections 5 and 6. Rule: fake what we can, simulate what we must. The test is the eye: does everything move together, and does each thing answer in its own way?
 
 ## What research says
 Only summaries and extracts were read so far, not the full texts. First step when this starts: read the ones marked *.
