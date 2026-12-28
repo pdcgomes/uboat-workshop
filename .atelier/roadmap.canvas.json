@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T08:47:37+00:00",
+ "updated": "2026-12-28T09:34:54+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,12 +494,12 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "on the page, with a free camera; next: finer water round the cloud so that it stays compact"
+       "note": "on the page, with a free camera; now: domes like mushrooms, tall and round at first, on a stem of froth"
       },
       {
        "title": "Where the bubbles reach the surface",
        "state": "doing",
-       "note": "domes lift the water and burst, rings run out, froth spreads; seen from below and from above"
+       "note": "first version on the page; next: the foam seen from above"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2137,6 +2137,10 @@
   {
    "at": "2026-12-28T08:47:37+00:00",
    "text": "Breath, your look: already quite good, but the camera jerks. It jumped up to 3.4 m at every new breath; now it glides or stands still, two fingers slide it, and there is a free camera that swims. You also asked what happens where the bubbles reach the surface: so far nothing, they fade out before it. Now in progress"
+  },
+  {
+   "at": "2026-12-28T09:34:54+00:00",
+   "text": "The breath now reaches a real, moving surface: domes break through, rings run out, froth spreads. Two new views, Surface and Above. From below convincing, from above the foam still looks like crumbs. Your remark on the domes (discs like blood cells, no mushroom shape) is right: too many dents, too much tilt, and they flatten too early. In progress: tall round caps on a stem of froth"
   }
  ]
 }
