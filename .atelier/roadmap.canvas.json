@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T21:31:58+00:00",
+ "updated": "2026-12-28T21:35:13+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2386,6 +2386,10 @@
   {
    "at": "2026-12-28T21:31:58+00:00",
    "text": "New reef rock, unlabelled comparison: better in 6 of 7 reef views (two of them clearly), worse at 30 cm, the room one each. Being mended before it goes on a page: holes seen close, hard dark flakes, stretched pattern, the dripstone pillar out"
+  },
+  {
+   "at": "2026-12-28T21:35:13+00:00",
+   "text": "Corals that grow in groups are built: table corals out of small branches, staghorn thickets, crusts that follow the rock, fewer sprinkled singles. Unlabelled comparison against the present reef running; nothing goes on the page before its result"
   }
  ]
 }
