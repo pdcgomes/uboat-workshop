@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T22:34:13+00:00",
+ "updated": "2026-12-28T22:52:34+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "first seven kinds, about 900 fish, swim on the reef; being judged. Next: more kinds, then thousands"
+       "note": "seven kinds on the reef; ten more built and judged (gobies, blennies, cleaners, anemonefish, surgeonfish, snappers, grouper), going up after a short repair"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -2406,6 +2406,10 @@
   {
    "at": "2026-12-28T22:34:13+00:00",
    "text": "Mended rock, second unlabelled comparison: better in 8 of 9 views, most of them clearly; still a little behind at 30 cm. It waits for that one: only the fine pattern at arm's length is being changed. The camera that stays outside is now being built for the boat, the animals and the bubbles"
+  },
+  {
+   "at": "2026-12-28T22:52:34+00:00",
+   "text": "Fish, second round, independent look: all ten new kinds may go on the reef (anemonefish and lemon damsel best). Of seven repainted kinds three won against the old ones (parrotfish clearly), four lost and get their old look back. Schools must flee together instead of bursting apart, and fish keep off the lens. Repair in progress, then on the page. Also fixed on the live page: fish could stay away because they waited for the guided way"
   }
  ]
 }
