@@ -73,3 +73,9 @@ Read only as abstracts or search extracts, none in full; the thesis that would s
 - Caps over Bond number 40 rise straight (Wegener and Parlange 1973, cited by others) [S].
 - A bubble in the wake of another is stretched upwards (studies of pairs in line) [S].
 - Not found: how much froth such a wake holds, or how fast it loses it. The grip, the turning and the loss in `breath.js` are own estimates.
+
+## 8. The breath arrives, seen from above; the flash of flat bubbles (28 Dec, round twelve)
+No paper could be opened this time either (outside the allowed network); marks as in section 6.
+- **How high the water is lifted.** Only the form is known, V^2/2g to beta gamma V^2/g (section 6). The rise of a breath, .5 to .6 m/s, gives 13 to 18 mm. No measured height for a single small breath was found [S: nothing]. So nothing in the drawing is made higher than the simulation has it (whole hump about 5 mm, 18 to 20 mm at most right over a dome).
+- **Drops from a large film.** Jets belong to small bubbles, up to some millimetres (Ghabache 2014; Walls 2015) [S]. Large films tear into film drops, far too small to be seen here [M]. The few visible drops of 1 to 4 mm, at most 9 cm high, are [E].
+- **Slope of a sea with little wind.** About .11 root mean square at 2 m/s (Cox and Munk 1954) [M]. The ripples of 4 to 11 cm drawn here stay under that. They lie down where water wells up, as in slicks over rising water [M].

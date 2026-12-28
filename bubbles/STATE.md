@@ -478,3 +478,51 @@ While tidying up, `rm tmp/j_*.txt` also took four files of earlier rounds (`tmp/
 ## Unlabelled comparison of this round (fresh breaths 91 and 92, both in every view), old / new out of 10
 side 4.5 / 7 · close 5 / 7 · below 4 / 6.5: the new one clearly in all three, on both breaths. Froth: one clump in the new one everywhere, two or three in the old. In use since then; copy in src_r11 (without the line of pictures a second).
 Asked for next by the judge, worst first. Below: about ten middle-sized domes where there should be two or three wide ones; domes that turn into round discs or empty rings, where the real ones show a dark underside full of glints and a bright thick rim; froth like fine fog, where the real one is separate flat flecks with water between; a skirt that spreads. Beside: froth like even dust, no mix of sizes; a head too smooth early (real: a packed cauliflower of 6 to 10); all domes level, real ones tilt and tear; a tail in puffs. Close: domes smooth as polished glass; froth too thin just below them.
+
+# Round twelve (28 Dec, ORDER9): the breath arrives, seen from above; froth with glints (before it: src_r11b)
+Both parts kept. Strips, before above now, breaths 5, 7, 61: `strips/n12_above`, `n12_surface`, `n12_side`, `n12_close`, `n12_below`; `n12_life` (above, breath 7, 8 to 16 s), `n12_burst` (a dome bursts, breath 5, close from above).
+
+## The causes, looked at first
+- The drawn sizes DO follow the simulated ones (`tmp/size12.mjs`; at 1.5 s 3 to 5 mm: 15.7 % simulated, 14.0 % drawn; 5 to 15 mm: 5.8 and 5.7). The "even dust" was the layer of finest flecks, laid over everything also close by, and the haze.
+- Froth on the surface was one smooth white field with a pattern in its opacity: no single bubble in it. A burst laid a filled disc of it.
+- Undersides of domes had waves too low to break the picture of the sky.
+
+## Changed
+- `seatop.js`: froth is now single bubbles in four sizes (5 to 30 mm cells) with rims and films. Holes open along a net; how much is there decides which bubbles are there, not how opaque they are. Smaller than a picture point they pass into their mean. Ripples of 4 to 11 cm outside, calm over the water that wells up. More light on slopes that lean to the sun.
+- `surface.js`: `ride` carries two sets of marks with the water, restarted in turn every 1.1 s, so bubbles drawn on it travel outward and are not smeared. `splash`, `fly`: 2 to 9 drops at a burst. The first two steps of the wave transform are one now.
+- `breath.js`, `pop`: the foam left by a burst is a wreath, thin in the middle.
+- `breathview.js`: flat flecks turn slowly and flash about once a second, the sun in them; finest flecks .38 close by, .85 from afar; haze .6; waves on the undersides 2.3 times as high, crests bent; brighter rim; bright thread round the foot of a standing film; the drops.
+
+## Numbers, before / now
+| | before | now | |
+|---|---|---|---|
+| `flow` and `domes`, 14 breaths from 2200 | | the same to the last digit | four lines of `flow` OUT in both |
+| hump over V^2/2g (from 2100 / 2300) | 1.04 / 1.11 | 1.05 / 1.12 | .5 to 1.2 |
+| white patch to 1/e, s | 3.57 / 3.57 | 3.53 / 3.63 | 1.4 to 5 |
+| patch spreads, 2 s after its largest | 2.37 / 1.82 | 2.36 / 1.81 | 1.1 to 3 |
+| highest drop, cm (5, 7, 61) | none | 8.5 8.9 8.1 | a hand's breadth |
+| drawing, software, time over before: above, surface, close, below, beside | 1 | .98 to 1.02, 1.01 to 1.08, .95, .97, .99 | under 1.10 |
+| waves, one step, ms | 1.11 | .97 | |
+| marks that ride, ms a picture | 0 | about .06 | |
+| change of a picture to the next, mean: beside 7, close 61, below 61, above 7, surface 7 | .39 2.14 .71 .18 .69 | .45 2.55 .68 .20 .78 | the flashes; no new spikes |
+| brightness of the froth over water, below 61, 3 s | 2.07 | 1.83 | |
+
+Whole computing: the machine was loaded by others (up to 17 jobs for 4 cores), single runs scatter by 2 ms and more. By its parts it is about .08 ms cheaper than before; the whole does not show it safely: 8.7 7.1 7.3 before, 7.2 7.0 6.9 now while it was quieter; with the final state, under load: 7.4 8.9 10.7 before, 8.1 12.0 9.2 now, so not decided; run `node tmp/run12.mjs` (SRC=src_r11b for before) again on a quiet machine. The last change (the wreath) was not in the first three. The two computing lines of `surface` are over their limits before and now alike when the machine is loaded.
+
+## Fitted or guessed
+Number, speed and size of the drops; share of films and holes; strength of the flash; ripples; amount of foam from a burst (.17): all by eye. The height of the hump is the simulation's, nothing added.
+
+## The five worst, as the maker saw them
+1. The lifted dome of glass is hardly to be seen: before the bubbles come the water rises only 1 to 4 mm, about 5 mm as a whole. That is what V^2/2g gives, and it was not exaggerated. The calm patch and the rings are what shows.
+2. Very close from above the fizz looks like flat white chips, not like balls half out of the water.
+3. From below the froth is a little darker and greyer than before, and domes still end as thin rings against the bright sky.
+4. Froth spreads as a patch that opens in the middle, not as a clean ring in every breath.
+5. Ripples: in places too even, like combed.
+Not tried on a phone.
+
+## Again
+`bash tmp/pair12.sh above 5.8 .8 6 6 390 460 7` (view, start, step, pictures, columns, size, breath; for the deep views a last argument `" "`), then `python3 tmp/stack12.py`; `node tmp/draw12.mjs "above 7 7.5"` (drawing, in turn); `node tmp/fft12.mjs`; `node tmp/pop12.mjs 5 7 61`; `python3 tmp/br12.py strips/p12_below61.jpg 420 700`; `OLD=src node tmp/flick9.mjs above 7 7 40`; `S0=2300 node breath.mjs surface`.
+
+# After round twelve: the look depends on where one looks
+Unlabelled, breaths 93 and 94, before/now: above 4/6, side 5.5/6, close 6/6.5, but surface 6/5 and below 6.5/5: against the light the froth had lost its body and the domes had stripes. Froth passes light on mostly forwards. New `uLk` (1 when one looks up): haze .9 instead of .6, finest flecks in full, waves on the undersides 2.3 instead of 3.7. Again unlabelled, breaths 95 and 96: below 5/5.5, surface 5/5.5. So now ahead in all five views.
+Left, worst first: flecks against the bright window should be dark beads, not white specks or rings; few, wide, tilted domes ahead of the cloud instead of many small level ones; cloud as an even cone, not lumpy with a ragged edge; froth from above lies flat like a torn net, no domed boil; big bubbles at the surface are drawn outlines, not glossy caps.
