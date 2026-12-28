@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-27T23:44:10+00:00",
+ "updated": "2026-12-28T00:26:53+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -148,11 +148,11 @@ export const data = {
     "move": 4,
     "surface": 4
    },
-   "now": "New head finished, waits for its check",
+   "now": "New head in main; next round after Saturday's reset",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "Lower jaw a round rod in its groove",
       "Head less of a box",
@@ -160,7 +160,7 @@ export const data = {
       "Scars in clumps, not scattered"
      ],
      "good": "forehead, mouth, eye, hump and knuckles",
-     "mark": 7
+     "mark": 6
     },
     "skin": {
      "passed": 0,
@@ -256,18 +256,18 @@ export const data = {
     "move": 6.5,
     "surface": 6.5
    },
-   "now": "Head in progress",
+   "now": "New head in main; next round after Saturday's reset",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "Beak longer and slimmer, lower jaw of its own",
       "Eye in a small sharp patch",
       "Back darker, border sharper"
      ],
      "good": "back, beak, groove at the forehead",
-     "mark": 7.5
+     "mark": 6.5
     },
     "skin": {
      "passed": 0,
@@ -441,11 +441,11 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head on the bench; second round in progress",
+   "now": "New head in main; next round after Saturday's reset",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "End of the hammer thinner round the eye",
       "Eye with iris, pale rim and glint",
@@ -486,11 +486,11 @@ export const data = {
     "skin": 5.5,
     "move": 6
    },
-   "now": "New head on the bench; second round in progress",
+   "now": "New head in main; next round after Saturday's reset",
    "parts": {
     "shape": {
      "passed": 0,
-     "state": "doing",
+     "state": "todo",
      "left": [
       "End of the hammer thinner round the eye",
       "Eye with iris, pale rim and glint",
@@ -818,7 +818,7 @@ export const data = {
    "id": "remora",
    "name": "Remora",
    "group": 4,
-   "now": "Looks much better to you. Small leftovers later: plates of the disc, skin a little matt",
+   "now": "With all four sharks in the main simulation; whales and dolphins later",
    "parts": {
     "shape": {
      "passed": 0,
@@ -853,7 +853,7 @@ export const data = {
    "id": "pilot-fish",
    "name": "Pilot fish",
    "group": 4,
-   "now": "On the bench, waiting for your eye",
+   "now": "With all four sharks in the main simulation; whales and dolphins later",
    "parts": {
     "shape": {
      "passed": 0,
@@ -2844,6 +2844,34 @@ export const data = {
    "title": "Fin whale",
    "ok": true,
    "text": "Second round better in 11 of 11: 6.5 correct, 4.5 alive against 5 and 3. Left: blowholes without a raised mound; the pale patch a round puff instead of a sweep with a sharp dark edge; skin blurred close up; grooves like pencil lines; eye too neat"
+  },
+  {
+   "at": "2026-12-28T00:26:53+00:00",
+   "who": "Fourth outside reviewer, unlabelled",
+   "title": "Sperm whale",
+   "ok": false,
+   "text": "New head better in 7 of 7: 6 for correct, 5 for alive (old 4 and 3). Left: white lip looks like torn paper and is missing on the lower jaw, jaw ends in a blade, ripples like cloth"
+  },
+  {
+   "at": "2026-12-28T00:26:53+00:00",
+   "who": "Fourth outside reviewer, unlabelled",
+   "title": "Scalloped hammerhead",
+   "ok": false,
+   "text": "Second round better in 4 of 4: 6 and 5 (before 5 and 4). Left: eye like a button, teeth an even comb, underside too dark"
+  },
+  {
+   "at": "2026-12-28T00:26:53+00:00",
+   "who": "Fourth outside reviewer, unlabelled",
+   "title": "Smooth hammerhead",
+   "ok": false,
+   "text": "Second round better in 4 of 4: 6 and 4.5 (before 4 and 3.5). Left: pale painted comma by the eye, lumpy wing tip"
+  },
+  {
+   "at": "2026-12-28T00:26:53+00:00",
+   "who": "Fourth outside reviewer, unlabelled",
+   "title": "Common dolphin",
+   "ok": false,
+   "text": "New head better in 7 of 7: 6.5 and 5 (old 5 and 4). Left: frayed colour borders, flipper stripe too hard, mouth slot three times too wide, one even matt skin"
   }
  ]
 };

@@ -32,7 +32,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 | 8 | Skin and white water of humpback, sperm and fin whale; the shape of each kind's blow | in progress |
 | 9 | Mackerel, blue shark, compass jellyfish | after the whales |
 | 10 | Great white, hammerheads, bluefin tuna, porpoise, mauve stinger | after step 9 |
-| 11 | Remoras on whales and sharks, pilot fish with sharks, in warm water | last |
+| 11 | Remoras and pilot fish: with the sharks in the main simulation; on whales and dolphins still to come | partly done |
 
 ## Next
 
