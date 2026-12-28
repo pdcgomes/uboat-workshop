@@ -15,7 +15,7 @@ export class Visit {
   centre(v) { v.set(0, 0, 0); for (const m of this.all) v.add(m.body ? m.body.pos : m.pos); return v.multiplyScalar(1 / Math.max(1, this.all.length)); }
   size() { return this.all[0]?.body?.len || 1; }
   /** Everything of this visit that is drawn, for building its shader programs ahead of time. */
-  get drawn() { return this.meshes || this.all.map(m => m.mesh).filter(Boolean); }
+  get drawn() { return [...(this.meshes || this.all.map(m => m.mesh).filter(Boolean)), ...(this.mates || []).flatMap(c => c.all.map(o => o.mesh))]; }
   leave() { this.leaving = true; }
   /** Rare things this animal can be asked for, each { key, label, rest: seconds before it can be asked again, why(E): what rules it out now, or nothing, go(E): called every step after it was asked, true once it has begun, done(): true when it is over }. Empty for most kinds. */
   deeds() { return []; }
@@ -43,6 +43,6 @@ export class Visit {
   follow(E, S, p, sp, dt, out, o) { if (!S.goal) this.leg(E, S, o); out.copy(S.goal).sub(p); const flat = Math.hypot(out.x, out.z); S.due -= dt; if (flat < (o?.near ?? 5) || S.due < 0) this.leg(E, S, o); out.y = clamp(out.y / Math.max(flat, 6), -.4, .4) * Math.max(flat, .1); return out.setLength(sp); }
   /** Away into the dark, on the side it is already on. */
   away(E, p, sp, out) { out.copy(p).sub(E.cam).setY(0); if (out.z * p.z < 0) out.z *= -.3; out.normalize().multiplyScalar(sp); out.y = -.1 * sp; return out; }
-  dispose() { for (const m of this.all) { m.dispose?.(); if (m.mesh) { m.mesh.removeFromParent(); this.life.retire(m.mesh.material); } } this.all = []; }
+  dispose() { for (const c of this.mates || []) c.dispose(); this.mates = null; for (const m of this.all) { m.dispose?.(); if (m.mesh) { m.mesh.removeFromParent(); this.life.retire(m.mesh.material); } } this.all = []; }
 }
 export { drift };
