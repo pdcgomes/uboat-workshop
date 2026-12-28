@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T14:05:07+00:00",
+ "updated": "2026-12-28T14:59:04+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: block of ground, and the second round for the first three corals. Humpback leap and tail dive on the skeleton",
+  "doing": "Reef: block of ground, and the second round for the first three corals",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -310,7 +310,7 @@
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "in a trial copy of the main simulation: breath better than before, leap and tail dive not yet"
+       "note": "humpback in the main simulation since 28 Dec; fin whale next, once its flukes stay under in a breath; the others stay on the bench until they win too"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
@@ -1098,6 +1098,12 @@
    "decision": "Ground and corals are made beforehand from rules and sent as finished meshes; the browser only sets them out from a seed, sways and lights them",
    "why": "building takes minutes, drawing must take milliseconds on a phone",
    "by": "me"
+  },
+  {
+   "at": "2026-12-28T14:59:04+00:00",
+   "decision": "Humpback on its skeleton in the main simulation; fin whale stays on the old movement",
+   "why": "The humpback now wins in breath, leap and tail dive. The fin whale still lifts its flukes out of the water in ordinary breaths, which a fin whale does not do",
+   "by": "you"
   }
  ],
  "log": [
@@ -2280,6 +2286,10 @@
   {
    "at": "2026-12-28T14:04:49+00:00",
    "text": "First look at the corals by an independent reviewer: dome 4 to 7 of 10, staghorn 3 to 6, table 4 to 6. Second round started with real photographs from open papers: funnel foot for the table, leading cups for the staghorn, raised edges round dead patches on the dome, faster first growing"
+  },
+  {
+   "at": "2026-12-28T14:59:04+00:00",
+   "text": "The humpback is on its skeleton in the main simulation and on the public page: breath, leap and tail dive. Unlabelled it beat the old movement in all six pairs, calm and moderate sea. Flukes come up in 40 of 40 dives"
   }
  ]
 }

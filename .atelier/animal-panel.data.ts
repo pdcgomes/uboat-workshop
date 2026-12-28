@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-28T13:01:16+00:00",
+ "updated": "2026-12-28T14:59:04+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -90,7 +90,7 @@ export const data = {
     "move": 5,
     "surface": 3.5
    },
-   "now": "Resting; movement better twice in a row, small things left",
+   "now": "On its skeleton in the main simulation; better in all six comparisons, not yet true to life",
    "parts": {
     "shape": {
      "passed": 0,
@@ -129,11 +129,15 @@ export const data = {
      "passed": 0,
      "state": "todo",
      "left": [
-      "Back fin shows a little early after the blow",
-      "Leap 7 to 7.5: falls a little too fast, limp tail on some landings"
+      "Body bends in the leap",
+      "Flukes stand spread and upright for longer",
+      "A blow of about 3 m that one can see",
+      "No burst of spray where the tail slides in",
+      "Foam as lace instead of a solid patch",
+      "Water falling from the flukes as a curtain"
      ],
-     "good": "breath, blow, sinking and rising after the leap",
-     "mark": 7.5
+     "good": "low level head, dive in one movement, leap that topples and lands along its length",
+     "mark": 5.5
     }
    }
   },
@@ -2886,6 +2890,13 @@ export const data = {
    "title": "Humpback whale",
    "ok": false,
    "text": "In the open sea, on the skeleton: leap like a stiff log, 4.5 to 6; tail dive flat, 2 to 6. The old movement stays until these win"
+  },
+  {
+   "at": "2026-12-28T14:59:04+00:00",
+   "who": "Independent movement reviewer",
+   "title": "Humpback in the sea",
+   "ok": true,
+   "text": "Skeleton against old movement, unlabelled: better in all six. Breath 6 to 4 and 5.5 to 4, leap 6 to 4 and 6 to 3, tail dive 5.5 to 3.5 and 5 to 4. Not yet true to life: body too stiff in the leap, flukes up only briefly, blow far too weak, foam too solid"
   }
  ]
 };
