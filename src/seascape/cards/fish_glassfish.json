@@ -25,7 +25,7 @@
  "live": { "room": 0.62, "close": 0.0, "line": 1.6, "cloud": [0.4, 0.17, 0.4], "per": 110, "over": [0, 0], "breath": 0.13, "sink": 0, "bites": 0, "dash": [0, 0], "face": 0.45, "hide": "away", "stay": [0.6, 1] },
  "fear": { "shy": 0.85, "flee": 0.3, "push": 9, "spread": 10, "reach": 6, "false": 45 },
  "check": {
-  "gap": { "say": "To the nearest neighbour, lengths", "range": [0.3, 0.8], "src": "review 2 (judge): about half a length" },
+  "gap": { "say": "To the nearest neighbour, lengths", "range": [0.4, 0.9], "src": "aim .6 of a length, so that no two touch; a guess" },
   "line": { "say": "Line-up, 0 to 1", "range": [0.4, 1], "src": "FishBase: schools move as one, day under ledges; the number is a guess" },
   "wave": { "say": "Fright runs through the group, m/s", "range": [1, 12], "src": "anchovy schools 7.45 m/s, Gerlotto and others 2006; here a guess" },
   "far": { "say": "Farthest from home, m", "range": [0.1, 1.6], "src": "guess: by day it stays under its roof" },

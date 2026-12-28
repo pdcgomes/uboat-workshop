@@ -1,7 +1,7 @@
 // Sea anemones: a foot, a disc and some hundred arms that sway with the water, lean out of the way of whoever swims through them, and keep their place. All of them in one call. The form is that of Heteractis magnifica as generally known: finger-like arms with blunt pale tips, a coloured foot; no picture was measured.
 import * as THREE from '../../vendor/three.module.min.js';
 import { light } from './skin.js'; import { rng } from './rand.js';
-const F = value => ({ value }), RINGS = 6, SIDES = 6, ARMS = 220, PUSH = 9, OUT = 12;
+const F = value => ({ value }), RINGS = 7, SIDES = 6, ARMS = 220, PUSH = 9, OUT = 12;
 export const ARM_TRIS = (RINGS - 1) * SIDES * 2;
 /** The arms of one anemone: 12 numbers each: root and length, way and thickness, kind (1: foot and disc), a number of its own, how far out it stands, tone. The first is the foot with its disc; the rest are mixed, so that any part of the list still covers the disc. */
 export function grow({ at, out, r, seed = .5 }) { const R = rng(seed * 1e5 + 3 | 0), n = [...out], l = Math.hypot(...n), o = new Float32Array((ARMS + 1) * 12); for (let c = 0; c < 3; c++) n[c] /= l; const t = Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0], d = t[0] * n[0] + t[1] * n[1] + t[2] * n[2], a = t.map((v, c) => v - n[c] * d), al = Math.hypot(...a), u = a.map(v => v / al), w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], arms = []; o.set([...at, r, ...n, r, 1, R(), 0, seed], 0);
