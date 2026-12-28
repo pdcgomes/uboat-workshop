@@ -157,5 +157,7 @@ Humpback and fin whale are carried by `rig/rig.js` when they come to a boat at t
 - `rig/body.js`, `Bones`: the skeleton with the face of `Swimmer` (`pos`, `vel`, `yaw`, `P`, `Q`, `point`, `phase`, `amp` ...). It swims in a piece of water of its own that the stream takes past the boat and the swell carries about; `swing` and `shift` move that piece, never the animal in it. The sea over it is read once a frame at nine places along the body.
 - `rig/will.js`: `will` turns the visit's course into wishes before the step, `felt` reads afterwards what the animal did and sets `S.breath`, `S.left`, `S.dv`, `S.over`, `S.br`, `S.air` as before. `S.bone` tells such an animal; it has no `S.pk`, no `B.hp`.
 - Wishes the main scene adds to those of the bench: `gap` (seconds from the last breath to the next rise) and `side` (which way it comes round in a leap). Without them the skeleton is as on the bench.
-- A leap has a run-up of thirty to forty seconds before the snout shows; `HumpbackVisit.lane` looks along the whole of it for the boat.
+- White water of a kind with `even` (kinds.js) is laid by how hard the body struck, where it struck: a thin lace in a breath or a dive, solid white once an animal has leapt (`Patch.splash.even`, 0, 1, 2). It needs every animal of the visit on its skeleton; else the old law.
+- The leap button takes the last grown animal, not a calf on its skeleton (its leap jumps), and works at once also while the animal is still deep on its way up; in the middle of a breath the breath is finished first.
+- A leap has a run-up of 24 to 32 seconds before the snout shows; `HumpbackVisit.lane` looks along the whole of it for the boat.
 - `node tools/seawhales.mjs` judges whole visits in the real sea state without a page.

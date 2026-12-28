@@ -7,7 +7,7 @@ import { Rig, KINDS, STEP } from './rig.js';
 import { clamp, lerp, sstep } from '../geo.js';
 
 /** Which kinds are carried by their skeleton in the main scene. The one place to switch a kind over or back. */
-export const SKELETON = { humpback: true, finWhale: true, pilotWhale: false, spermWhale: false };
+export const SKELETON = { humpback: true, finWhale: false, /* its flukes still come out in ordinary breaths */ pilotWhale: false, spermWhale: false };
 /** ?bones=0: all of them as they were before, for comparison and as a way out. */
 export const BONES = typeof location === 'undefined' || new URLSearchParams(location.search).get('bones') !== '0';
 /** Whether an animal of this kind is to have its skeleton here. life.bones, where given, goes before the page's own switch. */
