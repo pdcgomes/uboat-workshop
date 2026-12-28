@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T10:54:44+00:00",
+ "updated": "2026-12-28T10:54:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1022,6 +1022,12 @@
    "at": "2026-12-28T00:26:53+00:00",
    "decision": "Pause the animals until Saturday's reset; air bubbles come next, one helper at a time, with a stop after the first step",
    "why": "44% of the week's allowance was used by Sunday; bubbles are a separate, smaller piece",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T10:54:58+00:00",
+   "decision": "Bring the skeletons into the main simulation now, before Saturday",
+   "why": "asked for after the overview of the plan; only this part of the animal work, the rest of the pause stays",
    "by": "you"
   }
  ],
