@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T10:26:38+00:00",
+ "updated": "2026-12-28T10:54:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -310,7 +310,7 @@
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "climb and strokes right; landing needs a spine that bends sideways"
+       "note": "going into the main simulation now: humpback first, then fin whale"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
@@ -2145,6 +2145,10 @@
   {
    "at": "2026-12-28T10:26:38+00:00",
    "text": "Domes like mushrooms are on the page: round caps on a stem of froth, dents 8 % of the time instead of 25 %, little tilt. Unlabelled comparison, old against new out of 10: close 5 to 6.5, side 4.5 to 5.5, from the air 4 to 5, from below 6.5 to 4.5 (partly chance: the old one had one big leader there). Foam from above is now a soft pale patch, still too blurred. In progress: one body of froth, with two or three wide domes that run ahead"
+  },
+  {
+   "at": "2026-12-28T10:54:44+00:00",
+   "text": "You decided: the skeletons go into the main simulation. In progress, in a separate copy: humpback first (swimming, breath, tail dive, leap), then fin whale, then pilot whale if a whole pod runs well on a phone. The sperm whale stays on its present movement, which still beats its skeleton. The other animals have no skeleton yet"
   }
  ]
 }
