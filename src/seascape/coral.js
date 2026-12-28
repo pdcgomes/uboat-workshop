@@ -10,7 +10,7 @@ function wantOne(rough) { need = { rough }; if (!busy) go(); }
 function go() { if (!need) return; const q = need; need = null; busy = true; if (strewn) strew(); const c = cards[S.id]; W.postMessage({ do: 'one', id: ++wish, card: c, seed: S.seed, age: S.age[S.id], rough: q.rough, tris: phone ? 60000 : 90000 }); }
 let first = true, shown = '';
 W.onmessage = e => { const d = e.data;
-  if (d.did === 'patterns') { bench.patterns(d.n, d.layers, d.data); window.__pat = d.ms; }
+  if (d.did === 'patterns') { bench.patterns(d.n, d.layers, d.data, d.knobs); window.__pat = d.ms; }
   if (d.did === 'one') { busy = false; window.__seen ||= performance.now(); if (!S.many) { bench.show(cards[S.id], d); info = d; const key = S.id + S.seed; if (first || shown !== key) { if (first || shown.replace(/\d+$/, '') !== S.id) frameUp(first); first = false; shown = key; } if (!d.rough) { panel(d); window.__ready = (window.__ready || 0) + 1; } } say(''); need ? go() : d.rough && !play && wantOne(false); }
   if (d.did === 'litter' && d.form === S.id) bench.setLitter(cards.staghorn, d.mesh);
   if (d.did === 'step') say(`Growing nine kinds: ${++stepped} of 9`);

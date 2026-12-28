@@ -1,6 +1,6 @@
 // More forms of standing life, each grown by its own rule from a card. engine: "plates", "cap", "vessel", "bush", "tree", "net". Four levels, one light, numbers measured on the result.
 import { growPlates, growCap, growVessel, open, carry, held } from './sheet.js'; import { growBush, growTree, meshOf } from './tuft.js'; import { growNet, netMesh, netPicture, slimNet, solidity } from './fan.js'; import { thinReady, thin, openEdges } from './mesh.js';
-const steps = { plates: [[62, 9], [34, 6], [15, 4], [7, 2]], cap: [[72, 34], [44, 21], [24, 11], [10, 7]], vessel: [[110, 24], [60, 14], [24, 9], [11, 6]] };
+const steps = { plates: [[34, 6], [17, 4], [8, 3], [5, 2]], cap: [[96, 27], [48, 19], [24, 11], [10, 7]], vessel: [[132, 23], [60, 14], [24, 9], [11, 6]] };
 /** levels: how many of the four are wanted. */
 export async function growForm(card, seed, age, { with: w = {} } = {}) {
   await thinReady(); const e = card.engine; let levels, G, net = null;
@@ -22,4 +22,4 @@ export function formNumbers(card, f, age) {
 const median = a => { const b = Array.from(a).sort((x, y) => x - y); return b[b.length >> 1]; };
 /** Middle width of the gaps along straight cuts through the net, in dots. */
 function gapsOf(pic, n) { const L = []; for (let j = 20; j < n; j += 17) { let last = -1; for (let i = 0; i < n; i++) if (pic[(i + n * j) * 4 + 1] > 127) { if (last >= 0 && i - last > 1) L.push(i - last - 1); last = i; } } return median(L) || 0; }
-function widthAt(m, tips, w) { const W = []; for (const t of tips) { let s = 0, c = 0; for (let i = 0; i < m.pos.length; i += 3) { const x = m.pos[i] - t[0], y = m.pos[i + 1] - t[1], z = m.pos[i + 2] - t[2], d = Math.hypot(x, y, z); if (d < w * .75) { s += d; c++; } } if (c > 3) W.push(2 * s / c); } return median(W); }
+function widthAt(m, tips, w) { const W = []; for (const t of tips) { let s = 0, c = 0; for (let i = 0; i < m.pos.length; i += 3) { const x = m.pos[i] - t[0], y = m.pos[i + 1] - t[1], z = m.pos[i + 2] - t[2], d = Math.hypot(x, y, z); if (d < w * .82) { s += d; c++; } } if (c > 2) W.push(2 * s / c); } return median(W); }

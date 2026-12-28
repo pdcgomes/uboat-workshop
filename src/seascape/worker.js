@@ -1,13 +1,13 @@
 // Grows and meshes away from the picture, so the hand never waits. Only the newest wish counts.
 import { grow, build, measure, thinReady, ground, litter } from './colony.js';
-import { pattern, LAYERS } from './pattern.js';
+import { pattern, LAYERS } from './pattern.js'; import { lumpPicture } from './lumps.js';
 const kept = new Map(); let last = 0;
 const send = (o) => { const t = []; const seek = v => { if (!v || typeof v !== 'object') return; if (ArrayBuffer.isView(v)) { t.push(v.buffer); return; } for (const k in v) seek(v[k]); }; seek(o); postMessage(o, [...new Set(t)]); };
 // grown only as far as asked at first; all the way as soon as an older age is wished for
 const growth = (card, seed, age) => { const er = card.growth.eras, end = er ? (er.find(e => e[0] >= age) || er[er.length - 1])[0] : card.growth.until /* old age has a growth of its own, on a wider grid */, k = card.id + seed + '.' + end, was = kept.get(k); if (!was || was.until < age) { if (kept.size > 12) kept.delete(kept.keys().next().value); const t = performance.now(), until = was ? end : Math.min(end, Math.max(age * 1.04, age + (card.growth.spread ? .7 : 0) /* the plate is smoothed over time */)), G = grow(card, seed, until); kept.set(k, { G, until, ms: performance.now() - t }); } return kept.get(k); };
 const slim = m => ({ lump: m.lump, pos: m.pos, nor: m.nor, idx: m.idx, mat: m.mat, ao: m.ao, off: m.off });
 onmessage = async e => { const q = e.data; await thinReady();
-  if (q.do === 'patterns') { const data = new Uint8Array(q.n * q.n * 4 * LAYERS.length), t = performance.now(); LAYERS.forEach((l, i) => data.set(pattern(l, q.n, i + 3, [1, 1.6, 1.1, .8, 1][i]), i * q.n * q.n * 4)); return send({ did: 'patterns', n: q.n, layers: LAYERS.length, data, ms: performance.now() - t }); }
+  if (q.do === 'patterns') { const data = new Uint8Array(q.n * q.n * 4 * LAYERS.length), t = performance.now(); LAYERS.forEach((l, i) => data.set(pattern(l, q.n, i + 3, [1, 1.6, 1.1, .8, 1, .8][i]), i * q.n * q.n * 4)); return send({ did: 'patterns', n: q.n, layers: LAYERS.length, data, knobs: lumpPicture(), ms: performance.now() - t }); }
   if (q.do === 'litter') return send({ did: 'litter', form: q.form, mesh: slim(litter(q.seed, 26, q.from || .34, Math.max(1.5, (q.from || 0) + 1.1), q.near, q.sticks)) });
   if (q.do === 'sand') { const g = ground(null, q.half, 160, 1, q.far); return send({ did: 'sand', ground: g, id: q.id }); }
   if (q.do === 'one') { last = q.id; await new Promise(r => setTimeout(r)); if (q.id !== last) return; const { G, ms } = growth(q.card, q.seed, q.age), t = performance.now(), tip = q.card.engine === 'tips', b = build(q.card, G, q.seed, q.age, q.rough ? { fine: tip ? (q.card.growth.spread ? .015 : .008) : .016, tris: 25000, sand: 90 } : { fine: tip ? (q.card.growth.spread && q.age > 5 ? .0054 : .0042) : .0066, tris: Math.min(q.tris, tip ? (q.card.growth.spread ? 48000 : q.card.sprigs.tris || 1e9) : 32000), sand: 150 }); const ms2 = performance.now() - t; await new Promise(r => setTimeout(r)); if (q.id !== last && !q.rough) return;

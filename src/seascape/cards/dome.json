@@ -1,7 +1,7 @@
 { "id": "dome", "name": "Dome", "species": "Porites lutea", "engine": "skin",
   "age": { "min": 2, "start": 24, "max": 150, "unit": "years" },
   "growth": {"until": 160, "cell": 0.0115, "speed": 0.0121, "seedSize": 0.022, "seedHeight": 0.03, "window": [0, 1], "sideSpeed": 0.78, "upSpeed": 1.14, "tallSd": 0.05, "downSpeed": 0.62, "soften": 3, "uneven": 0.045, "lumps": [{"size": 0.11, "gain": 0.24}, {"size": 0.058, "gain": 0.2}], "sandReach": 0.05, "sandSpeed": 0.85, "eras": [[38, 1], [85, 2.2], [160, 4.2]], "ratio": [0.66, 0.72], "flat": [0.05, 0.17], "old": {"seedHeight": 0.006, "upSpeed": 1.12, "round": 2.7, "tallSd": 0.004, "downSpeed": 0.8, "uneven": 0.018, "lumps": [{"size": 0.16, "gain": 0.14, "soft": true}, {"size": 0.11, "gain": 0.2}, {"size": 0.058, "gain": 0.16}], "ratio": [0.65, 0.69], "sandSpeed": 0.9, "swell": {"wide": [0.36, 0.55], "gain": [0.12, 0.2], "up": [0.1, 0.8], "less": 0.04}}, "swell": {"wide": [0.36, 0.52], "gain": [0.19, 0.28], "up": [0.1, 0.85], "less": 0.06}},
-  "bumps": { "size": 0.036, "wider": 0.38, "lip": 0.486 },
+  "bumps": { "size": 0.025, "wider": 0.38, "lip": 0.68 },
   "dead": { "below": 0.05, "spread": 0.034, "deep": 0.0015, "patch": [0.035, 0.08] },
   "stones": { "count": 3, "spread": 0.05, "size": [0.05, 0.08], "flat": 0.5, "sink": 0.65, "bank": 2.2 },
   "litter": { "near": 52, "sticks": 0.4, "from": 0.4 },

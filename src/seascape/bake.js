@@ -5,7 +5,7 @@ import { asker } from './field.js';
 import { hash3 } from './rand.js';
 import { kindOf, HALF, LONG } from './groundbits.js';
 export { thinReady };
-export const STEP = 1 / 2048, CELL = 1 / 16, LEVELS = [[300, .012, 20000], [300, .021, 11000], [300, .2, 1500]] /* least triangles, how far off in metres, most triangles */, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+export const STEP = 1 / 2048, CELL = 1 / 16, LEVELS = [[300, .0135, 18500], [300, .0232, 9300], [300, .21, 1450]] /* least triangles, how far off in metres, most triangles */, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 export const blocks = P => { const n = P.size / P.card.block, o = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) o.push([i, j]); return o; };
 
 /** One block. Every level has the same border points, so any level fits beside any other. */
