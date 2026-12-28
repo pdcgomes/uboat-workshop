@@ -3,7 +3,7 @@ import { OrbitControls } from '../../vendor/OrbitControls.js';
 import { ROWS, COLS } from './bubble.js';
 
 /* light of the sea by direction: a broad glow from above, the window of the sky (48.3 degrees) blurred by the water between, dark below */
-const SEA = /* glsl */`
+export const SEA = /* glsl */`
 uniform float uT; uniform vec3 uSun;
 vec3 stop3(vec3 a, vec3 b, float t){ return mix(a, b, t*t*(3.-2.*t)); }
 float wav(vec2 p){ float s=0.,a=1.; mat2 m=mat2(1.6,1.2,-1.2,1.6); float n=0.; for(int i=0;i<4;i++){ p+=.35*sin(p.yx*1.3+uT*(.5+.25*float(i))); s+=a*sin(p.x+uT*.7)*cos(p.y*1.1-uT*.5); n+=a; a*=.62; p=m*p; } return s/n; }
@@ -51,7 +51,7 @@ void main(){
     float a=0., z=0., ok=0., st=2.2*uSize*max(.12,abs(t.y)<.9?1.:.5)/10.; nb=t; vec4 k0=uVP*vec4(vP,1.), k1=uVP*vec4(t,0.);
     for(int i=0;i<10;i++){ z=a+st; float f=gap(vP+t*z,k0+k1*z); if(f<0.) break; a=z; st*=1.12; }
     for(int i=0;i<9;i++){ float m=.5*(a+z); if(gap(vP+t*m,k0+k1*m)<0.) z=m; else a=m; }
-    { vec4 c=k0+k1*a, b=texture2D(tBack,c.xy/c.w*.5+.5); float l=length(b.xyz); if(l>.2){ nb=b.xyz/l; ok=1.; } }
+    { vec4 c=k0+k1*a, b=vec4(0.); vec2 u=c.xy/c.w*.5+.5, h=1.4/vec2(textureSize(tBack,0)); for(int i=0;i<5;i++){ vec2 g=i==0?vec2(0.):i<3?vec2(float(i)*2.-3.,0.):vec2(0.,float(i)*2.-7.); b+=texture2D(tBack,u+g*h); } float l=length(b.xyz); /* at thin edges the picture of the back is torn: its five points are averaged, and where they do not agree the back counts as parallel to the front */ nb=mix(-n,b.xyz/max(l,.01),smoothstep(.9,3.6,l)); ok=1.; }
     nb=normalize(nb); float cc=dot(nb,t); nb=normalize(mix(t,nb,ok*smoothstep(-.05,.12,cc))+t*.02);
 #endif
     float co=max(dot(t,nb),.001), F2=fres(co,1./N); vec3 o=refract(t,-nb,1./N);

@@ -38,3 +38,11 @@ Index 1.34: total reflection from 48.3 degrees in sea water (48.6 fresh). A sphe
 ## 4. Verdict
 - **Reference**: axisymmetric Navier-Stokes with a marker surface (ref/axi.mjs). Done for 2, 6 and 20 mm. It cannot zigzag, tilt or tear: at 20 mm the edge grows a skirt that a real one loses, and at 50 and 100 mm the edge rolls up, folds over itself and the run is worthless from there on.
 - **Live**: rigid-body impulse equations (added mass, after Mougin and Magnaudet) + wake oscillator (Facchinetti 2004) + surface modes with real frequency and damping. A full 3-D two-phase solution needs about a million cells for a clean 6 mm bubble: not on a phone.
+
+## 5. A whole breath (step 2)
+All from search extracts or from memory; no paper could be opened from here (arxiv and PMC are outside the allowed network).
+- Bubble-laden thermals: radius grows .18 of the height, the same for 19 runs (J. Fluid Mech. 2021, vol. 924, A31) [S]. A thermal with heat release .24 (J. Met. Soc. Japan 1976) [S]; dry thermals about .25 [M].
+- Bubbles let go by divers are mostly caps, about .5 m/s, up to 7 to 8 cm before they part (Bubble-Induced Cave Collapse, PMC4388830) [S]. Largest in still water 49 mm (Clift 1978, in arxiv 1701.06157) [S]; no simple rule exists (J. Fluid Mech. 1987, 184, 399) [S]. **No measured sizes of breath bubbles found.**
+- Break-up by turbulence: small pieces as d^-3/2, time as d^3/2 (Riviere 2022, arxiv 2112.06480) [S]; rate .25 sqrt(8.2 (eps d)^2/3 - 12 sigma/rho d)/d (Martinez-Bazan 1999) [M]; Hinze size .725 (sigma/rho)^.6 eps^-.4 [M]; breaking waves d^-3/2 and d^-10/3 (Deane and Stokes 2002) [M].
+- Joining: film time sqrt(r^3 rho/16 sigma) ln(h0/hf) (Prince and Blanch 1990) [M]. Salt holds small ones apart above about .175 mol/l; the film stalls near 30 nm for some 6 ms (arxiv 2007.10972) [S].
+- Pinch-off at a mouth 1.138 Q^1.2/g^.6 (Davidson and Schueler 1960) [M]. Side lift with change of sign (Tomiyama 2002) [M]. Turbulence below the grid by one equation (Deardorff 1980) [M].

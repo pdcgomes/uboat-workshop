@@ -27,3 +27,30 @@ Impulse and spin with the added mass of the momentary shape; drag law of Tomiyam
 
 ## Cost
 Step and surface about 1.4 to 1.6 ms a picture on this machine (four cores shared), drawing not counted. The surface mesh (88 x 112) is 70 % of it. Not tried on a phone. To give up there first: mesh 48 x 64, underside field 32 x 32, 100 beads, back picture at half size.
+
+# Step 2, one breath: where it stands
+Look: serve this folder, open `breath.html` (`?view=beside|below|close|domes&v=1.8&seed=2&slow=.1&light&depth=12`). Check: `node breath.mjs flow|sizes|jump|cost` (last run: `tmp/last.txt`). Pictures: `node bstrips.mjs name view start dt frames w h seed litres cols`; start may be `join:0:2` or `tear:0:2.3` (first such event after that second, camera on it). Page as on a phone: `node tmp/phone.mjs`.
+
+- `src/breathwater.js` water: 24 x 24 x 92 cells (4 to 14 cm wide, 5 cm high), open sides, pressure by over-relaxation, one equation for turbulence. A step is split over two pictures.
+- `src/breath.js` bubbles. Over 16 mm: bodies with tilt, flatness, dome, lobes, wake oscillator (at most 44). Under: parcels of up to 24 equal ones, water looked up every other step. Joining and tearing: air flows from one body to the other through a neck.
+- `src/breathview.js` big ones by one distance formula, walked along the ray, smooth union where they are joined; small ones worked out exactly in their own square; froth lit from above through a 3-D picture of the share of air.
+- `src/breathmain.js`, `breath.html` page, cameras, guard (goes to Light, then fewer points, then coarser water).
+- Bodies are NOT the class of bubble.js: same laws, rewritten without allocation; the underside waves are drawn waves with true pace, not the 64 x 64 field.
+
+## Found, not put in
+Order of events (packed froth, head, domes ahead, gap with veil, wide cloud, tail), growth with height, speeds in and out of the plume, joining and tearing times and places. There is no clock of the breath anywhere in the code.
+## Put in, fitted or guessed
+- Share of air torn to froth at the mouth (60 %) and its sizes 1 to 14 mm: by eye from real footage and by the law of breaking waves. So the size check below 14 mm proves nothing.
+- Length of the bubble turbulence 1.8 cm (set so that the cloud keeps an edge), weight of the turbulence about a big one in its tearing, pace of tearing from above over 44 mm (.16 U / width), beads from the edge, 8 times longer film for small ones in salt water, wake flow close to a dome (as in step 1), swimming .14 m/s, brightness and tint of the froth, which is made darker when seen from below.
+- A follower may be inside a leader's wake twice (near flow and grid); it is capped.
+
+## The five worst, seen strictly
+1. **Too many middling domes.** 4 to 5 over 45 mm at 4 s, beside footage with 2 or 3; they stay strewn over the head instead of gathering behind one leader. Next: stronger inward flow behind a dome, joining from the side.
+2. **Cloud too even and too round after 3 s.** Real footage has a dense middle and frayed bays. Cells of 4 to 5 cm wash out the small eddies. Next: vorticity confinement or a less smearing transport (MacCormack).
+3. **Froth is even in tint, a little milky and flat**; real footage has hard white flecks beside black gaps. Next: shadow between bubbles, sun flecks by the size of the bubble, sea light from the app.
+4. **Domes too clean.** Fine lines where the far edge is seen through the top; bubbles behind a dome are not seen through it, only their glow. Next: picture of the froth as background for the refraction.
+5. **Sizes between 13 and 25 mm are nearly missing** and below 1 mm are thin (budget); bubbles start in open water without mouthpiece or diver; seen from below the breath leaves the picture 4.4 m up by shrinking away.
+
+- Red in the checks: see `tmp/last.txt`; left red on purpose.
+- Comb lines of the single bubble (step 1, no. 5): back picture averaged over five points and faded where torn (`src/view.js`); much fewer, a few specks remain at the thinnest lips.
+- Not tried on a phone. Software drawing gives 3 pictures a second here, so nothing is known about the time the drawing takes.
