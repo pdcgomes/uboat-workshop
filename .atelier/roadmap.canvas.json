@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T12:18:10+00:00",
+ "updated": "2026-12-28T12:19:29+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -569,6 +569,11 @@
        "note": "started: research first (how reefs are built and grow; how to make and draw ground on a phone), then the design. Made to serve every later place"
       },
       {
+       "title": "The U-boat's water for every solid: wash, run-off, thrown-back waves, spray and foam on rocks that stand out of the sea, reef crests, wrecks and ice",
+       "state": "todo",
+       "note": "sea, spray, breakers, light and bubbles are free of the boat already; the wash along the hull must learn other shapes. Test: one rock in a swell"
+      },
+      {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "todo",
        "note": "ABZÛ is the benchmark; papers and talks collected in docs/shoals.md"
@@ -1079,6 +1084,12 @@
    "at": "2026-12-28T12:18:10+00:00",
    "decision": "The foundation for the reef starts now, beside the bubbles; tools must serve every later place. Destruction moves behind the reef, together with the wreck",
    "why": "a wreck should come out of our own sinking, by war or weather, instead of being modelled backwards from a sunken ship",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T12:19:29+00:00",
+   "decision": "The water built for the U-boat is used again everywhere, including how it meets surfaces",
+   "why": "rocks will stand out of the sea; one water for hull, rock, reef, wreck and ice",
    "by": "you"
   }
  ],
@@ -2226,6 +2237,10 @@
   {
    "at": "2026-12-28T12:18:10+00:00",
    "text": "Reef foundation started with thorough research. Destruction and the wreck are now one step, after the reef and the cenotes. Good news: water, sky and moving light already run without the U-boat on the animal bench"
+  },
+  {
+   "at": "2026-12-28T12:19:29+00:00",
+   "text": "Checked how much of the U-boat's water is tied to the boat: only the wash along the hull and its foam. It becomes a part of the reef's foundation to free them"
   }
  ]
 }
