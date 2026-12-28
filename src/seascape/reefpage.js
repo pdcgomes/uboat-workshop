@@ -21,7 +21,7 @@ function ring() { if (!ringFrom || found.size < (card.size / card.block) ** 2) r
 // ---- what lives on it ----
 const R = new Worker(here('./settleworker.js'), { type: 'module' }), pats = new Worker(here('./worker.js'), { type: 'module' }); let cards = {}; R.onerror = e => say('A worker stopped: ' + e.message);
 pats.onmessage = e => { if (e.data.did === 'patterns') { stand.patterns(e.data.n, e.data.layers, e.data.data, e.data.knobs); window.__pat2 = 1; pats.terminate(); } };
-R.onmessage = e => { const d = e.data; if (d.did === 'step') say(`Growing the shapes: ${d.n} of ${d.of}`); if (d.did === 'kinds') { stand.setKinds(d.kinds, cards, d.nets); info.kinds = d; delete d.kinds; delete d.nets; } if (d.did === 'crust') { if (d.seed === S.seed) { stand.setCrust(d.c); info.crust = { count: d.c.count, share: d.c.share, ms: d.ms }; window.__crust = d.seed; panel(); } } if (d.did === 'path') { path = wayAsLaid = d.path; window.__path = path; clearWay().then(fishes); if (!mix.start || mix.start.ground !== S.ground) begin(path[path.length * .4 | 0]); }
+R.onmessage = e => { const d = e.data; if (d.did === 'step') say(`Growing the shapes: ${d.n} of ${d.of}`); if (d.did === 'kinds') { stand.setKinds(d.kinds, cards, d.nets); info.kinds = d; delete d.kinds; delete d.nets; } if (d.did === 'crust') { if (d.seed === S.seed) { stand.setCrust(d.c); info.crust = { count: d.c.count, share: d.c.share, ms: d.ms }; window.__crust = d.seed; panel(); } } if (d.did === 'path') { path = wayAsLaid = d.path; window.__path = path; clearWay(); fishes(); if (!mix.start || mix.start.ground !== S.ground) begin(path[path.length * .4 | 0]); }
   if (d.did === 'list') putDown(d); };
 /** Fish come last, when ground, corals and the way are there. */
 function fishes() { if (S.fish && fish.shown && view.solid && fish.cast(homes, path, S.seed)) window.__fishes = S.seed; }
@@ -34,7 +34,7 @@ function panel() { const d = info.list, r = view.r.info.render; if (!d) return; 
 function begin(q) { if (!q || swim.used) return; const d = [0, 1, 2].map(i => q[i + 3] - q[i]); swim.set(q.slice(0, 3), Math.atan2(d[0], -d[2]), Math.asin(d[1] / Math.hypot(...d))); }
 const solids = new Solids([new GroundTouch(view), new StandTouch(stand)]), swim = new Swim(view.cam, $('#gl'), { solids, half: 23.5, top: 12 });
 /** What stands here changes: the diver first moves out of the way of the new things, then they are put down. */
-const putDown = d => swim.d.before(new Solids([solids.src[0], stand.sets.length ? StandTouch.heap(d.a, WIDE, stand.sets) : solids.src[1]]), () => { stand.setList(d.a, d.size); homes = d.homes; info.list = d; info.ready ||= performance.now() - born; say(''); window.__done = d.seed; swim.fresh(); clearWay().then(fishes); panel(); });
+const putDown = d => swim.d.before(new Solids([solids.src[0], stand.sets.length ? StandTouch.heap(d.a, WIDE, stand.sets) : solids.src[1]]), () => { stand.setList(d.a, d.size); homes = d.homes; info.list = d; info.ready ||= performance.now() - born; say(''); window.__done = d.seed; swim.fresh(); clearWay(); fishes(); panel(); });
 /** The led way keeps its distance from everything that stands here. */
 async function clearWay() { if (!wayAsLaid || !stand.L) return; const l = stand.L, p = await widen(wayAsLaid, new Solids(solids.src), .62); if (l !== stand.L) return; const on = !!swim.path; path = p; window.__path = path; if (on) swim.path = path; }
 const lead = on => { swim.follow(on ? path : null); $('#swim').setAttribute('aria-pressed', !!on); };
