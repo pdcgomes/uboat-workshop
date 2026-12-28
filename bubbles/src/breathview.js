@@ -13,17 +13,27 @@ const wf = (E, c) => { const x = min(max((E - .16) / 1.24, 0), .9999) * (WE - 1)
 
 const COMMON = /* glsl */`
 precision highp sampler3D;
-uniform sampler3D tAir; uniform vec4 uBox; uniform float uHaze;
+uniform sampler3D tAir; uniform vec4 uBox; uniform float uHaze,uEy,uLow;
 const float N=1.34;
 float fres(float ci, float n){ float s2=n*n*(1.-ci*ci); if(s2>=1.) return 1.; float ct=sqrt(1.-s2); float a=(n*ci-ct)/(n*ci+ct), b=(ci-n*ct)/(ci+n*ct); return .5*(a*a+b*b); }
 /* place -> cell of the uneven grid */
 float ax(float x){ float a=abs(x), n=a<uBox.x ? a/uBox.x*6. : 6.+log(1.+(a-uBox.x)*uBox.y)*uBox.z; return .5+sign(x)*n/float(NXG); }
 vec2 airAt(vec3 p){ vec3 q=vec3(ax(p.x),ax(p.z),(p.y-uBox.w)/(float(NYG)*.05)); if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) return vec2(0.,1.); return textureLod(tAir,q,0.).rg; }
 /* froth: light that came from above, scattered many times, comes out pale and loses little */
-vec3 froth(float lit){ return vec3(.30,.98,1.20)*lit; }
-vec4 cloud(vec3 p, vec3 d){ float t=0., s=.05; vec3 c=vec3(0.); float T=1.; for(int i=0;i<4;i++){ t+=s*.5; vec2 a=airAt(p+d*t); t+=s*.5; float k=exp(-a.x*22.*s); c+=T*(1.-k)*froth(a.y)*(.75+.25*d.y)*mix(1.,.4,smoothstep(.15,.9,d.y)); T*=k; s*=2.; } return vec4(c,T); }
+vec3 froth(float lit){ return vec3(.24*lit,.86*(.6+.4*lit),1.22)*lit; }
+/* the cloud as a big one mirrors and bends it: a dim blue glow and in it single flecks, one to a cell that travels with the cloud, as many as there is air */
+vec3 h3(vec3 c){ c=fract(c*vec3(.1031,.1030,.0973)); c+=dot(c,c.yxz+33.33); return fract((c.xxy+c.yxx)*c.zyx); }
+float bead(vec3 P, vec3 d, float h, float a){ vec3 q=P/h, c=floor(q), r=h3(c+17.); vec3 o=c+.25+.5*r-q; float l=length(cross(o,d)), s=.07+.16*r.x*r.y; vec3 g=abs(q-c-.5); return smoothstep(s,s*.45,l)*smoothstep(r.z,r.z+.2,a)*smoothstep(.5,.36,max(g.x,max(g.y,g.z)))*(.35+.65*r.y); } /* nothing starts or stops at once: faded with the air and at the walls of the cell */
+vec4 cloud(vec3 p, vec3 d){ float t=0., s=.035; vec3 c=vec3(0.); float T=1., up=mix(1.,.5,smoothstep(.15,.9,d.y)); vec3 E=vec3(0.,uEy,0.); for(int i=0;i<5;i++){ if(uLow>.5&&i>2) break; t+=s*.5; vec3 q=p+d*t; vec2 a=airAt(q); t+=s*.5; float x=a.x*22.*s, k=exp(-x), h=.55*s, b=0.; if(a.x>.02){ b=bead(q-E,d,h,min(x*2.2+.25,1.)); b=max(b,bead(q-E+d*h+h*.37,d,h,min(x*2.2+.25,1.))); } vec3 f=froth(a.y)*up; c+=T*((1.-k)*f*vec3(.10,.22,.28)+b*2.2*f); T*=k*(1.-.8*b); s*=1.7; } return vec4(c,T); }
 /* the sea without its fine ripples, for the small ones */
 vec3 seaL(vec3 d){ float y=d.y; vec3 c=mix(vec3(.0009,.010,.022),vec3(.0022,.030,.066),smoothstep(-1.,-.45,y)); c=mix(c,vec3(.0048,.062,.140),smoothstep(-.60,.02,y)); c=mix(c,vec3(.014,.165,.350),smoothstep(-.12,.42,y)); c=mix(c,vec3(.045,.285,.500),smoothstep(.28,.66,y)); c=mix(c,vec3(.120,.500,.760),smoothstep(.60,.74,y)); float s=max(dot(d,uSun),0.); return c+(vec3(.10,.46,.60)*pow(s,10.)*.55+vec3(.62,1.,1.05)*(2.*pow(s,22.)+8.*pow(s,200.)))*smoothstep(.45,.75,y); }
+/* the light a bubble bends and mirrors. The picture behind shows the window of the sky toned down; the light itself is far brighter in the window and, just outside it, the surface mirrors the deep */
+float gW=1.; /* looking up into the bright, the picture is toned for it (as a camera does), so the window is not brighter in a bubble than behind it */
+void tone(vec3 V){ gW=1.-.7*smoothstep(.12,.55,V.y); }
+vec3 lit(vec3 c, float y){ float w=smoothstep(.60,.70,y); return c*mix(1.,.62,smoothstep(.10,.50,y))*(1.+2.4*w*gW)+vec3(-.02,.05,.10)*w*gW; }
+vec3 seaB(vec3 d){ return lit(seaL(d),d.y); }
+/* froth seen in a bubble is made of flecks too: here and there bright, mostly dim; mean about 1 */
+vec3 fleck(vec3 d, float s){ float a=sin(d.x*7.+s)*sin(d.y*11.+s*1.7)+sin(d.z*8.-s*2.3+d.y*3.)*.6; float b=smoothstep(.45,1.25,a); return vec3(.05,.17,.22)+3.4*b; }
 vec3 hazed(vec3 c, vec3 p){ vec3 d=p-cameraPosition; float l=length(d); return mix(seaL(d/l),c,exp(-l*uHaze)); }
 `;
 const PV = /* glsl */`
@@ -40,25 +50,34 @@ void main(){
   float tl=am*.5*cos(ph)+.25*(h1(k+8.8)-.5); vec3 nn=normalize(vec3(-dir.x*tl,1.,-dir.y*tl)); float E=iC.z+(.10*sin(ph*2.+hs*9.))*am*step(.003,D);
   vN=vec4(nn,E); float a=.5*D*pow(E,-.3333); vP=p; vec4 v=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; float dist=max(-v.z,.01), px=a*uPx/dist; float sz=max(px,.62); vS=vec4(sz+.8,sz,min(1.,px*px/.3844),a);
   gl_PointSize=2.*(sz+.8); if(D<1e-5||k>=uSub) { gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=0.; }
-  vK=vec3(.16*smoothstep(.003,.009,D),uT*(9.+9.*hs)+hs*40.,uT*(14.+5.*h1(k+4.4))); vec2 air=airAt(p); vL=vec2(1.-exp(-air.x*22.*.15),air.y);
+  vK=vec3(.16*smoothstep(.003,.009,D),uT*(9.+9.*hs)+hs*40.,uT*(14.+5.*h1(k+4.4))); vec2 air=airAt(p); vL=vec2(1.-exp(-max(air.x*22.-2.,0.)*.19),air.y);
 }`;
 const PF = /* glsl */`
-varying vec4 vN; varying vec3 vP; varying vec4 vS; varying vec3 vK; varying vec2 vL; uniform vec3 uRt,uUp; ${SEA} ${COMMON}
+varying vec4 vN; varying vec3 vP; varying vec4 vS; varying vec3 vK; varying vec2 vL; uniform vec3 uRt,uUp; uniform float uTap; ${SEA} ${COMMON}
+vec3 V,n,rt,up,J,sky; float E,m,vn,occ,sd;
+/* one ray: light that comes on top (rgb, times what it covers), share of the view it takes away (a) */
+vec4 ray(vec2 q, float px){
+  float an=atan(q.y,q.x), lob=vK.x*(sin(an*2.+vK.y)*.6+sin(an*3.-vK.y*1.7+vK.z)*.5); q/=1.+lob; vec3 o=rt*q.x+up*q.y; float on=dot(o,n), A=1.+m*vn*vn, B=dot(o,V)+m*on*vn, C=dot(o,o)+m*on*on-1., disc=B*B-A*C;
+  float cov=clamp(.5-(.5*C-.5*B*B/A)*px/sqrt(1.+m*(on*on)/max(dot(o,o),.01)*(1.+m)),0.,1.); if(cov<.01) return vec4(0.); float s=(-B-sqrt(max(disc,0.)))/A; vec3 p=o+V*s, nr=normalize(p+m*dot(p,n)*n); nr=normalize(nr+vK.x*1.3*vec3(sin(p.z*4.1+vK.y),.4*sin(p.x*5.+vK.z),sin(p.x*3.7-vK.y*1.3))); float ci=max(-dot(V,nr),.02);
+  float F=fres(ci,N); vec3 r=reflect(V,nr);
+  vec3 c=mix(seaB(r)*sky,J*fleck(r,sd),occ*(1.-.7*smoothstep(.35,.75,r.y)))*F; float thru=0.;
+  if(F<.999){ vec3 t=refract(V,nr,N); float tn=dot(t,n), l=-2.*(dot(p,t)+m*dot(p,n)*tn)/(1.+m*tn*tn); vec3 p2=p+t*l, n2=normalize(p2+m*dot(p2,n)*n); vec3 x=refract(t,-n2,1./N), y=reflect(t,-n2); float F2=fres(max(dot(t,n2),.02),1./N), w=smoothstep(.80,.97,dot(x,V));
+    /* hardly bent: what is drawn already behind it is what one sees through it */ thru=(1.-F)*(1.-F2)*w; c+=(1.-F)*((1.-F2)*(1.-w)*mix(seaB(x)*sky,J*fleck(x,sd),occ*(1.-.7*smoothstep(.35,.75,x.y)))+F2*seaB(y)*sky); }
+  return vec4(c,1.-thru)*cov; }
 void main(){
-  vec2 q=(gl_PointCoord*2.-1.)*vS.x/vS.y; q.y=-q.y; vec3 V=normalize(vP-cameraPosition), n=vN.xyz, rt=normalize(uRt-V*dot(uRt,V)), up=cross(rt,V); float E=vN.w, m=1./(E*E)-1.;
-  float an=atan(q.y,q.x), lob=vK.x*(sin(an*2.+vK.y)*.6+sin(an*3.-vK.y*1.7+vK.z)*.5); q/=1.+lob; vec3 o=rt*q.x+up*q.y; float on=dot(o,n), vn=dot(V,n), A=1.+m*vn*vn, B=dot(o,V)+m*on*vn, C=dot(o,o)+m*on*on-1., disc=B*B-A*C;
-  float cov=clamp(.5-(.5*C-.5*B*B/A)*vS.y/ sqrt(1.+m*(on*on)/max(dot(o,o),.01)*(1.+m)),0.,1.)*vS.z; if(cov<.01) discard; float s=(-B-sqrt(max(disc,0.)))/A; vec3 p=o+V*s, nr=normalize(p+m*dot(p,n)*n); nr=normalize(nr+vK.x*1.3*vec3(sin(p.z*4.1+vK.y),.4*sin(p.x*5.+vK.z),sin(p.x*3.7-vK.y*1.3))); float ci=max(-dot(V,nr),.02);
-  float F=fres(ci,N); vec3 r=reflect(V,nr), J=froth(vL.y)*mix(1.,.4,smoothstep(.15,.9,V.y)); /* from below one sees what comes through, not what comes back */ float occ=vL.x; vec3 c=mix(seaL(r),J*(.8+.2*r.y),occ*(1.-.75*smoothstep(.25,.7,r.y)))*F;
-  if(F<.999){ vec3 t=refract(V,nr,N); float tn=dot(t,n), l=-2.*(dot(p,t)+m*dot(p,n)*tn)/(1.+m*tn*tn); vec3 p2=p+t*l, n2=normalize(p2+m*dot(p2,n)*n); vec3 x=refract(t,-n2,1./N); float F2=fres(max(dot(t,n2),.02),1./N); c+=(1.-F)*mix((1.-F2)*seaL(x)+F2*seaL(reflect(t,-n2)),J*(.8+.2*x.y),occ*(1.-.75*smoothstep(.25,.7,x.y))); }
-  gl_FragColor=vec4(show(hazed(c,vP))*cov,cov); }`;
+  vec2 q=(gl_PointCoord*2.-1.)*vS.x/vS.y; q.y=-q.y; if(dot(q,q)>pow(1.1+.9/vS.y,2.)) discard; V=normalize(vP-cameraPosition); tone(V); n=vN.xyz; rt=normalize(uRt-V*dot(uRt,V)); up=cross(rt,V); E=vN.w; m=1./(E*E)-1.; vn=dot(V,n);
+  occ=vL.x; sd=vK.y*.13+vK.z*.07; J=froth(vL.y)*mix(1.,.22,smoothstep(.15,.9,V.y)); /* from below one sees what comes through, not what comes back */ sky=vec3(mix(1.,vL.y,.6));
+  /* small in the picture: four rays to a point, light added up before it is toned, so that a spark smaller than a point keeps its strength */
+  vec4 c; if(vS.y<uTap&&uLow<.5){ vec2 h=vec2(.25,.12)/vS.y*1.; h=vec2(.30,.12)/vS.y; float P=vS.y*2.; c=.25*(ray(q+h,P)+ray(q-h,P)+ray(q+vec2(-h.y,h.x),P)+ray(q-vec2(-h.y,h.x),P)); } else c=ray(q,vS.y);
+  c*=vS.z; if(c.a<.004) discard; float l=distance(vP,cameraPosition), k=exp(-l*uHaze); vec3 b=seaL(V); c.rgb=c.rgb*k+c.a*b*(1.-k); gl_FragColor=vec4(max(show(b*(1.-c.a)+c.rgb)-show(b)*(1.-c.a),0.),c.a); }`;
 const LV = /* glsl */`attribute vec4 iP,iN1,iN2; uniform vec3 uRt,uUp; varying vec3 vP; flat varying vec4 vC,vN1,vN2; void main(){ vec3 V=normalize(iP.xyz-cameraPosition), rt=normalize(cross(V,vec3(uUp))), up=cross(rt,V); float R=iP.w; vP=iP.xyz-V*0.+(rt*position.x+up*position.y)*R*1.12; vC=iP; vN1=iN1; vN2=iN2; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
 const LF = /* glsl */`
 varying vec3 vP; flat varying vec4 vC,vN1,vN2; uniform sampler2D tL; uniform mat4 uVP; uniform float uPx; ${SEA} ${COMMON}
-int ids[9]; int cnt; float dd[9];
+int ids[9]; int cnt; float dd[9], kM=0.;
 vec4 tx(int i,int r){ return texelFetch(tL,ivec2(i,r),0); }
 float ripple(vec2 q, float a, float sd, out float rim){ /* gravity-capillary waves, each at its own true pace */ float s=0., w=0.; float an=sd*40.; for(int i=0;i<6;i++){ float k=2.6*pow(1.52,float(i)), kk=k/a, om=sqrt(9.81*kk+7.1e-5*kk*kk*kk); an+=2.39996; float v=sin(dot(q,vec2(cos(an),sin(an)))*k-om*uT*(mod(float(i),2.)<.5?1.:-1.)+sd*float(i+1)*17.); s+=v*pow(k,-1.05); if(i<5) w+=v*pow(k,-.9); } rim=w; return s; }
 float lump(int i, vec3 p){
-  vec4 A=tx(i,0); vec3 r=p-A.xyz; float L=length(r); if(L>A.w*2.) return L-A.w*1.5; vec4 B=tx(i,1), g=tx(i,2), m=tx(i,3); vec3 n=B.xyz, ex=normalize(vec3(n.y,-n.x,0.)), ez=cross(ex,n); vec3 q=vec3(dot(r,ex),dot(r,n),dot(r,ez))/A.w; float E=B.w,c=g.x,e=.07;
+  vec4 A=tx(i,0); vec3 r=p-A.xyz; float L=length(r); if(L>A.w*2.+kM) return L-A.w*1.5; /* the short way only beyond the reach of a neck, or its edge shows as a line */ vec4 B=tx(i,1), g=tx(i,2), m=tx(i,3); vec3 n=B.xyz, ex=normalize(vec3(n.y,-n.x,0.)), ez=cross(ex,n); vec3 q=vec3(dot(r,ex),dot(r,n),dot(r,ez))/A.w; float E=B.w,c=g.x,e=.07;
   vec3 u=q/(length(q)+.02); float l=(5.*u.y*u.y-1.)*(m.x*u.x+m.y*u.z)+1.5*(m.z*(u.x*u.x-u.z*u.z)+2.*m.w*u.x*u.z); l*=1.-.72*c*smoothstep(-.2,.35,u.y); q/=1.+l*.8;
   float th=2.*atan((2.*max(E,.12)-e)/(1.-e)), sn=sin(th), r0=(1.-e)/sn, h=r0*cos(th), Rt=r0+e, w=1.-e, d2=0.;
   float k0=length(q/vec3(1.,E,1.)), k1=length(q/vec3(1.,E*E,1.)), d1=k0*(k0-1.)/max(k1,.001);
@@ -68,15 +87,15 @@ float lump(int i, vec3 p){
 float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
 float map(vec3 p){ float d=1e3; for(int i=0;i<cnt;i++){ dd[i]=lump(ids[i],p); d=min(d,dd[i]); } for(int i=0;i<cnt;i++){ vec4 l=tx(ids[i],4); if(l.y<0.||l.x<1e-5) continue; for(int j=0;j<cnt;j++) if(ids[j]==int(l.y+.5)) d=min(d,smin(dd[i],dd[j],l.x)); } return d; }
 vec3 nrm(vec3 p,float e){ vec2 k=vec2(1.,-1.); return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e)); }
-vec3 env(vec3 p, vec3 d){ vec4 k=cloud(p,d); return k.rgb+k.a*sea(d); }
+vec3 env(vec3 p, vec3 d){ vec4 k=cloud(p,d); return k.rgb+k.a*lit(sea(d),d.y); }
 void main(){
-  vec3 o=cameraPosition, V=normalize(vP-o); float R=vC.w; cnt=0; for(int i=0;i<8;i++){ float f=i<4?vN1[i]:vN2[i-4]; if(f>-.5){ ids[cnt]=int(f+.5); cnt++; } }
+  vec3 o=cameraPosition, V=normalize(vP-o); tone(V); float R=vC.w; cnt=0; for(int i=0;i<8;i++){ float f=i<4?vN1[i]:vN2[i-4]; if(f>-.5){ ids[cnt]=int(f+.5); kM=max(kM,tx(ids[cnt],4).x); cnt++; } }
   vec3 oc=o-vC.xyz; float b=dot(oc,V), c=dot(oc,oc)-R*R, q=b*b-c; if(q<0.) discard; q=sqrt(q); float t=max(-b-q,.001), t1=-b+q, best=1e3, bt=t; bool hit=false;
-  for(int i=0;i<56;i++){ float d=map(o+V*t), px=t/uPx; if(d<best*1.0){ if(d/t<best) { best=d/t; bt=t; } } if(d<px*.25){ hit=true; break; } t+=d*.72; if(t>t1) break; }
+  for(int i=0;i<56;i++){ if(uLow>.5&&i>31) break; float d=map(o+V*t), px=t/uPx; if(d<best*1.0){ if(d/t<best) { best=d/t; bt=t; } } if(d<px*.25){ hit=true; break; } t+=d*.72; if(t>t1) break; }
   float cov=1.; if(!hit){ cov=clamp(1.-best*uPx,0.,1.); if(cov<.02) discard; t=bt; }
   vec3 p=o+V*t; float e=max(R*.004,t/uPx*.7); vec3 n=nrm(p,e); float ci=-dot(V,n); if(ci<.03){ n=normalize(n-V*(.03+dot(V,n))); ci=max(-dot(V,n),.001); }
   float F=fres(ci,N); vec3 col=env(p,reflect(V,n))*F;
-  if(F<.999){ vec3 r=refract(V,n,N); float s=R*.015; for(int i=0;i<44;i++){ float d=-map(p+r*s); if(d<R*.0006&&i>0) break; s+=max(d*.8,R*.0012); if(s>3.*R) break; } vec3 p2=p+r*s, n2=nrm(p2,max(e,R*.03)); float cc=dot(r,n2); if(cc<.03) n2=normalize(n2+r*(.03-cc)); cc=max(dot(r,n2),.001); float F2=fres(cc,1./N); vec3 x=refract(r,-n2,1./N); col+=(1.-F)*((1.-F2)*env(p2,x)+F2*sea(reflect(r,-n2))); }
+  if(F<.999){ vec3 r=refract(V,n,N); float s=R*.015; for(int i=0;i<44;i++){ if(uLow>.5&&i>23) break; float d=-map(p+r*s); if(d<R*.0006&&i>0) break; s+=max(d*.8,R*.0012); if(s>3.*R) break; } vec3 p2=p+r*s, n2=nrm(p2,max(e,R*.03)); float cc=dot(r,n2); if(cc<.03) n2=normalize(n2+r*(.03-cc)); cc=max(dot(r,n2),.001); float F2=fres(cc,1./N); vec3 x=refract(r,-n2,1./N); col+=(1.-F)*((1.-F2)*env(p2,x)+F2*lit(sea(reflect(r,-n2)),reflect(r,-n2).y)); }
   vec4 cp=uVP*vec4(p,1.); gl_FragDepth=cp.z/cp.w*.5+.5; gl_FragColor=vec4(show(hazed(col,p))*cov,cov); }`;
 
 export class BreathView {
@@ -85,7 +104,7 @@ export class BreathView {
     this.cam = new T.PerspectiveCamera(38, 1, .03, 60); this.ctl = new OrbitControls(this.cam, canvas); Object.assign(this.ctl, { enableDamping: true, enablePan: false, minPolarAngle: .05, maxPolarAngle: Math.PI - .05, minDistance: .12, maxDistance: 9 });
     const W = B.w, air = this.air = new Uint8Array(W.nx * W.nx * W.ny * 2), tex = this.tAir = new T.Data3DTexture(air, W.nx, W.nx, W.ny); tex.format = T.RGFormat; tex.type = T.UnsignedByteType; tex.minFilter = tex.magFilter = T.LinearFilter; tex.unpackAlignment = 1; for (let i = 1; i < air.length; i += 2) air[i] = 255; tex.needsUpdate = true;
     this.L = new Float32Array(NL * 5 * 4); this.tL = new T.DataTexture(this.L, NL, 5, T.RGBAFormat, T.FloatType); const core = W.X[W.nx / 2 + 6], gr = W.h[W.nx / 2 + 6] / W.h[W.nx / 2 + 5];
-    const sh = this.sh = { uT: { value: 0 }, uSun: { value: new T.Vector3(.28, .93, -.22).normalize() }, tAir: { value: tex }, tL: { value: this.tL }, uBox: { value: new T.Vector4(core, (gr - 1) / (W.h[W.nx / 2 + 6]), 1 / Math.log(gr), W.y0) }, uHaze: { value: 1 / 13 }, uPx: { value: 1 }, uSub: { value: NSUB }, uRt: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uVP: { value: new T.Matrix4() }, uInv: { value: new T.Matrix4() } };
+    const sh = this.sh = { uT: { value: 0 }, uSun: { value: new T.Vector3(.28, .93, -.22).normalize() }, tAir: { value: tex }, tL: { value: this.tL }, uBox: { value: new T.Vector4(core, (gr - 1) / (W.h[W.nx / 2 + 6]), 1 / Math.log(gr), W.y0) }, uHaze: { value: 1 / 13 }, uEy: { value: 0 }, uLow: { value: 0 }, uPx: { value: 1 }, uSub: { value: NSUB }, uTap: { value: 5 }, uRt: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uVP: { value: new T.Matrix4() }, uInv: { value: new T.Matrix4() } };
     const defs = { NXG: W.nx, NYG: W.ny }, bl = { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
     this.scene = new T.Scene(); const add = (m, o) => { m.frustumCulled = false; m.renderOrder = o; this.scene.add(m); return m; };
     add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: sh, depthTest: false, depthWrite: false, vertexShader: 'varying vec4 d; uniform mat4 uInv; void main(){ d=uInv*vec4(position.xy,1.,1.); gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: `varying vec4 d; ${SEA} void main(){ vec3 c=show(sea(normalize(d.xyz/d.w-cameraPosition))); float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); gl_FragColor=vec4(c+(n-.5)/255.,1.); }` })), -10);
@@ -100,7 +119,7 @@ export class BreathView {
   glow(W) { // light that reaches each cell from above through the froth (two-stream: 1 / (1 + 3/4 (1 - g) tau), g = .85 for bubbles), and its share of air
     const { nx, S, A, op, hy } = W, a = this.air, ny = min(W.ny, W.used || W.ny); for (let l = 0; l < nx; l++) for (let i = 0; i < nx; i++) { let tau = 0; for (let j = ny - 1; j >= 0; j--) { const q = op[i + S * l + A * j] / 300, o = (i + nx * l + nx * nx * j) * 2; tau += q * 300 * hy; a[o] = min(255, sqrt(q) * 330); a[o + 1] = 255 / (1 + .13 * tau); } } this.tAir.needsUpdate = true; }
   draw(B, eE) {
-    const c = this.cam, sh = this.sh; this.ctl.update(); const D = c.position.distanceTo(this.tg); c.near = min(.05, D * .1); c.far = 40; c.updateProjectionMatrix(); c.updateMatrixWorld(); const e = c.matrixWorld.elements; sh.uRt.value.set(e[0], e[1], e[2]); sh.uUp.value.set(e[4], e[5], e[6]); sh.uT.value = B.t; sh.uPx.value = this.h / 2 / tan(c.fov * PI / 360); sh.uVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); sh.uInv.value.copy(sh.uVP.value).invert();
+    const c = this.cam, sh = this.sh; this.ctl.update(); const D = c.position.distanceTo(this.tg); c.near = min(.05, D * .1); c.far = 40; c.updateProjectionMatrix(); c.updateMatrixWorld(); const e = c.matrixWorld.elements; sh.uRt.value.set(e[0], e[1], e[2]); sh.uUp.value.set(e[4], e[5], e[6]); sh.uT.value = B.t; sh.uEy.value = B.ey || 0; sh.uPx.value = this.h / 2 / tan(c.fov * PI / 360); sh.uVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); sh.uInv.value.copy(sh.uVP.value).invert();
     if (B.w.gen !== this.gen) { this.gen = B.w.gen; this.glow(B.w); }
     // big ones
     const L = this.L, P = this.iP.array, a1 = this.i1.array, a2 = this.i2.array, X = NL * 4; let n = 0; const S = this.Sa || (this.Sa = new Float32Array(NL));
