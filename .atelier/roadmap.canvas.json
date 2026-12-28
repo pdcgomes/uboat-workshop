@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T22:12:12+00:00",
+ "updated": "2026-12-28T22:34:13+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2402,6 +2402,10 @@
   {
    "at": "2026-12-28T22:12:12+00:00",
    "text": "Camera with a body, second step, on the Coral reef, Ground bench and Coral bench: branches, fans and plate edges held as drawn, no way in in the tests (3,000 random moves each on reef and ground, 200 in the room, about 600 on the coral bench); the guided swim no longer gets stuck; fish fade before they touch the lens. Next: the boat, the animal bench, One breath. Repair of the corals started"
+  },
+  {
+   "at": "2026-12-28T22:34:13+00:00",
+   "text": "Mended rock, second unlabelled comparison: better in 8 of 9 views, most of them clearly; still a little behind at 30 cm. It waits for that one: only the fine pattern at arm's length is being changed. The camera that stays outside is now being built for the boat, the animals and the bubbles"
   }
  ]
 }
