@@ -317,3 +317,46 @@ Next, by cause and not by setting: the water moved by the froth itself. A compac
 
 ## Camera (src/breathcam.js)
 The old one jumped 1.8 to 3.4 m in one picture at every new breath and changed target with every new leader. Now: beside and below stand still; close and domes glide after one leader, let go of it at 3 m and glide to the next breath (at most 26 mm a picture, change of step under 1 mm); another view is reached in 1.5 s. Free: finger looks, pad swims where one looks, Up and Down, pinch for forward and back; keys W A S D, E and Q. Film strips (hold) keep the old camera so that old and new strips can be compared. Checks: `node tmp/cam.mjs [breath]`, `node tmp/free.mjs [land]`.
+
+# Step 3 (28 Dec): the breath reaches the surface (before it: src_r8)
+
+Decision on depth: **one breath, let out at 3.5 m, for every view of the page**; no control. `?depth=12` still gives the deep one without a surface. Film strips (`hold`) stay at 12 m unless `&surf` is given, so that old and new can be compared.
+
+## Built
+- `src/surface.js` height field, 128 x 128 over 3 m (Light 64 x 64), gravity and capillary waves with their exact frequency in Fourier space, any time step, soft rim. The square stands where the breath comes up on the average with the drift of the sea (15 x drift, measured over 18 breaths, `tmp/lean.mjs`). Swell: ten sines on top, the same formula in computing and drawing.
+- `src/breathwater.js` the water grid ends under a flat lid without friction; its pressure lifts the height field (hump), the water spreads along it. The lid itself does not move: good for small Froude number (hump of 3 to 8 mm against a breath .5 m wide), not for a violent boil.
+- `src/breath.js` domes lift the water before them, sit, burst after their own time, leave a hollow and a ring. Small ones arrive with their own speed, wait, drift with the water, draw together, are pushed aside by domes, join, burst. Books: came = burst + waiting.
+- `src/seatop.js` light: window and mirror from below, sky and refraction from above, foam, water line on a lens port 10 cm before the eye.
+- Page: second row Surface / Above / Free, both new views through `src/breathcam.js`. Free swims up to 2.5 m over the water.
+
+## Numbers (`node breath.mjs surface`, three breaths; P published, E own estimate)
+| | now | limits |
+|---|---|---|
+| came = burst + waiting, worst | 1e-7 | 1e-4, must |
+| life on quiet water 2 / 6 / 24 / 40 / 70 mm | .63 / 1.05 / 2.1 / 2.8 / 3.4 s | P law .7 sqrt(d / 2.7 mm); **put in**, so it shows only that nothing spoils it |
+| life of domes in a breath, 22 to 35 / 35 to 100 mm | 1.3 / 1.5 s | E .3 to 3 |
+| rings 8 / 15 / 30 cm, speed over true | 1.02 / 1.00 / 1.00 | P .95 to 1.05 |
+| hump over V^2/2g | 1.06 (3 to 8 mm) | P form, limits E .5 to 1.2 |
+| patch: radius 2 s after its largest over the first | 2.8 | E 1.1 to 3 |
+| **patch falls to 1/e in** | **5.07 s: OUT** | P 1.4 to 4.8, limit 5 |
+| computing with texture, five breaths, full / Light | 6.4 to 7.1 / 4.5 to 4.7 ms | 8 / 5 (order) |
+
+- The patch: life of the fine foam was turned three times against this line (2.4, 1.8, 1.5 s) and hardly moved it, because the tail of the breath still brings air for seconds. The published times are for foam with no more supply. Left as it is, limit not moved.
+- Computing: the check itself gave 6.4 to 8.3 ms over the last runs, one of them over 8 on the same code; the five breaths are `tmp/tot8.mjs`. 95 of 100 pictures under about 9 to 11 ms. No real phone was measured.
+- Old strips: beside, below, close at 12 m are the same files, byte for byte, as with src_r8; the breath without surface is the same number for number (`tmp/same.mjs`, breaths 2 and 5). With the surface the last metres differ, as they must.
+- Drawing, software, 390 x 700, 3 s / 7 s: beside 206/184 before, 197/193 now; below 246/243, 246/209; close 283/132, 197/226 (at 7 s the close camera has the surface in its picture, not the same scene); surface 61/196, above 187/213.
+- Quiet pictures (`tmp/flick.mjs`): no single picture stands out at arrivals and bursts in breaths 2, 3, 4; mean change at most 1.5 times the usual one. Changing to Light shows one small step (2.2 times the usual change). Crossing at .3 m/s: a line travels over the picture in about .35 s, no flash. Changing views: at most 98 mm a picture, change of step under 4 mm (`tmp/vsw.mjs`).
+
+## Fitted or guessed
+Shorter life on wild water (factor up to 7) · life of fine foam 1.5 s · how strongly floating ones draw together · joining afloat: meetings at 1 cm/s, one in ten joins (salt hinders it, from memory); about 3 % of the air · how deep a dome sits, .22 s until its film is clear, .06 s to open, the hollow it leaves · damping of waves · the swell, its size and directions · all colours, the sky, pattern and brightness of the foam · width of the soft edge of the window · from above, bending of deep bubbles is held back (else they draw together into a bright line) and the part of a floating dome under water fades out.
+
+## The five worst now (seen by me only; no judge, not laid beside footage of a surface)
+1. From above the foam is even white crumbs, like curd; true froth is rafts of cells that thin from the edge.
+2. The hump cannot be seen from above, only its rings; big domes are few and faint at the distance of the view.
+3. The patch stays too long (OUT above), and its edge is rather sharp.
+4. From just under, the edge of the window is soft as if out of focus, and it trembles less than on true water.
+5. Bursts are quiet: no drops, no jet; the ring of a single burst is hardly seen among the others.
+Mended: chequered window edge (two waves crossing), black domes in a trough of the swell, bright streak from above, water line too fast over the lens, square not over the breath.
+
+## Again
+`node breath.mjs surface` · `Q='&surf' node bstrips.mjs s_under surface 5.4 .5 6 390 700 7 1.8 6` · the same with `s_above above 5.4 .9` and `s_far far 3.5 1.1` (s_under and s_above hold breath 7 over breath 3, put together by `tmp/pairup.py`) · any place: `tmp/shot.mjs` · page as on a phone: `node tmp/phone.mjs breath.html 9000 s_phone2 '[data-v=surface]'`
