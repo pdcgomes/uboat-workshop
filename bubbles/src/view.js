@@ -12,14 +12,15 @@ vec3 sea(vec3 d){
   vec3 c=mix(vec3(.0009,.010,.022), vec3(.0022,.030,.066), smoothstep(-1.,-.45,y));
   c=mix(c, vec3(.0048,.062,.140), smoothstep(-.60,.02,y));
   c=mix(c, vec3(.014,.165,.350), smoothstep(-.12,.42,y));
-  c=mix(c, vec3(.080,.340,.560), smoothstep(.28,.66,y));
+  c=mix(c, vec3(.045,.285,.500), smoothstep(.28,.66,y));
   float win=smoothstep(.60,.74,y);
-  c=mix(c, vec3(.34,.70,.92), win);
+  c=mix(c, vec3(.120,.500,.760), win);
   vec2 q=d.xz/max(y,.2);
   float r=wav(q*5.5);
   r*=smoothstep(.12,.5,y); c*=1.+r*(.10+.24*smoothstep(.45,.70,y));
   float s=max(dot(d,uSun),0.);
-  c+=vec3(1.,1.05,.98)*(1.5*pow(s,14.)+5.*pow(s,120.)*(1.+.8*r))*smoothstep(.45,.75,y);
+  /* the sun through a rough surface and metres of water: red is gone from it, a faint wide glow and near its middle many small flashes */ float g=smoothstep(.10,.55,wav(q*17.+3.));
+  c+=(vec3(.10,.46,.60)*pow(s,10.)*.55+vec3(.62,1.,1.05)*(2.6*g*pow(s,22.)+7.*pow(s,260.)))*smoothstep(.45,.75,y);
   return c;
 }
 vec3 show(vec3 c){ c=1.-exp(-c*1.18); return mix(c*12.92, 1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055, step(.0031308,c)); }
@@ -84,7 +85,7 @@ export class View {
     if (b.dirty) b.shape(); const c = this.cam; this.ctl.update(); const D = c.position.distanceTo(this.tg); c.near = D * .02; c.far = D * 30; c.updateProjectionMatrix(); c.updateMatrixWorld();
     this.p.array.set(b.pos); this.n.array.set(b.nor); this.p.needsUpdate = this.n.needsUpdate = true; for (const m of [this.mesh, this.mb]) m.position.set(...b.x);
     const sh = this.sh; sh.uT.value = time; sh.uSize.value = b.wide; sh.uVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); this.bg.material.uniforms.uInv.value.copy(sh.uVP.value).invert(); this.mo.uC.value.copy(this.tg); this.mo.uB.value = D * 2; this.mo.uPx.value = this.px;
-    let n = 0; const m = this.m4; for (const q of b.beads) { if (n >= this.max) break; const g = Math.min(1, (9 - q.t) / 1.5), s = q.r * (.55 + .45 * (q.g || 0)) * g, we = 1025 * q.sp ** 2 * 2 * q.r / .073, E = 1 - .6 * Math.tanh(.16 * we), w = 1 + .12 * Math.min(we, 3) / 3 * Math.sin(q.t * Math.min(8.5e-3 / Math.max(q.r, 2e-4) ** 1.5 * .8, 200) + q.ph), a = s * (E * w) ** (-1 / 3), h = a * E * w, tx = .25 * (q.n?.[0] || 0) * Math.min(1, we), tz = .25 * (q.n?.[2] || 0) * Math.min(1, we); /* flat, a little tilted */
+    let n = 0; const m = this.m4; for (const q of b.beads) { if (n >= this.max) break; const g = Math.min(1, (9 - q.t) / 1.5), s = q.r * (.55 + .45 * (q.g || 0)) * g, we = 1025 * q.sp ** 2 * 2 * q.r / .073, E = 1 - .6 * Math.tanh(.16 * we), w = 1 /* beads this small hold their shape */, a = s * (E * w) ** (-1 / 3), h = a * E * w, tx = .25 * (q.n?.[0] || 0) * Math.min(1, we), tz = .25 * (q.n?.[2] || 0) * Math.min(1, we); /* flat, a little tilted */
       const l = Math.hypot(1, tx, tz), ny = [tx / l, 1 / l, tz / l], k = Math.hypot(ny[1], ny[0]), ex = [ny[1] / k, -ny[0] / k, 0], ez = [ex[1] * ny[2] - ex[2] * ny[1], ex[2] * ny[0] - ex[0] * ny[2], ex[0] * ny[1] - ex[1] * ny[0]]; m.set(...[ex[0] * a, ex[1] * a, ex[2] * a, 0, ny[0] * h, ny[1] * h, ny[2] * h, 0, ez[0] * a, ez[1] * a, ez[2] * a, 0, q.x[0], q.x[1], q.x[2], 1]).transpose(); this.beads.setMatrixAt(n++, m); }
     this.beads.count = n; this.beads.instanceMatrix.needsUpdate = true;
     const r = this.r; r.setRenderTarget(this.back); r.setClearColor(0, 0); r.clear(); r.render(this.sb, c); r.setRenderTarget(null); r.clear(); r.render(this.scene, c);

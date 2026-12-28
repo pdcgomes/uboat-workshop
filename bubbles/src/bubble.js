@@ -34,7 +34,7 @@ export class Bubble {
     { const t = (this.rnd() - .5) * .2, p = this.rnd() * 6.283; this.n = [sin(t) * cos(p), cos(t), sin(t) * sin(p)]; this.frame(); }
     this.s = o.grown ? 0 : -.35; this.sv = 0; this.c = 0; this.cv = 0; // s = ln(width/height), drawn out at pinch-off
     const q = this.rnd() * 6.283; this.q = [.04 * cos(q), .04 * sin(q)]; this.qv = [0, 0];
-    this.a = new Float64Array(MODES.length); this.av = new Float64Array(MODES.length); this.xi = new Float64Array(MODES.length + 1);
+    this.a = new Float64Array(MODES.length); this.av = new Float64Array(MODES.length); this.xi = new Float64Array(MODES.length + 1); this.xj = new Float64Array(MODES.length + 1); this.aD = new Float64Array(MODES.length); this.sD = 0;
     if (!o.grown) MODES.forEach(([l, m], i) => { this.a[i] = (m ? .02 : (l === 3 ? .10 : l === 4 ? .05 : .02)) * (this.rnd() * .6 + .7) * (m ? this.rnd() - .5 : -1); }); // the closing neck leaves a point below
     const n2 = NP * NP; this.hr = new Float32Array(n2); this.hi = new Float32Array(n2); this.vr = new Float32Array(n2); this.vi = new Float32Array(n2); this.fr = new Float32Array(n2); this.fi = new Float32Array(n2); this.H = new Float64Array(n2); this.Hi = new Float64Array(n2);
     this.zr = new Float64Array(2 * (NRIM + 1)); this.zv = new Float64Array(2 * (NRIM + 1)); this.zf = new Float64Array(2 * (NRIM + 1));
@@ -43,7 +43,8 @@ export class Bubble {
   }
   g() { return sqrt(-2 * log(1 - this.rnd())) * cos(6.2831853 * this.rnd()); }
   frame() { const n = this.n, l = hypot(...n); n[0] /= l; n[1] /= l; n[2] /= l; const e = this.e, k = e[0] * n[0] + e[1] * n[1] + e[2] * n[2]; for (let i = 0; i < 3; i++) e[i] -= k * n[i]; const m = hypot(...e); for (let i = 0; i < 3; i++) e[i] /= m; this.f = [e[1] * n[2] - e[2] * n[1], e[2] * n[0] - e[0] * n[2], e[0] * n[1] - e[1] * n[0]]; }
-  step(dt) { let n = cl(Math.ceil(dt * max(500, 5 * this.U / this.d + 60 * NU / this.d ** 2 * 2)), 1, 60); const h = dt / n; for (let i = 0; i < n; i++) this.body(h); this.surface(dt); this.train(dt); this.V = this.V0 * (.04 + .96 * this.gr) - this.lost; this.dirty = true; }
+  step(dt) { let n = cl(Math.ceil(dt * max(500, 5 * this.U / this.d + 60 * NU / this.d ** 2 * 2)), 1, 60); const h = dt / n; let sm = 0; for (let i = 0; i < n; i++) { this.body(h); sm += this.s; } this.sD = sm / n; // what is drawn is the mean over the time of one picture, as a camera or an eye takes it: nothing faster than the screen can tremble on it
+    const f8 = sqrt(560 * SIG / (RHO * (this.dNow / 2) ** 3)) / 6.28, k = cl(Math.ceil(dt * f8 * 6), 1, 10); this.aD.fill(0); for (let i = 0; i < k; i++) { this.modes(dt / k); for (let j = 0; j < this.a.length; j++) this.aD[j] += this.a[j] / k; } this.surface(dt); this.train(dt); this.V = this.V0 * (.04 + .96 * this.gr) - this.lost; this.dirty = true; }
   body(dt) {
     this.t += dt; const g = this.born ? 1 : sst(0, this.tGrow, this.t); if (g >= 1) this.born = 1; this.gr = g;
     this.V = this.V0 * (.04 + .96 * g) - this.lost; const V = this.V, d = (6 * V / PI) ** (1 / 3), R = d / 2, eo = Eo(d);
@@ -55,7 +56,7 @@ export class Bubble {
     const w2 = 16 * Math.SQRT2 * chi * chi / (chi * chi + 1) ** 1.5 * SIG / (RHO * R ** 3) + this.c * G * 2.8 / a;
     const w = sqrt(w2), bl = .5 * 1.6 * sqrt(NU * w / 2) / R, be2 = 20 * NU / R / R + bl + .12 * U / a * sst(3, 10, We); this.w20 = w; this.b20 = be2;
     const act = sst(250, 900, U * d / NU); this.act = act;  // unsteady wake; from the Reynolds number
-    const rate = 1.4 * U / a, r = exp(-rate * dt), X = this.xi; X[MODES.length] = X[MODES.length] * r + sqrt(1 - r * r) * this.g() * (this.quiet ? 0 : 1);
+    const X = this.xj; if (!this.quiet) this.noise(MODES.length, .8 * U / a, dt);
     const push = .30 * act * (U / a) ** 2 * X[MODES.length] * sst(1.5, 4, We);
     // the speed answers at once when the shape changes the added mass; that is a stiffness of the shape, so it goes inside the exact step;
     // the published frequency is that of the free bubble, so it is the sum of both
@@ -79,12 +80,17 @@ export class Bubble {
     for (let i = 0; i < 3; i++) this.x[i] += v[i] * dt;
     const q2 = P[0] * n[0] + P[1] * n[1] + P[2] * n[2], nv = (i) => (q2 * n[i] / Ca + (P[i] - q2 * n[i]) / Ct) / m; this.lat = [(nv(0) - v0[0]) / dt, (nv(2) - v0[1]) / dt];
   }
-  surface(dt) {
-    const d = this.dNow, R = d / 2, a = this.half, U = this.U, c = this.c, T = SIG / (RHO * R ** 3), act = this.quiet ? 0 : this.act, chi = exp(this.s), X = this.xi;
-    const force = .125 * act * (1 - .6 * min(c, 1)) * sst(1.5, 5, this.We) * (U / a) ** 2, qx = this.q[0] * this.e[0] + this.q[1] * this.e[2], qy = this.q[0] * this.f[0] + this.q[1] * this.f[2];
+  // pressure of the wake: noise smoothed twice, so that it falls off steeply above the pace at which the wake itself changes and does not ring the fast modes
+  noise(i, rate, dt) { const r = exp(-rate * dt), Y = this.xi, X = this.xj; Y[i] = Y[i] * r + sqrt(1 - r * r) * this.g(); X[i] = X[i] * r + Y[i] * (1 - r) * Math.SQRT2; }
+  modes(dt) {
+    const d = this.dNow, R = d / 2, a = this.half, U = this.U, c = this.c, T = SIG / (RHO * R ** 3), act = this.quiet ? 0 : this.act, chi = exp(this.s), X = this.xj;
+    const force = (.05 + .075 * sst(.009, .02, d)) * act * (1 - .6 * min(c, 1)) * sst(2.2, 4, this.We) * (U / a) ** 2, qx = this.q[0] * this.e[0] + this.q[1] * this.e[2], qy = this.q[0] * this.f[0] + this.q[1] * this.f[2];
     for (let i = 0; i < MODES.length; i++) { const [l, m, s] = MODES[i], w2 = (l === 2 ? (m === 2 ? 8 / chi : 10) : (l - 1) * (l + 1) * (l + 2) / chi ** .5) * T + c * G * (l + .5) / a * .6, w = sqrt(w2);
-      const b = (l + 2) * (2 * l + 1) * NU / R / R + .5 * (l + 2) ** 2 / (2 * l + 1) / 2 * sqrt(NU * w / 2) / R + .10 * l * U / a * sst(3, 10, this.We), r = exp(-(.7 * l) * U / a * dt); X[i] = X[i] * r + sqrt(1 - r * r) * this.g();
+      const b = (l + 2) * (2 * l + 1) * NU / R / R + .5 * (l + 2) ** 2 / (2 * l + 1) / 2 * sqrt(NU * w / 2) / R + .10 * l * U / a * sst(3, 10, this.We); this.noise(i, .3 * l * U / a, dt);
       let f = force * X[i] * (2 / l) ** .9; if (l === 3 && m === 1) f += (.3 - .18 * min(c, 1)) * act * (U / a) ** 2 * (s ? qy : qx); [this.a[i], this.av[i]] = osc(this.a[i], this.av[i], f / w2, w2, b, dt); }
+  }
+  surface(dt) {
+    const d = this.dNow, a = this.half, U = this.U, c = this.c, act = this.quiet ? 0 : this.act;
     // underside of a cap: gravity-capillary waves on a square of side 2.5 a, one oscillator for each wave number
     const cc = sst(.15, .8, c); this.cc = cc; if (cc > 0) { const k0 = 2 * PI / (2.5 * a), up = .30 * U;
       for (let n = 0; n < WR.length; n++) { const kk = WR[n], k = kk * k0, w2 = G * k + SIG * k ** 3 / RHO, b = 2 * NU * k * k + .22 * U / a * sqrt(kk), r = exp(-.45 * up * k * dt), w = sqrt(max(w2 - b * b, 1e-6)), o = n * 7;
@@ -97,15 +103,15 @@ export class Bubble {
   // small flattened ones are flat above and round below (Herrada and Eggers 2023, and ref/ here)
   // outline of revolution: flattened sphere at c = 0, cap with rounded edge at c = 1. The edge radius is where tension holds the stagnation pressure
   outline() {
-    const E = exp(-this.s), fl = .32 * sst(1.4, 2.8, this.We || 0) * (1 - sst(0, .6, this.c)), c = cl(this.c, 0, 1.1), a = this.half, e = cl(2 * SIG / (RHO * max(this.U, .05) ** 2) / a, .006, .3), th = 2 * atan((2 * cl(E, .1, .7) - e) / (1 - e)), r = this.pr, z = this.pz, hol = .05, sT = sin(th), Rt = (1 - e) / sT + e, ze = Rt * cos(th), x0 = (Rt - e) * sT, z0 = (Rt - e) * cos(th);
+    const E = exp(-this.sD), fl = .32 * sst(1.4, 2.8, this.We || 0) * (1 - sst(0, .6, this.c)), c = cl(this.c, 0, 1.1), a = this.half, e = cl(2 * SIG / (RHO * max(this.U, .05) ** 2) / a, .006, .3), th = 2 * atan((2 * cl(E, .1, .7) - e) / (1 - e)), r = this.pr, z = this.pz, hol = .05, sT = sin(th), Rt = (1 - e) / sT + e, ze = Rt * cos(th), x0 = (Rt - e) * sT, z0 = (Rt - e) * cos(th);
     for (let i = 0; i <= ROWS; i++) { const t = i / ROWS, u = PI * t; let x, y; if (t < .44) { const q = th * t / .44; x = Rt * sin(q); y = Rt * cos(q); } else if (t < .62) { const q = th + (PI - th) * (t - .44) / .18; x = x0 + e * sin(q); y = z0 + e * cos(q); } else { const q = (1 - t) / .38; x = x0 * q; y = z0 - e + hol * (1 - q * q) ** 2; }
       r[i] = (1 - c) * sin(u) + c * x; z[i] = (1 - c) * E * cos(u) * (cos(u) > 0 ? 1 - fl : 1 + fl) + c * (y - z0 - .5 * (Rt - z0) + .1); }
     for (let k = 0; k < 2; k++) { let pr = -r[1], pz = z[1]; for (let i = 0; i <= ROWS; i++) { const nr = i < ROWS ? r[i + 1] : -r[i - 1] * 0 - pr, nz = i < ROWS ? z[i + 1] : pz, cr = r[i], cz = z[i]; r[i] = i === 0 || i === ROWS ? 0 : (pr + 2 * cr + nr) / 4; z[i] = (pz + 2 * cz + nz) / 4; pr = cr; pz = cz; } }
   }
-  width() { const { pr, pz } = this; let V = 0; for (let i = 0; i < ROWS; i++) V += PI / 3 * (pr[i] ** 2 + pr[i] * pr[i + 1] + pr[i + 1] ** 2) * (pz[i] - pz[i + 1]); const R = this.dNow / 2; this.wf = (this.V / V) ** (1 / 3) / (R * exp(this.s / 3)); this.half = R * exp(this.s / 3) * this.wf; }
+  width() { const { pr, pz } = this; let V = 0; for (let i = 0; i < ROWS; i++) V += PI / 3 * (pr[i] ** 2 + pr[i] * pr[i + 1] + pr[i + 1] ** 2) * (pz[i] - pz[i + 1]); const R = this.dNow / 2; this.wf = (this.V / V) ** (1 / 3) / (R * exp(this.sD / 3)); this.half = R * exp(this.sD / 3) * this.wf; }
   shape() { // vertices in the body's frame, turned into the world's axes about its centre
     if (!this.half) { this.half = this.d / 2 * (this.V / this.V0) ** (1 / 3); this.U = 0; this.dNow = 2 * this.half; }
-    this.outline(); this.width(); const { pr, pz, pos, nor, a: A, half: a, c } = this, cc = this.cc || 0, H = this.H, Hi = this.Hi, nm = MODES.length;
+    this.outline(); this.width(); const { pr, pz, pos, nor, aD: A, half: a, c } = this, cc = this.cc || 0, H = this.H, Hi = this.Hi, nm = MODES.length;
     if (cc > 0) { H.set(this.hr); Hi.set(this.hi); for (let i = 0; i < NP; i++) if (i <= 22 || i >= NP - 22) fft(H, Hi, i * NP, 1); for (let i = 0; i < NP; i++) fft(H, Hi, i, NP); }
     const rim = new Float64Array(COLS); if (cc > 0) for (let m = 2; m <= NRIM; m++) for (let j = 0; j < COLS; j++) rim[j] += (this.zr[2 * m] * CM[m * COLS + j] + this.zr[2 * m + 1] * SM[m * COLS + j]) / a; this.rim = rim;
     const W = COLS + 1, amC = new Float64Array(LMAX + 1), amS = new Float64Array(LMAX + 1), cf = cl(c, 0, 1);
