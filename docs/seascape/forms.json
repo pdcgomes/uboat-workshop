@@ -1,5 +1,5 @@
 {
- "about": "Growth forms for a tropical reef, first place Thailand. Ranges are [low, typical, high]. null means not found, not zero. Sources with read_in_full true were read in full. The other papers are known only from search extracts: check those values against the paper before they become a test.",
+ "about": "Growth forms for a tropical reef, first place Thailand. Ranges are [low, typical, high]. null means not found, not zero. Sources with read_in_full true were read in full. For the others see what_was_read: mostly search extracts, so check those values against the paper before they become a test.",
  "normal_elevation_window": "share of 90 degrees between the horizontal and the surface normal, measured in the frame of the branch. A point grows only if its normal lies inside the window.",
  "forms": [
   {
