@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T20:49:31+00:00",
+ "updated": "2026-12-28T20:55:32+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2378,6 +2378,10 @@
   {
    "at": "2026-12-28T20:49:31+00:00",
    "text": "First fish on the Coral reef page: about 900 in seven kinds. Chromis over the staghorn that dive into it when frightened, a stream of fusiliers, glassfish under a ledge, anthias, butterflyfish pairs, grazing parrotfish, damsels. Together 3 draw calls and about 1.2 ms of thinking per picture on the test machine; not measured on a phone. An independent look at them is running"
+  },
+  {
+   "at": "2026-12-28T20:55:32+00:00",
+   "text": "First fish, independent look: believable as groups from 2 to 5 m; anthias, damsels and the chromis cloud are the best. Worst: the rock itself is empty, glassfish too few and the wrong colour, parrotfish without its colours. Second round started: small fish close to the rock, cleaners, gobies that sit and hide, anemonefish"
   }
  ]
 }
