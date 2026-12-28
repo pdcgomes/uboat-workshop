@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T20:34:33+00:00",
+ "updated": "2026-12-28T20:49:31+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "first five kinds for the reef in progress, on a test page of their own"
+       "note": "first seven kinds, about 900 fish, swim on the reef; being judged. Next: more kinds, then thousands"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -2374,6 +2374,10 @@
   {
    "at": "2026-12-28T20:34:33+00:00",
    "text": "Camera with a body, first step, on the Coral reef and Ground bench pages: about 3,100 random finger moves against the drawn shapes, never inside anything; the old pages failed up to 33 times in 300. Cause: only the end of a move was held, against rough stand-ins. Next: branches, fans and thin edges exactly, then the other pages"
+  },
+  {
+   "at": "2026-12-28T20:49:31+00:00",
+   "text": "First fish on the Coral reef page: about 900 in seven kinds. Chromis over the staghorn that dive into it when frightened, a stream of fusiliers, glassfish under a ledge, anthias, butterflyfish pairs, grazing parrotfish, damsels. Together 3 draw calls and about 1.2 ms of thinking per picture on the test machine; not measured on a phone. An independent look at them is running"
   }
  ]
 }
