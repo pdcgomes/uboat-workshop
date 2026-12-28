@@ -187,3 +187,61 @@ Fresh pictures, shuffled, judged by an independent diver's eye: beside new 6 aga
 - light of the finest flecks: beside 1.25 (was 1.60), from below 3.60 (was 6.00)
 - a large bubble that has swallowed another no longer springs back beyond nearly round (floor on its height, extra damping near it: a guess, the ragged wake is not calculated)
 Open: number over 45 mm at 1.5 s is 3.7 (limit 4, not moved); slope of 6 to 40 mm still red; head at .5 to 1.5 s has too few big round lumps; domes from below look like cracked pebbles; joining groups winged.
+
+# Step 2, fourth round (28 Dec): the head and its domes
+`src_r5/` is the state before it. Tools: `SRC=src_r5 node tmp/head5.mjs` (head by time), `SRC=... node tmp/prof5.mjs` (by height below the leader), `BO='{"b0":.8}'` tries a number. Old rows of the strips: `bash tmp/old5.sh`.
+
+## The cause, found before anything was changed (ten breaths, src_r5)
+- **Lift in the wake is not too weak.** Big ones deep in the column already rise 1.1 to 1.4 m/s, the leaders .82: they catch up .3 to .5 m in a second. Share of all air over 30 mm that is in the top .15 m: .84 / .57 / .65 at .5 / 1 / 1.5 s; what is missing is simply blown out later.
+- **Too small from the start.** The big ones at .5 to 1.5 s are 36 to 39 mm on the average, 1.4 over 45 mm at .5 s. Their size was drawn at the mouth from d^-3.5, the law for pieces torn by breaking waves. That is not a law for air leaving an outlet into still water, where a body grows until its own lift carries it off (Davidson and Schueler: 45 to 50 mm at this flow, less once the water runs along).
+- **Always flat**: height/width .24 to .27 at every depth and time, a lone dome's value, though they touch. Bodies pressed side by side cannot spread (in a tube, over .6 of its width, a bubble turns into a slug as high as wide). Hence lenses and no lumps.
+- **Fine air in front**: 1.35 % of the air (247 bubbles) above the highest big one at .3 s, .8 % at .5 s, .2 % at 1 s; above the third highest 18 %, 9.5 %, 3.5 %. It was put round each big one, from above its middle, instead of behind its rim, and the few small big ones cover too little of the front.
+- Same share torn to froth all the time (.54): too much at the start, when the water is still, too little later, when it is wild (k .03).
+- Tearing is no cause: 1.4 tears by .5 s, 13 by 1 s, nearly all deep in the column.
+- **Froth rises with the front** (found later): at the front .80 to .87 m/s, the big ones .88 to .93, though its own slip is only .23 against .5. The lifts of several wakes were added up. Share of the froth of the top .15 m lying within 2 cm of the front or over it: .32 / .15 / .16.
+- Domes of 60 to 90 mm were right already: height/width .25 against .23 for a cap of half angle 50 degrees. The "cracked pebble" was only the ripple drawn on the underside, too steep.
+
+## Changed (src/breath.js, src/breathview.js; water, page and mouth not touched)
+- Mouth: a body grows at the outlet until its own lift takes it off, size by outlet (`g0`, `g1`, `lf`), no longer drawn from the breaking-wave law. Share staying whole falls from .8 to .38 as the water above the mouth gets fast (`b0`, `b1`, `bw`). Froth starts behind the rim (`fb`).
+- Bodies pressed together or drawn into a wake spread less and stand higher (`cr`, `cn`, `wr`); large ones have a higher floor on their flatness, so none becomes an egg (line 93, `lo`).
+- Wakes no longer add up for froth (`wm1`); weaker push ahead of a dome (`ah`), water going down beside it (`dn`).
+- Side by side, the film takes longer to drain (`sd`). Joining ones lean alike while the neck holds; large ones cannot tilt far (`tm`).
+- Eddies reach full strength after .4 s, not 1 s (`eg`), and move large bodies less (`le`). The dribble never quite stops (`dr0`): tail connected.
+- Underside ripples .17 -> .042, long waves weaker.
+
+## Numbers, old (src_r5) and now. New lines of breath.mjs; their limits .65 and .6 were set by me this round, after seeing the old numbers
+24 breaths each. "Fresh" = breaths 101 to 124, never used for tuning (`S0=100 node breath.mjs flow 24`, `SRC=src_r5` for old).
+
+| | old | now | old, fresh | now, fresh |
+|---|---|---|---|---|
+| air over 30 mm: share in top .15 m, .5 / 1 / 1.5 s | .83 / .59 / .64 | .86 / .66 / .70 | .78 / .58 / .69 | .87 / .70 / .74 |
+| same as share of all air there | .53 / .64 / .72 | .80 / .74 / .75 | .54 / .62 / .70 | .80 / .70 / .73 |
+| fine air above the highest big one, % | .68 / .28 / .10 | 0 / 0 / 0 | .97 / .18 / .08 | 0 / 0 / 0 |
+| touching in top .15 m | 7.7 / 6.5 / 5.8 | 8.7 / 8.9 / 6.5 | 7.4 / 6.4 / 6.0 | 8.8 / 9.8 / 6.9 |
+| over 45 mm at 1.5 s (4 to 10) | 4.0 | 4.5 | 4.5 | 4.2 |
+| over 45 mm at 4 s (2 to 4) | 3.3 | 3.7 | 3.8 | 3.9 |
+| largest at 2.5 s, mm | 87 | 73 | 87 | 72 |
+| entrainment (.15 to .3) | .156 | .150 | .151 | **.147 OUT** |
+| width 4 s / 1 s (to 2.8) | 2.80 | 2.68 | 2.78 | 2.65 |
+| 16 to 45 mm at 2.5 s | 48 | 51 | 50 | 51 |
+| slope 6 to 40 mm (-4.5 to -2.5) | | -4.57 OUT (10 breaths) | **-4.74 OUT** | **-4.53 OUT** |
+
+- **Over 45 mm at 1.5 s is NOT a gain.** The 3.7 of the last round came from ten breaths; the old state gives 4.0 and 4.5 with 24. It is inside now, but it was inside then too, within chance (about .3).
+- Several numbers sit on their limit (entrainment, share in the top at 1 s, over 45 mm at 4 s): ten other breaths can turn one red.
+- Eggs (over 45 mm, higher than .7 of the width, `node tmp/egg.mjs 24`): 7 of 3864, old 5 of 3078. Outlines, 200 domes: 4 with a corner under 4 mm on top (old 2, chance), clean caps .90 (old .77).
+- Computing 3.7 ms, breath after breath 6.0 ms (old 3.9, 6.3). Drawing, rays per point: close 2.93 (old 4.19), **beside 2.70 (old 2.55), beside Light .55 (old .50): slightly dearer**; the most squares over a point beside fell from 2.79 to 2.03. `OLD=src_r5 CAM=1 node tmp/samples5.mjs`.
+- Mouth: largest step 5.2 mm, turn 1.25 degrees. Page runs without errors. Not tried on a phone. No independent eye has judged these pictures.
+
+## Fitted or guessed in this round
+All of b0, b1, bw, lf, g0, g1, fb, cr, cn, wr, wm1, ah, dn, sd, tm, nf, ed, eg, le, dr0, pu0 and the egg floor. The mechanisms are published, these strengths are not: some thirty settings were tried on breaths 1 to 24 until the lines were in. A line inside its limit there is therefore no proof; the fresh columns are the better test.
+
+## The five worst now
+1. After 2 s often one dome leads, with three to five middling ones trailing under it; wanted two or three wide ones close together.
+2. The head differs from breath to breath: seed 7 lumpy, seed 5 narrow and crooked at .8 to 1.6 s, one lump over a puff of froth.
+3. Middling flat ones still lie in the body after 1 s: number of 16 to 45 mm not smaller than before (51, old 48); some large ones at the side of the head are thin plates.
+4. Seed 5 still has a bright puff in the tail from 2.5 s on; seed 7 a few loose ones at the side at 4 s.
+5. Slope of 6 to 40 mm still red, entrainment at its lower limit.
+
+## Again
+`bash tmp/old5.sh`, `bash tmp/new5.sh 5 side close below` (and 7), then `python3 tmp/v5.py strips/b_side.jpg r5old_side5 r5new_side5 r5old_side7 r5new_side7`. Rows: old 5, new 5, old 7, new 7. Checks: `tmp/last_r5.txt`, fresh breaths `tmp/last_r5_fresh.txt`.
+The three-row strips b_side, b_close, b_below of the round before were overwritten before they had been copied; put together again from their kept rows into `strips/round4/` (same recipe gives b_close2 and b_below2 byte for byte).
