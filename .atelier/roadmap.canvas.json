@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T01:37:35+00:00",
+ "updated": "2026-12-28T02:13:56+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,7 +494,7 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "first version there to try; second round: glass, one leading dome, a livelier cloud"
+       "note": "reviewed: 4 to 6 out of 10; third round: the start at the mouth, the pale veil, domes that differ, the tail"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2108,6 +2108,10 @@
   {
    "at": "2026-12-28T01:37:35+00:00",
    "text": "First whole breath runs: froth, big bubbles, domes ahead, widening cloud and stray beads come from the forces alone. Not right yet: small bubbles look like pebbles instead of glass, too many domes, cloud too even. Second round begun"
+  },
+  {
+   "at": "2026-12-28T02:13:56+00:00",
+   "text": "Breath, second round: small bubbles are glass now, one or two domes lead, the cloud has bays. An independent, strict look against real footage gave 4 to 6 out of 10: order of events, dome light and small flecks right; wrong are the start at the mouth (two puffs), domes all of one shape, no pale veil, no trailing tail, every breath too alike. Third round begun on exactly that"
   }
  ]
 }
