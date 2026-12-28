@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T12:46:09+00:00",
+ "updated": "2026-12-28T13:01:16+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -310,7 +310,7 @@
       {
        "title": "Skeleton for every animal, with a test of movement by numbers",
        "state": "doing",
-       "note": "going into the main simulation now: humpback first, then fin whale"
+       "note": "in a trial copy of the main simulation: breath better than before, leap and tail dive not yet"
       },
       {
        "title": "Water that answers to the whole body of every animal, by simulation",
@@ -2263,6 +2263,10 @@
   {
    "at": "2026-12-28T12:46:09+00:00",
    "text": "Bubbles: the new froth won all three views against the old one, unlabelled, on two fresh breaths (side 7 to 4.5, close 7 to 5, from below 6.5 to 4). On the One breath page now, with a line that shows the pictures a second"
+  },
+  {
+   "at": "2026-12-28T13:01:16+00:00",
+   "text": "Whale skeletons swim in the main simulation, in a trial copy. Unlabelled comparison for the humpback: the skeleton won both breaths (5.5 to 4 and 3.5), lost the leaps (4.5 to 6) and clearly the tail dives (2 to 6 and 5.5). So the old movement stays for now; a round for leap and dive has started. Fin whale: its flukes come out in ordinary breaths, to be mended after Saturday"
   }
  ]
 }

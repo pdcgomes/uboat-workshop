@@ -2,7 +2,7 @@
 // state: todo, doing, judging, back (sent back), done. Marks are the camera operator's, before the pass began.
 export const data = {
  "title": "Animal judging panel",
- "updated": "2026-12-28T00:26:53+00:00",
+ "updated": "2026-12-28T13:01:16+00:00",
  "reviewers": [
   {
    "n": 1,
@@ -2872,6 +2872,20 @@ export const data = {
    "title": "Common dolphin",
    "ok": false,
    "text": "New head better in 7 of 7: 6.5 and 5 (old 5 and 4). Left: frayed colour borders, flipper stripe too hard, mouth slot three times too wide, one even matt skin"
+  },
+  {
+   "at": "2026-12-28T13:01:16+00:00",
+   "who": "Movement, unlabelled",
+   "title": "Humpback whale",
+   "ok": true,
+   "text": "In the open sea, on the skeleton: the ordinary breath beats the old one in calm and moderate sea, 5.5 to 4 and 5.5 to 3.5"
+  },
+  {
+   "at": "2026-12-28T13:01:16+00:00",
+   "who": "Movement, unlabelled",
+   "title": "Humpback whale",
+   "ok": false,
+   "text": "In the open sea, on the skeleton: leap like a stiff log, 4.5 to 6; tail dive flat, 2 to 6. The old movement stays until these win"
   }
  ]
 };
