@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T11:17:55+00:00",
+ "updated": "2026-12-28T11:20:02+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -596,7 +596,7 @@
       {
        "title": "One moving water for everything: current, the swell's pull to and fro, eddies behind rocks and corals",
        "state": "todo",
-       "note": "animals, plants, sand and bubbles all read the same water; starts at nearly nothing, strength set per place"
+       "note": "mostly faked, by formula; only what the eye checks is simulated. Research and the split: docs/currents.md"
       },
       {
        "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
@@ -2211,6 +2211,10 @@
   {
    "at": "2026-12-28T11:17:55+00:00",
    "text": "Added to the ocean plan: one moving water that everything on the reef reads, and later the reef in a current with streaming sand and drifting animals"
+  },
+  {
+   "at": "2026-12-28T11:20:02+00:00",
+   "text": "Moving water on a reef: first research collected in docs/currents.md, with a proposal of what to simulate and what to fake"
   }
  ]
 }
