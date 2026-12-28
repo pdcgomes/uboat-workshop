@@ -1,6 +1,6 @@
 // More forms of standing life, each grown by its own rule from a card. engine: "plates", "cap", "vessel", "bush", "tree", "net". Four levels, one light, numbers measured on the result.
 import { growPlates, growCap, growVessel, open, carry, held } from './sheet.js'; import { growBush, growTree, meshOf } from './tuft.js'; import { growNet, netMesh, netPicture, slimNet, solidity } from './fan.js'; import { thinReady, thin, openEdges } from './mesh.js';
-const steps = { plates: [[34, 6], [17, 4], [8, 3], [5, 2]], cap: [[96, 27], [48, 19], [24, 11], [10, 7]], vessel: [[132, 23], [60, 14], [24, 9], [11, 6]] };
+const steps = { plates: [[34, 6], [17, 4], [10, 3], [7, 2]], cap: [[96, 27], [48, 19], [24, 11], [10, 7]], vessel: [[132, 23], [60, 14], [24, 9], [11, 6]] };
 /** levels: how many of the four are wanted. */
 export async function growForm(card, seed, age, { with: w = {} } = {}) {
   await thinReady(); const e = card.engine; let levels, G, net = null;

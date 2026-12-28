@@ -5,16 +5,11 @@
  "species": "Thalassoma lunare",
  "way": "visit",
  "note": "Always on the move over the rock; rows with its breast fins and folds them for a glide. Lengths of the body are shares of the whole length. Colours as in white light. No picture was measured: outline and colours are from general knowledge unless src says otherwise.",
- "count": [14, 14],
+ "count": [20, 20],
  "groups": 1,
  "home": "roam",
  "bench": 3,
- "view": [
-  [2.4, 1.3, -0.6],
-  0.4,
-  0.35,
-  2.4
- ],
+ "view": [[2.6, 1.1, -0.6], 0.5, 0.45, 3.2],
  "forms": [
   {
    "id": "all",

@@ -5,7 +5,7 @@
  "species": "Ecsenius bicolor",
  "way": "sit",
  "note": "Sits on its fins with the head up, dark in front and orange behind; backs into a hole and looks out. Lengths of the body are shares of the whole length. Colours as in white light. No picture was measured: outline and colours are from general knowledge unless src says otherwise.",
- "count": [22, 22],
+ "count": [16, 16],
  "groups": 1,
  "home": "seat",
  "bench": 6,
@@ -131,7 +131,7 @@
   "lift": 0.098,
   "wait": [3, 16],
   "stay": [2, 12],
-  "prop": 0.3,
+  "prop": 0.42,
   "hide": "hole"
  },
  "fear": {
