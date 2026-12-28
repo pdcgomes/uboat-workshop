@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T14:04:49+00:00",
+ "updated": "2026-12-28T14:05:07+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -438,7 +438,7 @@
       },
       {
        "title": "Bubbles grow as they rise, split and join",
-       "state": "todo",
+       "state": "done",
        "note": "the pressure falls: twice the size in volume from 10 m to the surface"
       },
       {
@@ -456,8 +456,8 @@
       },
       {
        "title": "Bright flecks against dark water, dark beads against the bright surface",
-       "state": "todo",
-       "note": "seen in a photograph from a dive: the same bubble turns over as it rises"
+       "state": "doing",
+       "note": "flecks glint; against the bright surface they should still turn into dark beads"
       },
       {
        "title": "Far plumes: a soft blue column without single bubbles",
@@ -494,12 +494,12 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "one body of froth with two or three leading domes since 28 Dec; next: froth that glints with mixed sizes, darker undersides"
+       "note": "glinting froth since 28 Dec; next: few, wide, tilted domes ahead, a lumpier cloud with a ragged edge"
       },
       {
        "title": "Where the bubbles reach the surface",
        "state": "doing",
-       "note": "first version on the page; still to come: crisp fizz, a raised boil and bursts you can see from above"
+       "note": "froth of single bubbles that opens and drifts outward, drops at a burst since 28 Dec; still flat: a raised boil and glossy caps to come"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -517,7 +517,7 @@
       },
       {
        "title": "Domes with a skin that wobbles; light bent and thrown back at a real surface",
-       "state": "todo"
+       "state": "done"
       },
       {
        "title": "Check against numbers: known rise speeds and shapes from experiments, speeds measured in films",
@@ -525,12 +525,13 @@
       },
       {
        "title": "Its own bench: one bubble, one breath, a whole plume, in slow motion with graphs",
-       "state": "todo"
+       "state": "doing",
+       "note": "one bubble and one breath, with slow motion and a free camera; a whole plume and graphs to come"
       },
       {
        "title": "Then make it light enough for a phone",
        "state": "todo",
-       "note": "large bubbles in full, small ones in groups; what is simplified is measured against the full version"
+       "note": "waits for the pictures a second on the phone, shown on the page. Large bubbles in full, small ones in groups; what is simplified is measured against the full version"
       }
      ]
     }
