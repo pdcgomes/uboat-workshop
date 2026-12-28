@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T04:59:01+00:00",
+ "updated": "2026-12-28T08:47:37+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -494,7 +494,12 @@
       {
        "title": "One whole breath: froth, domes that run ahead, cloud, stray beads",
        "state": "doing",
-       "note": "fourth version is on the page, 5 to 7 out of 10, waiting for your look; next: finer water round the cloud so that it stays compact"
+       "note": "on the page, with a free camera; next: finer water round the cloud so that it stays compact"
+      },
+      {
+       "title": "Where the bubbles reach the surface",
+       "state": "doing",
+       "note": "domes lift the water and burst, rings run out, froth spreads; seen from below and from above"
       },
       {
        "title": "Every bubble moves by its forces: buoyancy, drag for its size and shape, the water it carries along, the pull of the wake ahead",
@@ -2128,6 +2133,10 @@
   {
    "at": "2026-12-28T04:59:01+00:00",
    "text": "Breath, fifth round: domes lead better, but the cloud falls apart into puffs; names hidden it lost beside (4.5 to 6) and close (5.5 to 6), won from below (5.5 to 5). It does not go on the page; the fourth stays. More tuning does not help: a compact cloud needs finer water around it. That is the next step, after your look"
+  },
+  {
+   "at": "2026-12-28T08:47:37+00:00",
+   "text": "Breath, your look: already quite good, but the camera jerks. It jumped up to 3.4 m at every new breath; now it glides or stands still, two fingers slide it, and there is a free camera that swims. You also asked what happens where the bubbles reach the surface: so far nothing, they fade out before it. Now in progress"
   }
  ]
 }
