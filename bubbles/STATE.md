@@ -40,14 +40,14 @@ Look: serve this folder, open `breath.html` (`?view=beside|below|close|domes&v=1
 ## Found, not put in
 Order of events (packed froth, head, domes ahead, gap with veil, wide cloud, tail), growth with height, speeds in and out of the plume, joining and tearing times and places. There is no clock of the breath anywhere in the code.
 ## Put in, fitted or guessed
-- Share of air torn to froth at the mouth (60 %) and its sizes 1 to 14 mm: by eye from real footage and by the law of breaking waves. So the size check below 14 mm proves nothing.
+- Share of air torn to froth at the mouth (60 %) and its sizes 1 to 14 mm: by eye from the footage and by the law of breaking waves. So the size check below 14 mm proves nothing.
 - Length of the bubble turbulence 1.8 cm (set so that the cloud keeps an edge), weight of the turbulence about a big one in its tearing, pace of tearing from above over 44 mm (.16 U / width), beads from the edge, 8 times longer film for small ones in salt water, wake flow close to a dome (as in step 1), swimming .14 m/s, brightness and tint of the froth, which is made darker when seen from below.
 - A follower may be inside a leader's wake twice (near flow and grid); it is capped.
 
 ## The five worst after the first round (new list below)
-1. **Too many middling domes.** 4 to 5 over 45 mm at 4 s, beside a clip with 2 or 3; they stay strewn over the head instead of gathering behind one leader. Next: stronger inward flow behind a dome, joining from the side.
-2. **Cloud too even and too round after 3 s.** Real footage has a dense middle and frayed bays. Cells of 4 to 5 cm wash out the small eddies. Next: vorticity confinement or a less smearing transport (MacCormack).
-3. **Froth is even in tint, a little milky and flat**; real footage has hard white flecks beside black gaps. Next: shadow between bubbles, sun flecks by the size of the bubble, sea light from the app.
+1. **Too many middling domes.** 4 to 5 over 45 mm at 4 s, beside a footage with 2 or 3; they stay strewn over the head instead of gathering behind one leader. Next: stronger inward flow behind a dome, joining from the side.
+2. **Cloud too even and too round after 3 s.** The footage has a dense middle and frayed bays. Cells of 4 to 5 cm wash out the small eddies. Next: vorticity confinement or a less smearing transport (MacCormack).
+3. **Froth is even in tint, a little milky and flat**; the footage has hard white flecks beside black gaps. Next: shadow between bubbles, sun flecks by the size of the bubble, sea light from the app.
 4. **Domes too clean.** Fine lines where the far edge is seen through the top; bubbles behind a dome are not seen through it, only their glow. Next: picture of the froth as background for the refraction.
 5. **Sizes between 13 and 25 mm are nearly missing** and below 1 mm are thin (budget); bubbles start in open water without mouthpiece or diver; seen from below the breath leaves the picture 4.4 m up by shrinking away.
 
@@ -92,7 +92,7 @@ Strength of the eddies (1.6 times what the grid keeps) and their time to grow (1
 1. **Cloud a little too glittering close up**: all flecks alike sharp, contrast .38 against .28 (a slight blur brings it to .21); a real photograph has softer, half seen ones between. Next: blur by depth and by movement, sun and window from the app.
 2. **Two leaders as often as one**: seed 1 keeps two heads side by side to the end, from the two mouths of the exhaust. Next: look at the first half second, where they part.
 3. **Sizes 20 to 40 mm too few** (slope red), 10 to 14 mm torn too soon. Next: tearing with a spread of eddies.
-4. **After 4 s the cloud is long and evenly thin**; real footage keeps a dense middle and a tail drawn off to one side. The eddies are a few waves: on a long look their pattern may show.
+4. **After 4 s the cloud is long and evenly thin**; the footage keeps a dense middle and a tail drawn off to one side. The eddies are a few waves: on a long look their pattern may show.
 5. **Beads in domes are not the real ones**; a dome in dense froth shows its flecks smaller than those round it. From below the leaving bubbles still shrink away at 4.4 m.
 
 Not tried on a phone; software drawing 1.6 to 3 pictures a second, which says nothing about one.
@@ -183,7 +183,7 @@ Not tried on a phone. The page runs here without errors, in Light and at 1/10; f
 
 ## Lead's tuning after the correction round
 Fresh pictures, shuffled, judged by an independent diver's eye: beside new 6 against 4.5, from below new 6 against 4, close new 4.5 against 6 (streaks like rain, flakes like shards, one dome upright as an egg). Changed after that:
-- exposure 1/320 s instead of 1/100 (bright water; real footage shows hardly any streak); bend of the flakes .8 instead of 2.2; spread of flatness smaller
+- exposure 1/320 s instead of 1/100 (bright water; the footage shows hardly any streak); bend of the flakes .8 instead of 2.2; spread of flatness smaller
 - light of the finest flecks: beside 1.25 (was 1.60), from below 3.60 (was 6.00)
 - a large bubble that has swallowed another no longer springs back beyond nearly round (floor on its height, extra damping near it: a guess, the ragged wake is not calculated)
 Open: number over 45 mm at 1.5 s is 3.7 (limit 4, not moved); slope of 6 to 40 mm still red; head at .5 to 1.5 s has too few big round lumps; domes from below look like cracked pebbles; joining groups winged.
@@ -402,7 +402,7 @@ Grip .7, turning .4 of the speed, length 1.6 widths, all heights for company and
 ## Tried and dropped
 Wake grip from above the base: carried froth over the caps. Grip .8: denser stem, but gap down to .15. Shorter wake (1.3 widths), weaker turning, slower tearing: no clear gain. Threshold noise for lace over the whole patch: white worms.
 
-## The five worst now (seen by me only, no judge)
+## The five worst, as the maker saw them
 1. **From below the domes are still ovals, not clearly caps.** The strip looks up steeply; a view from only a little below was not drawn on its own.
 2. **The hump cannot be seen.** It is 3 to 6 mm high over half a metre; the check is in, the eye finds only the rings.
 3. **Boil still speckled** while bubbles arrive, and mottled later; not the even patch that was asked for. Lace hardly shows.
@@ -416,3 +416,65 @@ Not tried on a phone; Light was not judged by eye beyond one page picture.
 ## Unlabelled comparison of this round (fresh breaths 84 to 87), old / new out of 10
 side 4.5 / 5.5 · close 5 / 6.5 (clearly) · below 6.5 / 4.5 (old clearly; on 88 and 89 about equal by the maker's eye, the judged one had one big leader in the old version) · from the air 4 / 5. Discs among the large ones: side 21 of 48 to 9 of 43, close 11 of 42 to 4 of 36. Speed of drawing unchanged. In use since then; copy in src_r10.
 Asked for next by the judge: two or three domes that LEAD with a gap; one body of froth with a dense middle, not separate paws; clean water ahead of the domes; from the air crisp fizz, a raised smooth boil, visible bursts.
+
+# Round eleven (28 Dec, ORDER8): one body of froth, domes that lead (before it: src_r10)
+In use: `src/` = `src_trial10/`; `src_r10/` is the state before. Strips old above new: `strips/n10_side.jpg`, `n10_close.jpg`, `n10_below.jpg` (breaths 5, 7, 61).
+
+## The causes, measured before anything was changed (12 breaths from 200)
+1. **Cells of water 4 cm wide.** At 2 cm sideways: paws at 4 s 5.4 to 4.6, height over width 2.14 to 1.90, gap .16 to .29 m, entrainment .151 to .175. Finer in height only: nothing. More pressure sweeps (60), sharper carrying (MacCormack), shorter step: no clear gain. Control at the end: the new rules on the old 4 cm cells (12 breaths from 1400) give body .36, gap .19, as before.
+2. **Put-in eddies counted twice** what finer cells already carry: strength 2.2 to 1.2 on the fine grid, paws 4.9 to 3.0, but entrainment down to .126; turbulence length .018 to .03 and more gives that back.
+3. **Lone domes carried froth up with them** (`wm1`), which made a paw under each cap.
+
+## Changed
+- `breathwater.js`: 36 x 36 columns, 9 cells of 2 cm each way from the middle, then growing by 1.235; 12 sweeps; `lt` .05. The two heavy loops are C in WebAssembly (`waterwasm.js`, source `wasm10/water.c`, build `bash wasm10/build.sh src_trial10`); equal to the script version (`tmp/t10_same.mjs`). Without WebAssembly: the old 24 columns, picture then as fragmented as before.
+- `breath.js`: eddies 1.2, closed wake holds full (`cw` 1) by size of the dome (`a0`, `a1`), stray motion damped in it (`wt`), inflow only behind large domes (`nf`, `nb`), joining and film numbers (`es` 1.8, `sd` 1.2, `g0`, `rt`), flattest dome .21.
+- `breathview.js`: light of a fleck no longer hangs on cell size; `glow` in order of memory; the box of the haze glides. Before that the grain jumped 20 times a second (one step of water, change 1.23 against .62); found by `tmp/t10_layer.mjs`, gone now.
+- `breathmain.js`: Light 7 sweeps, water step 1/14, 850.
+
+## Numbers, breaths 1100 to 1130, never used for choosing
+A first run on them was made with 40 columns; the change to 36 was chosen on breaths 1400 on for cost, then they were run again. The table is the second run.
+| | old | now | wanted |
+|---|---|---|---|
+| froth in largest body, 3 s / 4 s (at half the peak) | .33 / .36 | .48 / .44 | footage .40 to .62 |
+| the same at 35 % of the peak | .56 / .61 | .67 / .64 | footage .50 to .74 |
+| paws 3 s / 4 s | 3.7 / 5.4 | 3.8 / 4.6 | footage 2 to 3 |
+| middle third over the rest, 3 s / 4 s | 1.53 / 1.61 | 1.70 / 1.88 | footage 1.9 to 2.4 |
+| height over width of body, 3 s | 2.02 | 2.00 | footage about 1.5 |
+| breaths with 2 or 3 leaders over 70 mm wide, 2.5 s | 16 of 31 | 26 of 31 | most |
+| three largest, mm (sphere of the same air) | 69 56 50 | 64 56 50 | |
+| gap at 4 s, m (within .2 to .3) | .20 (15 of 31) | .33 (9 of 31) | .2 to .3; footage .25 at 3.8 s, .36 at 4.3 s |
+| entrainment | .156 | .159 | .15 to .25 |
+| width 4 s / 1 s | **2.89** | 2.72 | under 2.8 |
+| big air in top .15 m at 1 s | **.63** | .74 | over .65 |
+| big ones touching, .5 / 1 / 1.5 s | 8.4 8.0 **5.9** | **5.4** 6.3 **5.6** | 6 to 10 |
+| domes: young, alone (height/width) | .47 .26 | .44 .26 | |
+| dents over .11 / .3 | .077 .045 | .063 .034 | under .1 / .06 |
+| stem: beside, alone; % ; % further down | 2.0 2.0 .89 | 3.4 1.2 .48 | 1.8 1 .3 |
+| tilt alone / in company | 5.4 / 14 | 5.6 / 12 | |
+| slope of sizes 6 to 40 mm (16 breaths) | **-4.55** | **-4.8** | over -4.5 |
+
+Bold is OUT. All lines of `domes` are in. Hump and patch over 12 breaths: 1.08 and 2.5 (16 breaths of the old: 1.03 and 2.6), in; `breath.mjs surface` judges them from three breaths and showed 1.25 and 3.66, OUT, with the 40-column state: its mean of three is too few. Not run again whole with the final state.
+Eggs over .7: 5 of 1468 (old 1 of 1242).
+**Computing:** the machine was shared and loaded all the time, single runs scatter by 2 ms. Middle of three runs, side by side: full old 6.8 / 9.5 / 7.6, now 8.9 / 8.7 / 7.8 (best of three 7.1 to 7.7); Light old 6.1 / 5.3, now 5.0 / 5.4 (best 4.5). So about at the limits of 8 and 5, not safely under. Drawing `glow` comes on top: about .6 old, 1.1 now, ms a picture.
+Trembling (`tmp/flick9.mjs`, worst change of a picture, old / now): beside 7 .53 / .40; below 7 .64 / .71; below 61 .58 / .79 (mean .49 / .66: more froth in the picture).
+
+## Fitted or guessed
+All wake, joining and inflow numbers: chosen by hand on breaths 200, 600 and 1400 on. Eddy strength and turbulence length: fitted to entrainment and body. Brightness of flecks: by eye and against 1.7 from below (now 1.4 to 2.2). Footage numbers: from a few pictures, brightness taken for density.
+
+## The five worst, as the maker saw them
+1. Still 4 to 5 lumps in the body at 4 s, and it is taller than the real one.
+2. Behind the leaders 5 to 8 small caps sit on top of the body; the gap is not clean water, and in most breaths longer than .3 m.
+3. The largest leader is smaller than before (64 against 69 mm).
+4. Middle denser by count, but from the side not brighter than before.
+5. Light: gap wider still and stem thinner (.99 %, limit 1; 16 breaths).
+Not tried on a phone. A page that forbids WebAssembly falls back to the old look.
+
+## An accident
+While tidying up, `rm tmp/j_*.txt` also took four files of earlier rounds (`tmp/j_src.txt`, `j_src_v1.txt`, `j_src_v2.txt`, `j_src_v3.txt`). Made again with the recorded command (`node tmp/join6.mjs 551 12`); the lines that had been printed before agree.
+
+## Again
+`S0=1100 SRC=src node tmp/body10.mjs 31`; `S0=1099 node breath.mjs flow 30`, `domes 30`; `DM=1 python3 tmp/runs10.py 24 1400 src <<< 'x | ed:1.5'`; `bash tmp/t10_row.sh src f '{}' "side close below" 5 7 61`; `OLD=src node tmp/t10_page.mjs` (NOW=1 without WebAssembly); `SRC=src IT=12 node tmp/t10_cost.mjs`; `OLD=src node tmp/t10_layer.mjs 5 2.5 16`.
+
+## Unlabelled comparison of this round (fresh breaths 91 and 92, both in every view), old / new out of 10
+side 4.5 / 7 · close 5 / 7 · below 4 / 6.5: the new one clearly in all three, on both breaths. Froth: one clump in the new one everywhere, two or three in the old. In use since then; copy in src_r11 (without the line of pictures a second).
+Asked for next by the judge, worst first. Below: about ten middle-sized domes where there should be two or three wide ones; domes that turn into round discs or empty rings, where the real ones show a dark underside full of glints and a bright thick rim; froth like fine fog, where the real one is separate flat flecks with water between; a skirt that spreads. Beside: froth like even dust, no mix of sizes; a head too smooth early (real: a packed cauliflower of 6 to 10); all domes level, real ones tilt and tear; a tail in puffs. Close: domes smooth as polished glass; froth too thin just below them.
