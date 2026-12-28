@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T11:20:02+00:00",
+ "updated": "2026-12-28T12:18:10+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,10 +38,10 @@
   }
  ],
  "now": {
-  "doing": "Heads and skins that hold up close: great white, pilot whale, tuna and mackerel.",
-  "detail": "Each new version is compared without labels against the old one, and only a winner goes on the bench. On the bench since today: remora, pilot fish, humpback skin, tuna, mackerel and the great white's new head.",
+  "doing": "Three things side by side: one body of froth with leading domes; whale skeletons into the main simulation; research for the reef and the seascape workshop.",
+  "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
-  "next": "The other whales' and sharks' heads, shaped over real photographs with the new overlay tool."
+  "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
  },
  "needsYou": [
   {
@@ -537,41 +537,6 @@
    ]
   },
   {
-   "id": "7",
-   "name": "Destruction",
-   "phase": "later",
-   "status": "later",
-   "groups": [
-    {
-     "name": "Steps",
-     "items": [
-      {
-       "title": "The explosion under water, seen and heard",
-       "state": "todo"
-      },
-      {
-       "title": "Shaking and small damage",
-       "state": "todo"
-      },
-      {
-       "title": "Flooding and trim",
-       "state": "todo",
-       "note": "the patrol needs this too"
-      },
-      {
-       "title": "Plating that tears and opens",
-       "state": "todo",
-       "note": "the hardest part"
-      },
-      {
-       "title": "The sinking, and what is left on the sea",
-       "state": "todo"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "9",
    "name": "Ocean habitats: a general ocean engine",
    "phase": "later",
@@ -600,8 +565,8 @@
       },
       {
        "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
-       "state": "todo",
-       "note": "shape the ground, let corals grow on it by rules, measure it against real reefs, prepare it for the phone; able to do overhangs and caves from the start"
+       "state": "doing",
+       "note": "started: research first (how reefs are built and grow; how to make and draw ground on a phone), then the design. Made to serve every later place"
       },
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
@@ -634,12 +599,48 @@
        "note": "after the reef: wide and beautiful, not tight caves"
       },
       {
-       "title": "A wreck on sand: first growth on steel, torch, poor visibility",
+       "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
+       "state": "todo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Destruction, sinking and the wreck it leaves",
+   "phase": "later",
+   "status": "later",
+   "groups": [
+    {
+     "name": "Steps",
+     "items": [
+      {
+       "title": "The explosion under water, seen and heard",
        "state": "todo"
       },
       {
-       "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
+       "title": "Shaking and small damage",
        "state": "todo"
+      },
+      {
+       "title": "Flooding and trim",
+       "state": "todo",
+       "note": "the patrol needs this too"
+      },
+      {
+       "title": "Plating that tears and opens",
+       "state": "todo",
+       "note": "the hardest part"
+      },
+      {
+       "title": "The sinking, and what is left on the sea",
+       "state": "todo"
+      },
+      {
+       "title": "The wreck: what our own sinking leaves on the sand, then years of growth, rust and life; torch, poor visibility",
+       "state": "todo",
+       "note": "made by the simulation, not modelled backwards; a storm can sink a ship too"
       }
      ]
     }
@@ -1072,6 +1073,12 @@
    "at": "2026-12-28T11:17:55+00:00",
    "decision": "Moving water is part of the reef's foundation: clear and calm first, currents switched on later",
    "why": "current and swell sway, push and pull everything on a reef and drive the sand like wind",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-28T12:18:10+00:00",
+   "decision": "The foundation for the reef starts now, beside the bubbles; tools must serve every later place. Destruction moves behind the reef, together with the wreck",
+   "why": "a wreck should come out of our own sinking, by war or weather, instead of being modelled backwards from a sunken ship",
    "by": "you"
   }
  ],
@@ -2215,6 +2222,10 @@
   {
    "at": "2026-12-28T11:20:02+00:00",
    "text": "Moving water on a reef: first research collected in docs/currents.md, with a proposal of what to simulate and what to fake"
+  },
+  {
+   "at": "2026-12-28T12:18:10+00:00",
+   "text": "Reef foundation started with thorough research. Destruction and the wreck are now one step, after the reef and the cenotes. Good news: water, sky and moving light already run without the U-boat on the animal bench"
   }
  ]
 }
