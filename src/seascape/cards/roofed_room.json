@@ -1,0 +1,23 @@
+{
+ "baked": [1], "id": "roofed_room", "name": "Wide room under a roof", "note": "A second place from the same edits, to show that they are general. All numbers are guesses, except size and height, which the order gives: 20 m across, 8 m high, one opening above.",
+ "size": 32, "block": 8, "high": 13, "deep": 16, "water": "IB", "roofed": true, "reach": 12, "eye": 3.2, "haze": 0.22, "beam": 1.0,
+ "start": { "t": [0.5, 4.2, 0.5], "a": -2.2, "e": -0.05, "r": 9 },
+ "swell": { "high": 0.05, "period": 5, "toward": 0 }, "current": { "toward": 0, "speed": 0.01 }, "ripples": { "apart": 0.65, "steep": 0.17, "worn": 0.3 },
+ "floor": { "rise": 0.8, "toward": 30, "roll": [0.25, 6] }, "bank": { "high": 0.25, "wide": 0.8, "lee": 0, "steepest": 27 },
+ "skin": { "warp": [0.35, 2.2], "big": [0.22, 1.7], "knob": [[0.12, 0.7], [0.05, 0.28]], "calm": 3.5 },
+ "make": [
+  { "do": "edits", "list": [
+   { "t": "slab", "at": [0, 5, 0], "size": [30, 30, 7], "k": 0.1 },
+   { "t": "blob", "at": [0, 2.6, 0], "size": [10.1, 6.5, 8.6], "cut": true, "k": 0.6 },
+   { "t": "blob", "at": [-5, 1.8, 4], "size": [5, 3.4, 5.5], "cut": true, "k": 0.6 },
+   { "t": "blob", "at": [6, 2.0, -5], "size": [4.6, 3.2, 4.2], "cut": true, "k": 0.6 },
+   { "t": "rod", "a": [3.4, 6.5, 2.0], "b": [4.2, 14, 2.6], "half": [2.1, 2.7], "cut": true, "k": 0.5 },
+   { "t": "blob", "at": [0.4, 0.3, 0.2], "size": [2.6, 1.3, 2.2], "k": 0.4 },
+   { "t": "blob", "at": [-1.2, 0.5, -1.0], "size": [1.3, 1.0, 1.1], "k": 0.2 } ] },
+  { "do": "hang", "count": [34, 42], "at": [0, 0], "within": 8.6, "bunch": 4, "top": 9, "long": [0.5, 4.2], "below": 0.45 },
+  { "do": "strew", "what": "stone", "per": 0.05, "size": [0.4, 1.4], "reach": 2.5, "sunk": 0.25 },
+  { "do": "strew", "what": "stone", "per": 0.8, "size": [0.12, 0.4], "reach": 1.6, "sunk": 0.3 } ],
+ "cover": { "crust": 0.0, "turf": 0.0, "scraped": 0 },
+ "check": { "rugosity": [1.0, 2.5], "slope": [0, 33], "step": 0.12 },
+ "guesses": ["everything but the size, the height and the opening"]
+}
