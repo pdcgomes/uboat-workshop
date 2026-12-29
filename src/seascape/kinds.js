@@ -1,6 +1,7 @@
 // The few shapes that are drawn many times: grown from their cards, measured, and packed into one small file.
 // Plain sums, no drawing library; runs in a worker and in node.
 import { grow, build, thinReady } from './colony.js';
+import { runs, tubes } from './branchmesh.js';
 import { growForm } from './forms.js';
 import { zip, unzip } from './pack.js';
 export const LEVELS = [6000, 2000, 600, 130], WAYS = 24;
@@ -35,8 +36,8 @@ function sunk(m, d, lump = null) { const down = lump ? Math.round(d / lump[0] * 
 /** Grows one variant and gives its levels. */
 export async function growKind(kind, i, card) { await thinReady(); const g = kind.grow[i], trim = g.trim ?? kind.trim, c = changed(changed(card, kind.with), g.with); if (OWN.includes(c.engine)) { const f = await growForm(c, g.seed, g.age), lv = f.levels.map(m => ({ pos: m.pos, nor: m.nor, idx: m.idx, mat: m.mat, ao: m.ao })).map(m => trim ? sunk(m, trim * outline(f.levels[0]).high) : m), o = outline(lv[0]); if (kind.foot) o.foot = o.foot.map(() => kind.foot); if (kind.measure === 'high') o.wide = o.high; /* what grows upright in a plane or as a tree is sized by its height */ return { kind: kind.id, card: kind.card, at: i, seed: g.seed, age: g.age, levels: lv, ...(f.net ? { net: f.net } : {}), ...o }; }
   const G = grow(c, g.seed, Math.min(c.growth.until, g.age * 1.04)), tips = card.engine === 'tips';
-  const b = build(c, G, g.seed, g.age, { fine: tips ? .0066 : .011, tris: 16000, levels: LEVELS, small: false, sand: 0 }), lv = b.levels.map(m => ({ pos: m.pos, nor: m.nor, idx: m.idx, mat: m.mat, ao: m.ao, lump: m.lump })).map(m => trim ? { ...sunk(m, trim * outline(lv0(b)).high, m.lump), lump: m.lump } : m);
-  return { kind: kind.id, card: kind.card, at: i, seed: g.seed, age: g.age, levels: lv, ...outline(lv[0]) }; }
+  const b = build(c, G, g.seed, g.age, { fine: tips ? .0066 : .011, tris: 16000, levels: LEVELS, small: false, sand: 0 }), own = outline(lv0(b)), R = kind.tubes ? runs(G, b.sh.sk) : null, lv = b.levels.map((m, i) => R && i < 3 ? { ...tubes(R, [6, 4, 3][i], [10500, 4200, 1100][i], b.mesh, [1, 1.06, 1.2][i]), lump: m.lump } : m).map(m => ({ pos: m.pos, nor: m.nor, idx: m.idx, mat: m.mat, ao: m.ao, lump: m.lump })).map((m, i) => !trim ? m : R && i < 3 ? { ...m, pos: m.pos.map((v, c) => c % 3 === 1 ? v - trim * own.high : v) } /* stems are never cut: on a ledge that falls away their ends would hang free */ : { ...sunk(m, trim * own.high, m.lump), lump: m.lump });
+  return { kind: kind.id, card: kind.card, at: i, seed: g.seed, age: g.age, levels: lv, ...(R ? outline(trim ? sunk(lv0(b), trim * own.high, lv0(b).lump) : lv0(b)) : outline(lv[0])) }; } /* tubes: the numbers stay those of the full skin, so that nothing on a reef moves */
 
 // ---- one file for all: whole numbers, one byte row per part, gzip ----
 const bytes = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
