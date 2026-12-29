@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T10:45:42+00:00",
+ "updated": "2026-12-29T11:30:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: boulders near the eye are round and worn. In progress: knife-straight rims of ledges and caves get old rock grown along them, without moving any coral."
+       "note": "Rims grown over are live. Now: rock that gets sharper the closer one comes, and plants that grow out of it. Then sponge patches and small stone corals."
       }
      ]
     }
@@ -1250,6 +1250,12 @@
    "decision": "The finest rock shape may keep small gaps between its knobs",
    "why": "The test asked for no holes at all, a rule meant for caves. This shape is only drawn; the camera, fish and corals go by the solid one, which has none. The limit for it is now 6 small gaps a piece.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-29T11:30:00+00:00",
+   "decision": "Rock up close comes before the sponge patches and the small stone corals",
+   "why": "Near the eye the rock felt like clay, and plants did not blend with it. The closer one gets, the sharper it has to be, with no visible change on the way in.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2696,6 +2702,18 @@
   {
    "at": "2026-12-29T10:45:42+00:00",
    "text": "Rounder, worn boulders are live: old rock near the eye is now drawn with four times the detail, so it no longer has straight, faceted edges. Preferred in 5 of 5 unlabelled views, by a slight to clear margin. No clipping in 130 camera moves; the fish test misses the same marks as the version before."
+  },
+  {
+   "at": "2026-12-29T11:30:00+00:00",
+   "text": "Coral bench: 18 kinds instead of 3, from staghorn and domes to soft corals, sea fans and weeds, all grown from the reef's own shapes and swaying in its water."
+  },
+  {
+   "at": "2026-12-29T11:30:00+00:00",
+   "text": "Ledge and cave rims grown over are on the Coral reef page: chosen in 5 of 6 unlabelled comparisons, one tie; no clipping on two reefs; the known fish marks unchanged."
+  },
+  {
+   "at": "2026-12-29T11:30:00+00:00",
+   "text": "Rock up close, first build: knobs and pits hide each other and throw small shadows, a layer of chips, cracks and borer holes, a felt of hair-thin weed with sand grains, and plants whose feet the weed creeps up. In comparison and tests now."
   }
  ]
 }
