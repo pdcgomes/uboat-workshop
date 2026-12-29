@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T19:22:18+00:00",
+ "updated": "2026-12-29T21:36:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -547,6 +547,16 @@
      "name": "Steps",
      "items": [
       {
+       "title": "A reef that runs smoothly on a phone",
+       "state": "doing",
+       "note": "Rock shapes first and its skin only where it is seen; nothing drawn behind rock; sums only when something changes; sharpness that follows the device by itself."
+      },
+      {
+       "title": "Water you can feel",
+       "state": "todo",
+       "note": "Next: more drifting particles at several sizes, haze and softness with distance, stronger moving light, shimmer and distortion."
+      },
+      {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
        "state": "todo"
       },
@@ -626,7 +636,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: hollow rock, rubble with depth half buried in moving sand, soft corals of real size. In progress: a real foot for every coral, small corals between the large ones, the straight cut at the foot of rocks."
+       "note": "Paused for speed: a real foot for every coral, small corals between the large ones, the straight cut at the foot of rocks. Live: hollow rock, rubble with depth, moving sand."
       }
      ]
     }
@@ -1286,6 +1296,18 @@
    "decision": "Next on the reef: everything must grow out of what it sits on, and small corals fill the bare rock.",
    "why": "The judge named it as the one change that would do most for a living reef.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-29T21:36:06+00:00",
+   "decision": "Speed before more detail. Detail only up close; what is behind the diver or behind rock is not drawn at all.",
+   "why": "The frame rate on the phone is far too low.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T21:36:06+00:00",
+   "decision": "Water you can feel, right after speed: more particles at several sizes, haze and softness with distance, stronger moving light, optical distortion.",
+   "why": "Without them the picture is too clinical and pristine; nobody sees like that under water. Haze also hides the distance, so less has to be drawn there.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2780,6 +2802,10 @@
   {
    "at": "2026-12-29T19:22:18+00:00",
    "text": "Reef: life on the open sand is live (mounds, burrows, casts, trails, a goby on guard with its pistol shrimp, small sand gobies), rubble has real depth from a few metres, soft coral polyps are of real size. An unlabelled judge liked the new version better in 4 of the 5 views that differ. Drawing sand takes about a tenth longer. No clipping in 33,174 pictures. Started: a real foot for everything that grows, small corals between the large ones; the goby's body, the lines of light, the straight cut at the foot of rocks."
+  },
+  {
+   "at": "2026-12-29T21:36:06+00:00",
+   "text": "The live reef runs too slowly on the phone. Speed comes first now: the work on feet, small corals and the goby is paused, kept as it is. Measured where a picture's time goes: two thirds on the skin of rock and sand, a fifth of the whole on rock that nearer rock then covers, and up close 10 to 15 ms of sums repeated in every picture."
   }
  ]
 }
