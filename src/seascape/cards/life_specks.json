@@ -12,7 +12,7 @@
   "copepod.hop": "one stroke 17 ms, up to 27 mm a second (cyclopoid copepod, high speed film, search text): 0.3 to 0.5 mm. Several strokes in a row make the hop one sees; the length of the row is a guess",
   "copepod.flee": "20 to 100 cm a second for a moment (search text); here 20",
   "copepod.sink": "guess",
-  "tones": "general knowledge of reef amphipods; the lighter and the red ones preferred, so that they can be seen on the weed at all: a choice"
+  "tones": "general knowledge of reef amphipods: straw, red brown, olive and glassy ones. Paler ones were easier to see and looked like crumbs of chalk"
  },
  "awake": 0.7,
  "ball": 0.026,
@@ -49,16 +49,16 @@
    {
     "name": "straw",
     "a": [
-     0.62,
-     0.52,
-     0.3
+     0.46,
+     0.37,
+     0.19
     ],
     "b": [
-     0.78,
-     0.7,
-     0.5
+     0.58,
+     0.49,
+     0.31
     ],
-    "solid": 0.85,
+    "solid": 0.75,
     "share": 3
    },
    {
@@ -77,19 +77,19 @@
     "share": 3.5
    },
    {
-    "name": "pale",
+    "name": "pale, glassy",
     "a": [
-     0.74,
-     0.7,
-     0.62
+     0.42,
+     0.38,
+     0.29
     ],
     "b": [
-     0.84,
-     0.82,
-     0.76
+     0.5,
+     0.46,
+     0.36
     ],
-    "solid": 0.85,
-    "share": 4.5
+    "solid": 0.55,
+    "share": 2
    },
    {
     "name": "olive",
@@ -104,7 +104,7 @@
      0.1
     ],
     "solid": 0.95,
-    "share": 1.2
+    "share": 2.2
    }
   ]
  },
@@ -136,16 +136,16 @@
   "tones": [
    {
     "a": [
-     0.75,
-     0.68,
-     0.58
+     0.52,
+     0.45,
+     0.36
     ],
     "b": [
-     0.75,
-     0.5,
-     0.3
+     0.55,
+     0.38,
+     0.23
     ],
-    "solid": 0.85,
+    "solid": 0.7,
     "share": 3
    },
    {
