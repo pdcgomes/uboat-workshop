@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T10:03:57+00:00",
+ "updated": "2026-12-29T10:45:42+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Round two is on the page. Left: flat-faced boulders, stretched texture on the ledge wall, a bare block at the ledge, small corals too much alike."
+       "note": "Live: boulders near the eye are round and worn. In progress: knife-straight rims of ledges and caves get old rock grown along them, without moving any coral."
       }
      ]
     }
@@ -1243,6 +1243,12 @@
    "at": "2026-12-29T10:03:47+00:00",
    "decision": "Fish see points along the whole length of each staghorn branch",
    "why": "The new clean branches have few corners, and chromis swam through them about a hundred times in the test. Now 14 times.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T10:45:42+00:00",
+   "decision": "The finest rock shape may keep small gaps between its knobs",
+   "why": "The test asked for no holes at all, a rule meant for caves. This shape is only drawn; the camera, fish and corals go by the solid one, which has none. The limit for it is now 6 small gaps a piece.",
    "by": "you"
   }
  ],
@@ -2686,6 +2692,10 @@
   {
    "at": "2026-12-29T10:03:57+00:00",
    "text": "Correction to the entry before: of the two views the new staghorn did not win, one was a tie, and in the other the judge preferred the older lilac-grey finger corals over the tan ones being tried. That colour was put back before the version went live. The last touches (stems into the rock, fish seeing whole branches) were tested but not compared again."
+  },
+  {
+   "at": "2026-12-29T10:45:42+00:00",
+   "text": "Rounder, worn boulders are live: old rock near the eye is now drawn with four times the detail, so it no longer has straight, faceted edges. Preferred in 5 of 5 unlabelled views, by a slight to clear margin. No clipping in 130 camera moves; the fish test misses the same marks as the version before."
   }
  ]
 }
