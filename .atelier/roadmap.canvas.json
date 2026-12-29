@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T00:44:53+00:00",
+ "updated": "2026-12-29T01:10:43+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "First seven kinds live. Ten more kinds and better schools in a last mend round"
+       "note": "Fourth round better in four of seven kinds; the turns are being mended before it goes live"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -620,8 +620,8 @@
       },
       {
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
-       "state": "todo",
-       "note": "Next, as soon as a helper is free. Uses the bubbles already built, at a tenth of the cost"
+       "state": "doing",
+       "note": "In progress. Uses the bubbles already built, at a tenth of the cost"
       }
      ]
     }
@@ -2485,6 +2485,18 @@
   {
    "at": "2026-12-29T00:44:53+00:00",
    "text": "Missing on the reef: real caustics, particles in the water, the diver's own breath. The reef had only a painted light net; the U-boat's real one comes over, and its particles"
+  },
+  {
+   "at": "2026-12-29T01:10:43+00:00",
+   "text": "The camera could lose its place when squeezed against a wall: found, mended and live on all five pages. 200 more moves on 28 reefs without a crash or clipping"
+  },
+  {
+   "at": "2026-12-29T01:10:43+00:00",
+   "text": "Fish, fourth round: better in four of seven kinds, not yet live. Anthias, chromis and damsels still turn on the spot with a stiff body; that is being mended"
+  },
+  {
+   "at": "2026-12-29T01:10:43+00:00",
+   "text": "First lessons from real reef films, measured: neighbours keep one beat but move very unequally; light flashes about once a second; shafts are slow and faint. Passed on to light, plants and fish"
   }
  ]
 }
