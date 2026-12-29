@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T00:15:35+00:00",
+ "updated": "2026-12-29T00:15:46+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -601,8 +601,8 @@
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
-       "state": "doing",
-       "note": "Brought forward. In progress for the whole reef, with new seaweeds and soft corals"
+       "state": "todo",
+       "note": "after the calm, clear reef"
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
