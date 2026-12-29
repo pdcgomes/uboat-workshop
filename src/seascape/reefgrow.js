@@ -12,5 +12,5 @@ export function clearOf(T, hand = .14) {
   const base = T.skin, skin = (x, y, z, a = 0, b = 1, c = 0, lim = .3) => {
     const u = base(x, y, z, a, b, c, hand); if (b > -.2 && b < .95) { const l = Math.hypot(a, b + 1, c); if (base(x + a * .012, y + b * .012, z + c * .012, a / l, (b + 1) / l, c / l, hand) > .012) return NaN; }
     const t = base(x, y, z, a, b, c, lim); return u > (t === t ? t : 0) + .015 ? NaN : t; };
-  return Object.assign(Object.create(T), { skin: Object.assign(skin, { normal: base.normal, floor: base.floor }) });
+  return Object.assign(Object.create(T), { skin: Object.assign(skin, { normal: base.normal, floor: base.floor, solid: base.solid }) });
 }
