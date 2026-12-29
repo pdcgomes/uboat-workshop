@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T21:36:06+00:00",
+ "updated": "2026-12-29T22:02:42+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -549,12 +549,12 @@
       {
        "title": "A reef that runs smoothly on a phone",
        "state": "doing",
-       "note": "Rock shapes first and its skin only where it is seen; nothing drawn behind rock; sums only when something changes; sharpness that follows the device by itself."
+       "note": "Faster version live, waiting for the frame rate on the phone. Next if needed: a cheaper skin for rock and sand, by far the largest part left."
       },
       {
        "title": "Water you can feel",
-       "state": "todo",
-       "note": "Next: more drifting particles at several sizes, haze and softness with distance, stronger moving light, shimmer and distortion."
+       "state": "doing",
+       "note": "Research running: what the particles are, how many, how they set visibility. Then endless particles at several sizes, haze and softness with distance, stronger moving light, shimmer, and a visibility switch from very clear to silty."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -1307,6 +1307,12 @@
    "at": "2026-12-29T21:36:06+00:00",
    "decision": "Water you can feel, right after speed: more particles at several sizes, haze and softness with distance, stronger moving light, optical distortion.",
    "why": "Without them the picture is too clinical and pristine; nobody sees like that under water. Haze also hides the distance, so less has to be drawn there.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T22:02:42+00:00",
+   "decision": "Particles everywhere, not scattered ones, and a switch for water visibility that sets particles and haze together, built on the science of what floats in reef water.",
+   "why": "On a real reef the particles are endless and they are what limits the visibility.",
    "by": "The user"
   }
  ],
@@ -2806,6 +2812,14 @@
   {
    "at": "2026-12-29T21:36:06+00:00",
    "text": "The live reef runs too slowly on the phone. Speed comes first now: the work on feet, small corals and the goby is paused, kept as it is. Measured where a picture's time goes: two thirds on the skin of rock and sand, a fifth of the whole on rock that nearer rock then covers, and up close 10 to 15 ms of sums repeated in every picture."
+  },
+  {
+   "at": "2026-12-29T22:02:42+00:00",
+   "text": "A faster reef is live. At the same sharpness a picture takes roughly half the work; with the sharpness a phone now starts at, about a third. Nothing behind rock is drawn, shapes are as fine as the picture can show, and the sums are spread out. New quality choice Auto, the standard one, adjusts sharpness to the device. Measured on a slow test machine, not yet on a phone. All tests met, no clipping in 16,734 pictures."
+  },
+  {
+   "at": "2026-12-29T22:02:42+00:00",
+   "text": "Started research into what the particles in reef water are and how they set the visibility, as the basis for a visibility switch."
   }
  ]
 }
