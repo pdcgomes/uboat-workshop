@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T03:39:19+00:00",
+ "updated": "2026-12-29T04:05:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Won five of seven. Second round in progress: pieces that float or show cut edges, softer joints, more small living corals"
+       "note": "First part ready: no floating or cut pieces, preferred to the live reef in 5 of 6 views. Being tested and dived by the divemaster. In progress next: a torn hole and a cut slab, rounder joints, many small living corals, finer grain."
       }
      ]
     }
@@ -1195,6 +1195,12 @@
    "at": "2026-12-29T03:39:19+00:00",
    "decision": "The new rock goes to the page only once no piece floats or shows a cut edge",
    "why": "The judge saw a few; a diver would too",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T04:05:52+00:00",
+   "decision": "The next reef version goes on the page only after a clean clipping test, a clean reef test and the divemaster's dive.",
+   "why": "A near miss at a sea fan had earlier been put down as a false alarm; it was probably one of the two faults now mended.",
    "by": "you"
   }
  ],
@@ -2570,6 +2576,10 @@
   {
    "at": "2026-12-29T03:39:19+00:00",
    "text": "Breath, round three: won three of four views clearly, lost the look forward slightly; half as much of the view covered as before. Joined"
+  },
+  {
+   "at": "2026-12-29T04:05:52+00:00",
+   "text": "Next reef version: the rough rock no longer has floating or cut-off pieces, and an unlabelled comparison preferred it to the live reef in 5 of 6 views (the wide view from 12 m went to the live one). Two camera faults near sea fans found and mended: the breath could lift the eye too close, and a coarse far shape could still be fading out when the diver arrived. Soft coral stalks now end in the rock. Clipping test, reef test and the divemaster's dive are running."
   }
  ]
 }
