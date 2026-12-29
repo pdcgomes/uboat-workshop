@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T05:17:45+00:00",
+ "updated": "2026-12-29T06:11:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Soft corals, weeds and anemones sway more. Next: the slopes, and corals that still hardly move."
+       "note": "Slopes carry soft life now. Next, being tested: twice the swing, rounder fingers, closed carpets, curved whip corals; then the dark hollow."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -2604,6 +2604,14 @@
   {
    "at": "2026-12-29T05:17:45+00:00",
    "text": "Next round started: soft things on every slope (leather corals, pulsing corals), pink soft corals gathered in groups."
+  },
+  {
+   "at": "2026-12-29T06:11:38+00:00",
+   "text": "Coral reef page updated: thousands of finger leather corals on the slopes and tops, pink soft corals in crowds, every soft coral foot checked to be inside the rock. Unlabelled comparison, on the build before the last fixes: 6 of 7 places won. Divemaster dive 5: go, with faults."
+  },
+  {
+   "at": "2026-12-29T06:11:38+00:00",
+   "text": "Correction: the check that a soft coral stands in solid rock had never run in the version before; the plants were given a copy of the rock without it. It runs now."
   }
  ]
 }
