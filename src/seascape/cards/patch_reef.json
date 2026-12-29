@@ -1,7 +1,7 @@
 {
  "id": "patch_reef", "name": "Sheltered patch reef on sand", "note": "Every number has a source or the word guess. Lengths in metres. y = 0 is the deepest sand.",
- "baked": [1], "size": 48, "block": 8, "deep": 14, "water": "II",
- "sources": { "deep": "order: 5 to 14 m", "water": "science.md 4: Similan east is close to type II", "size": "order", "swell": "guess: high waves of a sheltered side", "ripples": "science.md 5 and technique.md 5: .65 of the travel apart, .17 of that high" },
+ "baked": [1], "size": 48, "block": 8, "deep": 14, "water": "IB",
+ "sources": { "deep": "order: 5 to 14 m", "water": "order: clear blue Andaman water in the dry season, type IB; science.md 4 puts Similan east nearer to type II", "size": "order", "swell": "guess: high waves of a sheltered side", "ripples": "science.md 5 and technique.md 5: .65 of the travel apart, .17 of that high" },
  "swell": { "high": 0.55, "period": 7, "toward": 25 },
  "current": { "toward": 70, "speed": 0.093, "src": "science.md 2: mean at Ko Miang east, 7 m" },
  "ripples": { "apart": 0.65, "steep": 0.17, "worn": 0.6, "src": "worn: guess, animals and calm days flatten them" },

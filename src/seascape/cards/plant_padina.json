@@ -1,0 +1,90 @@
+{
+ "id": "padina",
+ "name": "Ringed fan weed",
+ "form": "rings",
+ "growth": {
+  "leaves": 7
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.05,
+  0.11
+ ],
+ "colours": [
+  [
+   0.25,
+   0.15,
+   0.045
+  ],
+  [
+   0.21,
+   0.13,
+   0.04
+  ],
+  [
+   0.28,
+   0.19,
+   0.07
+  ]
+ ],
+ "pale": [
+  0.58,
+  0.5,
+  0.34
+ ],
+ "stem": [
+  0.4,
+  0.3,
+  0.2
+ ],
+ "skin": 2,
+ "wrap": 0.35,
+ "water": {
+  "limp": 0.667,
+  "hold": 0.286,
+  "lag": 0.42,
+  "shake": 0.042,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.45,
+   0.65,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   42,
+   70
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0.7,
+ "patch": 1.6,
+ "apart": 0.42,
+ "lean": 0.5,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.55,
+ "foot": 0.12,
+ "kin": 1.2
+}

@@ -1,6 +1,6 @@
 // Sea anemones: a foot, a disc and some hundred arms that sway with the water, lean out of the way of whoever swims through them, and keep their place. All of them in one call. The form is that of Heteractis magnifica as generally known: finger-like arms with blunt pale tips, a coloured foot; no picture was measured.
 import * as THREE from '../../vendor/three.module.min.js';
-import { light } from './skin.js'; import { rng } from './rand.js';
+import { light } from './skin.js'; import { rng } from './rand.js'; import { SWELL_GLSL } from './swell.js';
 const F = value => ({ value }), RINGS = 7, SIDES = 6, ARMS = 220, PUSH = 9, OUT = 12;
 export const ARM_TRIS = (RINGS - 1) * SIDES * 2;
 /** The arms of one anemone: 12 numbers each: root and length, way and thickness, kind (1: foot and disc), a number of its own, how far out it stands, tone. The first is the foot with its disc; the rest are mixed, so that any part of the list still covers the disc. */
@@ -18,10 +18,10 @@ export class Anemones {
       let q = 0; if (near.length) { const c = near[0][1].at; push[q++].set(e.x, e.y, e.z, .16); if (S) for (const g of S.G) if (g.card.home === 'anemone') for (let i = g.from; i < g.from + g.n && q < PUSH; i++) { const x = S.P[i * 3], y = S.P[i * 3 + 1], z = S.P[i * 3 + 2]; if (Math.hypot(x - c[0], y - c[1], z - c[2]) < .6) push[q++].set(x, y, z, S.L[i] * .5 + .012); } } for (; q < PUSH; q++) push[q].set(0, -99, 0, 0); }
     this.g.instanceCount = n; this.o.visible = n > 0; this.tris = n * ARM_TRIS; if (n) { this.b.clearUpdateRanges(); this.b.addUpdateRange(0, n * 12); this.b.needsUpdate = true; } } }
 function skin(U, L, push, way) { return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { ...U, uPush: F(push), uWay: F(new THREE.Vector2(...way)) },
-  vertexShader: `precision highp float; in vec4 aA, aB, aC; uniform float uTime; uniform vec4 uPush[${PUSH}]; uniform vec2 uWay; out vec3 vP, vN; out vec4 vC; flat out vec3 vK;
+  vertexShader: `precision highp float; in vec4 aA, aB, aC; uniform float uTime; ${SWELL_GLSL} uniform vec4 uPush[${PUSH}]; uniform vec2 uWay; out vec3 vP, vN; out vec4 vC; flat out vec3 vK;
 void main(){ float j=position.x, a=position.y; vec3 n=aB.xyz, s=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))), t=cross(n,s), c=s*cos(a)+t*sin(a); vK=vec3(aC.y,aC.z,aC.w); vec3 p; float u;
  if(aC.x>.5){ /* foot and disc */ u=j/6.; float r=j<.5?.5:j<1.5?.55:j<2.5?.72:j<3.5?1.:j<4.5?.96:j<5.5?.55:0., h=j<.5?-.045:j<1.5?0.:j<2.5?.018:j<3.5?.030:j<4.5?.036:j<5.5?.048:.050; p=aA.xyz+c*r*aA.w*.8+n*h; vN=normalize(j<3.5?c+n*(-.25+.25*u):n+c*.2); vC=vec4(u,2.,mix(.6,.35,smoothstep(.5,.7,u)),a); }
- else { u=j<3.5?j*.27:j<4.5?.93:j<5.5?.982:1.; float w=u*u, ph=aC.y*1.6, k=dot(aA.xz,uWay); /* the swell goes through them as a wave, each a little late, and a slow drift lies on top */ float sw=sin(uTime*1.15-k*9.+ph)+.45*sin(uTime*2.3-k*17.+aC.y*6.); vec3 b=vec3(uWay.x,0.,uWay.y)*(.32+.42*sw)+vec3(-uWay.y,0.,uWay.x)*.22*sin(uTime*.8+aC.y*6.3+k*6.)+vec3(0.,-.10*aC.z,0.); vec3 q=n*u+b*w*.8; q*=1./sqrt(1.+.5*dot(b,b)*u); p=aA.xyz+q*aA.w;
+ else { u=j<3.5?j*.27:j<4.5?.93:j<5.5?.982:1.; float w=u*u, ph=aC.y*1.6, k=dot(aA.xz,uWay); /* the swell goes through them as a wave, each a little late, and a slow drift lies on top */ float wt=uSwell.z>0.?swellAt(aA.xyz,.25+.12*ph)+1.571:uTime*1.15+ph /* a page without a swell */, sw=sin(wt-k*2.)+.35*sin(3.*wt-k*17.+aC.y*6.); vec3 b=vec3(uWay.x,0.,uWay.y)*.32+(uSwell.z>0.?vec3(uSwell.x,0.,uSwell.y):vec3(uWay.x,0.,uWay.y))*.46*sw+vec3(-uWay.y,0.,uWay.x)*.22*sin(uTime*.8+aC.y*6.3+k*6.)+vec3(0.,-.10*aC.z,0.); vec3 q=n*u+b*w*.8; q*=1./sqrt(1.+.5*dot(b,b)*u); p=aA.xyz+q*aA.w;
   for(int i=0;i<${PUSH};i++){ vec3 d=p-uPush[i].xyz; float l=length(d)+1e-4, r=uPush[i].w; if(l<r) p+=d/l*(r-l)*u*1.1; }
   vec3 ax=normalize(n+b*u*1.6); c=normalize(c-ax*dot(c,ax)); float r=aB.w*(j<.5?1.3:j<3.5?1.-.10*u:j<4.5?1.02:j<5.5?.72:0.); p+=c*r; vN=normalize(c+ax*(j>5.5?9.:j>4.5?1.1:j>3.5?.25:0.)); vC=vec4(u,0.,mix(.35,1.,u)*(1.-.15*aC.z*0.),0.); }
  vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,

@@ -1,0 +1,90 @@
+{
+ "id": "halimeda",
+ "name": "Green coin weed",
+ "form": "coins",
+ "growth": {
+  "chains": 8
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.07,
+  0.2
+ ],
+ "colours": [
+  [
+   0.13,
+   0.3,
+   0.04
+  ],
+  [
+   0.18,
+   0.35,
+   0.07
+  ],
+  [
+   0.24,
+   0.34,
+   0.1
+  ]
+ ],
+ "pale": [
+  0.5,
+  0.62,
+  0.32
+ ],
+ "stem": [
+  0.4,
+  0.4,
+  0.3
+ ],
+ "skin": 3,
+ "wrap": 0.35,
+ "water": {
+  "limp": 0.551,
+  "hold": 0.352,
+  "lag": 0.18,
+  "shake": 0.025,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.25,
+   0.45,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   62,
+   95
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 1.8,
+ "patch": 1.5,
+ "apart": 0.42,
+ "lean": 0.5,
+ "src": {
+  "density": "26 to 104 plants on a square metre where it is common, Thai coasts; plants_science.md",
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.55,
+ "foot": 0.2
+}

@@ -1,0 +1,90 @@
+{
+ "id": "xenia",
+ "name": "Pulsing soft coral",
+ "form": "hands",
+ "growth": {
+  "polyps": 16,
+  "arm": 0.27
+ },
+ "seeds": [
+  1,
+  2
+ ],
+ "size": [
+  0.06,
+  0.13
+ ],
+ "colours": [
+  [
+   0.46,
+   0.38,
+   0.27
+  ],
+  [
+   0.52,
+   0.44,
+   0.33
+  ],
+  [
+   0.44,
+   0.36,
+   0.3
+  ]
+ ],
+ "pale": [
+  0.74,
+  0.66,
+  0.5
+ ],
+ "stem": [
+  0.48,
+  0.4,
+  0.3
+ ],
+ "skin": 6,
+ "wrap": 0.55,
+ "water": {
+  "limp": 0.394,
+  "hold": 0.22,
+  "lag": 0.25,
+  "shake": 0.042,
+  "trunk": 0.1,
+  "pulse": 1
+ },
+ "like": {
+  "open": [
+   0.4,
+   0.6,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   60,
+   95
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0.6,
+ "patch": 1.7,
+ "apart": 0.42,
+ "lean": 0.6,
+ "src": {
+  "beat": "science.md 5: one beat every 1.9 s",
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.62,
+ "foot": 0.3
+}

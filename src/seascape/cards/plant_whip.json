@@ -1,0 +1,90 @@
+{
+ "id": "whip",
+ "name": "Sea whips",
+ "form": "whip",
+ "growth": {
+  "wands": 3,
+  "thick": 0.011
+ },
+ "seeds": [
+  1,
+  2
+ ],
+ "size": [
+  0.35,
+  0.95
+ ],
+ "colours": [
+  [
+   0.95,
+   0.34,
+   0.12
+  ],
+  [
+   0.92,
+   0.7,
+   0.36
+  ],
+  [
+   0.8,
+   0.16,
+   0.14
+  ]
+ ],
+ "pale": [
+  1.0,
+  0.93,
+  0.82
+ ],
+ "stem": [
+  0.6,
+  0.3,
+  0.2
+ ],
+ "skin": 7,
+ "wrap": 0.35,
+ "water": {
+  "limp": 0.275,
+  "hold": 0.484,
+  "lag": 0.55,
+  "shake": 0.021,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.15,
+   0.35,
+   1,
+   1.1
+  ],
+  "slope": [
+   26,
+   42,
+   110,
+   140
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0.25,
+ "patch": 2.2,
+ "apart": 0.55,
+ "lean": 0.55,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.12,
+ "foot": 0.03,
+ "kin": 1
+}

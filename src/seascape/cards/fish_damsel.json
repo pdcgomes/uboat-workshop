@@ -1,6 +1,6 @@
 { "id": "damsel", "name": "Humbug damsel", "short": "damsel", "species": "Dascyllus aruanus", "way": "hover",
  "note": "Lengths of the body are shares of the whole length. Colours as in white light. Every number has a source or the word guess.",
- "count": [3, 5], "groups": 5, "home": "head", "bench": 6, "view": [[0, 0.6, 0], 0.5, 0.12, 1.5],
+ "count": [3, 5], "groups": 10, "home": "head", "bench": 6, "view": [[0, 0.6, 0], 0.5, 0.12, 1.5],
  "forms": [{ "id": "all", "share": 1, "length": [0.035, 0.065],
   "rows": [[0, 0.0088, -0.0176, 0.003], [0.015, 0.0495, -0.055, 0.022], [0.06, 0.11, -0.1045, 0.044], [0.14, 0.176, -0.165, 0.06], [0.26, 0.2244, -0.2145, 0.067], [0.39, 0.2288, -0.22, 0.063], [0.51, 0.1958, -0.187, 0.051], [0.63, 0.1298, -0.1243, 0.035], [0.71, 0.077, -0.0748, 0.02], [0.755, 0.0616, -0.0616, 0.01], [0.785, 0.0616, -0.0616, 0.004]],
   "tail": { "foot": [[0.76, 0.056], [0.765, 0], [0.76, -0.056]], "edge": [[1, 0.13], [0.965, 0.07], [0.945, 0], [0.965, -0.07], [1, -0.13]] },
@@ -21,8 +21,8 @@
    { "c": [0.025, 0.025, 0.03], "on": ["foot"], "solid": 1 }, { "c": [0.6, 0.62, 0.62], "on": ["arm"], "solid": 0.35 } ],
   "silver": 0.04, "scale": 27, "full": 0.9 }],
  "swim": { "arms": [2.8, 1.1], "row": 1, "flap": 0.25, "stride": 0.65, "gait": [1.6, 3.0], "wave": [0.012, -0.05, 0.13], "k": 5, "bend": 0.55,
-  "burst": 4, "hold": 0.5, "dart": 2.8, "flee": 16, "turn": [320, 1800], "quick": 7, "grow": 6, "steep": 45, "slip": 0.7 },
- "live": { "room": 1.7, "line": 0, "low": 1, "cloud": [0.26, 0.14, 0.26], "per": 5, "over": [0.08, 0.3], "flow": 0.4, "close": 0.01, "bites": 0.5, "dash": [0.03, 0.13], "face": 0.5, "hide": "in", "stay": [3, 12] },
+  "burst": 4, "hold": 0.5, "dart": 2.8, "flee": 16, "turn": [320, 1800], "quick": 7, "grow": 6, "steep": 25, "slip": 0.7 },
+ "live": { "range": 0.9, "room": 1.7, "line": 0, "low": 1, "cloud": [0.24, 0.09, 0.24], "per": 5, "over": [0.16, 0.29], "flow": 0.4, "close": 0.01, "bites": 0.5, "dash": [0.03, 0.13], "face": 0.5, "hide": "in", "stay": [2, 10] },
  "fear": { "shy": 1.1, "flee": 0.55, "spread": 5, "reach": 8, "false": 80 },
  "check": {
   "over": { "say": "Height over its coral, m", "range": [-0.1, 0.5], "src": "FishBase: in groups tied to one coral head; the number is a guess" },

@@ -1,0 +1,17 @@
+{
+ "id": "bits",
+ "name": "Floating bits",
+ "note": "Three layers round the eye, each a box that wraps. near: single soft specks. middle: plankton and dust out to about 6 m. flakes: few, larger, ragged. Sizes in metres. few: the higher, the rarer the large ones. soft: how much wider a very near one looks.",
+ "layers": [
+  { "name": "near", "count": 900, "box": 1.2, "size": [0.0005, 0.003], "few": 3, "fade": [0.06, 0.16], "soft": 0.002 },
+  { "name": "middle", "count": 2600, "box": 6.5, "size": [0.0024, 0.0075], "few": 3, "fade": [0.5, 0.9], "soft": 0 },
+  { "name": "flakes", "count": 160, "box": 5.0, "size": [0.005, 0.011], "few": 1.6, "fade": [0.5, 0.9], "soft": 0, "flat": 1 }
+ ],
+ "wander": 0.012,
+ "sink": 0.0008,
+ "most": 25,
+ "src": {
+  "count": "square/RESEARCH.md: a clear reef has about 1 in a litre, a guess; the middle layer has far fewer and somewhat larger ones, since smaller ones are under a point wide there",
+  "sink": "0.01 to 1 mm a second"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "worm",
+ "name": "Christmas tree worm",
+ "species": "Spirobranchus",
+ "body": "worm",
+ "note": "Two spiral crowns out of a pale tube sunk in living coral. All lengths in metres, times in seconds. A new guest that sits and shuts needs only a card like this one.",
+ "on": {
+  "dome": 9,
+  "crust": 9
+ },
+ "src": {
+  "on": "square/RESEARCH.md: 8.6 and 9.0 on a square metre of reef, two Indonesian reefs, read only in a search text; taken here for the living skin of domes and crusts",
+  "size": "crown 1 to 2 cm, general knowledge",
+  "notices": "guesses, for the diver to correct"
+ },
+ "group": {
+  "size": [
+   2,
+   4
+  ],
+  "apart": [
+   0.032,
+   0.06
+  ]
+ },
+ "size": [
+  0.01,
+  0.019
+ ],
+ "tones": [
+  {
+   "name": "blue",
+   "a": [
+    0.016,
+    0.03,
+    0.13
+   ],
+   "b": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "share": 3
+  },
+  {
+   "name": "white",
+   "a": [
+    0.6,
+    0.55,
+    0.48
+   ],
+   "b": [
+    0.8,
+    0.77,
+    0.7
+   ],
+   "share": 2
+  },
+  {
+   "name": "yellow",
+   "a": [
+    0.42,
+    0.26,
+    0.02
+   ],
+   "b": [
+    0.7,
+    0.52,
+    0.1
+   ],
+   "share": 2
+  },
+  {
+   "name": "orange",
+   "a": [
+    0.4,
+    0.13,
+    0.02
+   ],
+   "b": [
+    0.7,
+    0.42,
+    0.18
+   ],
+   "share": 1.5
+  },
+  {
+   "name": "brown",
+   "a": [
+    0.13,
+    0.06,
+    0.03
+   ],
+   "b": [
+    0.5,
+    0.4,
+    0.26
+   ],
+   "share": 1.5
+  }
+ ],
+ "notices": {
+  "slow": [
+   0.05,
+   0.12
+  ],
+  "fast": [
+   0.3,
+   0.3
+  ],
+  "visit": 0.6,
+  "used": {
+   "visits": 3,
+   "by": 0.667
+  },
+  "others": {
+   "within": 0.05,
+   "share": 0.5,
+   "after": [
+    0.05,
+    0.3
+   ]
+  },
+  "shut": 0.08,
+  "stay": [
+   20,
+   90
+  ],
+  "out": [
+   3,
+   6
+  ],
+  "tuft": 0.3,
+  "apart": 1.1
+ },
+ "awake": 2.0,
+ "seen": 3.2,
+ "fine": 1.0
+}
