@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T08:52:31+00:00",
+ "updated": "2026-12-29T10:03:47+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Live: light under the ledges and glassfish in the dark hollow. In progress: finger corals with a living skin, tan dome, livelier domes. Next: sponges and cup corals on dark ceilings, then the barrel sponge front."
+       "note": "Live: light into hollows, sponges under ledges, living finger corals, new staghorn. Next: rocks with too-straight edges, sponges that still look painted on close up, small stone corals in clusters, then the divemaster dives it again."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -1231,6 +1231,18 @@
    "at": "2026-12-29T08:52:31+00:00",
    "decision": "Finger corals get a living skin and an uneven outline, but keep their size and place",
    "why": "The judge named the smooth, even tubes as the worst giveaway. Fatter and more colourful fingers had lost before.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T10:03:47+00:00",
+   "decision": "Small corals keep their shared outline for now",
+   "why": "Giving each its own outline lowered the dome under the tube worms, so the worms hovered. It hardly showed otherwise. Varied sizes and clusters come with the small stone corals instead.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T10:03:47+00:00",
+   "decision": "Fish see points along the whole length of each staghorn branch",
+   "why": "The new clean branches have few corners, and chromis swam through them about a hundred times in the test. Now 14 times.",
    "by": "you"
   }
  ],
@@ -2666,6 +2678,10 @@
   {
    "at": "2026-12-29T08:52:31+00:00",
    "text": "In progress: finger corals that swell and narrow and have a grain of polyps instead of smooth tubes, a natural tan for the very large dome (it was lilac and looked like glass from afar; 3 of 3 unlabelled pairs with a difference), more texture on the domes."
+  },
+  {
+   "at": "2026-12-29T10:03:47+00:00",
+   "text": "New reef version is live: sponge coats and orange cup corals under the ledges, finger corals with a skin of polyps, the huge first dome in natural tan, staghorn corals rebuilt as round tapering branches. The sponges and finger corals were preferred in 6 of 6 unlabelled views against the version before. The staghorn was preferred clearly where it stands close and in 3 of 5 views in all; the other two hardly show it. No clipping in 130 camera moves on two reefs. The fish test passes on fish staying out of coral; it still misses on how fast a fright spreads through the chromis and on three smaller marks."
   }
  ]
 }
