@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T12:03:25+00:00",
+ "updated": "2026-12-29T13:01:19+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Live: light into hollows, sponges under ledges, living finger corals, new staghorn. Next: rocks with too-straight edges, sponges that still look painted on close up, small stone corals in clusters, then the divemaster dives it again."
+       "note": "Silt and grains stirred by the swell are in progress. Then a sea floor that keeps changing: wandering ripples, sand that banks up and is scoured away, seen differently far, middle and near."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Rock up close and grown-over rims are live. Next: sponge patches, small stone corals, boulders on the sand."
+       "note": "Live: rock and rubble up close, buried pieces, sand banks. Next: angular pieces, sponge patches, small stone corals."
       }
      ]
     }
@@ -1261,6 +1261,18 @@
    "at": "2026-12-29T12:03:25+00:00",
    "decision": "No stillness at any distance: every step nearer uncovers a smaller layer of living, moving things, everywhere on the reef",
    "why": "Teeming with life does not stop as one gets close. Measured from now on with every version: the share of the picture that moves must not fall on the way in.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T13:01:19+00:00",
+   "decision": "Sand is a living part of the reef: it buries, banks up, is stirred into silt, and the bed keeps changing like dunes, with detail by distance",
+   "why": "A still bed with things set down on it breaks the illusion. Order: buried and banked (done), silt and rolling grains (in progress), then a bed that changes for ever, one state of the sand shared by floor, banks and silt.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T13:01:19+00:00",
+   "decision": "The reef gets the same kind of picture quality setting as the U-boat: Low, Medium, High, Ultra",
+   "why": "Devices differ. A lower choice draws the same reef less finely and never empties it; every new part follows the setting.",
    "by": "The user"
   }
  ],
@@ -2728,6 +2740,10 @@
   {
    "at": "2026-12-29T12:03:25+00:00",
    "text": "Measured how much moves on the way in: 62% of the picture at 4 m, 34% at half a metre, 5% at one place. Being built: weed that sways up to the eye, rubble grown over, polyps that open and close, and small animals (amphipods, mysid clouds, shrimps, hermit crabs)."
+  },
+  {
+   "at": "2026-12-29T13:01:19+00:00",
+   "text": "On the Coral reef page: loose pieces sunk into the floor (27,018 of 80,041 hung over it, now 373), banks of sand against pieces, coral feet and old rock, rubble grown over and swaying, living polyps on leather corals and domes, and a Quality menu. Chosen in 7 of 8 unlabelled comparisons; no clipping in 16,884 pictures."
   }
  ]
 }
