@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T07:32:45+00:00",
+ "updated": "2026-12-29T07:41:26+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1213,6 +1213,12 @@
    "at": "2026-12-29T05:17:45+00:00",
    "decision": "Soft life on the slopes before more work on the rock.",
    "why": "The divemaster found the slopes plainer and stiller than before; living, moving things come first.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T07:41:26+00:00",
+   "decision": "Leather coral fingers go back to the form on the page.",
+   "why": "The unlabelled judge preferred them in all six places where they showed; fatter fingers and stronger colours looked like sausages.",
    "by": "you"
   }
  ],
@@ -2628,6 +2634,10 @@
   {
    "at": "2026-12-29T07:32:45+00:00",
    "text": "Divemaster dive 6: go, with faults. Alive? Half, close to yes. Sway now seen from 3 m. Worst faults: discs on fingertips, short straight whips, pulsing hands like paper. The same build drew 4 of 8 unlabelled, so it is held back; all three are mended in the next build, now being tested."
+  },
+  {
+   "at": "2026-12-29T07:41:26+00:00",
+   "text": "The mended build won only 2 of 8 unlabelled and is held back too. The new pulsing corals and whips won clearly; the fatter, more colourful leather fingers lost everywhere. Next build keeps the first two and goes back to the fingers on the page; being tested."
   }
  ]
 }
