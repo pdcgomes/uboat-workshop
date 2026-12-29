@@ -4,15 +4,15 @@
  "form": "whip",
  "growth": {
   "wands": 4,
-  "thick": 0.0085
+  "thick": 0.0068
  },
  "seeds": [
   1,
   2
  ],
  "size": [
-  0.35,
-  0.95
+  0.5,
+  1.25
  ],
  "colours": [
   [
@@ -49,7 +49,7 @@
  "skin": 7,
  "wrap": 0.35,
  "water": {
-  "limp": 0.4,
+  "limp": 0.3,
   "hold": 0.484,
   "lag": 0.55,
   "shake": 0.021,
@@ -93,5 +93,9 @@
  "wide": 0.12,
  "foot": 0.03,
  "kin": 0,
- "lone": 1
+ "lone": 1,
+ "root": [
+  0.03,
+  0.018
+ ]
 }
