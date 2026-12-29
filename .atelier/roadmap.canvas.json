@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-28T23:26:32+00:00",
+ "updated": "2026-12-29T00:00:08+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Reef: rock and life made to look grown together; first fish on their own test page",
+  "doing": "Square metre: worms that shut, turf with real height, floating bits. Fish: last mend. Camera that never enters anything for the boat, the animals and the bubbles",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "seven kinds on the reef; ten more built and judged (gobies, blennies, cleaners, anemonefish, surgeonfish, snappers, grouper), going up after a short repair"
+       "note": "First seven kinds live. Ten more kinds and better schools in a last mend round"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -597,7 +597,7 @@
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
        "state": "doing",
-       "note": "Researched and planned: ten things in order of gain, with numbers to check each. Building starts when the rock is free"
+       "note": "In progress: worms that shut, turf with real height, floating bits. Seven more kinds of life planned after them"
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -2424,6 +2424,14 @@
   {
    "at": "2026-12-28T23:26:32+00:00",
    "text": "Mended corals: better in 15 of 18 unlabelled views, one tie, two lost. Together with the new rock they run without errors, and the camera stayed outside everything in 300 moves on 28 grown reefs. Research and plan for the square metre done: one ledge, 40 to 50 living things, 8 to 12 of them moving"
+  },
+  {
+   "at": "2026-12-29T00:00:08+00:00",
+   "text": "New rock and mended corals live on the Coral reef, new rock on the Ground bench (reef and room), new coral shapes on the Coral bench. The rock won all 7 close views twice, the second time in its final state. Clipping test clean on the reef and in the room"
+  },
+  {
+   "at": "2026-12-29T00:00:08+00:00",
+   "text": "Fish, third round: better in 5 of 9 kinds and 6 of 8 reef views, but some spin in a full circle within a second, and a test found an error that would stop the page on some reefs. One more short round, then they go up"
   }
  ]
 }
