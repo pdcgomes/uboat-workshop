@@ -1,17 +1,25 @@
 {
  "id": "bits",
- "name": "Floating bits",
- "note": "Three layers round the eye, each a box that wraps. near: single soft specks. middle: plankton and dust out to about 6 m. flakes: few, larger, ragged. Sizes in metres. few: the higher, the rarer the large ones. soft: how much wider a very near one looks.",
- "layers": [
-  { "name": "near", "count": 900, "box": 1.2, "size": [0.0005, 0.003], "few": 3, "fade": [0.06, 0.16], "soft": 0.002 },
-  { "name": "middle", "count": 2600, "box": 6.5, "size": [0.0024, 0.0075], "few": 3, "fade": [0.5, 0.9], "soft": 0 },
-  { "name": "flakes", "count": 160, "box": 5.0, "size": [0.005, 0.011], "few": 1.6, "fade": [0.5, 0.9], "soft": 0, "flat": 1 }
- ],
- "wander": 0.012,
- "sink": 0.0008,
- "most": 25,
+ "name": "What floats in the water",
+ "note": "Boxes one inside the other, each twice as wide as the one before and with specks twice as large at least. By the size law each then holds as many: near and far look equally full, at a fixed cost. Sizes in metres.",
+ "boxes": 5,
+ "reach": 0.5,
+ "each": 11000,
+ "most": 1.7,
+ "bright": 20,
+ "wander": 0.01,
+ "sink": 0.0005,
+ "alive": 0.1,
+ "glints": 0.03,
+ "uneven": 0.35,
+ "widest": 26,
  "src": {
-  "count": "square/RESEARCH.md: a clear reef has about 1 in a litre, a guess; the middle layer has far fewer and somewhat larger ones, since smaller ones are under a point wide there",
-  "sink": "0.01 to 1 mm a second"
+  "counts": "clarity.js: 33 specks over 0.1 mm in a litre at 25 m of visibility, from a size law measured in the open sea; right within about five times. No count from a reef was found",
+  "each": "budget. What does not fit is left out from the small end",
+  "most": "budget: how many more than on a clear day are drawn at most",
+  "bright": "a sunlit speck is about 3 times as bright as the water behind; a phone shows the scene 2.5 times smaller than the diver sees it, so its light falls on 6 times less",
+  "sink": "0.3 to 0.5 mm a second, silt 1 to 3",
+  "alive": "a tenth swims by itself by day: copepods and the like. An estimate",
+  "glints": "flat bits that flash as they turn. An estimate"
  }
 }

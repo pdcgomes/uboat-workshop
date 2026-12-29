@@ -1,6 +1,6 @@
 // How things on a sea floor are lit and coloured. Colours are kept as in white light; the water takes away what it takes on the whole way: sun to thing to eye.
 import * as THREE from '../../vendor/three.module.min.js';
-import { WATER_GLSL } from '../water.js';
+import { WATER_GLSL } from '../water.js'; import { lost } from './clarity.js';
 const V3 = (a = 0, b = 0, c = 0) => new THREE.Vector3(a, b, c), F = value => ({ value });
 /** Loss per metre for red, green, blue: fitted to Jerlov's water types (600 to 650, 550, 475 nm). */
 export const WATERS = { IB: [.30, .071, .033], II: [.32, .089, .062], III: [.36, .12, .117] };
@@ -9,7 +9,7 @@ export function lights() { return { uSunDir: F(V3(.42, .86, .30).normalize()), u
 /** How far the eye gets used to the colour of the light round it: 0 not at all, 1 white looks white. The one number for the cast of the whole picture. */
 export const EYE = { back: .66 };
 /** Sets the water for a depth of the sea floor. Gain: the eye opens as it gets darker. uEye: then it takes back a part of the cast of the light at that depth. */
-export function dive(U, deep, type = 'II', lamp = 0) { const k = WATERS[type]; U.uKd.value.set(...k); U.uExt.value.set(k[0] + .06, k[1] + .055, k[2] + .06) /* the way to the eye loses more than the way down: scattering too */; U.uDeep.value = deep; const h = deep - .3, own = [.09, .032, .027], base = [.008, .200, .480] /* clear blue ocean water */; U.uScatter.value.set(...base.map((b, i) => b * Math.exp(-h * (k[i] * 1.02 - own[i])))); const e = k.map(v => Math.exp(-v * h * 1.1)), lum = .2126 * e[0] + .7152 * e[1] + .0722 * e[2]; U.uGain.value = 1.0 / Math.pow(lum, .84); U.uLamp.value = lamp; const back = EYE.back * (lamp ? .4 : 1); /* a white slate close by gives e; red is taken back 3.6 times at most, for there is hardly any left */ U.uEye.value.set(...e.map(v => Math.min(3.6, Math.pow(lum / v, back)))); }
+export function dive(U, deep, type = 'II', lamp = 0) { const sea = typeof type === 'object' ? type : null, k = sea ? sea.kd : WATERS[type]; /* a sea from clarity.js brings its own numbers */ U.uKd.value.set(...k); if (sea) U.uExt.value.set(...lost(sea)); else U.uExt.value.set(k[0] + .06, k[1] + .055, k[2] + .06) /* the way to the eye loses more than the way down: scattering too */; U.uDeep.value = deep; const h = deep - .3, own = [.09, .032, .027], base = sea ? sea.open : [.008, .200, .480] /* clear blue ocean water */; U.uScatter.value.set(...base.map((b, i) => b * Math.exp(-h * (k[i] * 1.02 - own[i])))); const e = k.map(v => Math.exp(-v * h * 1.1)), lum = .2126 * e[0] + .7152 * e[1] + .0722 * e[2]; U.uGain.value = 1.0 / Math.pow(lum, .84); U.uLamp.value = lamp; const back = EYE.back * (lamp ? .4 : 1); /* a white slate close by gives e; red is taken back 3.6 times at most, for there is hardly any left */ U.uEye.value.set(...e.map(v => Math.min(3.6, Math.pow(lum / v, back)))); }
 
 /** Glow of a living coral: green for green strains (peak near 515 nm), orange red for the warm ones (575 to 685 nm), a trace of green for all. c: its tint. */
 export const GLOW = `vec3 glowOf(vec3 c){ float r=c.g/max(c.r,.02), w=c.r/max(c.b,.02); return vec3(.004,.060,.018)*(.22+1.2*smoothstep(1.2,1.8,r))+vec3(.070,.020,.0)*smoothstep(1.7,2.4,w)*smoothstep(1.3,1.0,r); }`;
