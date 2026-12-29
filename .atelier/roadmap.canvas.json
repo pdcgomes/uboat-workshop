@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T07:14:02+00:00",
+ "updated": "2026-12-29T07:32:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2624,6 +2624,10 @@
   {
    "at": "2026-12-29T07:14:02+00:00",
    "text": "Coral reef page updated: slopes overgrown with leather and pulsing corals, round fingers, more sway, the bare block at the ledge covered. Unlabelled comparison: 8 of 8 places won, the first clean sweep. Camera: 130 moves on two reefs, never inside anything."
+  },
+  {
+   "at": "2026-12-29T07:32:45+00:00",
+   "text": "Divemaster dive 6: go, with faults. Alive? Half, close to yes. Sway now seen from 3 m. Worst faults: discs on fingertips, short straight whips, pulsing hands like paper. The same build drew 4 of 8 unlabelled, so it is held back; all three are mended in the next build, now being tested."
   }
  ]
 }
