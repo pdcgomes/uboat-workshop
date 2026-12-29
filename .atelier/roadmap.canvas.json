@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T01:36:41+00:00",
+ "updated": "2026-12-29T02:30:59+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "Fourth round better in four of seven kinds; the turns are being mended before it goes live"
+       "note": "Seventeen kinds, better in six of seven unlabelled; goes live with the living reef"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -601,8 +601,8 @@
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
-       "state": "todo",
-       "note": "after the calm, clear reef"
+       "state": "doing",
+       "note": "All soft things move with one swell; weed that sinks through rock is being mended"
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -621,12 +621,12 @@
       {
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
        "state": "doing",
-       "note": "In progress. Uses the bubbles already built, at a tenth of the cost"
+       "note": "First version works and goes live with the living reef. Second round: both sides, no flat discs from below, fish that shy away"
       },
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
-       "state": "todo",
-       "note": "Next, as soon as a helper is free. Measured against a real slope on film"
+       "state": "doing",
+       "note": "In progress, on top of the new light and plants"
       }
      ]
     }
@@ -2516,6 +2516,18 @@
   {
    "at": "2026-12-29T01:36:41+00:00",
    "text": "Fish, fifth round: better in six of seven kinds. One picture in which a school is suddenly twice as big is being looked into before it goes live"
+  },
+  {
+   "at": "2026-12-29T02:30:59+00:00",
+   "text": "The living reef is put together: real caustics and shafts, 13,700 swaying plants and soft growths, turf, floating bits, tube worms, 1,609 fish of 17 kinds, the diver's breath. Won all six views unlabelled"
+  },
+  {
+   "at": "2026-12-29T02:30:59+00:00",
+   "text": "Second dive of the divemaster: yes, 'it now feels under water', six of ten tests met, four half. Four mends first: light a third calmer (done), anemone (done), weed that sinks through rock and falls apart close up (in progress)"
+  },
+  {
+   "at": "2026-12-29T02:30:59+00:00",
+   "text": "Sea fans swing by up to 14 cm and could have passed through the eye: they now bend round the diver, never nearer than 7 cm"
   }
  ]
 }
