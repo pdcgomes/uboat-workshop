@@ -53,7 +53,7 @@ const float PI=3.14159265;
 float r1(float n){ return fract(sin(n*12.9898)*43758.5453); }
 vec4 floorAt(vec2 p){ vec2 q=p/${f5(view.span || 48)}+.5; if(any(lessThan(q,vec2(.004)))||any(greaterThan(q,vec2(.996)))) return vec4(-99.,0.,0.,0.); return textureLod(uFloor,q,0.); }
 /* the ripples as the ground draws them: the same lines, taken out of its shader */
-float ripple(vec2 p){ mat2 M=mat2(uWave.z,-uWave.w,uWave.w,uWave.z); ${take(/float L=uWave[^;]*;/, 'float L=uWave.x*10.;')} ${take(/vec4 w1=v4[^;]*;/, 'vec4 w1=v4(vec3(p*.9,1.)), w2=v4(vec3(p*.13,2.));')} ${take(/vec2 pw=[^;]*;/, 'vec2 pw=p+(w1.xy-.5)*uWave.x*1.5+(w2.xy-.5)*3.;')} return textureLod(uPat,vec3((M*pw)/L,6.),2.).b; }
+float ripple(vec2 p){ mat2 M=mat2(uWave.z,-uWave.w,uWave.w,uWave.z); ${take(/float L=uWave[^;]*;/, 'float L=uWave.x*10.;')} ${take(/vec4 w1=v4[^;]*;/, 'vec4 w1=v4(vec3(p*.9,1.)), w2=v4(vec3(p*.13,2.));')} ${take(/vec2 pw=[^;]*;/, 'vec2 pw=p+(w1.xy-.5)*uWave.x*1.5+(w2.xy-.5)*3.;')} ${head.includes('void trains(') ? 'vec2 ta, tb, tk; trains((M*pw)/L,w1,w2,sandAt(p).z,ta,tb,tk); return joined(textureLod(uPat,vec3(ta,6.),2.),textureLod(uPat,vec3(tb,6.),2.),tk).b;' : 'return textureLod(uPat,vec3((M*pw)/L,6.),2.).b;'} }
 /* up to the crest next to p */
 vec2 crest(vec2 p, out float top){ vec2 d=uWave.zw*uWave.x; float b=0.; top=-1.; for(int i=0;i<7;i++){ float o=float(i)/7.-.43, h=ripple(p+d*o); if(h>top){ top=h; b=o; } } return p+d*b; }
 /* the floor under something that was carried from f0 to p: it follows the slope, but does not jump onto a rock */
@@ -96,7 +96,7 @@ void main(){ float l=dot(vQ,vQ); if(l>=1.) discard; if(vT.z>.5){ o=vec4(vC,vS.x*
   /** How far the floor is below a point, by the coarse picture of what is solid. */
   under(x, y, z, far = 2.4) { let h = 0; for (let i = 0; i < 9 && h < far; i++) { const g = this.v.gap(x, y - h, z); if (g < .035) return h + g; h += Math.max(.04, g * .92); } return h; }
   /** A puff lifted by the diver. k: 0 to 1. */
-  lift(x, y, z, k, wide, vx = 0, vz = 0) { const T = this.s.t; let e = this.E[0], w = 1e9; for (const q of this.E) { const a = q.k * Math.max(0, 1 - (T - q.t) / this.c.diver.last); if (a < w) { w = a; e = q; } } if (w > k * .8) return; Object.assign(e, { x, y, z, k, wide, vx, vz, t: T }); }
+  lift(x, y, z, k, wide, vx = 0, vz = 0) { const T = this.s.t; let e = this.E[0], w = 1e9; for (const q of this.E) { const a = q.k * Math.max(0, 1 - (T - q.t) / this.c.diver.last); if (a < w) { w = a; e = q; } } if (w > k * .8) return; Object.assign(e, { x, y, z, k, wide, vx, vz, t: T }); this.leaves?.(x, z, k, wide, vx, vz); }
   /** What a moving eye does to the floor. */
   stirred(e, dt) { if (dt <= 0) return; if (!this.last || Math.hypot(e.x - this.last[0], e.y - this.last[1], e.z - this.last[2]) > 1.2) { this.last = [e.x, e.y, e.z]; this.vel = [0, 0, 0]; this.fast = 0; return; } const d = this.c.diver, V = this.vel, k = 1 - Math.exp(-dt / .12); [e.x, e.y, e.z].forEach((q, i) => { V[i] += ((q - this.last[i]) / dt - V[i]) * k; this.last[i] = q; }); const l = Math.hypot(...V), v = Math.min(d.speed, l); this.went += l * dt; const was = this.fast || 0; this.fast = Math.max(v, was * Math.exp(-dt / .5)); if (l > .05) this.dir = V.map(q => q / l);
     if (this.fast < d.starts * .5 || l > 1.5) return; /* faster than anyone swims: the camera travels, no diver is there */ const h = this.under(e.x, e.y, e.z); if (h > 2.3) return; const n = this.dir || [0, 0, -1];
