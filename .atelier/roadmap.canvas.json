@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T03:03:02+00:00",
+ "updated": "2026-12-29T03:04:59+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -621,7 +621,7 @@
       {
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
        "state": "doing",
-       "note": "First version on the page, sound not yet heard by anyone. Second round in progress"
+       "note": "First version on the page, sound not yet heard by anyone. Round two lost the comparison; round three in progress"
       },
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
@@ -1183,6 +1183,12 @@
    "at": "2026-12-29T03:03:02+00:00",
    "decision": "Next on the reef, in the divemaster's order: grouped coloured patches, rough rock, turf and worms one can see, fish in holes and branches",
    "why": "Worst first, from the second dive",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T03:04:59+00:00",
+   "decision": "Breath, round three: the first round's caps and fine column, the second round's bowls from below, both sides, clear water between breaths",
+   "why": "Big glassy bubbles crowded the view; a diver sees short bursts at the edges",
    "by": "you"
   }
  ],
@@ -2542,6 +2548,10 @@
   {
    "at": "2026-12-29T03:03:02+00:00",
    "text": "Weed no longer sinks through the rock as it bends and no longer falls apart close up"
+  },
+  {
+   "at": "2026-12-29T03:04:59+00:00",
+   "text": "Second round of the diver's breath compared unlabelled with the first, real dive frames beside: the first won three of four views, the second only the look straight up. The page keeps the first"
   }
  ]
 }
