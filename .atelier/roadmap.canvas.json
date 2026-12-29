@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T22:38:30+00:00",
+ "updated": "2026-12-29T23:27:03+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -554,7 +554,7 @@
       {
        "title": "Water you can feel",
        "state": "doing",
-       "note": "Live: endless specks, haze, five visibilities, stronger moving light. Next: compare with dive footage, softer distance on corals too, thicker water over sand, shimmer where cold water comes in."
+       "note": "Live: haze, five kinds of water, and particles rebuilt from the boat's marine snow. Next: compare with dive footage, softer distance on corals, thicker water over sand, distortion where cold water comes in."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -1320,6 +1320,12 @@
    "decision": "One visibility number sets haze, colour, daylight and specks together. No constant wobble of the picture.",
    "why": "Haze and specks have one cause in the sea. By the research an ordinary reef dive has no visible shimmer; it belongs where cold water comes in or fresh water meets salt.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-29T23:27:03+00:00",
+   "decision": "Particles in every sea are built from the boat's marine snow",
+   "why": "The first reef version was not good and brought back discs that had already been fixed on the boat. Look at what the boat has before building anything new for the water.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2830,6 +2836,10 @@
   {
    "at": "2026-12-29T22:38:30+00:00",
    "text": "Water with a body is live: tens of thousands of specks from a tenth of a millimetre up instead of 3,660 large ones, haze that softens and hides the distance, stronger moving light, and a Water menu with five visibilities from 35 to 4 m. Costs no more than before in the timings: what the haze hides is not drawn. All tests met, no clipping in 17,746 pictures. Not yet compared with footage or seen by the divemaster."
+  },
+  {
+   "at": "2026-12-29T23:27:03+00:00",
+   "text": "The reef's particles are rebuilt from the boat's marine snow and live: soft, ragged flecks that add light and take the water's colour, in place of round discs. More of them, at every distance, thicker and thinner in drifts. Same drawing time in the test browser."
   }
  ]
 }
