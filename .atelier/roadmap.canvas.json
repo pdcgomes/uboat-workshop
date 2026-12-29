@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T15:31:47+00:00",
+ "updated": "2026-12-29T15:46:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -597,7 +597,7 @@
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
        "state": "doing",
-       "note": "Worms, weed, drifting bits, and now seven kinds of small animals are live on all rock. Next: burrows, mounds and gobies on the sand, larger guests."
+       "note": "Worms, weed, drifting bits and seven kinds of small animals are live on all rock. In progress: life on the open sand (mounds, burrows, goby with pistol shrimp)."
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: hollow rock, rubble half buried in sand that moves and changes, corals clear of the rock. Next: soft corals that hang by a cut stalk, far rubble."
+       "note": "Live: hollow rock, rubble half buried in moving sand, corals clear of the rock, soft corals rooted. In progress: rubble seen from a few metres, pale soft corals."
       }
      ]
     }
@@ -2766,6 +2766,10 @@
   {
    "at": "2026-12-29T15:31:47+00:00",
    "text": "Still wrong after the check: pink soft corals hang with a cut stalk in the open; far rubble looks painted; open sand is too clean (no burrows, mounds, tracks); large bleached soft corals too big and too bright."
+  },
+  {
+   "at": "2026-12-29T15:46:49+00:00",
+   "text": "Reef: soft corals now grow only as thick as the rock beneath can hold, with a spreading foot; feet that stood half in open water 54 to 4. Live. Started: life on the open sand (mounds, burrows, a goby with its pistol shrimp) and a second look at far rubble and the pale soft corals."
   }
  ]
 }
