@@ -6,10 +6,13 @@ const F1 = v => Number(v).toFixed(4), WAVE = `vec3 gPush=vec3(0.); float gSheen=
 /** M: the ground's material, after stand.js. U: the uniforms of the swell. c: { sheen, shift, tilt }. */
 export function waveTurf(M, U, c) { if (M.fragmentShader.includes('combed(')) return; let f = M.fragmentShader;
   f = swap(f, 'struct Coat {', (f.includes('swellAt(') ? '' : SWELL_GLSL) + WAVE + '\nstruct Coat {');
-  f = swap(f, 'vec3 rock=vec3(0.), rN=G;', `if(floorW<.995&&D<16.){ vec4 k=combed(P,G,toE/D)*smoothstep(16.,9.,D); gPush=k.xyz; gSheen=k.w; } vec3 rock=vec3(0.), rN=G;`);
+  f = swap(f, 'vec3 rock=vec3(0.), rN=G;', `if((floorW<.995&&D<16.)||D<1.4){ vec4 k=combed(P,G,toE/D)*smoothstep(16.,9.,D); gPush=k.xyz; gSheen=k.w; } vec3 rock=vec3(0.), rN=G;`);
   f = swap(f, 'laid(P,vec2(1.,0.),.21,2.,l,h);', `laid(P-gPush*${F1(c.shift)},vec2(1.,0.),.21,2.,l,h);`);
   f = swap(f, 't=mix(t,c_sand*(.35+.5*h.y)', `t*=max(1.+gSheen*${F1(c.sheen)},.4); t=mix(t,c_sand*(.35+.5*h.y)`);
   f = swap(f, 'o.lean=mix(o.lean,l*3.4+l1*1.7,tw);', `o.lean=mix(o.lean,l*3.4+l1*1.7+gPush*${F1(c.tilt)},tw);`);
+  /* the felt close to the eye: each thread is held at its foot and goes with the water by its height, so tips swing over the threads below */
+  f = swap(f, 'laid(P+.31,vec2(.8,-.6),.047,10.,lf,hf);', `laid(P+.31,vec2(.8,-.6),.047,10.,lf,hf); if(D<.9){ float up=smoothstep(.12,.95,hf.x)*smoothstep(.9,.6,D); laid(P+.31-gPush*${F1(c.felt ?? .0042)}*up,vec2(.8,-.6),.047,10.,lf,hf); lf+=gPush*.10*up; }`);
+  f = swap(f, 'vec2 pf=p;', `vec2 pf=p-gPush.xz*${F1((c.felt ?? .0042) * .7)};`);
   M.fragmentShader = f; M.uniforms.uSwell = U.uSwell; M.uniforms.uStream = U.uStream; M.needsUpdate = true; }
 /** The swell's shader text, unless the light functions already bring it. */
 export const swellFor = head => head.includes('swellAt(') ? '' : SWELL_GLSL;
