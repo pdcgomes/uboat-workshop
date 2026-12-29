@@ -12,44 +12,39 @@
   3
  ],
  "size": [
-  0.035,
-  0.1
+  0.03,
+  0.08
  ],
  "colours": [
   [
-   0.52,
+   0.4,
+   0.31,
+   0.13
+  ],
+  [
+   0.38,
+   0.25,
+   0.24
+  ],
+  [
+   0.46,
+   0.35,
+   0.17
+  ],
+  [
    0.42,
+   0.26,
    0.16
   ],
   [
-   0.48,
+   0.29,
    0.3,
-   0.36
+   0.17
   ],
   [
-   0.6,
-   0.47,
-   0.2
-  ],
-  [
-   0.56,
-   0.3,
-   0.22
-  ],
-  [
-   0.34,
-   0.38,
-   0.22
-  ],
-  [
-   0.54,
-   0.38,
-   0.22
-  ],
-  [
-   0.62,
-   0.56,
-   0.4
+   0.44,
+   0.36,
+   0.24
   ]
  ],
  "pale": [
@@ -98,7 +93,7 @@
    40
   ]
  },
- "share": 1.0,
+ "share": 0,
  "patch": 1.1,
  "apart": 0.9,
  "lean": 0.9,
@@ -106,6 +101,7 @@
   "number": "square/PLAN.md: 7 young corals of 1 to 5 cm on a square metre, read",
   "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
  },
- "filler": 0.6,
- "wide": 0.75
+ "filler": 1,
+ "wide": 0.75,
+ "kin": 0.6
 }

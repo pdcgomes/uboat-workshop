@@ -81,7 +81,8 @@
     "clump": { "size": 3, "strength": 0.7 },
     "lean": { "skin": 0.42, "light": 0, "most": 52 }, "dead": 0 }
  ],
- "plants": { "cards": ["softtree", "fingers", "xenia", "whip", "feather", "halimeda", "padina", "redbush", "forkweed", "leafy", "threads", "young"], "gap": 0.10, "scraped": { "size": 2.4, "share": 0.13 }, "src": "gap: no bare place wider than two hands, order; scraped: guess, parrotfish keep these places short" },
+ "plants": { "cards": ["softtree", "fingers", "xenia", "whip", "feather", "plume", "halimeda", "padina", "forkweed", "young"], "patch": 1.3, "calm": 0.28, "thick": 1.4, "gap": 0.13, "scraped": { "size": 2.4, "share": 0.13 },
+    "src": "patch, calm: metres and share, guess from the slope in footage/zen; gap: how far apart the small fillers stand; scraped: guess, parrotfish keep these places short" },
  "homes": { "roof": [0.2, 1.6], "hole": 0.1, "floor": { "apart": 2.5, "from": 1.0 }, "station": { "apart": 4.5, "wide": 0.9 }, "src": "science.md 6: roof over 20 cm; cleaning stations 4 to 5 m apart; the rest is a guess" },
  "start": { "ground": 1, "eye": [12.04, 1.99, 13.1], "look": [9.73, 2.29, 11], "light": 5 },
  "guesses": ["share of each form", "number of fans and leather corals", "size of the patches", "how many stand together", "how little grows on dust", "how the sizes are spread over the area", "likes of slope, openness and height", "clumps and bare places", "tints of all but the domes", "number of dead and fallen ones", "size and number of thickets"]

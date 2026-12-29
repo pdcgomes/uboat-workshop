@@ -14,5 +14,9 @@ vec3 waterAt(vec3 p, float late){ vec2 c=uPush.xy; float cc=max(dot(c,c),1e-8), 
 vec3 turnBy(vec3 v, vec3 k, float a){ float c=cos(a), s=sin(a); return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c); }
 /* c: a place on the stalk, seen from its root. o: what hangs on it there. n: its lean. d: the way the whole stalk stands. s: 0 at the root, 1 at the tip. w: the water. limp: how much of the way round to the water it goes at most. hold: the speed that brings it seven tenths there */
 void bend(inout vec3 c, inout vec3 o, inout vec3 n, vec3 d, float s, vec3 w, float limp, float hold){ float v=length(w); vec3 k=cross(d,w); float l=length(k); if(l<1e-6) return; k/=l; float a=limp*atan(l,dot(d,w))*v/sqrt(v*v+hold*hold)*s, h=.5*a; c=turnBy(c,k,h)*(h>1e-3?sin(h)/h:1.); o=turnBy(o,k,a); n=turnBy(n,k,a); }
+/* the water along the ground: what goes into the ground (its own way out is g) is taken off, and the flow runs a little away from it, as water does over rock */
+vec3 along(vec3 w, vec3 g){ w-=g*min(dot(w,g),0.); return w+g*length(w)*.24; }
+/* the same as bend, for a stalk with a curve of its own: rest is that curve as a turn from root to tip. Both turns are laid together before the stalk is bowed, so its length stays */
+void bendOf(inout vec3 c, inout vec3 o, inout vec3 n, vec3 d, float s, vec3 w, float limp, float hold, vec3 rest){ float v=length(w); vec3 k=cross(d,w); float l=length(k); vec3 t=rest; if(l>1e-6) t+=k/l*limp*atan(l,dot(d,w))*v/sqrt(v*v+hold*hold); float a=length(t); if(a<1e-5) return; k=t/a; a*=s; float h=.5*a; c=turnBy(c,k,h)*(h>1e-3?sin(h)/h:1.); o=turnBy(o,k,a); n=turnBy(n,k,a); }
 /* small quick shaking, in step with the swell's own clock so that it never jumps */
 float tremble(float ph, float s){ return .6*sin(7.*uSwell.w+ph+s*3.)+.4*sin(11.*uSwell.w+ph*1.7-s*4.); }`;
