@@ -30,7 +30,7 @@ vec3 seen(vec3 alb, vec3 P, vec3 N, vec3 G, float ao, float high){
  vec3 down=exp(-uKd*d*1.12), beam=exp(-uKd*d*1.05); vec2 gp=P.xz+uSunDir.xz/uSunDir.y*(uDeep-P.y); /* back along the ray to the surface: on steep faces the lines lie along the slant of the sun */ float soft=(1.-smoothstep(.1,.75,G.y))*.35, sh=lit(P+G*.05,G,0.);
  float direct=exp(-d*.040), w=mix(net(gp,d,D),1.,soft); vec3 c=beam*vec3(1.,.97,.90)*2.4*uSunPow*direct*w*sun*sh;
  float up=N.y*.5+.5, a2=.035+.05*uBare+ao*(.32+.65*ao); c+=down*(vec3(.60,.80,.95)*mix(.07,.70,up*up)+vec3(.85)*(1.-direct)*up*up)*a2; c+=vec3(.10,.55,.75)*down*(.18*ao+.022);
- c+=down*vec3(.62,.55,.42)*.55*(1.-up)*(1.-up)*mix(ao,1.,.22)*exp(-high*1.1); /* back from the pale floor */
+ c+=down*vec3(.62,.55,.42)*.55*(1.-up)*(1.-up)*mix(ao,1.,.22)*exp(-high*1.1); /* back from the pale floor */ c+=down*vec3(.50,.58,.50)*(.055+.140*(1.-up))*pow(1.-ao,2.5); /* and under a ledge what the sunny sand and water outside throw in: the eye finds its way in there, it is dim, not black */
  if(uBare>.5) c+=down*vec3(.60,.66,.58)*uBeam*(.045+.085*(1.-up))*exp(-high*.16)*(.35+.65*ao); /* in a room the lit part of the floor lights the walls a little */
  c*=alb; c*=uGain; if(uLamp>0.){ float f=max(0.,dot(N,V)); c=mix(c,c*.5,uLamp)+uLamp*alb*(f*.85+.15)*mix(ao,1.,.5)*1.35*exp(-uExt*D*2.)*min(1./(D*D*.35+.25),2.0)*smoothstep(.70,.96,dot(normalize(P-cameraPosition),-V)); }
  if(uWet<.5) return alb*(max(0.,dot(N,uSunDir))*1.25*sh+.60*ao*(.55+.45*up));

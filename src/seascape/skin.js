@@ -30,7 +30,7 @@ vec3 seen(vec3 alb, vec3 P, vec3 N, vec3 G, float ao, float wrap){
  float direct=exp(-d*.045); /* deeper down the light comes from everywhere and shadows fade */ net=${o.ripples ? '1.29*max(.12,1.+(net-1.)*min(gNet,1.1))' : 'max(.12,1.29+(net-1.29)*gNet)'}; vec3 c=beam*vec3(1.,.97,.90)*2.0*uSunPow*direct*net*sun*shade(P,G);
  float up=N.y*.5+.5; c+=down*(vec3(.60,.80,.95)*mix(.08,.74,up*up)+vec3(.9)*(1.-direct)*up*up)*ao*(.35+.65*ao); /* light from all over the water above */
  c+=vec3(.10,.55,.75)*down*(.20*ao+.022); /* and from the side: a little even in deep shade, so that is blue and never black */
- c+=down*vec3(.62,.55,.42)*.50*(1.-up)*(1.-up)*mix(ao,1.,.15)*exp(-max(P.y,0.)*2.2); /* and back from the sand */
+ c+=down*vec3(.62,.55,.42)*.50*(1.-up)*(1.-up)*mix(ao,1.,.15)*exp(-max(P.y,0.)*2.2); /* and back from the sand */ c+=down*vec3(.50,.58,.50)*(.055+.140*(1.-up))*pow(1.-ao,2.5); /* under a ledge: what the sunny sand and water outside throw in */
  float blue=c.b; c*=alb*mix(1.,.80+.35*ao,.8); c+=gGlow*blue;
  if(uFlat>.5) return alb*(.35+.65*ao)*(.62+.38*N.y);
  c*=uGain; if(uLamp>0.){ float f=max(0.,dot(N,V)); c=mix(c,c*.5,uLamp)+uLamp*alb*(f*.85+.15)*mix(ao,1.,.5)*1.35*exp(-uExt*D*2.)*min(1./(D*D+.12),2.2)*smoothstep(.72,.95,dot(normalize(P-cameraPosition),-V)); }
