@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T08:05:27+00:00",
+ "updated": "2026-12-29T08:52:31+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Overgrown slopes, feathered pulsing corals and whips with polyps are on the page. Next: dim light and a swarm of glassfish in the dark hollow, then small stone corals."
+       "note": "Live: light under the ledges and glassfish in the dark hollow. In progress: finger corals with a living skin, tan dome, livelier domes. Next: sponges and cup corals on dark ceilings, then the barrel sponge front."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -1225,6 +1225,12 @@
    "at": "2026-12-29T08:05:27+00:00",
    "decision": "Comparisons only between reefs with the same layout, and with the sides swapped when one side wins everywhere.",
    "why": "Otherwise luck or habit decides, not the corals.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T08:52:31+00:00",
+   "decision": "Finger corals get a living skin and an uneven outline, but keep their size and place",
+   "why": "The judge named the smooth, even tubes as the worst giveaway. Fatter and more colourful fingers had lost before.",
    "by": "you"
   }
  ],
@@ -2652,6 +2658,14 @@
   {
    "at": "2026-12-29T08:05:27+00:00",
    "text": "Coral reef page updated: pulsing corals with feathered hands and right light, longer whip corals with polyps. Two unlabelled judges, the second with the sides swapped: the new version chosen in 7 of 8 places and in 7 of 7 with a difference. Camera: 130 moves on two reefs, never inside anything."
+  },
+  {
+   "at": "2026-12-29T08:52:31+00:00",
+   "text": "New reef version is live: dim light bounced up from the sand under every ledge, so the soft corals in the dark hollow can be seen, and a third swarm of glassfish at its edge. Better in 8 of 8 unlabelled pairs. No clipping in 130 moves on two reefs. The fish test misses the same marks as the version before it."
+  },
+  {
+   "at": "2026-12-29T08:52:31+00:00",
+   "text": "In progress: finger corals that swell and narrow and have a grain of polyps instead of smooth tubes, a natural tan for the very large dome (it was lilac and looked like glass from afar; 3 of 3 unlabelled pairs with a difference), more texture on the domes."
   }
  ]
 }
