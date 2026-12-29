@@ -3,8 +3,8 @@
  "name": "Finger leather coral",
  "form": "fingers",
  "growth": {
-  "fingers": 12,
-  "thick": 0.052
+  "fingers": 17,
+  "thick": 0.048
  },
  "seeds": [
   1,
@@ -60,8 +60,8 @@
  "skin": 4,
  "wrap": 0.35,
  "water": {
-  "limp": 0.8,
-  "hold": 0.3,
+  "limp": 1.0,
+  "hold": 0.28,
   "lag": 0.3,
   "shake": 0.017,
   "trunk": 0.06,
@@ -105,5 +105,9 @@
  "foot": 0.36,
  "kin": 11,
  "vary": 0.08,
- "rings": 1
+ "rings": 1,
+ "root": [
+  0.08,
+  0.11
+ ]
 }
