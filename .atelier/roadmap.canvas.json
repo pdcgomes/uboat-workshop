@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T00:23:03+00:00",
+ "updated": "2026-12-29T00:35:04+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -591,8 +591,8 @@
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
-       "state": "doing",
-       "note": "done on the reef, the ground and room, and the corals; the boat, the animals and the bubbles come next"
+       "state": "done",
+       "note": "Live on every page. Tell us if it ever sticks, shakes or gets in"
       },
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
@@ -1149,6 +1149,12 @@
    "at": "2026-12-29T00:23:03+00:00",
    "decision": "A divemaster judge gives the direction for the reef and dives every new version, in motion, before it goes on the page. The place is a Thai reef on the Andaman side",
    "why": "Comparing two pictures says which is better, not whether it feels like a dive. Someone has to say what looks artificial and what looks right",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T00:35:04+00:00",
+   "decision": "Build expertise from footage as we go, and keep the lessons for all who build",
+   "why": "Movement cannot be learned from still pictures",
    "by": "The user"
   }
  ],
@@ -2452,6 +2458,14 @@
   {
    "at": "2026-12-29T00:23:03+00:00",
    "text": "A divemaster joins as standing judge of the reef. First dive on the reef as it is now, then a page of direction for all builders"
+  },
+  {
+   "at": "2026-12-29T00:35:04+00:00",
+   "text": "The camera with a body is live everywhere: U-boat, animal bench, One breath, reef, ground, corals. 1,500 random moves in each place without entering anything. How smooth it is on a phone is not measured yet"
+  },
+  {
+   "at": "2026-12-29T00:35:04+00:00",
+   "text": "Learning from footage begun: films from open papers are taken apart and measured, for how things sway, how light flashes and how fish move"
   }
  ]
 }
