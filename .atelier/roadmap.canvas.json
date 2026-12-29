@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T00:00:08+00:00",
+ "updated": "2026-12-29T00:15:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -38,7 +38,7 @@
   }
  ],
  "now": {
-  "doing": "Square metre: worms that shut, turf with real height, floating bits. Fish: last mend. Camera that never enters anything for the boat, the animals and the bubbles",
+  "doing": "Bringing the reef to life: moving light and colour, plants and soft corals that sway. Alongside: turf, worms and floating bits; last mend of the fish; camera for the boat, the animals and the bubbles",
   "detail": "Each new version is compared without labels against the old one, and only a winner goes on a page.",
   "waiting": "nothing that holds up the work; a few questions below.",
   "next": "Bubbles seen from above; design of the seascape workshop, then its first single coral."
@@ -561,8 +561,8 @@
       },
       {
        "title": "One moving water for everything: current, the swell's pull to and fro, eddies behind rocks and corals",
-       "state": "todo",
-       "note": "mostly faked, by formula; only what the eye checks is simulated. Research and the split: docs/currents.md"
+       "state": "doing",
+       "note": "Brought forward. In progress for the whole reef, with new seaweeds and soft corals"
       },
       {
        "title": "Seascape workshop: its own tool for ground, rock, coral and caves",
@@ -601,8 +601,8 @@
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
-       "state": "todo",
-       "note": "after the calm, clear reef"
+       "state": "doing",
+       "note": "Brought forward. In progress for the whole reef, with new seaweeds and soft corals"
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -1138,6 +1138,12 @@
    "decision": "Square metre: a ledge with top, lip, shade and sand. First come worms that shut, turf with real height and floating bits",
    "why": "Half of the life on a reef sits under and inside the rock. These three give the most for the effort, and every later animal stands on them",
    "by": "you"
+  },
+  {
+   "at": "2026-12-29T00:15:35+00:00",
+   "decision": "A living reef comes first, for the whole reef: light that plays over everything, colour, seaweed and soft corals that sway with one swell and one current, less bare rock",
+   "why": "This is what makes it feel like being in water. Small animals close up are worth little while the reef around them stands still",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2432,6 +2438,10 @@
   {
    "at": "2026-12-29T00:00:08+00:00",
    "text": "Fish, third round: better in 5 of 9 kinds and 6 of 8 reef views, but some spin in a full circle within a second, and a test found an error that would stop the page on some reefs. One more short round, then they go up"
+  },
+  {
+   "at": "2026-12-29T00:15:35+00:00",
+   "text": "First look at the new reef by a diver: it does not feel alive yet. Too little moves, too little light and colour, no plants swaying. Checked: only fish and light move, fans and soft corals are stiff, and the view from 8 m is one narrow band of blue-green"
   }
  ]
 }
