@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T04:40:19+00:00",
+ "updated": "2026-12-29T05:17:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Stronger sway for soft corals and weeds passes its tests (a tall soft coral tree now swings through 10 cm); goes up with rock round two. Anemone arms next."
+       "note": "Soft corals, weeds and anemones sway more. Next: the slopes, and corals that still hardly move."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "First part on the page. Round two in testing: rounder pieces, many more small living corals, smaller cups. Still open: a pale slab in the ground itself, a smeared face at the ledge, one place at a sea fan in the clipping test."
+       "note": "Round two is on the page. Left: flat-faced boulders, stretched texture on the ledge wall, a bare block at the ledge, small corals too much alike."
       }
      ]
     }
@@ -1207,6 +1207,12 @@
    "at": "2026-12-29T04:40:19+00:00",
    "decision": "Next on the reef, in this order: more sway, rock round two with many small living corals, fewer soft coral trees, more small life close up.",
    "why": "The divemaster's order after the third dive; the reef has to feel alive before anything else is added.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T05:17:45+00:00",
+   "decision": "Soft life on the slopes before more work on the rock.",
+   "why": "The divemaster found the slopes plainer and stiller than before; living, moving things come first.",
    "by": "you"
   }
  ],
@@ -2590,6 +2596,14 @@
   {
    "at": "2026-12-29T04:40:19+00:00",
    "text": "Coral reef page updated: rough rock grown of old coral, a fuller breath, tube worms that read from afar, calmer light far off. Also mended: near the drawing limit every rock and coral could drop to its roughest shape (15 % of the guided swim on the reef the page opens with); this was also what failed the clipping test at two sea fans. Clipping clean on three reefs, reef test met, divemaster: go, with faults (seven of ten tests met, three half)."
+  },
+  {
+   "at": "2026-12-29T05:17:45+00:00",
+   "text": "Coral reef page updated: rounder rock, about twice as many small dome corals, soft corals rooted in the rock with closed branches, stronger sway, anemone arms that stream over, feathery weed drawn with real twigs. Unlabelled comparison, on the build just before the last fixes: 5 of 7 places won. Divemaster dive 4: go, with faults."
+  },
+  {
+   "at": "2026-12-29T05:17:45+00:00",
+   "text": "Next round started: soft things on every slope (leather corals, pulsing corals), pink soft corals gathered in groups."
   }
  ]
 }
