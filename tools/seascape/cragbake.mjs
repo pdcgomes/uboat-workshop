@@ -1,0 +1,4 @@
+// Grows the pieces of old rock once and packs them into one file. node tools/seascape/cragbake.mjs. Do this again after a change to cards/crag.json or to the forms in crag.js.
+import { readFileSync, writeFileSync } from 'node:fs'; import { growCrag } from '../../src/seascape/crag.js'; import { packKinds, mark } from '../../src/seascape/kinds.js';
+const at = n => new URL(`../../src/seascape/cards/${n}`, import.meta.url), card = JSON.parse(readFileSync(at('crag.json'))), out = [], t = performance.now(); for (let i = 0; i < card.shapes.length; i++) { const k = await growCrag(card, i); out.push(k); console.log(k.form, k.seed, 'high', k.high, 'reach', k.reach[0], 'triangles', k.levels.map(l => l.idx.length / 3).join(' ')); }
+const z = await packKinds(out, { mark: mark([card.shapes, card.levels, card.cell]) }); writeFileSync(at('crag.bin'), z); console.log((z.length / 1000).toFixed(0), 'kB', ((performance.now() - t) / 1000).toFixed(1), 's');
