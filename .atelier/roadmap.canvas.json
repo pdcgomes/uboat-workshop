@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T13:01:19+00:00",
+ "updated": "2026-12-29T14:15:55+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "Silt and grains stirred by the swell are in progress. Then a sea floor that keeps changing: wandering ripples, sand that banks up and is scoured away, seen differently far, middle and near."
+       "note": "Live: moving grains, silt clouds, the diver stirs up sand. In progress: a sea floor that keeps changing: wandering ripples, sand that banks up and is scoured away, seen differently far, middle and near."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: rock and rubble up close, buried pieces, sand banks. Next: angular pieces, sponge patches, small stone corals."
+       "note": "Live: rock and rubble up close, buried pieces, sand banks, worn branches. Next: far rubble that reads as flat flakes, sponge patches, small stone corals."
       }
      ]
     }
@@ -2744,6 +2744,10 @@
   {
    "at": "2026-12-29T13:01:19+00:00",
    "text": "On the Coral reef page: loose pieces sunk into the floor (27,018 of 80,041 hung over it, now 373), banks of sand against pieces, coral feet and old rock, rubble grown over and swaying, living polyps on leather corals and domes, and a Quality menu. Chosen in 7 of 8 unlabelled comparisons; no clipping in 16,884 pictures."
+  },
+  {
+   "at": "2026-12-29T14:15:55+00:00",
+   "text": "On the Coral reef page: sand and silt that move. Grains roll on the ripples, small clouds leave the crests as the swell turns, a breath of haze at stones and rock, and a diver who swims low and fast stirs up a cloud that settles over about half a minute. One draw call, 3,280 triangles, follows the Quality setting. Broken coral has worn ends instead of sawn ones. A first version had far too much silt round rock; cut by two thirds after the judge's marks (6 of 10 on open sand, 3 near rock)."
   }
  ]
 }
