@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T02:30:59+00:00",
+ "updated": "2026-12-29T03:03:02+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -577,7 +577,7 @@
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
        "state": "doing",
-       "note": "Seventeen kinds, better in six of seven unlabelled; goes live with the living reef"
+       "note": "Seventeen kinds on the page. Next: into holes and branches"
       },
       {
        "title": "Animal bench grows with each new type: from body and skin to habits, for every animal",
@@ -602,7 +602,7 @@
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
        "state": "doing",
-       "note": "All soft things move with one swell; weed that sinks through rock is being mended"
+       "note": "On the page: all soft things move with one swell. Next: small anemones that stream over, sand that moves"
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -621,7 +621,7 @@
       {
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
        "state": "doing",
-       "note": "First version works and goes live with the living reef. Second round: both sides, no flat discs from below, fish that shy away"
+       "note": "First version on the page, sound not yet heard by anyone. Second round in progress"
       },
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
@@ -1177,6 +1177,12 @@
    "at": "2026-12-29T01:36:41+00:00",
    "decision": "Next after light, plants and particles: rough reef rock with knobs, pits, ledges and small caves, and corals growing out of it",
    "why": "Beside a real slope our ground is a smooth floor with things set on it; no light can mend that",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T03:03:02+00:00",
+   "decision": "Next on the reef, in the divemaster's order: grouped coloured patches, rough rock, turf and worms one can see, fish in holes and branches",
+   "why": "Worst first, from the second dive",
    "by": "you"
   }
  ],
@@ -2528,6 +2534,14 @@
   {
    "at": "2026-12-29T02:30:59+00:00",
    "text": "Sea fans swing by up to 14 cm and could have passed through the eye: they now bend round the diver, never nearer than 7 cm"
+  },
+  {
+   "at": "2026-12-29T03:03:02+00:00",
+   "text": "The living reef is on the Coral reef page: caustics and shafts, swaying plants and soft corals, 1,609 fish of 17 kinds, turf, worms, floating bits, the diver's breath with sound. Clipping test on this version: 50 moves, 18,243 pictures, nothing passed through"
+  },
+  {
+   "at": "2026-12-29T03:03:02+00:00",
+   "text": "Weed no longer sinks through the rock as it bends and no longer falls apart close up"
   }
  ]
 }
