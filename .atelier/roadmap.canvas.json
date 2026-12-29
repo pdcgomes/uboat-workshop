@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T10:03:47+00:00",
+ "updated": "2026-12-29T10:03:57+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2682,6 +2682,10 @@
   {
    "at": "2026-12-29T10:03:47+00:00",
    "text": "New reef version is live: sponge coats and orange cup corals under the ledges, finger corals with a skin of polyps, the huge first dome in natural tan, staghorn corals rebuilt as round tapering branches. The sponges and finger corals were preferred in 6 of 6 unlabelled views against the version before. The staghorn was preferred clearly where it stands close and in 3 of 5 views in all; the other two hardly show it. No clipping in 130 camera moves on two reefs. The fish test passes on fish staying out of coral; it still misses on how fast a fright spreads through the chromis and on three smaller marks."
+  },
+  {
+   "at": "2026-12-29T10:03:57+00:00",
+   "text": "Correction to the entry before: of the two views the new staghorn did not win, one was a tie, and in the other the judge preferred the older lilac-grey finger corals over the tan ones being tried. That colour was put back before the version went live. The last touches (stems into the rock, fish seeing whole branches) were tested but not compared again."
   }
  ]
 }
