@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T03:04:59+00:00",
+ "updated": "2026-12-29T03:15:12+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2552,6 +2552,10 @@
   {
    "at": "2026-12-29T03:04:59+00:00",
    "text": "Second round of the diver's breath compared unlabelled with the first, real dive frames beside: the first won three of four views, the second only the look straight up. The page keeps the first"
+  },
+  {
+   "at": "2026-12-29T03:15:12+00:00",
+   "text": "Three small faults mended, not yet on the page: tube worms looked like smooth cones from two metres and now show their turns; the straight line where the far surface began is gone; the light's ripples grow softer with distance"
   }
  ]
 }
