@@ -1,5 +1,5 @@
 {"id": "crag", "name": "Old coral grown together", "skin": "rock", "note": "A few pieces of old reef rock, each about 1 long as grown, set densely on the firm ground, turned, scaled and sunk. Lengths in metres unless said. src: read off stills of a real slope (outer reef, not Thailand), sizes by eye; all numbers are guesses made to fit those stills.",
- "levels": [1250, 400, 140, 40], "cell": 0.017,
+ "levels": [1250, 400, 140, 40], "fine": 5000, "cell": 0.017,
  "shapes": [
   {"id": "head", "seed": 11}, {"id": "head", "seed": 15}, {"id": "shelves", "seed": 7}, {"id": "shelves", "seed": 13}, {"id": "stumps", "seed": 21}, {"id": "weld", "seed": 11}, {"id": "weld", "seed": 17}, {"id": "rim", "seed": 13}, {"id": "hollow", "seed": 11}, {"id": "mat", "seed": 21}],
  "size": [[0.62, 1.15, 0.12], [0.34, 0.62, 0.42], [0.17, 0.34, 0.6], [0.09, 0.17, 0.4]],
