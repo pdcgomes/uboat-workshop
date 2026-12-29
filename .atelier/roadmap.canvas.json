@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T11:30:00+00:00",
+ "updated": "2026-12-29T12:03:25+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -597,7 +597,7 @@
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
        "state": "doing",
-       "note": "In progress: worms that shut, turf with real height, floating bits. Seven more kinds of life planned after them"
+       "note": "Now for the whole reef: small living animals in the last metre, moving weed and living polyps. The square metre was the trial."
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Rims grown over are live. Now: rock that gets sharper the closer one comes, and plants that grow out of it. Then sponge patches and small stone corals."
+       "note": "Rock up close and grown-over rims are live. Next: sponge patches, small stone corals, boulders on the sand."
       }
      ]
     }
@@ -1255,6 +1255,12 @@
    "at": "2026-12-29T11:30:00+00:00",
    "decision": "Rock up close comes before the sponge patches and the small stone corals",
    "why": "Near the eye the rock felt like clay, and plants did not blend with it. The closer one gets, the sharper it has to be, with no visible change on the way in.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-29T12:03:25+00:00",
+   "decision": "No stillness at any distance: every step nearer uncovers a smaller layer of living, moving things, everywhere on the reef",
+   "why": "Teeming with life does not stop as one gets close. Measured from now on with every version: the share of the picture that moves must not fall on the way in.",
    "by": "The user"
   }
  ],
@@ -2714,6 +2720,14 @@
   {
    "at": "2026-12-29T11:30:00+00:00",
    "text": "Rock up close, first build: knobs and pits hide each other and throw small shadows, a layer of chips, cracks and borer holes, a felt of hair-thin weed with sand grains, and plants whose feet the weed creeps up. In comparison and tests now."
+  },
+  {
+   "at": "2026-12-29T12:03:25+00:00",
+   "text": "Rock up close is on the Coral reef page: chosen in all 5 close unlabelled comparisons, the 3 wide views equal; all tests met, no clipping."
+  },
+  {
+   "at": "2026-12-29T12:03:25+00:00",
+   "text": "Measured how much moves on the way in: 62% of the picture at 4 m, 34% at half a metre, 5% at one place. Being built: weed that sways up to the eye, rubble grown over, polyps that open and close, and small animals (amphipods, mysid clouds, shrimps, hermit crabs)."
   }
  ]
 }
