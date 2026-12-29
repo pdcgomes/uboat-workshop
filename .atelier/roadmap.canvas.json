@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T01:10:43+00:00",
+ "updated": "2026-12-29T01:36:41+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -622,6 +622,11 @@
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
        "state": "doing",
        "note": "In progress. Uses the bubbles already built, at a tenth of the cost"
+      },
+      {
+       "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
+       "state": "todo",
+       "note": "Next, as soon as a helper is free. Measured against a real slope on film"
       }
      ]
     }
@@ -1167,6 +1172,12 @@
    "decision": "In swim mode one is the diver: breath out as a plume of bubbles, with its sound, and the crackle of the reef",
    "why": "It is what every diver sees and hears all the time, and the bubbles are already built",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-29T01:36:41+00:00",
+   "decision": "Next after light, plants and particles: rough reef rock with knobs, pits, ledges and small caves, and corals growing out of it",
+   "why": "Beside a real slope our ground is a smooth floor with things set on it; no light can mend that",
+   "by": "you"
   }
  ],
  "log": [
@@ -2497,6 +2508,14 @@
   {
    "at": "2026-12-29T01:10:43+00:00",
    "text": "First lessons from real reef films, measured: neighbours keep one beat but move very unequally; light flashes about once a second; shafts are slow and faint. Passed on to light, plants and fish"
+  },
+  {
+   "at": "2026-12-29T01:36:41+00:00",
+   "text": "A real reef slope on film, six minutes, open licence: now the yardstick for rock and colour. Real rock is rough at every size, ours has about half of that; with the new light, colours come close"
+  },
+  {
+   "at": "2026-12-29T01:36:41+00:00",
+   "text": "Fish, fifth round: better in six of seven kinds. One picture in which a school is suddenly twice as big is being looked into before it goes live"
   }
  ]
 }
