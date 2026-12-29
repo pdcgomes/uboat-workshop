@@ -69,16 +69,16 @@
  },
  "like": {
   "open": [
-   0.3,
-   0.48,
+   0.24,
+   0.4,
    1,
    1.1
   ],
   "slope": [
    -1,
    0,
-   64,
-   90
+   80,
+   110
   ],
   "high": [
    -9,
@@ -93,7 +93,7 @@
    40
   ]
  },
- "share": 0.9,
+ "share": 1.0,
  "patch": 1.7,
  "apart": 0.42,
  "lean": 0.6,
@@ -102,7 +102,8 @@
   "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
  },
  "wide": 0.62,
- "foot": 0.3,
- "kin": 2.4,
- "vary": 0.08
+ "foot": 0.2,
+ "kin": 7,
+ "vary": 0.08,
+ "rings": 1
 }
