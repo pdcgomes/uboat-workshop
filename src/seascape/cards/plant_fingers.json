@@ -50,7 +50,7 @@
  "skin": 4,
  "wrap": 0.35,
  "water": {
-  "limp": 0.5,
+  "limp": 0.54,
   "hold": 0.44,
   "lag": 0.3,
   "shake": 0.017,
