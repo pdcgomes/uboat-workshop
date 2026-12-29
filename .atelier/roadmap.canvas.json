@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T14:16:14+00:00",
+ "updated": "2026-12-29T15:31:47+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -597,7 +597,7 @@
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
        "state": "doing",
-       "note": "Now for the whole reef: small living animals in the last metre, moving weed and living polyps. The square metre was the trial."
+       "note": "Worms, weed, drifting bits, and now seven kinds of small animals are live on all rock. Next: burrows, mounds and gobies on the sand, larger guests."
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: rock and rubble up close, buried pieces, sand banks, worn branches. Next: far rubble that reads as flat flakes, sponge patches, small stone corals."
+       "note": "Live: hollow rock, rubble half buried in sand that moves and changes, corals clear of the rock. Next: soft corals that hang by a cut stalk, far rubble."
       }
      ]
     }
@@ -1274,6 +1274,12 @@
    "decision": "The reef gets the same kind of picture quality setting as the U-boat: Low, Medium, High, Ultra",
    "why": "Devices differ. A lower choice draws the same reef less finely and never empties it; every new part follows the setting.",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-29T15:31:47+00:00",
+   "decision": "Changes of the sea floor run about twenty times faster than in nature",
+   "why": "In a calm sea ripples move a millimetre a minute; at true speed nobody would see it. Real speed can be asked for on the page.",
+   "by": "you"
   }
  ],
  "log": [
@@ -2752,6 +2758,14 @@
   {
    "at": "2026-12-29T14:16:14+00:00",
    "text": "Started: the sea floor that never stops changing (wandering ripples first, then sand that covers and uncovers, then a diver's marks that fill in)."
+  },
+  {
+   "at": "2026-12-29T15:31:47+00:00",
+   "text": "Reef: the first small animals live all over the rock (amphipods, copepods, mysids, hermit crabs, shrimps, barnacles, brittle star arms). In 40 of 40 places tested at 30 cm at least three are moving. The sea floor now keeps changing: ripples wander and fork, sand covers and bares rubble. Corals no longer run through rock (staghorn 40 to 5, finger corals 31 to 6). Unlabelled check: new version better in 4 of 5 views. No clipping in 35,454 pictures."
+  },
+  {
+   "at": "2026-12-29T15:31:47+00:00",
+   "text": "Still wrong after the check: pink soft corals hang with a cut stalk in the open; far rubble looks painted; open sand is too clean (no burrows, mounds, tracks); large bleached soft corals too big and too bright."
   }
  ]
 }
