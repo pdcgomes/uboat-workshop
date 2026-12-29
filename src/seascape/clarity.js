@@ -6,7 +6,7 @@ export const SEAS = {
   crystal: { name: 'Crystal', see: 35, a: [.267, .053, .030], b: [.074, .084, .101], kd: [.316, .065, .040], open: [.008, .200, .480], much: .45, sink: 1, note: 'about 35 m, the best days' },
   clear: { name: 'Clear', see: 20, a: [.270, .061, .057], b: [.166, .179, .206], kd: [.322, .076, .071], open: [.012, .255, .450], much: 1.35, sink: 1, note: 'about 20 m, a good day' },
   hazy: { name: 'Hazy', see: 13, a: [.275, .070, .090], b: [.275, .299, .335], kd: [.330, .090, .115], open: [.026, .310, .365], much: 2.1, sink: 1.1, note: 'about 13 m, an ordinary day' },
-  bloom: { name: 'Plankton', see: 8, a: [.288, .094, .182], b: [.469, .506, .558], kd: [.346, .119, .224], open: [.050, .235, .150], much: 7, sink: 1, note: 'about 8 m, green and full of life' },
+  bloom: { name: 'Plankton', see: 8, a: [.288, .094, .182], b: [.469, .506, .558], kd: [.346, .119, .224], open: [.050, .235, .150], much: 7, sink: 1, note: 'about 8 m, a green bloom' },
   silty: { name: 'Silty', see: 4, a: [.280, .078, .108], b: [1.08, 1.12, 1.18], kd: [.361, .126, .163], open: [.150, .460, .390], much: 3, sink: 4, note: 'about 4 m, after strong surge' }
 };
 /** What the way to the eye takes: all that is swallowed and most of what is turned aside. Light turned by a few degrees only still adds to large shapes: that part is a halo, not a loss. */
