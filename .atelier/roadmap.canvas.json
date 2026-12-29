@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T03:15:12+00:00",
+ "updated": "2026-12-29T03:39:19+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -621,12 +621,12 @@
       {
        "title": "The diver breathes: bubbles from your own regulator in swim mode, with the sound of breath and reef",
        "state": "doing",
-       "note": "First version on the page, sound not yet heard by anyone. Round two lost the comparison; round three in progress"
+       "note": "First version on the page. Round three won and comes with the next update; the pool of air under ledges later"
       },
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "In progress, on top of the new light and plants"
+       "note": "Won five of seven. Second round in progress: pieces that float or show cut edges, softer joints, more small living corals"
       }
      ]
     }
@@ -1189,6 +1189,12 @@
    "at": "2026-12-29T03:04:59+00:00",
    "decision": "Breath, round three: the first round's caps and fine column, the second round's bowls from below, both sides, clear water between breaths",
    "why": "Big glassy bubbles crowded the view; a diver sees short bursts at the edges",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T03:39:19+00:00",
+   "decision": "The new rock goes to the page only once no piece floats or shows a cut edge",
+   "why": "The judge saw a few; a diver would too",
    "by": "you"
   }
  ],
@@ -2556,6 +2562,14 @@
   {
    "at": "2026-12-29T03:15:12+00:00",
    "text": "Three small faults mended, not yet on the page: tube worms looked like smooth cones from two metres and now show their turns; the straight line where the far surface began is gone; the light's ripples grow softer with distance"
+  },
+  {
+   "at": "2026-12-29T03:39:19+00:00",
+   "text": "Rough rock: about 8,000 pieces of old coral grown over the ground. Won five of seven views unlabelled against the reef on the page. Joined with the breath and the small mends, being tested"
+  },
+  {
+   "at": "2026-12-29T03:39:19+00:00",
+   "text": "Breath, round three: won three of four views clearly, lost the look forward slightly; half as much of the view covered as before. Joined"
   }
  ]
 }
