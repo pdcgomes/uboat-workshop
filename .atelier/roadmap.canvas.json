@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T15:46:49+00:00",
+ "updated": "2026-12-29T19:22:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -597,7 +597,7 @@
       {
        "title": "One square metre brought to life: a coral head with its foot, a hole and a ledge, and everything that lives there, down to 20 cm",
        "state": "doing",
-       "note": "Worms, weed, drifting bits and seven kinds of small animals are live on all rock. In progress: life on the open sand (mounds, burrows, goby with pistol shrimp)."
+       "note": "Small animals on all rock and life on the open sand are live. In progress: better bodies for the goby and its shrimp, crumbly casts, clustered holes."
       },
       {
        "title": "The reef in a current: sand that streams over the bottom like snow in wind and lies in ripples, fish that hold their place facing the flow, animals that drift past, visibility that drops",
@@ -626,7 +626,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Live: hollow rock, rubble half buried in moving sand, corals clear of the rock, soft corals rooted. In progress: rubble seen from a few metres, pale soft corals."
+       "note": "Live: hollow rock, rubble with depth half buried in moving sand, soft corals of real size. In progress: a real foot for every coral, small corals between the large ones, the straight cut at the foot of rocks."
       }
      ]
     }
@@ -1279,6 +1279,12 @@
    "at": "2026-12-29T15:31:47+00:00",
    "decision": "Changes of the sea floor run about twenty times faster than in nature",
    "why": "In a calm sea ripples move a millimetre a minute; at true speed nobody would see it. Real speed can be asked for on the page.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-29T19:22:18+00:00",
+   "decision": "Next on the reef: everything must grow out of what it sits on, and small corals fill the bare rock.",
+   "why": "The judge named it as the one change that would do most for a living reef.",
    "by": "you"
   }
  ],
@@ -2770,6 +2776,10 @@
   {
    "at": "2026-12-29T15:46:49+00:00",
    "text": "Reef: soft corals now grow only as thick as the rock beneath can hold, with a spreading foot; feet that stood half in open water 54 to 4. Live. Started: life on the open sand (mounds, burrows, a goby with its pistol shrimp) and a second look at far rubble and the pale soft corals."
+  },
+  {
+   "at": "2026-12-29T19:22:18+00:00",
+   "text": "Reef: life on the open sand is live (mounds, burrows, casts, trails, a goby on guard with its pistol shrimp, small sand gobies), rubble has real depth from a few metres, soft coral polyps are of real size. An unlabelled judge liked the new version better in 4 of the 5 views that differ. Drawing sand takes about a tenth longer. No clipping in 33,174 pictures. Started: a real foot for everything that grows, small corals between the large ones; the goby's body, the lines of light, the straight cut at the foot of rocks."
   }
  ]
 }
