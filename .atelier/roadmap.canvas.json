@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T10:04:25+00:00",
+ "updated": "2026-12-30T10:49:51+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -554,7 +554,7 @@
       {
        "title": "Water you can feel",
        "state": "doing",
-       "note": "Uneven haze, softer corals, far sand clouds and rounder light lines are built and in testing. Next: unlabelled comparison, check against dive footage."
+       "note": "Live: particles, visibility, sand clouds, uneven haze, rounder light lines. Next: red fades within the first metres, then speed on the phone."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -1343,6 +1343,12 @@
    "at": "2026-12-30T10:04:25+00:00",
    "decision": "One haze for everything in the reef.",
    "why": "Rock, sand, corals, fish, weed and bubbles ask the same function how milky the water is, so nothing stands out of the haze and later habitats can use it too.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-30T10:49:51+00:00",
+   "decision": "Hardly any haze in the first metres, and everything runs into the open water at the limit of sight.",
+   "why": "In reef film near hollows stay dark and far sand melts into the blue. Haze close by looked like a sheet laid over the picture.",
    "by": "you"
   }
  ],
@@ -2866,6 +2872,10 @@
   {
    "at": "2026-12-30T10:04:25+00:00",
    "text": "Second step on the water is built and being tested: a milky layer of stirred sand over the floor that grows with the waves, banks of thicker and thinner water that drift by, corals that soften with distance as rock already did, rough sand clouds farther off in stronger seas, and sand clouds that shade the floor and hide the light lines under them. The light lines have lost their corners and diamond shapes. All of it adds about 4 % to a picture on the test machine; the phone is not measured yet."
+  },
+  {
+   "at": "2026-12-30T10:49:51+00:00",
+   "text": "The second step on the water is live in the reef. It took three unlabelled rounds: a draw, a narrow loss, then five views won, two equal, none lost. The first rounds found haze lying like a sheet over dark rock close by and light shafts turned to blotches; both are fixed. A test also caught one part of the seabed not being drawn. No clipping in 18,503 pictures, all tests met. Not measured on a phone."
   }
  ]
 }
