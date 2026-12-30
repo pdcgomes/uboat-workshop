@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-29T23:27:03+00:00",
+ "updated": "2026-12-30T00:46:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -554,7 +554,7 @@
       {
        "title": "Water you can feel",
        "state": "doing",
-       "note": "Live: haze, five kinds of water, and particles rebuilt from the boat's marine snow. Next: compare with dive footage, softer distance on corals, thicker water over sand, distortion where cold water comes in."
+       "note": "Particles, visibility and sand clouds are in. Next: thicker water near sand, softer distance on corals, check against dive footage."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -1326,6 +1326,18 @@
    "decision": "Particles in every sea are built from the boat's marine snow",
    "why": "The first reef version was not good and brought back discs that had already been fixed on the boat. Look at what the boat has before building anything new for the water.",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-30T00:46:05+00:00",
+   "decision": "Sand clouds are worked out as flow with real grains in it, not drawn as soft pictures.",
+   "why": "The old swirls looked like a static texture. Up close one should make out rough grains, from farther off a rough cloud, never smooth smoke.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-30T00:46:05+00:00",
+   "decision": "The flow is only worked out in a box of 2.6 metres around the diver.",
+   "why": "Grains can only be made out close by, and a phone could not pay for the whole reef.",
+   "by": "you"
   }
  ],
  "log": [
@@ -2840,6 +2852,10 @@
   {
    "at": "2026-12-29T23:27:03+00:00",
    "text": "The reef's particles are rebuilt from the boat's marine snow and live: soft, ragged flecks that add light and take the water's colour, in place of round discs. More of them, at every distance, thicker and thinner in drifts. Same drawing time in the test browser."
+  },
+  {
+   "at": "2026-12-30T00:46:05+00:00",
+   "text": "Sand clouds are now real flow. A box of moving water travels with the diver and carries 65,000 grains and specks of silt. Swimming low leaves a trail that hangs, breaks up, drifts with the swell and settles. All tests met, no clipping in 17,422 pictures. A thick cloud right before the eye costs about 65 % more per picture, resting water about 14 %. The first version drew silt from sixteen ready shapes and the user saw them repeat; now one field of lumps moves with the water and nothing repeats. A sand bench to stir with a finger is online (private). Not measured on a phone yet."
   }
  ]
 }
