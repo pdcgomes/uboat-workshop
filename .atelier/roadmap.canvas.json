@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T17:19:46+00:00",
+ "updated": "2026-12-30T18:28:26+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench. In progress: translucent fins, moving shadows of fish and arms, face from in front, lighter crown from afar; then a third outside look and into the reef."
+       "note": "Movement passed the outside look. In progress: arm through a belly fin, open mouth, face colour, cost of the moving shadows; then into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3009,6 +3009,10 @@
   {
    "at": "2026-12-30T17:19:46+00:00",
    "text": "Grown-on corals compared unlabelled with the live reef: better in five pairs, worse in three, two even. Held back: on small boulders the leather coral's body stands off the rock like a shell. Clownfish: fins glow with the sun behind, first moving shadows of fish and arms work, their edges still torn; mouth from in front being reshaped."
+  },
+  {
+   "at": "2026-12-30T18:28:26+00:00",
+   "text": "Third outside look at the clownfish: movement passes in all six strips. Left: an arm through a belly fin, the open mouth, colour and light. On the bench: moving shadows of fish and arms with a switch, fins that glow with the sun behind, new mouth."
   }
  ]
 }
