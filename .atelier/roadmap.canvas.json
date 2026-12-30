@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T22:51:46+00:00",
+ "updated": "2026-12-30T23:39:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "New version on the bench: olive, translucent arms and the finished fish. In progress: glow with the sun behind, milkier tips, orange of the fish showing through. Biologist looks a fourth time, then into the reef."
+       "note": "Arms accepted and on the bench. In progress: visible seams where the fins meet the body (seen by the user, wrongly marked as mended before), then four small points of the biologist, fifth look, then into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3062,6 +3062,10 @@
   {
    "at": "2026-12-30T22:51:46+00:00",
    "text": "Anemone bench updated: arms brown to olive with a clear skin and tips that let what is behind shine through; new crown; clownfish finished by its maker (mouth, lit face, eye gleam, finer fin edges, soft back fin). Fourth look by the biologist in progress. Corals, round 4: new better in 4 views, live better in 3, even in 3. Feet and stalks win, but finger corals had become smaller; round 5 brings the full cover back before it goes live. No clipping in 36,500 pictures."
+  },
+  {
+   "at": "2026-12-30T23:39:58+00:00",
+   "text": "The user still sees seams on the clownfish. They had been marked as mended by mistake: the check looked for gaps in the skin, not for the visible line where a fin meets the body. First priority now: flesh and scales run up onto each fin without a line; new gauge for it; also looking for lines that only a real phone would show. Anemone: arms glow against the sun, milky tips, orange of the fish through the arms, on the bench."
   }
  ]
 }
