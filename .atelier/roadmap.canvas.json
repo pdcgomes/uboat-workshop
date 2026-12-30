@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T23:39:58+00:00",
+ "updated": "2026-12-30T23:52:16+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "Arms accepted and on the bench. In progress: visible seams where the fins meet the body (seen by the user, wrongly marked as mended before), then four small points of the biologist, fifth look, then into the reef."
+       "note": "On the bench: olive see-through arms, and a repair for the black specks on the fish (waiting for a look on the phone). In progress: the visible joins where the fins meet the body, lip and gill edge. Then the expert looks again."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1447,6 +1447,12 @@
    "at": "2026-12-30T22:51:46+00:00",
    "decision": "The new corals wait until the reef is at least as full as the live one",
    "why": "Unlabelled comparison: two wide views looked poorer. The reef never gets emptier.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-30T23:52:16+00:00",
+   "decision": "Every new skin is also tested with its values pushed a hair up and down, as a phone rounds them.",
+   "why": "The computer's drawing program forgives sums that a phone chip does not, so the specks never showed here.",
    "by": "you"
   }
  ],
@@ -3066,6 +3072,10 @@
   {
    "at": "2026-12-30T23:39:58+00:00",
    "text": "The user still sees seams on the clownfish. They had been marked as mended by mistake: the check looked for gaps in the skin, not for the visible line where a fin meets the body. First priority now: flesh and scales run up onto each fin without a line; new gauge for it; also looking for lines that only a real phone would show. Anemone: arms glow against the sun, milky tips, orange of the fish through the arms, on the bench."
+  },
+  {
+   "at": "2026-12-30T23:52:16+00:00",
+   "text": "Clownfish: the black jagged line seen on the phone is traced. Around the foot of the breast fin a shading value sits at exactly 1; a phone chip rounds it a hair above, the sum has no answer and the point turns black. The ring where this happens matches the specks in the user's picture. A guarded version is on the anemone bench. Not counted as fixed until the user has looked."
   }
  ]
 }
