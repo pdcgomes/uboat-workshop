@@ -1,6 +1,6 @@
 // The skin of a ground: worn stone, crust, weed, loose floor, broken bits. Colours as in white light; the water takes its part on the way from the sun to the thing to the eye.
 import * as THREE from '../../vendor/three.module.min.js';
-import { WATER_GLSL } from '../water.js';
+import { MURK_GLSL } from './murk.js';
 import { STEP } from './bake.js';
 import { BACK } from './pack.js';
 import { NET, SHAFTS, WIDE } from './sunnet.js';
@@ -9,7 +9,7 @@ export const TONES = { stone: [.46, .42, .335], stoneOld: [.235, .215, .165], tu
 /** Smooth noise in space, four at once: a small cube of random numbers that the graphics card reads far faster than it could work them out. */
 function dots() { const n = 32, d = new Uint8Array(n * n * n * 4); let s = 1234567; for (let i = 0; i < d.length; i++) { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; d[i] = (t ^ t >>> 14) & 255; } const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; }
 export function groundUniforms(U) { const o = { ...U, uDots: F(dots()), uWave: F(new THREE.Vector4(.24, .02, .4, 0)), uFar: F(0), uBeam: F(0), uBeamY: F(8), uBare: F(0), uFineK: F(1), uDet: F(1), uMurk: F(0), uSoft: F(null), uSoftOn: F(0), uSoftY: F(new THREE.Vector4(0, 1, .05, 7)), uTop: F(null), uTopAt: F(new THREE.Vector3(0, 1, 0)), uFeetOn: F(0), uFeet: F(null), uFeetAt: F(new THREE.Vector4(0, 0, 1, 0)) }; for (const k in TONES) o['c_' + k] = F(V(...TONES[k])); return o; }
-const LIGHT = `precision highp float; precision highp int; precision highp sampler2DArray; uniform sampler2DArray uPat; uniform highp sampler3D uDots; uniform vec3 uSunDir; uniform float uSunPow; ` + WATER_GLSL + ` uniform vec3 uKd; uniform float uFineK; uniform float uDet, uMurk; /* how much farther off things count as for their detail: 1 on a fine picture, more on a coarse one, where a point covers more */ uniform float uDeep, uGain, uLamp, uTime, uShadeOn, uShadePx, uWet, uFar, uBeam, uBeamY, uBare, uSoftOn, uFeetOn; uniform vec3 uEye; uniform highp sampler2D uRay, uLean; uniform float uRayK; uniform highp sampler2D uFeet; uniform vec4 uFeetAt; uniform sampler2D uSoft; uniform vec4 uSoftY; uniform highp sampler2D uShade; uniform mat4 uShadeM; ${Object.keys(TONES).map(k => 'uniform vec3 c_' + k + ';').join(' ')} uniform vec4 uWave;
+const LIGHT = `precision highp float; precision highp int; precision highp sampler2DArray; uniform sampler2DArray uPat; uniform highp sampler3D uDots; uniform vec3 uSunDir; uniform float uSunPow; ` + MURK_GLSL + ` uniform vec3 uKd; uniform float uFineK; uniform float uDet, uMurk; /* how much farther off things count as for their detail: 1 on a fine picture, more on a coarse one, where a point covers more */ uniform float uDeep, uGain, uLamp, uTime, uShadeOn, uShadePx, uWet, uFar, uBeam, uBeamY, uBare, uSoftOn, uFeetOn; uniform vec3 uEye; uniform highp sampler2D uRay, uLean; uniform float uRayK; uniform highp sampler2D uFeet; uniform vec4 uFeetAt; uniform sampler2D uSoft; uniform vec4 uSoftY; uniform highp sampler2D uShade; uniform mat4 uShadeM; ${Object.keys(TONES).map(k => 'uniform vec3 c_' + k + ';').join(' ')} uniform vec4 uWave;
 float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); } vec4 v4(vec3 p){ vec3 i=floor(p), f=p-i; return textureLod(uDots,(i+f*f*(3.-2.*f)+.5)/32.,0.); } float vn(vec3 p){ return v4(p).x; }
 vec3 unit(vec3 v){ float l=length(v); return l>1e-3?v/l:vec3(0.,1.,0.); }
 float grain(){ return fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); }
@@ -34,7 +34,7 @@ vec3 seen(vec3 alb, vec3 P, vec3 N, vec3 G, float ao, float high){
  if(uBare>.5) c+=down*vec3(.60,.66,.58)*uBeam*(.045+.085*(1.-up))*exp(-high*.16)*(.35+.65*ao); /* in a room the lit part of the floor lights the walls a little */
  c*=alb; c*=uGain; if(uLamp>0.){ float f=max(0.,dot(N,V)); c=mix(c,c*.5,uLamp)+uLamp*alb*(f*.85+.15)*mix(ao,1.,.5)*1.35*exp(-uExt*D*2.)*min(1./(D*D*.35+.25),2.0)*smoothstep(.70,.96,dot(normalize(P-cameraPosition),-V)); }
  if(uWet<.5) return alb*(max(0.,dot(N,uSunDir))*1.25*sh+.60*ao*(.55+.45*up));
- vec3 f=waterFog(vec3(0.),D,-V,max(uDeep-cameraPosition.y,0.))*shafts(-V,D); return (c/uGain*exp(-uExt*D)+f)*uGain; }
+ vec3 f=waterFog(vec3(0.),D,-V,max(uDeep-cameraPosition.y,0.))*shafts(-V,D); return (c/uGain*exp(-uExt*D)*gThin+f)*uGain; }
 vec3 veil(vec3 c, vec3 P){ if(uBeam<=0.||uWet<.5) return c; vec3 e=cameraPosition-P; float D=length(e); return c+beams(P,e/D,D)*uGain; }
 vec4 film(vec3 c){ c=max(c,0.); c*=uEye; /* what the eye takes back of the cast of the water: one step, the same for all */ c=c*(1.+c*.09)/(1.+c*.72); c=mix(c,.68+.32*(1.-exp(-(c-.68)/.32)),step(.68,c)); /* bright lines roll off and never clip */ return vec4(mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)),1.); }
 /* which way a drawn face really looks, mixed with the smooth normal: patterns laid on along that way are not pulled into streaks */

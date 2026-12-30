@@ -1,7 +1,7 @@
 // The diver's breath in the reef. Whole breaths were worked out once, bubble by bubble, and packed small (tools/seascape/breathraw.mjs, breathpack.mjs); here they are played back by the drawing side itself, so that a breath in open water costs next to nothing.
 // Only what goes near stone is looked at one by one (plumeroof.js). Light, colour and loss of light are the reef's own.
 import { NET, SHAFTS } from './sunnet.js'; import * as THREE from '../../vendor/three.module.min.js';
-import { WATER_GLSL } from '../water.js';
+import { MURK_GLSL } from './murk.js';
 import { Breather } from './breather.js'; import { Ceilings, Loose, MOST, WIDE, CELL } from './plumeroof.js'; import { Swell } from './swell.js';
 const { min, max, sqrt, sin, cos, floor, cbrt, hypot, pow } = Math, F = value => ({ value }), sst = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 export const SLOTS = 9, ROW = 64, SPAN = 6.3, QUADS = 11600; const NONE = 1e9, UNDER = .12, FORE = .08, REC = 10.3, W = 256;
@@ -48,14 +48,14 @@ void main(){ vD=vL=vec4(0.); int id=gl_InstanceID, all=uCum[${SLOTS - 1}], nd=ND
   float E=(1.-.27*smoothstep(.0009,.0016,D)-.45*smoothstep(.003,.0125,D))*mix(1.,.70+.42*h1(hs+1.7),smoothstep(.0025,.005,D)); vD=vec4((.45+.7*md)*pow(.5+.5*sin(w3*1.13+h2*3.),5.)*(.4+.6*h1(hs+5.9)),.18*smoothstep(.0025,.008,D),uT*(3.+4.*hs)+hs*40.,0.);
   put(X,n,E,.5*D*pow(E,-.3333)*A.z,al,0.,hs); }`;
 /* the reef's own water, light and picture, as in groundskin.js */
-export const LOOK = `precision highp float; precision highp int; uniform vec3 uSunDir, uKd; uniform float uSunPow, uDeep, uGain, uWet, uLamp, uT; ${WATER_GLSL}
+export const LOOK = `precision highp float; precision highp int; uniform vec3 uSunDir, uKd; uniform float uSunPow, uDeep, uGain, uWet, uLamp, uT; ${MURK_GLSL}
 uniform vec3 uEye; uniform highp sampler2D uRay, uLean; uniform float uRayK; ${NET.replace(/if\(uRayK<\.5\)\{.*?\} vec4 w=/, 'if(uRayK<.5) return 1.; vec4 w=')} ${SHAFTS}
 vec3 film(vec3 c){ c=max(c,0.)*uEye; c=c*(1.+c*.09)/(1.+c*.72); c=mix(c,.68+.32*(1.-exp(-(c-.68)/.32)),step(.68,c)); return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); }
 float hP=0., uR_=0.; float nP=1.; vec3 day(float h){ return exp(-uKd*max(h,0.))*nP; } /* what is left of white daylight */
 /* what lies that way, as a bubble mirrors and bends it: the blue all round, the bright window overhead with the sun broken in it, the paler floor below */
 vec3 env(vec3 d, float k){ vec3 c=waterFog(vec3(0.),400.,d,hP), w=day(hP); float o=smoothstep(.58,.74,d.y); c=mix(c,vec3(.62,.86,1.)*1.25*nP*exp(-uExt*hP*vec3(1.,.8,.8)),k*o); float s=max(dot(d,uSunDir),0.); c+=w*(2.2*pow(s,14.)+7.*pow(s,120.))*smoothstep(.35,.7,d.y)*(.25+k); c+=w*vec3(.10,.11,.09)*smoothstep(-.05,-.7,d.y)*(.62+.55*sin(d.x*7.+2.*sin(d.z*5.))*sin(d.z*9.+1.7)+.3*sin(d.x*19.+d.z*6.)*sin(d.z*23.)); c*=1.-.80*uR_*smoothstep(-.12,.35,d.y); return c*uGain; }
 float fres(float ci, float n){ float s2=n*n*(1.-ci*ci); if(s2>=1.) return 1.; float ct=sqrt(1.-s2), a=(n*ci-ct)/(n*ci+ct), b=(ci-n*ct)/(ci+n*ct); return .5*(a*a+b*b); }
-vec3 away(vec3 c, float D, vec3 V, float h){ return (c/uGain*exp(-uExt*D)+waterFog(vec3(0.),D,V,h)*shafts(V,D))*uGain; }
+vec3 away(vec3 c, float D, vec3 V, float h){ vec3 f=waterFog(vec3(0.),D,V,h)*shafts(V,D); return (c/uGain*exp(-uExt*D)*gThin+f)*uGain; }
 `;
 const SKIN = LOOK + `in vec2 vQ; in vec3 vP; flat in vec4 vN, vS, vL, vD; flat in float vK; out vec4 col; uniform vec3 uRt, uUp; const float N=1.34;
 vec3 h3(vec3 c){ c=fract(c*vec3(.1031,.1030,.0973)); c+=dot(c,c.yxz+33.33); return fract((c.xxy+c.yxx)*c.zyx); }
