@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T12:50:19+00:00",
+ "updated": "2026-12-30T13:00:11+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -641,7 +641,7 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "In progress: moving branches and their stems as one body, then small corals that grow out of the rock."
+       "note": "Branches as one body with their trunk: soft trees done, their foot and the leather fingers in progress. Then the straight cut where rock meets sand."
       },
       {
        "title": "Clownfish and their anemone",
@@ -2944,6 +2944,14 @@
   {
    "at": "2026-12-30T12:50:19+00:00",
    "text": "New on the roadmap: terrain with depressions, slopes, cliffs, ledges and overhangs. The new clownfish has its body and skin; eye socket, colour and fin edges are being corrected."
+  },
+  {
+   "at": "2026-12-30T13:00:11+00:00",
+   "text": "Soft trees: branches now grow out of the trunk's own skin (slip at a fork before: 27 to 41 mm, now none to measure), and corals sit in the rock. Not in the reef yet: a rock collar cuts across one whorl coral, and hanging trees still end in an angular foot. Leather fingers follow."
+  },
+  {
+   "at": "2026-12-30T13:00:11+00:00",
+   "text": "Anemone: new arms bend like tubes and press on each other; under 1 % of touching arms overlap visibly, 86 % before. Bends and fish contact in the strong sea still miss their aims. Clownfish: swims, eye and colour corrected."
   }
  ]
 }
