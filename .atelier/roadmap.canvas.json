@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T14:54:23+00:00",
+ "updated": "2026-12-30T15:52:47+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench. Second outside look: movement holds up. In progress: breast fin root, dotted lines, gill edge; arms right at the lens; less cost near by. Then a third look, then into the reef."
+       "note": "On the bench: fins grow out of the body, no dot pattern. In progress: face from in front, calmer look-round, then a third outside look; the pair in the live reef (in a test copy). Open: speed on the phone."
       }
      ]
     }
@@ -1395,6 +1395,12 @@
    "at": "2026-12-30T13:16:05+00:00",
    "decision": "The clownfish's movement is put right before any more skin; each fault gets a measured mark that must first be red.",
    "why": "The outside reviewer says the movement gives it away first.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-30T15:52:47+00:00",
+   "decision": "Anemone arms step 34 times a second near by, not 20",
+   "why": "At 20 an arm went up to 1.9 mm into a fish; at 34 almost nothing, for about 16 % more computing. No clipping matters more than speed.",
    "by": "you"
   }
  ],
@@ -2974,6 +2980,10 @@
   {
    "at": "2026-12-30T14:54:23+00:00",
    "text": "Outside reviewer looked at the clownfish again: turns, dash, rest and breathing hold up now. Would pass for real for 3 to 4 seconds of film, before 1 to 2. First giveaway: the breast fin stands off the body when spread and seen from in front. Then see-through arms right at the lens and dotted lines at the fin feet."
+  },
+  {
+   "at": "2026-12-30T15:52:47+00:00",
+   "text": "Clownfish: the breast fin stays on the body through the whole stroke and goes over into it without an edge, in sun and shade. Held back once because the shaded side still showed the seam. Arms: no dot pattern near the eye, finer, more varied. Both on the bench."
   }
  ]
 }
