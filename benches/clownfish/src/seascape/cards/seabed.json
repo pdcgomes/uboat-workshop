@@ -1,0 +1,29 @@
+{
+ "id": "seabed",
+ "name": "The floor that never stops changing",
+ "note": "How the loose floor alters by itself. Lengths in metres, real times in seconds. Everything slow is hurried by one number: faster.",
+ "faster": 20,
+ "swim": 0.001,
+ "fit": 0.1,
+ "loose": 0.4,
+ "bottom": 0.5,
+ "reform": [240, 1000000],
+ "sheet": { "long": 1.7, "wide": 3.1, "turn": 12000, "high": 0.030, "edge": 0.35 },
+ "bands": { "long": 3.4, "wide": 9, "turn": 7200, "tone": 0.75 },
+ "scour": 0.010,
+ "mark": { "from": 0.3, "deep": 0.010, "rim": 0.3, "most": 24, "rise": 0.8 },
+ "fine": [512, 1024],
+ "every": 0.5,
+ "src": {
+  "faster": "order: about 20 times real time. 1 is nature, 100 shows it off",
+  "swim": "fastest a crest may be seen to go, metres a second: 6 cm a minute. In a strong sea the hurried ripples would run at 48 cm a minute. Guess, by eye",
+  "fit": "share of the rolling sand (Meyer-Peter and Mueller, from memory) that moves the ripple on. Fitted: with it the usual sea gives .11 and the strong one 2.4 cm a minute; measured were about .1 outside the breakers and 2 in outer surf (Masselink and others 2007, search extract, coarser sand)",
+  "loose": "pores in sand, usual value",
+  "bottom": "the current close over the floor against that higher up: guess",
+  "reform": "a ripple is made anew when as much sand has passed as it holds: 1.8 hours in the usual sea; measured are tens of minutes to hours (Austin and others 2007, search extract). First number: never faster than this many seconds on the page",
+  "sheet": "thin sheets of sand that lie some centimetres higher and wander over rubble. Size, height and time: guess. The open floor is not raised: the sheets show as light, as cover on rubble and as higher or lower banks",
+  "bands": "broad stripes of paler, finer and darker, coarser sand along the crests, metres apart. Such sorted stripes are real; width, strength and time here are guesses",
+  "scour": "hollow round the foot of rock, held to 1 cm; by the usual formula (1.3 times the width at most) it would be deeper",
+  "mark": "hollow under a hasty diver: guess. It fills at the speed of the rolling sand"
+ }
+}

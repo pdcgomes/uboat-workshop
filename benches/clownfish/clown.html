@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Anemone bench</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="data:,">
+<style>:root{color-scheme:dark}*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0c3140;color:#f2efe6;font:15px/1.35 system-ui,sans-serif;overscroll-behavior:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:rgba(8,28,36,.62);border:1px solid rgba(255,255,255,.18);border-radius:10px;min-height:44px;padding:0 6px;flex:1;min-width:0;font-size:14px;touch-action:manipulation}button[aria-pressed=true]{background:#e9e3d2;color:#14262c;border-color:#e9e3d2}button:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+#top{position:fixed;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 1px 3px #0009}#who{display:block;font-size:17px}#tiny{font-size:12px;opacity:.85}
+#low{position:fixed;left:0;right:0;bottom:0;padding:28px 10px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;background:linear-gradient(transparent,rgba(4,20,27,.62) 40%);pointer-events:none}.row{display:flex;gap:6px;align-items:center;pointer-events:auto}.row b{font-weight:500;width:50px;flex:none;font-size:13px;opacity:.85}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:#0f5f8c;transition:opacity .7s;pointer-events:none;font-size:17px}#veil.off{opacity:0}@media(max-width:370px){#low{padding-left:6px;padding-right:6px}.row{gap:4px}.row b{width:38px;font-size:12px}button{font-size:12.5px;padding:0 1px}}@media(min-width:760px){#low{max-width:560px;background:none}}body.bare>:not(canvas){display:none!important}</style></head><body>
+<canvas id="gl" aria-label="A sea anemone with its clownfish on a rock. Drag to look round, two fingers to come closer."></canvas>
+<div id="top"><span id="who"></span><span id="tiny"></span></div>
+<div id="veil" role="status">The anemone is growing …</div>
+<div id="low"><div class="row" id="kinds" hidden></div>
+<div class="row" data-set="view"><b>View</b><button type="button" data-v="touch">15 cm</button><button type="button" data-v="close">Close</button><button type="button" data-v="middle">Middle</button><button type="button" data-v="far">Far</button></div>
+<div class="row" data-set="sea"><b>Water</b><button type="button" data-v="still">Still</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="strong">Strong</button></div>
+<div class="row" data-flip><b>Show</b><button type="button" data-v="fish">Fish</button><button type="button" data-v="follow">Follow</button><button type="button" data-v="bones">Bones</button><button type="button" data-v="slow">Slow</button><button type="button" data-v="hand">Hand</button></div></div>
+<script>if(/[?&]bare/.test(location.search))document.body.classList.add('bare')</script><script type="module" src="src/seascape/clownbench.js"></script></body></html>

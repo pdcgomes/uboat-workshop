@@ -1,0 +1,6 @@
+{ "id": "barrel", "name": "Barrel sponge", "species": "Xestospongia testudinaria", "engine": "vessel", "skin": "sponge",
+  "age": { "min": 5, "start": 14, "max": 24, "unit": "years" },
+  "growth": { "volume": 17.4, "slim": [0.92, 1.35], "mouth": [0.42, 0.74], "rib": [0.078, 0.036], "say": "litres = 0.0174 x years cubed, read off the curve of size and age in PMC10722979 (supplement 2)" },
+  "colour": { "main": [0.27, 0.092, 0.058], "second": [0.205, 0.098, 0.066], "pale": [0.46, 0.26, 0.205], "deep": [0.045, 0.018, 0.014], "tints": [[1, 1, 1], [0.9, 1.12, 1.0], [1.15, 0.85, 1.05]] },
+  "check": { "width": { "range": [10, null, 180], "unit": "cm", "say": "Width", "src": "forms.json w_testudinaria, w_barrel" }, "height": { "range": [10, null, 100], "unit": "cm", "say": "Height", "src": "forms.json w_testudinaria, sponge_sitaro" }, "mouth": { "range": [null, null, 63], "unit": "cm", "say": "Mouth", "src": "forms.json sponge_sitaro (extract)" } },
+  "guesses": ["height over width", "distance and height of the ribs", "how deep the hollow goes", "colours, by eye from PMC3771914 and PMC10722979"] }
