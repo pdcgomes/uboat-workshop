@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T10:49:51+00:00",
+ "updated": "2026-12-30T11:32:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -554,7 +554,7 @@
       {
        "title": "Water you can feel",
        "state": "doing",
-       "note": "Live: particles, visibility, sand clouds, uneven haze, rounder light lines. Next: red fades within the first metres, then speed on the phone."
+       "note": "Sand clouds with real weight and grain sizes are being fitted into the reef, with a truer colour for near sand. Particles, visibility and haze are live."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -636,7 +636,12 @@
       {
        "title": "Rough reef rock: knobs, pits, ledges and small caves, corals growing out of it",
        "state": "doing",
-       "note": "Paused for speed: a real foot for every coral, small corals between the large ones, the straight cut at the foot of rocks. Live: hollow rock, rubble with depth, moving sand."
+       "note": "In progress: moving branches and their stems as one body, then small corals that grow out of the rock."
+      },
+      {
+       "title": "Clownfish and their anemone",
+       "state": "doing",
+       "note": "In progress on a bench of their own: soft arms that part round the fish, clownfish made for a look from 15 centimetres."
       }
      ]
     }
@@ -1350,6 +1355,18 @@
    "decision": "Hardly any haze in the first metres, and everything runs into the open water at the limit of sight.",
    "why": "In reef film near hollows stay dark and far sand melts into the blue. Haze close by looked like a sheet laid over the picture.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-30T11:32:05+00:00",
+   "decision": "Clownfish and anemone first, then more reef fish, stingrays and morays. The other animals go on after Saturday.",
+   "why": "Highly recognisable, and they open the new round of reef animals.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-30T11:32:05+00:00",
+   "decision": "One recipe for everything that branches: one skin over the whole skeleton, and a branch moves from where it is joined, never by itself.",
+   "why": "Close up, branch and body looked like two separate things.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2876,6 +2893,14 @@
   {
    "at": "2026-12-30T10:49:51+00:00",
    "text": "The second step on the water is live in the reef. It took three unlabelled rounds: a draw, a narrow loss, then five views won, two equal, none lost. The first rounds found haze lying like a sheet over dark rock close by and light shafts turned to blotches; both are fixed. A test also caught one part of the seabed not being drawn. No clipping in 18,503 pictures, all tests met. Not measured on a phone."
+  },
+  {
+   "at": "2026-12-30T11:32:05+00:00",
+   "text": "Sand cloud measured: the silt rose instead of sinking and there were only two sizes of grain. Rebuilt after a laboratory study of particle clouds (Bush, Thurber and Blanchette 2003): four sizes with their real sinking speeds, weighed in grams, and the water feels their weight. A test cloud of 20 grams now sinks at 1.9 centimetres a second, the study's sum says 2.0. Not yet in the reef."
+  },
+  {
+   "at": "2026-12-30T11:32:05+00:00",
+   "text": "New work started: clownfish and their anemone with a bench of their own; branches that move become one body with what they grow from."
   }
  ]
 }
