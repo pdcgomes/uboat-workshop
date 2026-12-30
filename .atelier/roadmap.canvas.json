@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T15:52:47+00:00",
+ "updated": "2026-12-30T16:25:34+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,12 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench: fins grow out of the body, no dot pattern. In progress: face from in front, calmer look-round, then a third outside look; the pair in the live reef (in a test copy). Open: speed on the phone."
+       "note": "On the bench. In progress: translucent fins, moving shadows of fish and arms, face from in front, lighter crown from afar; then a third outside look and into the reef."
+      },
+      {
+       "title": "Moving shadows and translucent fins for all reef animals",
+       "state": "doing",
+       "note": "Starts with the clownfish and the anemone; crabs, shrimps, other fish and weed follow with the same tool."
       }
      ]
     }
@@ -1402,6 +1407,12 @@
    "decision": "Anemone arms step 34 times a second near by, not 20",
    "why": "At 20 an arm went up to 1.9 mm into a fish; at 34 almost nothing, for about 16 % more computing. No clipping matters more than speed.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-30T16:25:34+00:00",
+   "decision": "Living things cast and receive soft moving shadows; thin fins are translucent. Built as tools for all animals",
+   "why": "So far only rock and coral cast shadows, and those stand still. Without them a fish looks laid on top of the picture.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -2984,6 +2995,10 @@
   {
    "at": "2026-12-30T15:52:47+00:00",
    "text": "Clownfish: the breast fin stays on the body through the whole stroke and goes over into it without an edge, in sun and shade. Held back once because the shaded side still showed the seam. Arms: no dot pattern near the eye, finer, more varied. Both on the bench."
+  },
+  {
+   "at": "2026-12-30T16:25:34+00:00",
+   "text": "Clownfish and anemone looked at in the live reef's test copy: sits well, approach without jumps; the purple one too dark from 2 to 3 m. Soft and leather corals: branches grow out of the trunk now, two small joints left. The user saw: fins should let light through, and fish and arms neither cast nor receive shadows. Both ordered."
   }
  ]
 }
