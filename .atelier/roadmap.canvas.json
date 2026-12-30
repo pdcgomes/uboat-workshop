@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T12:01:49+00:00",
+ "updated": "2026-12-30T12:44:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -554,7 +554,7 @@
       {
        "title": "Water you can feel",
        "state": "doing",
-       "note": "Sand clouds with real weight and grain sizes are being fitted into the reef, with a truer colour for near sand. Particles, visibility and haze are live."
+       "note": "Live: particles, visibility, haze, sand clouds with weight, truer near sand. Next: cloud a little lower and with falling grains, sharper light lines near by, speed on the phone."
       },
       {
        "title": "Loosen the engine: water, sky, sound and animals run without the U-boat",
@@ -641,7 +641,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "First version on its bench. In progress: the fish to the standard of the whales, with skeleton and photographs; the anemone's rim, foot and closest view."
+       "note": "First version on its bench. In progress: arms that never fold or pass through anything; the fish to the standard of the whales, with skeleton and photographs."
       }
      ]
     }
@@ -1372,6 +1372,12 @@
    "at": "2026-12-30T12:01:49+00:00",
    "decision": "The clownfish is made like the big sea animals: sheet from photographs, real skeleton, measured swimming, reviewers that get stricter. Every reef animal after it goes the same way.",
    "why": "High fidelity, just like the ocean animals.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-30T12:44:00+00:00",
+   "decision": "Nothing soft may fold on itself or pass through anything: arms are bent like filled tubes and touch along their whole length, the fish with its real shape. The same goes later for soft corals, whips and weed.",
+   "why": "Tentacles bent unnaturally and clipped the fish and each other.",
    "by": "The user"
   }
  ],
@@ -2915,6 +2921,14 @@
   {
    "at": "2026-12-30T12:01:49+00:00",
    "text": "New sand clouds in the reef: twice as cheap to work out as the first try, same fall as in the study. Being tested."
+  },
+  {
+   "at": "2026-12-30T12:44:00+00:00",
+   "text": "Live in the reef: sand clouds with weight, and near sand without the pink. Compared without labels: better in 6 of 9 views, 1 equal, 2 lost; one of the lost ones was an old fault of a far barrel sponge that both versions have. No camera inside anything in 16,517 pictures."
+  },
+  {
+   "at": "2026-12-30T12:44:00+00:00",
+   "text": "Seen on the anemone bench by the user: arms fold at sharp elbows and pass through fish and other arms. The way they are worked out is being replaced; a test that must first fail on the old version comes first."
   }
  ]
 }
