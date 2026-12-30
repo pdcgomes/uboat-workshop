@@ -1,11 +1,11 @@
 // How things on a sea floor are lit and coloured. Colours are kept as in white light; the water takes away what it takes on the whole way: sun to thing to eye.
 import * as THREE from '../../vendor/three.module.min.js';
-import { MURK_GLSL } from './murk.js'; import { lost } from './clarity.js';
+import { livingU, LIVING } from './livingshade.js'; import { MURK_GLSL } from './murk.js'; import { lost } from './clarity.js';
 const V3 = (a = 0, b = 0, c = 0) => new THREE.Vector3(a, b, c), F = value => ({ value });
 /** Loss per metre for red, green, blue: fitted to Jerlov's water types (600 to 650, 550, 475 nm). */
 export const WATERS = { IB: [.30, .071, .033], II: [.32, .089, .062], III: [.36, .12, .117] };
 
-export function lights() { return { uSunDir: F(V3(.42, .86, .30).normalize()), uSunPow: F(1), uScatter: F(V3()), uExt: F(V3()), uAmb: F(.6), uKd: F(V3()), uDeep: F(5), uGain: F(1), uLamp: F(0), uTime: F(0), uEye: F(V3(1, 1, 1)), uRay: F(null), uRayK: F(0), uLean: F(null), uShade: F(null), uShadeM: F(new THREE.Matrix4()), uShadeOn: F(0), uShadePx: F(1 / 2048), uPat: F(null), uWet: F(1), uFlat: F(0), uClear: F(0), uSee: F(1), uMurk: F(0), uMurkA: F(new THREE.Vector4()), uMurkB: F(new THREE.Vector4(0, 0, 1, 0)), uMurkC: F(new THREE.Vector4()), uMurkS: F(0), uMurkE: F(0), uMurkL: F(V3()) }; }
+export function lights() { return { uSunDir: F(V3(.42, .86, .30).normalize()), uSunPow: F(1), uScatter: F(V3()), uExt: F(V3()), uAmb: F(.6), uKd: F(V3()), uDeep: F(5), uGain: F(1), uLamp: F(0), uTime: F(0), uEye: F(V3(1, 1, 1)), uRay: F(null), uRayK: F(0), uLean: F(null), uShade: F(null), uShadeM: F(new THREE.Matrix4()), uShadeOn: F(0), uShadePx: F(1 / 2048), uPat: F(null), uWet: F(1), uFlat: F(0), uClear: F(0), uSee: F(1), uMurk: F(0), uMurkA: F(new THREE.Vector4()), uMurkB: F(new THREE.Vector4(0, 0, 1, 0)), uMurkC: F(new THREE.Vector4()), uMurkS: F(0), uMurkE: F(0), uMurkL: F(V3()), ...livingU() }; }
 /** How far the eye gets used to the colour of the light round it: 0 not at all, 1 white looks white. The one number for the cast of the whole picture. */
 export const EYE = { back: .66 };
 /** Sets the water for a depth of the sea floor. Gain: the eye opens as it gets darker. uEye: then it takes back a part of the cast of the light at that depth. */
@@ -21,6 +21,7 @@ ${o.ripples || `float ripples(vec2 p, float soft){ /* light bent by the waves ab
 ${o.shade || `float shade(vec3 P, vec3 N){ if(uShadeOn<.5) return 1.; vec4 s=uShadeM*vec4(P+N*.0022,1.); vec3 q=s.xyz*.5+.5; if(q.x<.01||q.x>.99||q.y<.01||q.y>.99) return 1.; float r=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.2832, o=0., far=0., n=0.; /* map widths and depths per metre */ float wide=.5*length(vec3(uShadeM[0][0],uShadeM[1][0],uShadeM[2][0])), deep=.5*length(vec3(uShadeM[0][2],uShadeM[1][2],uShadeM[2][2])), bias=.0035*deep;
  for(int k=0;k<9;k++){ float a=r+float(k)*2.4, d=float(k)/8.*float(k)/8.*.022*wide, z=texture2D(uShade,q.xy+vec2(cos(a),sin(a))*d).r; if(z<q.z-bias){ far+=q.z-z; n++; } } if(n<.5) return 1.;
  float R=clamp(far/n/deep*.055,.0018,.03)*wide; /* a tenth of the height above, edge to edge */ for(int k=0;k<20;k++){ float a=r+float(k)*2.4, d=sqrt((float(k)+.5)/20.)*R; o+=step(q.z-bias-d*deep/wide*.7,texture2D(uShade,q.xy+vec2(cos(a),sin(a))*d).r); } return o/20.; }`}
+${LIVING}
 vec3 gGlow=vec3(0.); /* what this skin gives back in another colour of the blue light that falls on it: living corals glow */
 ${GLOW} float gNet=1.; /* how hard the net of light bites on this skin */
 /* alb: colour in white light. N: fine normal. G: broad normal. ao: how open. wrap: light that goes round an edge through the tissue */
@@ -29,7 +30,7 @@ vec3 seen(vec3 alb, vec3 P, vec3 N, vec3 G, float ao, float wrap){
  float nl=dot(N,uSunDir), gl=dot(G,uSunDir), sun=max(0.,(nl+wrap)/(1.+wrap))*smoothstep(-.25-wrap,.15,gl);
  vec3 down=exp(-uKd*d*1.12), beam=exp(-uKd*d*1.05);
  float steep=1.-smoothstep(.1,.75,G.y); ${o.ripples ? 'vec2 gp=P.xz+uSunDir.xz/uSunDir.y*(uDeep-P.y); /* back along the ray to the surface: on steep faces the lines lie along the slant of the sun */ float net=ripples(gp,steep*.35);' : 'vec2 gp=P.xz-uSunDir.xz/uSunDir.y*(P.y-uDeep)*.35; gp+=.045*sin(P.y*vec2(17.,23.)+P.zx*vec2(6.,5.))+.02*sin(P.y*vec2(47.,39.)+P.xz*11.); float net=ripples(gp,min(1.,smoothstep(1.,26.,d)*.65+.12+smoothstep(2.5,11.,D*uSee*(1.+uMurk*D))*.45+steep*.6));'}
- float direct=exp(-d*.045); /* deeper down the light comes from everywhere and shadows fade */ net=${o.ripples ? '1.29*max(.12,1.+(net-1.)*min(gNet,1.1))' : 'max(.12,1.29+(net-1.29)*gNet)'}; vec3 c=beam*vec3(1.,.97,.90)*2.0*uSunPow*direct*net*sun*shade(P,G);
+ float direct=exp(-d*.045); /* deeper down the light comes from everywhere and shadows fade */ net=${o.ripples ? '1.29*max(.12,1.+(net-1.)*min(gNet,1.1))' : 'max(.12,1.29+(net-1.29)*gNet)'}; vec3 c=beam*vec3(1.,.97,.90)*2.0*uSunPow*direct*net*sun*(sun>.004?shade(P,G)*living(P,G):1.);
  float up=N.y*.5+.5; c+=down*(vec3(.60,.80,.95)*mix(.08,.74,up*up)+vec3(.9)*(1.-direct)*up*up)*ao*(.35+.65*ao); /* light from all over the water above */
  c+=vec3(.10,.55,.75)*down*(.20*ao+.022); /* and from the side: a little even in deep shade, so that is blue and never black */
  c+=down*vec3(.62,.55,.42)*.50*(1.-up)*(1.-up)*mix(ao,1.,.15)*exp(-max(P.y,0.)*2.2); /* and back from the sand */ c+=down*vec3(.50,.58,.50)*(.055+.140*(1.-up))*pow(1.-ao,2.5); /* under a ledge: what the sunny sand and water outside throw in */
