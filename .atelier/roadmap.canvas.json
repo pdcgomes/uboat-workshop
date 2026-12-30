@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T21:38:32+00:00",
+ "updated": "2026-12-30T22:51:46+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench. In progress: arms brown to olive and translucent instead of purple; eye, fin edges and back fin of the fish. Then a fourth look by the biologist, then into the reef."
+       "note": "New version on the bench: olive, translucent arms and the finished fish. In progress: glow with the sun behind, milkier tips, orange of the fish showing through. Biologist looks a fourth time, then into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1442,6 +1442,12 @@
    "decision": "The anemone's arms are brown to olive and translucent, not purple",
    "why": "What a diver sees, and what most photographs with clownfish show.",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-30T22:51:46+00:00",
+   "decision": "The new corals wait until the reef is at least as full as the live one",
+   "why": "Unlabelled comparison: two wide views looked poorer. The reef never gets emptier.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3052,6 +3058,10 @@
   {
    "at": "2026-12-30T21:38:32+00:00",
    "text": "Anemone: the user saw that all arms are tinted purple and not translucent. Cause: the main form was taken from one flash photograph of a purple variety. Being changed to golden brown and olive arms with glassy pale tips that let light through; pink and violet stay on the body below. New crown without the pompom accepted. Clownfish face, mouth and fins better against photographs; last small points in progress."
+  },
+  {
+   "at": "2026-12-30T22:51:46+00:00",
+   "text": "Anemone bench updated: arms brown to olive with a clear skin and tips that let what is behind shine through; new crown; clownfish finished by its maker (mouth, lit face, eye gleam, finer fin edges, soft back fin). Fourth look by the biologist in progress. Corals, round 4: new better in 4 views, live better in 3, even in 3. Feet and stalks win, but finger corals had become smaller; round 5 brings the full cover back before it goes live. No clipping in 36,500 pictures."
   }
  ]
 }
