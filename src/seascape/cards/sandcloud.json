@@ -1,6 +1,46 @@
 {
- "id": "sandcloud", "name": "Sand and silt in the water near the floor", "note": "A box of real flow with grains in it. Metres, seconds.",
- "wide": 2.6, "cells": 64, "up": 16, "rate": 30, "rounds": 14, "side": 256, "puffs": 16384,
- "sand": 0.6, "falls": [0.045, 0.002], "starts": 0.21, "lifts": 0.09, "fine": 0.30, "digs": 3.0, "ripple": [0.55, 0.034],
- "curl": 3.0, "weigh": 0.008, "noise": 1.6, "roll": 0.55, "bright": 1, "dense": 0.026, "haze": 0.20, "thin": 37, "rare": 9
+ "id": "sandcloud",
+ "name": "Sand and silt in the water near the floor",
+ "note": "A box of real flow with sand in it. Metres, seconds, grams a litre. sizes: metres across; mix: share of the mass of what is dug up; both for open reef sand. Sinking speeds and how much light they hide are worked out from the size.",
+ "wide": 2.6,
+ "high": 0.53,
+ "cells": 64,
+ "up": 24,
+ "rate": 30,
+ "rounds": 8,
+ "fine": 128,
+ "fineUp": 36,
+ "side": 256,
+ "sizes": [
+  2.5e-05,
+  8e-05,
+  0.00018,
+  0.00036
+ ],
+ "mix": [
+  0.06,
+  0.12,
+  0.42,
+  0.4
+ ],
+ "grams": 420,
+ "frets": 0.05,
+ "weight": 0.0061,
+ "hide": 0.9,
+ "keep": 0.7,
+ "lasts": 100,
+ "sheets": 30,
+ "starts": 0.21,
+ "lifts": 0.09,
+ "digs": 3.0,
+ "ripple": [
+  0.55,
+  0.034
+ ],
+ "curl": 1.6,
+ "noise": 1.6,
+ "roll": 0.55,
+ "bright": 0.7,
+ "dense": 1,
+ "haze": 1
 }

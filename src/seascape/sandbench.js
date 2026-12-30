@@ -2,8 +2,9 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { SandCloud } from './sandcloud.js';
 const ask = new URLSearchParams(location.search), $ = s => document.querySelector(s), F = value => ({ value }), card = await (await fetch(new URL('./cards/sandcloud.json', import.meta.url))).json();
-for (const k of ['cells', 'side', 'puffs', 'rounds', 'curl', 'weigh', 'noise', 'roll', 'dense', 'haze', 'lifts', 'starts', 'digs']) if (ask.has(k)) card[k] = +ask.get(k);
-const S = { touch: ask.get('touch') || 'stir', sea: ask.get('sea') || 'normal', view: ask.get('view') || 'close' }, SEAS = { calm: [.10, 6], normal: [.26, 7], strong: [.50, 9] };
+for (const k of ['fine', 'fineUp', 'grams', 'hide', 'sheets', 'weight', 'frets', 'keep', 'up', 'cells', 'side', 'puffs', 'rounds', 'curl', 'weigh', 'noise', 'roll', 'dense', 'haze', 'lifts', 'starts', 'digs']) if (ask.has(k)) card[k] = +ask.get(k);
+if (!ask.has('grams')) card.grams *= 3; /* a finger ploughs deeper than the wash of a fin */
+const S = { touch: ask.get('touch') || 'stir', sea: ask.get('sea') || 'normal', view: ask.get('view') || 'close' }, SEAS = { none: [0, 6], calm: [.10, 6], normal: [.26, 7], strong: [.50, 9] };
 const r = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' }), dpr = +ask.get('dpr') || Math.min(devicePixelRatio, 1.6); r.setPixelRatio(dpr); r.autoClear = true; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .03, 40), sun = new THREE.Vector3(.42, .86, .30).normalize(), stones = [[.28, .10, .115], [-.52, -.38, .07]];
 const FLOOR = `vec2 wob(vec2 p){ return vec2(sin(p.y*3.1+1.3*sin(p.x*1.7))*.05+sin(p.y*8.3+p.x*2.)*.012,0.); } float ripple(vec2 p){ float s=(p.x+wob(p).x)/.24; float t=fract(s); t=t<.5?t*2.:2.-t*2.; return pow(t,1.35); }
@@ -14,7 +15,7 @@ const LIGHT = `uniform vec3 uSun3; uniform float uClock; vec3 sea(vec3 d){ retur
 float caust(vec2 p){ float t=uClock*.55; vec2 q=p*2.1; float c=0.; for(int i=0;i<3;i++){ q+=vec2(sin(q.y*1.7+t),cos(q.x*1.5-t*1.1))*.55; c+=1./(abs(sin(q.x+q.y*.4+t*.3))+.09); } return .55+c*.055; }
 vec3 film(vec3 c){ c*=1.05; return pow(clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.),vec3(.4545)); }
 vec3 through1(vec3 c, float D, vec3 d){ vec3 k=exp(-vec3(.20,.060,.052)*D); return c*k+sea(d)*(1.-k); }
-`, SEE = LIGHT + ` vec3 sandLight(vec3 P, vec3 V, vec2 th, float silt){ vec3 a=mix(vec3(.66,.59,.46),vec3(.72,.66,.54),silt); float D=length(P-cameraPosition), ph=.75+1.5*pow(max(dot(V,uSun3)*.5+.5,0.),4.); return film(through1(a*(vec3(.98,1.,.88)*caust(P.xz)*(.30+.70*th.x)*ph*.95+vec3(.20,.27,.29)*(.4+.6*th.y)),D,V)); } `;
+`, SEE = LIGHT + ` vec3 sandLight(vec3 P, vec3 V, vec2 th, float silt){ vec3 a=mix(vec3(.66,.59,.46),vec3(.69,.655,.52),silt); float D=length(P-cameraPosition), ph=.75+1.5*pow(max(dot(V,uSun3)*.5+.5,0.),4.); return film(through1(a*(vec3(.98,1.,.88)*caust(P.xz)*(.30+.70*th.x)*ph*.95+vec3(.20,.27,.29)*(.4+.6*th.y)),D,V)); } `;
 const U = { uSun3: F(sun), uClock: F(0) }, cloud = new SandCloud(r, scene, card, FLOOR, SEE, U); window.__cloud = cloud;
 /* the ground: the same ripples, with grains, and in the shade of the cloud */
 const gm = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: cloud.u, vertexShader: `precision highp float; ${FLOOR} in vec3 position; uniform mat4 viewMatrix, projectionMatrix; out vec3 vP; void main(){ vec2 p=position.xz; vP=vec3(p.x,floorAt(p).x+ripple(p)*floorAt(p).z*${card.ripple[1]},p.y); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, fragmentShader: `precision highp float; precision highp sampler2D; uniform vec3 cameraPosition; ${FLOOR} ${LIGHT} uniform sampler2D uS; uniform vec4 uG, uLook; uniform vec2 uO; in vec3 vP; out vec4 o; float h2(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5); } float H(vec2 p){ return floorAt(p).x+ripple(p)*floorAt(p).z*${card.ripple[1]}; }
