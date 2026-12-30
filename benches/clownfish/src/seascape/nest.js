@@ -26,6 +26,8 @@ export class Nest {
     else { q.mode = CHASE; q.till = t + 1.2 + R(); q.prey = q.rank === 0 ? 1 + (R() * (this.g.n - 1) | 0) : Math.min(this.g.n - 1, 2); if (q.prey === q.rank) q.mode = HOVER; } }
   /** For the arms: who swims among them, and what it takes to draw it as it is now (armspace.js). */
   hand() { const { S, g } = this, l = Array.from({ length: g.n }, (_, k) => poseOf(S, g.from + k, new Float64Array(POSE))); return { card: { id: g.card.id, forms: g.card.forms, swim: g.card.swim }, fish: l, snaps: l }; }
+  /** Only how they are now, for drawing. */
+  glance() { return Array.from({ length: this.g.n }, (_, k) => poseOf(this.S, this.g.from + k, new Float64Array(POSE))); }
   /** Shows the fish between two such moments, pushed aside by the arms as far as they were. The fish as they truly are come back with the next step. */
   draw(A, B, f, off) { const { S, g } = this, o = this.pose ||= new Float64Array(POSE); this.real ||= new Float64Array(POSE * g.n); for (let k = 0; k < g.n; k++) { const i = g.from + k; if (!this.shown) poseOf(S, i, this.real, k * POSE); if (A[k] && B[k]) { blend(A[k], B[k], f, o); const p = off[k]; if (p) for (let c = 0; c < 3; c++) o[c] += p[c]; poseTo(S, i, o); } } this.shown = true; }
   /** Once for each picture, before the fish. */
