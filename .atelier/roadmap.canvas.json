@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T16:25:34+00:00",
+ "updated": "2026-12-30T17:19:46+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1413,6 +1413,12 @@
    "decision": "Living things cast and receive soft moving shadows; thin fins are translucent. Built as tools for all animals",
    "why": "So far only rock and coral cast shadows, and those stand still. Without them a fish looks laid on top of the picture.",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-30T17:19:46+00:00",
+   "decision": "The grown-on corals wait until their bodies follow the rock everywhere",
+   "why": "Won narrowly, but it brought faults the live reef does not have.",
+   "by": "you"
   }
  ],
  "log": [
@@ -2999,6 +3005,10 @@
   {
    "at": "2026-12-30T16:25:34+00:00",
    "text": "Clownfish and anemone looked at in the live reef's test copy: sits well, approach without jumps; the purple one too dark from 2 to 3 m. Soft and leather corals: branches grow out of the trunk now, two small joints left. The user saw: fins should let light through, and fish and arms neither cast nor receive shadows. Both ordered."
+  },
+  {
+   "at": "2026-12-30T17:19:46+00:00",
+   "text": "Grown-on corals compared unlabelled with the live reef: better in five pairs, worse in three, two even. Held back: on small boulders the leather coral's body stands off the rock like a shell. Clownfish: fins glow with the sun behind, first moving shadows of fish and arms work, their edges still torn; mouth from in front being reshaped."
   }
  ]
 }
