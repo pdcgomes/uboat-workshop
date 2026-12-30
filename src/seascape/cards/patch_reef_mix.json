@@ -7,6 +7,7 @@
  ],
  "seam": 0.008,
  "crust": "crust",
+ "small": "small",
  "crag": "crag",
  "rule": {
   "size": 2.3,

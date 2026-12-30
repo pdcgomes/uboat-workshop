@@ -1,103 +1,107 @@
 {
- "id": "whip",
- "name": "Sea whips",
- "form": "whip",
- "growth": {
-  "wands": 4,
-  "thick": 0.0068
- },
- "seeds": [
-  1,
-  2
- ],
- "size": [
-  0.35,
-  0.95
- ],
- "colours": [
-  [
-   0.8,
-   0.3,
-   0.14
+  "id": "whip",
+  "name": "Sea whips",
+  "form": "whip",
+  "growth": {
+    "wands": 4,
+    "thick": 0.0068
+  },
+  "seeds": [
+    1,
+    2
   ],
-  [
-   0.78,
-   0.62,
-   0.36
+  "size": [
+    0.35,
+    0.95
   ],
-  [
-   0.62,
-   0.17,
-   0.14
+  "colours": [
+    [
+      0.8,
+      0.3,
+      0.14
+    ],
+    [
+      0.78,
+      0.62,
+      0.36
+    ],
+    [
+      0.62,
+      0.17,
+      0.14
+    ],
+    [
+      0.7,
+      0.52,
+      0.3
+    ]
   ],
-  [
-   0.7,
-   0.52,
-   0.3
+  "pale": [
+    1.0,
+    0.93,
+    0.82
+  ],
+  "stem": [
+    0.6,
+    0.3,
+    0.2
+  ],
+  "skin": 7,
+  "wrap": 0.35,
+  "water": {
+    "limp": 0.3,
+    "hold": 0.484,
+    "lag": 0.55,
+    "shake": 0.021,
+    "trunk": 0,
+    "pulse": 0,
+    "curl": 0.5
+  },
+  "like": {
+    "open": [
+      0.15,
+      0.35,
+      1,
+      1.1
+    ],
+    "slope": [
+      26,
+      42,
+      110,
+      140
+    ],
+    "high": [
+      -9,
+      -8,
+      8,
+      9
+    ],
+    "deep": [
+      0,
+      1,
+      30,
+      40
+    ]
+  },
+  "share": 0.05,
+  "patch": 2.2,
+  "apart": 0.55,
+  "lean": 0.55,
+  "src": {
+    "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+  },
+  "wide": 0.12,
+  "foot": 0.03,
+  "kin": 0,
+  "lone": 1,
+  "root": [
+    0.03,
+    0.018
+  ],
+  "taller": 1.35,
+  "late": true,
+  "join": [
+    0.026,
+    0.14
   ]
- ],
- "pale": [
-  1.0,
-  0.93,
-  0.82
- ],
- "stem": [
-  0.6,
-  0.3,
-  0.2
- ],
- "skin": 7,
- "wrap": 0.35,
- "water": {
-  "limp": 0.3,
-  "hold": 0.484,
-  "lag": 0.55,
-  "shake": 0.021,
-  "trunk": 0,
-  "pulse": 0,
-  "curl": 0.5
- },
- "like": {
-  "open": [
-   0.15,
-   0.35,
-   1,
-   1.1
-  ],
-  "slope": [
-   26,
-   42,
-   110,
-   140
-  ],
-  "high": [
-   -9,
-   -8,
-   8,
-   9
-  ],
-  "deep": [
-   0,
-   1,
-   30,
-   40
-  ]
- },
- "share": 0.05,
- "patch": 2.2,
- "apart": 0.55,
- "lean": 0.55,
- "src": {
-  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
- },
- "wide": 0.12,
- "foot": 0.03,
- "kin": 0,
- "lone": 1,
- "root": [
-  0.03,
-  0.018
- ],
- "taller": 1.35,
- "late": true
 }

@@ -65,7 +65,7 @@
   "hold": 0.165,
   "lag": 0.25,
   "shake": 0.042,
-  "trunk": 0.1,
+  "trunk": 0,
   "pulse": 1,
   "curl": 0.35
  },

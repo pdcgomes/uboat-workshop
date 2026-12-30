@@ -18,5 +18,9 @@ void bend(inout vec3 c, inout vec3 o, inout vec3 n, vec3 d, float s, vec3 w, flo
 vec3 along(vec3 w, vec3 g){ w-=g*min(dot(w,g),0.); return w+g*length(w)*.24; }
 /* the same as bend, for a stalk with a curve of its own: rest is that curve as a turn from root to tip. Both turns are laid together before the stalk is bowed, so its length stays */
 void bendOf(inout vec3 c, inout vec3 o, inout vec3 n, vec3 d, float s, vec3 w, float limp, float hold, vec3 rest){ float v=length(w); vec3 k=cross(d,w); float l=length(k); vec3 t=rest; if(l>1e-6) t+=k/l*limp*atan(l,dot(d,w))*v/sqrt(v*v+hold*hold); float a=length(t); if(a<1e-5) return; k=t/a; a*=s; float h=.5*a; c=turnBy(c,k,h)*(h>1e-3?sin(h)/h:1.); o=turnBy(o,k,a); n=turnBy(n,k,a); }
+/* A skeleton is a chain of such stalks. turnOf: the whole turn of a stalk from root to tip, as an axis times an angle. */
+vec3 turnOf(vec3 d, vec3 w, float limp, float hold, vec3 rest){ float v=length(w); vec3 k=cross(d,w); float l=length(k); return l>1e-6?rest+k/l*limp*atan(l,dot(d,w))*v/sqrt(v*v+hold*hold):rest; }
+/* carry: a place a on a stalk (seen from the stalk's root, s along it) goes where the stalk goes, and all that grows there (c, o, n, d) is turned with it. The stalk's own skin takes the same way, so a branch never leaves the place it grew from; its own bend (bendOf with its own s, which begins at 0) comes on top */
+void carry(inout vec3 a, inout vec3 c, inout vec3 o, inout vec3 n, inout vec3 d, vec3 t, float s){ float q=length(t); if(q<1e-5) return; vec3 k=t/q; q*=s; float h=.5*q; a=turnBy(a,k,h)*(h>1e-3?sin(h)/h:1.); c=turnBy(c,k,q); o=turnBy(o,k,q); n=turnBy(n,k,q); d=turnBy(d,k,q); }
 /* small quick shaking, in step with the swell's own clock so that it never jumps */
 float tremble(float ph, float s){ return .6*sin(7.*uSwell.w+ph+s*3.)+.4*sin(11.*uSwell.w+ph*1.7-s*4.); }`;

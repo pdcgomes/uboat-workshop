@@ -1,0 +1,19 @@
+{
+ "id": "small",
+ "name": "Small stony corals",
+ "species": "Porites, Favites and Goniastrea (domes), Montipora (crusts, knobs), Acropora and Pocillopora (bunches), all young or stunted",
+ "note": "count: on a square metre of lit firm skin. wide: narrowest and widest cluster, from its middle (m). dense: corals on a square metre inside a cluster. apart: distance between two, as a share of both half widths. high: height as a share of half the width. vary: which skin of the crusts (under .20 ridges, to .72 cups, over it fine pores).",
+ "count": 8,
+ "wide": [0.09, 0.42],
+ "dense": 75,
+ "apart": 0.88,
+ "pale": [0.36, 0.33, 0.25],
+ "kinds": [
+  { "id": "dome", "form": "dome", "share": 1.0, "width": [0.02, 0.095], "high": [0.75, 1.25], "lobes": 0.12, "lump": 0.10, "vary": [0.24, 0.98], "open": [0.3, 0.45, 1, 1.1], "slope": [-1, 0, 60, 105], "clump": 0.9, "colours": [[0.33, 0.29, 0.15], [0.26, 0.28, 0.15], [0.38, 0.33, 0.22], [0.3, 0.24, 0.18], [0.34, 0.29, 0.24]] },
+  { "id": "crust", "form": "crust", "share": 0.9, "width": [0.03, 0.12], "high": [0, 0], "lobes": 0.85, "lump": 0.5, "vary": [0.05, 0.98], "open": [0.22, 0.4, 1, 1.1], "slope": [-1, 0, 90, 130], "clump": 0.8, "colours": [[0.32, 0.26, 0.16], [0.3, 0.23, 0.2], [0.25, 0.24, 0.14], [0.34, 0.26, 0.19]] },
+  { "id": "knob", "form": "dome", "share": 0.75, "width": [0.025, 0.10], "high": [0.9, 1.5], "lobes": 0.28, "lump": 0.45, "vary": [0.74, 0.98], "open": [0.3, 0.45, 1, 1.1], "slope": [-1, 0, 60, 100], "clump": 0.8, "colours": [[0.42, 0.36, 0.24], [0.36, 0.3, 0.26], [0.33, 0.31, 0.17], [0.37, 0.29, 0.21]] },
+  { "id": "bunch", "form": "fingers", "share": 0.8, "width": [0.025, 0.10], "high": [0.9, 1.35], "lobes": 0.18, "lump": 0.2, "vary": [0.28, 0.66], "open": [0.45, 0.6, 1, 1.1], "slope": [-1, 0, 40, 65], "clump": 0.8, "colours": [[0.35, 0.28, 0.17], [0.33, 0.24, 0.22], [0.27, 0.27, 0.17], [0.38, 0.31, 0.21]] }
+ ],
+ "src": { "count": "square/PLAN.md: 7 young corals of 1 to 5 cm on a square metre, read; the larger ones by eye from reef footage of a sheltered Andaman slope", "kinds": "by eye; which of them stand on steep rock is a guess" },
+ "guesses": ["width and density of a cluster", "share of the kinds", "colours", "how they shun grazed rock"]
+}
