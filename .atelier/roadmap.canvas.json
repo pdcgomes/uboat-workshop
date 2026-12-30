@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T14:10:54+00:00",
+ "updated": "2026-12-30T14:54:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench: fish without seams among soft arms. In progress: more natural turns, dash and rest, then another look by the outside reviewer; less cost near by. Then into the reef."
+       "note": "On the bench. Second outside look: movement holds up. In progress: breast fin root, dotted lines, gill edge; arms right at the lens; less cost near by. Then a third look, then into the reef."
       }
      ]
     }
@@ -2970,6 +2970,10 @@
   {
    "at": "2026-12-30T14:10:54+00:00",
    "text": "Visible seams on the clownfish, found by the user, are gone: gill edge, breast fin root, cheek, eye, side line. The anemone has a new foot, rim and mouth disc, its arms are no longer black at the base, and it stands grown at once. On the bench."
+  },
+  {
+   "at": "2026-12-30T14:54:23+00:00",
+   "text": "Outside reviewer looked at the clownfish again: turns, dash, rest and breathing hold up now. Would pass for real for 3 to 4 seconds of film, before 1 to 2. First giveaway: the breast fin stands off the body when spread and seen from in front. Then see-through arms right at the lens and dotted lines at the fin feet."
   }
  ]
 }
