@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T23:52:16+00:00",
+ "updated": "2026-12-30T23:58:36+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench: olive see-through arms, and a repair for the black specks on the fish (waiting for a look on the phone). In progress: the visible joins where the fins meet the body, lip and gill edge. Then the expert looks again."
+       "note": "On the bench: olive see-through arms; the black dots on the fish are gone (checked by the user on the phone). In progress: the visible joins where the fins meet the body, lip and gill edge. Then the expert looks again."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3076,6 +3076,10 @@
   {
    "at": "2026-12-30T23:52:16+00:00",
    "text": "Clownfish: the black jagged line seen on the phone is traced. Around the foot of the breast fin a shading value sits at exactly 1; a phone chip rounds it a hair above, the sum has no answer and the point turns black. The ring where this happens matches the specks in the user's picture. A guarded version is on the anemone bench. Not counted as fixed until the user has looked."
+  },
+  {
+   "at": "2026-12-30T23:58:36+00:00",
+   "text": "The user checked on the phone: the black dots on the clownfish are gone. Three new finds from swimming the reef: a straight seam where the rock face meets the rocky bottom, a sharp-cornered cutout in the sand, and black patches on plate corals. The black patches (and black dots in distant shoals) are the same phone fault as on the clownfish; every such sum in the reef is being guarded. The seam and the cutout are in progress as one job: one recipe for every place where rock, rubble and sand meet."
   }
  ]
 }
