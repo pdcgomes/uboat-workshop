@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T11:32:05+00:00",
+ "updated": "2026-12-30T12:01:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -641,7 +641,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "In progress on a bench of their own: soft arms that part round the fish, clownfish made for a look from 15 centimetres."
+       "note": "First version on its bench. In progress: the fish to the standard of the whales, with skeleton and photographs; the anemone's rim, foot and closest view."
       }
      ]
     }
@@ -1366,6 +1366,12 @@
    "at": "2026-12-30T11:32:05+00:00",
    "decision": "One recipe for everything that branches: one skin over the whole skeleton, and a branch moves from where it is joined, never by itself.",
    "why": "Close up, branch and body looked like two separate things.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-30T12:01:49+00:00",
+   "decision": "The clownfish is made like the big sea animals: sheet from photographs, real skeleton, measured swimming, reviewers that get stricter. Every reef animal after it goes the same way.",
+   "why": "High fidelity, just like the ocean animals.",
    "by": "The user"
   }
  ],
@@ -2901,6 +2907,14 @@
   {
    "at": "2026-12-30T11:32:05+00:00",
    "text": "New work started: clownfish and their anemone with a bench of their own; branches that move become one body with what they grow from."
+  },
+  {
+   "at": "2026-12-30T12:01:49+00:00",
+   "text": "First whole version of the anemone with its clownfish stands on a bench of its own. The fish itself is now being rebuilt to the standard of the whales; the anemone goes on separately."
+  },
+  {
+   "at": "2026-12-30T12:01:49+00:00",
+   "text": "New sand clouds in the reef: twice as cheap to work out as the first try, same fall as in the study. Being tested."
   }
  ]
 }
