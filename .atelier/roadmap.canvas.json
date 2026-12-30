@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T12:44:00+00:00",
+ "updated": "2026-12-30T12:50:19+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -598,6 +598,11 @@
        "title": "The coral reef, first place with solid ground: small patch, then a slope with sand channels, then the whole reef",
        "state": "doing",
        "note": "second version to swim in stands: third ground, ten kinds of life. Being judged as a whole; then fish, sway and current"
+      },
+      {
+       "title": "Terrain with real shape: depressions, slopes, cliffs, ledges and overhangs",
+       "state": "todo",
+       "note": "The reef sits on nearly flat sand now. Wanted: bowls and gullies, sand chutes, slopes, walls that drop into the blue, ledges and overhangs to swim under. Life, light, current and sand follow the shape: fans and soft corals on walls, shade and shoals under overhangs, sand that slides down slopes. Built in the seascape workshop, so that wrecks and cenotes can use it too."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -1378,6 +1383,12 @@
    "at": "2026-12-30T12:44:00+00:00",
    "decision": "Nothing soft may fold on itself or pass through anything: arms are bent like filled tubes and touch along their whole length, the fish with its real shape. The same goes later for soft corals, whips and weed.",
    "why": "Tentacles bent unnaturally and clipped the fish and each other.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-30T12:50:19+00:00",
+   "decision": "Reefs get different profiles: depressions, slopes, ledges, cliffs and overhangs, in place of flat ground.",
+   "why": "Reefs sit on flat surfaces now; real dive sites have a shape.",
    "by": "The user"
   }
  ],
@@ -2929,6 +2940,10 @@
   {
    "at": "2026-12-30T12:44:00+00:00",
    "text": "Seen on the anemone bench by the user: arms fold at sharp elbows and pass through fish and other arms. The way they are worked out is being replaced; a test that must first fail on the old version comes first."
+  },
+  {
+   "at": "2026-12-30T12:50:19+00:00",
+   "text": "New on the roadmap: terrain with depressions, slopes, cliffs, ledges and overhangs. The new clownfish has its body and skin; eye socket, colour and fin edges are being corrected."
   }
  ]
 }
