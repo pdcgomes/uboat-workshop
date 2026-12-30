@@ -1,0 +1,6 @@
+{
+ "id": "sandcloud", "name": "Sand and silt in the water near the floor", "note": "A box of real flow with grains in it. Metres, seconds.",
+ "wide": 2.6, "cells": 64, "up": 16, "rate": 30, "rounds": 14, "side": 256, "puffs": 16384,
+ "sand": 0.6, "falls": [0.045, 0.002], "starts": 0.21, "lifts": 0.09, "fine": 0.30, "digs": 3.0, "ripple": [0.55, 0.034],
+ "curl": 3.0, "weigh": 0.008, "noise": 1.6, "roll": 0.55, "bright": 1, "dense": 0.026, "haze": 0.20, "thin": 46
+}
