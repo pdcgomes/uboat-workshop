@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T19:07:28+00:00",
+ "updated": "2026-12-30T19:35:54+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -655,8 +655,8 @@
       },
       {
        "title": "Reef fish, habitat by habitat",
-       "state": "todo",
-       "note": "About a hundred kinds on the list. One fish per way of swimming first: after the clownfish the ribbontail ray, the giant moray and the Moorish idol."
+       "state": "doing",
+       "note": "The list is ready: 112 kinds in 11 habitats. Now measuring the ribbontail ray and the giant moray from photographs and papers; building them starts after the clownfish."
       }
      ]
     }
@@ -3028,6 +3028,10 @@
   {
    "at": "2026-12-30T19:07:28+00:00",
    "text": "A long-term list of reef fish begun, grouped by habitat, with a photo of each. Arm in the clownfish's belly fin: cause found, it happened when few pictures a second were drawn; half of the repair is in."
+  },
+  {
+   "at": "2026-12-30T19:35:54+00:00",
+   "text": "The list of reef fish is complete: 112 kinds in 11 habitats, 111 of them with a photo and its photographer. Measurements and reference photos for the ribbontail ray and the giant moray begun."
   }
  ]
 }
