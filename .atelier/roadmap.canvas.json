@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-30T18:28:26+00:00",
+ "updated": "2026-12-30T19:07:28+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -652,6 +652,11 @@
        "title": "Moving shadows and translucent fins for all reef animals",
        "state": "doing",
        "note": "Starts with the clownfish and the anemone; crabs, shrimps, other fish and weed follow with the same tool."
+      },
+      {
+       "title": "Reef fish, habitat by habitat",
+       "state": "todo",
+       "note": "About a hundred kinds on the list. One fish per way of swimming first: after the clownfish the ribbontail ray, the giant moray and the Moorish idol."
       }
      ]
     }
@@ -1419,6 +1424,12 @@
    "decision": "The grown-on corals wait until their bodies follow the rock everywhere",
    "why": "Won narrowly, but it brought faults the live reef does not have.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-30T19:07:28+00:00",
+   "decision": "The habitats are built without an end date; a list of fish per habitat leads the way",
+   "why": "A passion project: each fish makes its habitat richer.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -3013,6 +3024,10 @@
   {
    "at": "2026-12-30T18:28:26+00:00",
    "text": "Third outside look at the clownfish: movement passes in all six strips. Left: an arm through a belly fin, the open mouth, colour and light. On the bench: moving shadows of fish and arms with a switch, fins that glow with the sun behind, new mouth."
+  },
+  {
+   "at": "2026-12-30T19:07:28+00:00",
+   "text": "A long-term list of reef fish begun, grouped by habitat, with a photo of each. Arm in the clownfish's belly fin: cause found, it happened when few pictures a second were drawn; half of the repair is in."
   }
  ]
 }
