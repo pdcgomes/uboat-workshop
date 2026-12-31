@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T12:46:25+00:00",
+ "updated": "2026-12-31T12:47:36+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -644,6 +644,11 @@
        "title": "Cenotes and other wide overhead places: light falling in, still clear water, blurred layer where fresh meets salt water, bubbles gathering under the ceiling",
        "state": "todo",
        "note": "a first rough room, 20 m across with one opening, came out of the reef ground tool; the real work follows after the reef"
+      },
+      {
+       "title": "Silfra, Iceland: a flooded crack in the lava",
+       "state": "todo",
+       "note": "A real site: narrow walls of broken basalt, extremely clear cold meltwater, deep blue, bright green algae, hardly any fish. Look first for measured depths and a survey of the site."
       },
       {
        "title": "The globe: choose where to go, then kelp, polar sea and deep sea",
@@ -1537,6 +1542,12 @@
    "at": "2026-12-31T12:46:25+00:00",
    "decision": "Every habitat gets a map of its site, flat and in relief, with planning a dive and jumping to places of interest.",
    "why": "You understand what you are looking at. It matters more as habitats grow and when real sites come.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T12:47:36+00:00",
+   "decision": "Silfra in Iceland becomes a later site, after the cenotes.",
+   "why": "It shares the still, clear fresh water and the light from above with them, and could be the first real site.",
    "by": "The user"
   }
  ],
@@ -3256,6 +3267,10 @@
   {
    "at": "2026-12-31T12:46:25+00:00",
    "text": "New on the roadmap: a dive map for every habitat, flat and as a relief model, to understand a site, plan a dive or jump to a sight."
+  },
+  {
+   "at": "2026-12-31T12:47:36+00:00",
+   "text": "New later site on the roadmap: Silfra, Iceland."
   }
  ]
 }
