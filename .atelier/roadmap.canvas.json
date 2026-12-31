@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T07:50:51+00:00",
+ "updated": "2026-12-31T08:11:08+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "In progress. Anemone: sixth round live on the bench. Clownfish: new dash built, full checks running, skin painting to be made lighter. Then the biologist looks a seventh time; after that both go into the reef."
+       "note": "Fish movement and shape nearly right (seventh look); last points on shadows, lips and dash in progress. Anemone: near arm tips, arm feet at the rim and folding when pushed in progress. Then both go into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3170,6 +3170,10 @@
   {
    "at": "2026-12-31T07:50:51+00:00",
    "text": "Rock and sand, third round, live in the coral reef: sand no longer sits on steep rock sides (about three quarters less of it), sand on level ground fills the hollows and leaves the tops bare with a ragged edge, pale scraps between rocks take the colour of the rock beside them. No slower in the test here. Some ledge rims that had sand are now bare rock."
+  },
+  {
+   "at": "2026-12-31T08:11:08+00:00",
+   "text": "Clownfish and anemone, seventh look by the biologist: not passed yet. Now right: hover, turn, tail root, bars, fins. Left on the fish: flat shadow patches from an arm, thick lips, a small dash fault, fish coming too close to each other. Left on the anemone: corners on arm tips close to the lens, pointed collars where rim arms begin, pushed arms folding like a hinge. Both in progress. The bench has the new dash and skin."
   }
  ]
 }
