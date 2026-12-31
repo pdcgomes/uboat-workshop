@@ -33,7 +33,7 @@ function panel() { const d = info.list, r = view.r.info.render; if (!d) return; 
 // ---- the eye ----
 /** First look: from a place on the way round, unless somebody has already moved. */
 function begin(q) { if (!q || swim.used) return; const d = [0, 1, 2].map(i => q[i + 3] - q[i]); swim.set(q.slice(0, 3), Math.atan2(d[0], -d[2]), Math.asin(d[1] / Math.hypot(...d))); }
-const banked = setInterval(() => { if (view.fine) { view.fine.also = (e, floor, out) => { near?.hills(e, floor, out); return stand.collars(e, floor, out); }; view.fine.stale = true; clearInterval(banked); } }, 100);
+const banked = setInterval(() => { if (view.fine) { view.fine.also = (e, floor, out) => { near?.hills(e, floor, out); return stand.collars(e, floor, out); }; view.fine.placed = (e, floor) => near?.laid(e, floor); view.fine.stale = true; clearInterval(banked); } }, 100);
 const solids = new Solids([new GroundTouch(view), new StandTouch(stand), new CrownTouch(() => fish.anemone?.list)]), swim = new Swim(view.cam, $('#gl'), { solids, half: 23.5, top: 12 });
 /** What stands here changes: the diver first moves out of the way of the new things, then they are put down. */
 const putDown = d => swim.d.before(new Solids([solids.src[0], stand.sets.length ? StandTouch.heap(d.a, WIDE, stand.sets) : solids.src[1]]), () => { view.heights(d.high, d.size); stand.setList(d.a, d.size); homes = d.homes; info.list = d; info.ready ||= performance.now() - born; say(''); window.__done = d.seed; swim.fresh(); clearWay(); fishes(); panel(); });

@@ -14,7 +14,7 @@
   "hermit": "hermit crabs as on the rock (life_crab.json); how many on sand: guess"
  },
  "pair": { "share": 0.84, "awake": 7.5, "clear": 0.17,
-  "shrimp": [0.032, 0.042], "tones": [ { "name": "cream, red-brown bands", "a": [0.66, 0.58, 0.44], "b": [0.31, 0.17, 0.11], "claw": [0.50, 0.34, 0.24], "leg": [0.60, 0.50, 0.36], "share": 3 }, { "name": "white, yellow and red", "a": [0.74, 0.68, 0.56], "b": [0.42, 0.13, 0.08], "claw": [0.58, 0.45, 0.22], "leg": [0.74, 0.62, 0.30], "share": 2 } ],
+  "shrimp": [0.026, 0.034], "tones": [ { "name": "cream, red-brown bands", "a": [0.66, 0.58, 0.44], "b": [0.31, 0.17, 0.11], "claw": [0.50, 0.34, 0.24], "leg": [0.60, 0.50, 0.36], "share": 3 }, { "name": "white, yellow and red", "a": [0.74, 0.68, 0.56], "b": [0.42, 0.13, 0.08], "claw": [0.58, 0.45, 0.22], "leg": [0.74, 0.62, 0.30], "share": 2 } ],
   "slow": [0.05, 0.33], "fast": [0.40, 1.15], "warn": 1.45, "warns": 0.35,
   "bolt": 0.42, "dive": 0.24, "stay": [14, 40], "head": [2.5, 7], "half": [2, 6], "follow": [4, 12],
   "inside": [2.5, 8], "carry": 0.030, "back": 0.046, "out": [0.055, 0.095], "dump": 0.7, "rests": [0.6, 4] },
