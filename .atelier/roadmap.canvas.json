@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T20:56:53+00:00",
+ "updated": "2026-12-31T21:43:39+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -594,6 +594,11 @@
        "title": "The U-boat's water for every body that meets the surface: wash, run-off, thrown-back waves, spray and foam on hull, rocks, reef crests, wrecks, ice and on animals that breach",
        "state": "todo",
        "note": "the sums of the deck water, tried on a round rock, carry over; they need a new border and one common description of a body: seen from above, shoreline, line of contact, map of the skin. Test: one rock in a swell. Begins when the reef gets its first swell, on one rock; the splash work on the humpback from Saturday must carry over into it"
+      },
+      {
+       "title": "Growth and silt on the wreck",
+       "state": "todo",
+       "note": "Growth follows light, depth and current: algae only where light reaches, below that anemones, sponges, hydroids and rust. Inside lies fine silt for years: a careless fin or bubbles against the ceiling bring it down, the view goes in seconds and takes hours to clear. Built on the sand clouds and the breath of the reef."
       },
       {
        "title": "Fish shoals: thousands of fish, with a bench of their own",
@@ -1662,6 +1667,12 @@
    "at": "2026-12-31T20:20:55+00:00",
    "decision": "The camera obeys real optics and light, with all the limits of a real one",
    "why": "It should teach underwater photography, so what works here must work in the sea.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T21:43:39+00:00",
+   "decision": "Silt inside a wreck is part of the experience, not decoration",
+   "why": "It is one of the real dangers of wreck diving, so it must behave as it does in reality.",
    "by": "The user"
   }
  ],
@@ -3465,6 +3476,10 @@
   {
    "at": "2026-12-31T20:56:53+00:00",
    "text": "Giant moray started: shape, breathing in its hole, drawing back from a diver and swimming agree with the research in the numbers. No skin yet."
+  },
+  {
+   "at": "2026-12-31T21:43:39+00:00",
+   "text": "Rocks: the natural outline is right in all four test views. Straight runs in the outline fell from about 14 to 3 in 100. The sea floor must stay as it is, then the tests."
   }
  ]
 }
