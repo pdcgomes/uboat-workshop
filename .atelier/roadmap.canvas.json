@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T17:27:18+00:00",
+ "updated": "2026-12-31T18:25:40+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -677,7 +677,7 @@
       {
        "title": "Natural rock outlines from close up",
        "state": "doing",
-       "note": "real bumps and hollows in the shape where the eye is near, no straight lines or hard corners"
+       "note": "In progress. The look is there; it goes in only when it costs next to nothing more."
       },
       {
        "title": "Clownfish and their anemone",
@@ -1606,6 +1606,18 @@
    "at": "2026-12-31T17:27:18+00:00",
    "decision": "The clownfish goes into the reef as it stands; the last faults are mended in the next pass.",
    "why": "It is far better than the old one.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T18:25:40+00:00",
+   "decision": "Nothing goes into the reef any more without a speed comparison with the version before.",
+   "why": "The clownfish slowed the whole reef on the phone.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-31T18:25:40+00:00",
+   "decision": "Detail only where it is in view and near; everything else does as little work as possible.",
+   "why": "The phone's graphics chip is the limit.",
    "by": "The user"
   }
  ],
@@ -3361,6 +3373,18 @@
   {
    "at": "2026-12-31T17:27:18+00:00",
    "text": "Ray, second version on the bench. Found on the phone: flicker at the rim and in the shadow, and a stiff tail. One cause of the flicker found and mended for ray and clownfish: the moving shadow was drawn only in every second picture."
+  },
+  {
+   "at": "2026-12-31T18:25:40+00:00",
+   "text": "The reef became much slower on the phone with the new clownfish: it went in without a speed comparison. Two causes mended: the code of its moving shadow sat in every surface of the reef, and its fish never rested. New button that leads to the clownfish."
+  },
+  {
+   "at": "2026-12-31T18:25:40+00:00",
+   "text": "Speed pass over the whole reef started: surfaces get a short version for afar, and nothing works that is out of sight. First count for the ground: 40 % fewer sums from 6 m on, far rock 74 % fewer. Not in the reef yet."
+  },
+  {
+   "at": "2026-12-31T18:25:40+00:00",
+   "text": "Rock outlines look natural now but cost 10 to 30 % more drawing time. Held back and rebuilt to be cheaper."
   }
  ]
 }
