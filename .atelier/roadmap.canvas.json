@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T06:04:01+00:00",
+ "updated": "2026-12-31T07:50:51+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3166,6 +3166,10 @@
   {
    "at": "2026-12-31T06:04:01+00:00",
    "text": "Anemone bench updated: the arms at the rim widen into the column's own skin (no black cups), hang in soft bows, and take .55 to .70 s to drift half way back after a fish has passed (before: .25 to .30 s). Rounder tips near the eye, wet glints, crack at the column closed. Still to do: very near arms a little milky; in strong water one of the three crowns presses together slightly more than allowed."
+  },
+  {
+   "at": "2026-12-31T07:50:51+00:00",
+   "text": "Rock and sand, third round, live in the coral reef: sand no longer sits on steep rock sides (about three quarters less of it), sand on level ground fills the hollows and leaves the tops bare with a ragged edge, pale scraps between rocks take the colour of the rock beside them. No slower in the test here. Some ledge rims that had sand are now bare rock."
   }
  ]
 }
