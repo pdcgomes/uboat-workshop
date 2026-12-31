@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T04:30:08+00:00",
+ "updated": "2026-12-31T05:52:17+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3154,6 +3154,14 @@
   {
    "at": "2026-12-31T04:30:08+00:00",
    "text": "Clownfish movement, judged from new strips: hovering, turning, settling and the fin strokes are right. The dash is wrong: the side fins stand open like a brake while the fish speeds up. The anemone's arms spring back too fast after the fish has passed. Both in progress."
+  },
+  {
+   "at": "2026-12-31T05:52:17+00:00",
+   "text": "Reef updated: old rock now shades the sand it lies on, rubble thins out instead of stopping at a straight edge, and the goby and shrimp burrows have a roof of rubble, a better goby and a finer shrimp. All marks met; the camera went through nothing in 16,431 pictures. Still to see on the phone."
+  },
+  {
+   "at": "2026-12-31T05:52:17+00:00",
+   "text": "Clownfish: the dash is rebuilt in the working copy. It now folds its side fins and gains speed only from the tail; full checks are running. Anemone: a low view beside the rim showed black cups at the foot of some arms and arms bent like pipes; both are being mended and that view joins the fixed ones."
   }
  ]
 }
