@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T12:22:27+00:00",
+ "updated": "2026-12-31T12:46:25+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -614,6 +614,11 @@
        "title": "Terrain with real shape: depressions, slopes, cliffs, ledges and overhangs",
        "state": "todo",
        "note": "The reef sits on nearly flat sand now. Wanted: bowls and gullies, sand chutes, slopes, walls that drop into the blue, ledges and overhangs to swim under. Life, light, current and sand follow the shape: fans and soft corals on walls, shade and shoals under overhangs, sand that slides down slopes. Built in the seascape workshop, so that wrecks and cenotes can use it too."
+      },
+      {
+       "title": "Dive map for every habitat: flat and in relief",
+       "state": "todo",
+       "note": "Flat map with depth lines, relief shading, reef, rock, sand and sights; a small relief model to turn; a side view for walls and caves. Shows where you are, jumps to a sight, later plans a route with depth. Drawn from the place itself. First simple version with the shaped terrain."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -1526,6 +1531,12 @@
    "at": "2026-12-31T12:22:27+00:00",
    "decision": "Keep pictures of every stage, failures included, for a series of short articles.",
    "why": "They show the progress over time and document the journey.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T12:46:25+00:00",
+   "decision": "Every habitat gets a map of its site, flat and in relief, with planning a dive and jumping to places of interest.",
+   "why": "You understand what you are looking at. It matters more as habitats grow and when real sites come.",
    "by": "The user"
   }
  ],
@@ -3241,6 +3252,10 @@
   {
    "at": "2026-12-31T12:22:27+00:00",
    "text": "Picture album made: 174 pictures from 23 to 31 December in eleven chapters, each with a date and caption, and eleven ideas for short articles. New pictures are added as each step lands."
+  },
+  {
+   "at": "2026-12-31T12:46:25+00:00",
+   "text": "New on the roadmap: a dive map for every habitat, flat and as a relief model, to understand a site, plan a dive or jump to a sight."
   }
  ]
 }
