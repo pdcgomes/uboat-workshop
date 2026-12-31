@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T19:03:13+00:00",
+ "updated": "2026-12-31T19:52:39+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -677,12 +677,12 @@
       {
        "title": "Natural rock outlines from close up",
        "state": "doing",
-       "note": "In progress. The look is there; it goes in only when it costs next to nothing more."
+       "note": "In progress: shape built into the rock. Good from 1 to 5 m in the first pictures; the ledge from close up and the old places of the corals still to do."
       },
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "In the reef since this evening. In progress: normal speed for the fish at all times, no stall on arrival, then the bends of the arms."
+       "note": "In the reef, at normal speed also on a slow phone. In progress: ready before you arrive, fewer arms touching on a slow phone, then the bends of the arms."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1625,6 +1625,12 @@
    "decision": "No animal ever waits for something slower than itself",
    "why": "The clownfish moved in slow motion beside fish at normal speed. A late arm is hardly seen, slow motion is seen at once.",
    "by": "The user"
+  },
+  {
+   "at": "2026-12-31T19:52:39+00:00",
+   "decision": "Rock outlines are built into the rock's file, not cut live round the camera",
+   "why": "The hard outlines show from a few metres away, where live cutting never reached, and it costs the phone almost nothing.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3403,6 +3409,22 @@
   {
    "at": "2026-12-31T19:03:13+00:00",
    "text": "Ribbontail ray: third round finished, now with the reviewer for a third look."
+  },
+  {
+   "at": "2026-12-31T19:52:39+00:00",
+   "text": "Reef updated: the clownfish keep normal time however slow the phone is, and the arms of the anemone get simpler instead of slower. Script time per frame at the anemone is about half of before. Less to prepare on arrival."
+  },
+  {
+   "at": "2026-12-31T19:52:39+00:00",
+   "text": "The low fps this evening came mostly from the phone's low power mode. With it off the reef reaches up to 50 fps. Low power mode stays a test case: 30 fps there."
+  },
+  {
+   "at": "2026-12-31T19:52:39+00:00",
+   "text": "Next speed step in test: the fine algae near rock is only worked out where it can be seen. Rocks: the natural outline is now built into the rock itself, first pictures good from 1 to 5 m, straight edge at the ledge still to go."
+  },
+  {
+   "at": "2026-12-31T19:52:39+00:00",
+   "text": "Ribbontail ray, third look: tail passed, ray not yet. A piece of floor comes through the rim under the ledge, fin edges too pointed in turns, snout too sharp. Fourth round in progress."
   }
  ]
 }
