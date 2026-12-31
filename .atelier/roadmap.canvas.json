@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T12:47:36+00:00",
+ "updated": "2026-12-31T13:18:09+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -636,9 +636,19 @@
        "note": "Live: moving grains, silt clouds, the diver stirs up sand. In progress: a sea floor that keeps changing: wandering ripples, sand that banks up and is scoured away, seen differently far, middle and near."
       },
       {
+       "title": "Hunting and fleeing: shoals that draw together, open round a hunter, split and close again",
+       "state": "todo",
+       "note": "First on the reef, with one jack and a few hundred fish. Hunters choose, strike, often miss and come back."
+      },
+      {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
        "state": "todo",
        "note": "the showpiece; needs no reef, and the hunters are here already"
+      },
+      {
+       "title": "The sardine run: a whole hunt off South Africa",
+       "state": "todo",
+       "note": "The far goal of the shoals. Dolphins, sharks, gannets, fur seals and a Bryde's whale; it starts and ends by itself and never goes the same way twice."
       },
       {
        "title": "Cenotes and other wide overhead places: light falling in, still clear water, blurred layer where fresh meets salt water, bubbles gathering under the ceiling",
@@ -672,7 +682,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "New fish and new arms joined and on the bench. Left: a fish must swim against strong surge, arm roots along the rim. Then the biologist, then the reef."
+       "note": "New fish and new arms joined; all tests passed. In progress: the fish swims against strong surge, and the anemone is made lighter for the phone. Then the biologist looks again."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1548,6 +1558,12 @@
    "at": "2026-12-31T12:47:36+00:00",
    "decision": "Silfra in Iceland becomes a later site, after the cenotes.",
    "why": "It shares the still, clear fresh water and the light from above with them, and could be the first real site.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T13:18:09+00:00",
+   "decision": "The bait ball later grows into a real hunt like the sardine run, with hunters that come in and shoals that flee. Shoals for several habitats come first.",
+   "why": "Each step is useful in every habitat, and the hunt is built from rules, not from a script.",
    "by": "The user"
   }
  ],
@@ -3271,6 +3287,10 @@
   {
    "at": "2026-12-31T12:47:36+00:00",
    "text": "New later site on the roadmap: Silfra, Iceland."
+  },
+  {
+   "at": "2026-12-31T13:18:09+00:00",
+   "text": "New far goal on the roadmap: a sardine run, reached in steps: shoals, flight, hunters on the reef, bait ball, the run. Joined clownfish and anemone version passed all 16 tests; the anemone is now being made lighter for the phone."
   }
  ]
 }
