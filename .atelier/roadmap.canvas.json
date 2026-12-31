@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T20:18:58+00:00",
+ "updated": "2026-12-31T20:20:55+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -628,7 +628,7 @@
       {
        "title": "Underwater photography",
        "state": "todo",
-       "note": "First a photo button: hold the moment and draw it once in the finest quality, far beyond what runs live. Later a real camera: lens, focus, aperture, strobes with backscatter from the particles in the water, white balance."
+       "note": "First a photo button: hold the moment and draw it once in the finest quality. Then a real camera with real optics and all its limits: flat and dome ports, focus and depth of field, exposure and noise, strobes that lose light and colour with distance, backscatter. Checked against real photographs with known settings."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -1651,6 +1651,12 @@
    "at": "2026-12-31T20:16:27+00:00",
    "decision": "The project informs, teaches and lets people explore. No game mechanics for now",
    "why": "It should help divers understand and identify sea life, and open the underwater world to people who have not dived yet.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T20:20:55+00:00",
+   "decision": "The camera obeys real optics and light, with all the limits of a real one",
+   "why": "It should teach underwater photography, so what works here must work in the sea.",
    "by": "The user"
   }
  ],
