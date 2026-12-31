@@ -48,7 +48,7 @@ Each animal passes three reviewers, each harder to please than the one before: a
 10. Small signs of life, up close, as final polish: the great white rolls its eyes back when it bites; blue shark and hammerheads draw a pale third eyelid over the eye; whales and dolphins blink slowly; their blowholes open for the blow and the breath in, and shut before the water closes over them; seabirds blink quickly and shut their eyes as they hit the water; fish cannot blink, so their eyes turn. Only drawn when the camera is near.
 11. Air bubbles and plumes, as from a diver breathing in deep blue water: wobbling domes ahead and a cloud of small bubbles behind, silver from the side and from below, growing, splitting and joining as they rise, breaking in a ring at the surface, with their sound. A simulation from physics, not a copy of footage: each bubble moved by buoyancy, drag and the wake of the one ahead, the water set moving by them and carrying them in turn, gas that expands as the pressure falls. Films of real dives are the test: what they show has to come out by itself. Tried out on a bench of its own first. The same bubbles then serve the boat's tanks, a leaking hull and the whales.
 12. Sound: each room's own machines and actions.
-13. More sharks: mako, oceanic whitetip, porbeagle, thresher.
+13. More animals: tiger shark, bull shark, whale shark, mako, oceanic whitetip, porbeagle and thresher; the orca; seals, a new kind of skeleton: harbour and grey seal first, harp and crabeater seal once there is an ice habitat.
 14. Glowing wake at night, where disturbed water sets off bioluminescence.
 15. Whale calls and other sea sounds on the hydrophone.
 

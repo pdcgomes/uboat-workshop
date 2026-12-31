@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T08:11:08+00:00",
+ "updated": "2026-12-31T11:52:44+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -341,8 +341,19 @@
        "state": "todo"
       },
       {
-       "title": "More sharks: mako, oceanic whitetip, porbeagle, thresher",
-       "state": "todo"
+       "title": "More sharks: tiger shark, bull shark, whale shark, mako, oceanic whitetip, porbeagle, thresher",
+       "state": "todo",
+       "note": "on the skeleton of the blue shark; the whale shark comes with its escort of small fish"
+      },
+      {
+       "title": "Orca: a family that hunts together",
+       "state": "todo",
+       "note": "starts from the pilot whale and dolphin"
+      },
+      {
+       "title": "Seals: harbour and grey seal, then harp and crabeater seal with an ice habitat",
+       "state": "todo",
+       "note": "a new kind of skeleton: steers with the front flippers, drives with the hind ones"
       },
       {
        "title": "Glowing wake at night",
@@ -1471,6 +1482,18 @@
    "at": "2026-12-31T03:23:55+00:00",
    "decision": "Only the rock foot goes live now. The burrow roofs, gobies and furrows made in the same copy stay out.",
    "why": "That copy as a whole missed the mark for triangles (548,000 against 520,000); with the rock foot alone the same test is met.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-31T11:52:44+00:00",
+   "decision": "Tiger shark, whale shark, orca, bull shark and seals join the animals to build",
+   "why": "The world grows beyond the reef and the U-boat's open sea",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T11:52:44+00:00",
+   "decision": "Seals in this order: harbour, grey, harp, crabeater",
+   "why": "The harbour seal is the most widespread and brings the skeleton for all; the grey seal lives on North Atlantic coasts. Harp and crabeater seals are more numerous but need an ice habitat first",
    "by": "you"
   }
  ],
@@ -3174,6 +3197,10 @@
   {
    "at": "2026-12-31T08:11:08+00:00",
    "text": "Clownfish and anemone, seventh look by the biologist: not passed yet. Now right: hover, turn, tail root, bars, fins. Left on the fish: flat shadow patches from an arm, thick lips, a small dash fault, fish coming too close to each other. Left on the anemone: corners on arm tips close to the lens, pointed collars where rim arms begin, pushed arms folding like a hinge. Both in progress. The bench has the new dash and skin."
+  },
+  {
+   "at": "2026-12-31T11:52:44+00:00",
+   "text": "New animals on the list: tiger shark, bull shark, orca and four seals (harbour, grey, harp, crabeater). The whale shark was already on the reef list and now stands on the roadmap too."
   }
  ]
 }
