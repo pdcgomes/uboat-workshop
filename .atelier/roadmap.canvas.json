@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T20:17:24+00:00",
+ "updated": "2026-12-31T20:18:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -624,6 +624,11 @@
        "title": "Point at an animal and learn what it is",
        "state": "todo",
        "note": "Name, how to tell it from similar ones, what it is doing right now and why, where else to look for it. The facts come from the sheets the animals are built from."
+      },
+      {
+       "title": "Underwater photography",
+       "state": "todo",
+       "note": "First a photo button: hold the moment and draw it once in the finest quality, far beyond what runs live. Later a real camera: lens, focus, aperture, strobes with backscatter from the particles in the water, white balance."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
