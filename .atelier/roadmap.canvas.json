@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T22:56:26+00:00",
+ "updated": "2026-12-31T23:02:08+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3507,6 +3507,14 @@
   {
    "at": "2026-12-31T22:56:26+00:00",
    "text": "Algae fix is in the reef: tufts are made only where one can be seen. All tests run, now truly, and not slower than the version before. In the test the longest stop while swimming along a wall fell from 148 to 37 ms."
+  },
+  {
+   "at": "2026-12-31T23:02:08+00:00",
+   "text": "Ray, fourth look: not passed. Edge, snout and ground are right now, but the wave along its edge had been smoothed away. Fifth round begun; the wave gets a test of its own."
+  },
+  {
+   "at": "2026-12-31T23:02:08+00:00",
+   "text": "Anemone: smoother arrival, fewer touching arms on a slow phone and the clownfish's back fin are handed over and in test."
   }
  ]
 }
