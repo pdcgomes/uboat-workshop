@@ -1,5 +1,5 @@
 // The skin of a ground: worn stone, crust, weed, loose floor, broken bits. Colours as in white light; the water takes its part on the way from the sun to the thing to the eye.
-import { LIVING } from './livingshade.js'; import * as THREE from '../../vendor/three.module.min.js';
+import { LIVING, TAKES } from './livingshade.js'; import * as THREE from '../../vendor/three.module.min.js';
 import { MURK_GLSL } from './murk.js';
 import { STEP } from './bake.js';
 import { BACK } from './pack.js';
@@ -24,7 +24,7 @@ float shade(vec3 P, vec3 G, float d){ if(uShadeOn<.5) return 1.; vec4 s=uShadeM*
 /* sunlit or not at a point in open water: one look at the soft map, wide enough for the edge of a beam */
 float sunny(vec3 p){ vec2 q=(uShadeM*vec4(p,1.)).xy*.5+.5; if(q.x<.005||q.x>.995||q.y<.005||q.y>.995) return 1.; float y=(p.y-uSoftY.x)*uSoftY.y; vec2 m=textureLod(uSoft,q,min(2.4,uSoftY.w)).rg; float e=m.r-y-.05*uSoftY.y; if(e<=0.) return 1.; float v=max(m.g-m.r*m.r,.0004); return smoothstep(.22,1.,v/(v+e*e)); }
 vec3 beams(vec3 P, vec3 V, float D){ if(uSoftOn<.5) return vec3(0.); vec3 s=vec3(0.); float L=min(D,20.), r=grain(), t=uTime; for(int k=0;k<18;k++){ float w=(float(k)+r)/18.*L; vec3 p=cameraPosition-V*w; float on=sunny(p); if(on<.01) continue; float d=max(uDeep-p.y,0.); vec2 g=p.xz-uSunDir.xz/uSunDir.y*(p.y-uDeep); /* streaks: the same all the way along a ray of the sun, wandering with the waves above */ float a=uRayK<.5?1.:textureLod(uLean,g/${WIDE.toFixed(2)},3.).b, q=smoothstep(.75,1.7,a), z=vn(vec3(g*.9,t*.05)); s+=on*exp(-uKd*d-uExt*w)*(.34+1.7*q*q*z+.35*z)*exp(-max(d-uDeep+uBeamY,0.)*.16); } return s*L/18.*vec3(.030,.050,.056)*uBeam*pow(max(dot(-V,uSunDir)*.5+.5,0.),1.5)*2.4; }
-${LIVING}
+${TAKES} ${LIVING}
 /* alb: colour in white light, N fine and G broad normal, ao how open, high: metres over the loose floor */
 vec3 seen(vec3 alb, vec3 P, vec3 N, vec3 G, float ao, float high){
  float d=max(uDeep-P.y,0.); vec3 toE=cameraPosition-P; float D=length(toE); vec3 V=toE/D; float gl=dot(G,uSunDir), sun=max(0.,dot(N,uSunDir))*smoothstep(-.1,.2,gl);
