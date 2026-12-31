@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T22:05:22+00:00",
+ "updated": "2026-12-31T22:38:43+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1678,6 +1678,12 @@
    "at": "2026-12-31T21:43:39+00:00",
    "decision": "Silt inside a wreck is part of the experience, not decoration",
    "why": "It is one of the real dangers of wreck diving, so it must behave as it does in reality.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T22:38:43+00:00",
+   "decision": "A moray is judged first by the weight of its mouth and skin",
+   "why": "The way it opens and shuts its mouth and how the skin follows is what a diver recognises.",
    "by": "The user"
   }
  ],
@@ -3489,6 +3495,14 @@
   {
    "at": "2026-12-31T22:05:22+00:00",
    "text": "Algae fix held back: a proper test showed that most small animals near rock did not come. Repaired, all tests running again. Two of my test runs before had tested nothing; the scripts now refuse a wrong call."
+  },
+  {
+   "at": "2026-12-31T22:38:43+00:00",
+   "text": "Rocks not passed in the unlabelled comparison: clearly better from close up, but today's rock was kept in all six views from further away (splinters, blocky ends, darker). They stay out of the reef until both distances win."
+  },
+  {
+   "at": "2026-12-31T22:38:43+00:00",
+   "text": "Giant moray: first complete version. Not passed at its first look: jaw moves like a plank while throat and skin stay stiff, white eye, no contact with the rock. Second round begun, weight of the mouth first."
   }
  ]
 }
