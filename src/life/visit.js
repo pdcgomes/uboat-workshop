@@ -15,8 +15,18 @@ export class Visit {
   centre(v) { v.set(0, 0, 0); for (const m of this.all) v.add(m.body ? m.body.pos : m.pos); return v.multiplyScalar(1 / Math.max(1, this.all.length)); }
   size() { return this.all[0]?.body?.len || 1; }
   /** Everything of this visit that is drawn, for building its shader programs ahead of time. */
-  get drawn() { return this.meshes || this.all.map(m => m.mesh).filter(Boolean); }
+  get drawn() { return [...(this.meshes || this.all.map(m => m.mesh).filter(Boolean)), ...(this.mates || []).flatMap(c => c.all.map(o => o.mesh))]; }
   leave() { this.leaving = true; }
+  /** Rare things this animal can be asked for, each { key, label, rest: seconds before it can be asked again, why(E): what rules it out now, or nothing, go(E): called every step after it was asked, true once it has begun, done(): true when it is over }. Empty for most kinds. */
+  deeds() { return []; }
+  /** For the controls: [{ key, label, ready, busy, why }]. busy: asked for and not yet done. */
+  can(E) { if (this.leaving || this.gone || this.wait || this.o.still) return []; const Q = this.wish || {}; return this.deeds().map(d => { const q = Q[d.key], why = q ? q.rest > 0 ? 'Resting' : '' : d.why(E) || ''; return { key: d.key, label: d.label, ready: !q && !why, busy: !!q && !(q.rest > 0), why }; }); }
+  /** Asked for one of them: it is done as soon as it can be. False when it is not possible now. */
+  ask(key, E) { const d = this.can(E).find(d => d.key === key); if (!d?.ready) return false; (this.wish ||= {})[key] = { t: 0, on: false, rest: 0 }; return true; }
+  /** What has been asked for, step by step: waits for its moment, begins, is over, rests. Given up when something rules it out or after two minutes. */
+  orders(dt, E) { const Q = this.wish; if (!Q) return; for (const d of this.deeds()) { const q = Q[d.key]; if (!q) continue; if (q.rest > 0) { if ((q.rest -= dt) <= 0) delete Q[d.key]; } else if (q.on) { if (d.done()) { q.rest = d.rest; this.hero = null; } } else if ((q.t += dt) > 120 || d.why(E)) { delete Q[d.key]; this.hero = null; d.drop?.(); } else if (d.go(E, dt)) q.on = true; } }
+  /** Asked for and not yet done. */
+  due(key) { const q = this.wish?.[key]; return !!q && !(q.rest > 0); }
   /** Spot of interest: beside the boat, drawn towards whoever is watching. */
   interest(E, v, pull = .4, out = 5) { const c = E.cam, H = E.hull; if (this.o.still) return v.set(0, E.level - (this.o.depth ?? 7), 0); v.set(clamp(c.x, -H.h, H.h), 0, 0); a.copy(c).sub(v); const d = a.length() || 1; a.multiplyScalar(1 / d); return v.addScaledVector(a, clamp(d * pull, H.R + out, 24)); }
   /** A start where nobody is looking: out of the picture if possible, otherwise beyond sight. When the boat makes way it lies ahead, so that the animal is met rather than overtaken. */
@@ -33,6 +43,6 @@ export class Visit {
   follow(E, S, p, sp, dt, out, o) { if (!S.goal) this.leg(E, S, o); out.copy(S.goal).sub(p); const flat = Math.hypot(out.x, out.z); S.due -= dt; if (flat < (o?.near ?? 5) || S.due < 0) this.leg(E, S, o); out.y = clamp(out.y / Math.max(flat, 6), -.4, .4) * Math.max(flat, .1); return out.setLength(sp); }
   /** Away into the dark, on the side it is already on. */
   away(E, p, sp, out) { out.copy(p).sub(E.cam).setY(0); if (out.z * p.z < 0) out.z *= -.3; out.normalize().multiplyScalar(sp); out.y = -.1 * sp; return out; }
-  dispose() { for (const m of this.all) { m.dispose?.(); if (m.mesh) { m.mesh.removeFromParent(); this.life.retire(m.mesh.material); } } this.all = []; }
+  dispose() { for (const c of this.mates || []) c.dispose(); this.mates = null; for (const m of this.all) { m.dispose?.(); if (m.mesh) { m.mesh.removeFromParent(); this.life.retire(m.mesh.material); } } this.all = []; }
 }
 export { drift };
