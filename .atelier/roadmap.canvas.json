@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T00:04:41+00:00",
+ "updated": "2026-12-31T00:34:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1453,6 +1453,12 @@
    "at": "2026-12-30T23:52:16+00:00",
    "decision": "Every new skin is also tested with its values pushed a hair up and down, as a phone rounds them.",
    "why": "The computer's drawing program forgives sums that a phone chip does not, so the specks never showed here.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-31T00:34:00+00:00",
+   "decision": "Auto never leaves the picture both soft and slow: if fewer points do not help, it settles near 72 % sharpness.",
+   "why": "On this phone an earlier reading showed 14 pictures a second even at 43 % sharpness.",
    "by": "you"
   }
  ],
@@ -3084,6 +3090,14 @@
   {
    "at": "2026-12-31T00:04:41+00:00",
    "text": "Live reef updated: black patches on plate corals and black dots in distant shoals. Cause proven by imitating the phone's sum: the same black stripes along the ribs appear, and with the guard they are gone. Every such sum in the reef and the anemone bench is guarded; the look is otherwise unchanged. Waiting for a look on the phone."
+  },
+  {
+   "at": "2026-12-31T00:34:00+00:00",
+   "text": "Live reef updated: the Auto quality setting no longer gets stuck at full sharpness. It compared a slow view with an earlier, easier one and wrongly concluded that lower sharpness did not help. It now compares within one view, lowers sharpness only as far as it helps, and the Numbers panel says what it found. Tested with made-up picture times; a reading from the phone is needed. The rest of the speed work is in progress."
+  },
+  {
+   "at": "2026-12-31T00:34:00+00:00",
+   "text": "Arms of the anemone finished for this round: slightly uneven in thickness, no clipping in 135 s. Marks not met are listed in the notes: fish a little less often among the arms than aimed for, cost near by 7 to 13 % above the old arms."
   }
  ]
 }
