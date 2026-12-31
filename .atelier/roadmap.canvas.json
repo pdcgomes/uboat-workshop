@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T11:52:44+00:00",
+ "updated": "2026-12-31T12:10:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -655,9 +655,14 @@
        "note": "Branches as one body with their trunk: soft trees done, their foot and the leather fingers in progress. Then the straight cut where rock meets sand."
       },
       {
+       "title": "Natural rock outlines from close up",
+       "state": "doing",
+       "note": "real bumps and hollows in the shape where the eye is near, no straight lines or hard corners"
+      },
+      {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "Fish movement and shape nearly right (seventh look); last points on shadows, lips and dash in progress. Anemone: near arm tips, arm feet at the rim and folding when pushed in progress. Then both go into the reef."
+       "note": "New fish and new arms joined and on the bench. Left: a fish must swim against strong surge, arm roots along the rim. Then the biologist, then the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1494,6 +1499,12 @@
    "at": "2026-12-31T11:52:44+00:00",
    "decision": "Seals in this order: harbour, grey, harp, crabeater",
    "why": "The harbour seal is the most widespread and brings the skeleton for all; the grey seal lives on North Atlantic coasts. Harp and crabeater seals are more numerous but need an ice habitat first",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-31T12:10:18+00:00",
+   "decision": "Rocks near the eye get real shape along their outline, not only painted detail",
+   "why": "Painted detail stops at the edge, and the edge is what gives it away",
    "by": "you"
   }
  ],
@@ -3201,6 +3212,10 @@
   {
    "at": "2026-12-31T11:52:44+00:00",
    "text": "New animals on the list: tiger shark, bull shark, orca and four seals (harbour, grey, harp, crabeater). The whale shark was already on the reef list and now stands on the roadmap too."
+  },
+  {
+   "at": "2026-12-31T12:10:18+00:00",
+   "text": "Rock outlines from close up look like a computer game: long straight lines and hard corners. Cause: the body under the skin is too coarse. Work on the shape itself in progress. The Anemone bench has the new fish and the new arms together; the biologist looks next."
   }
  ]
 }
