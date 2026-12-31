@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T20:04:31+00:00",
+ "updated": "2026-12-31T20:16:27+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -619,6 +619,11 @@
        "title": "Dive map for every habitat: flat and in relief",
        "state": "todo",
        "note": "Flat map with depth lines, relief shading, reef, rock, sand and sights; a small relief model to turn; a side view for walls and caves. Shows where you are, jumps to a sight, later plans a route with depth. Drawn from the place itself. First simple version with the shaped terrain."
+      },
+      {
+       "title": "Point at an animal and learn what it is",
+       "state": "todo",
+       "note": "Name, how to tell it from similar ones, what it is doing right now and why, where else to look for it. The facts come from the sheets the animals are built from."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -1631,6 +1636,12 @@
    "decision": "Rock outlines are built into the rock's file, not cut live round the camera",
    "why": "The hard outlines show from a few metres away, where live cutting never reached, and it costs the phone almost nothing.",
    "by": "you"
+  },
+  {
+   "at": "2026-12-31T20:16:27+00:00",
+   "decision": "The project informs, teaches and lets people explore. No game mechanics for now",
+   "why": "It should help divers understand and identify sea life, and open the underwater world to people who have not dived yet.",
+   "by": "The user"
   }
  ],
  "log": [
