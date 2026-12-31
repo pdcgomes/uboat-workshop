@@ -38,3 +38,17 @@ What makes it hard:
 2. **Light.** The flash of silver running over the ball, and the shade it throws below itself.
 3. **The hunt.** Hunters take turns, the ball opens in front of each one and closes behind it, and splits and joins again.
 4. **The surface.** Water boiling above the ball, birds going under, all with the same water as the boat.
+
+## The furthest goal: a sardine run
+
+The same ball, grown into a whole hunt off the east coast of South Africa in winter: sardines on the move along the coast, dolphins that cut a ball off and drive it up, sharks passing through it, gannets plunging from above, fur seals, and a Bryde's whale that ends it in one gulp. Season, places and who does what are still to be checked against published studies before anything is built.
+
+The way there, each step useful by itself:
+
+1. **Shoals for every habitat.** Real spacing, turning and flashing, with fright that passes from fish to fish. The reef shoals have a first form of this.
+2. **Flight.** What a shoal does when a hunter comes: it draws together, opens round it, splits like a fountain and closes behind, and scatters in a burst when struck.
+3. **Hunters with a mind.** Each kind looks for a chance, picks a fish or an edge, strikes, misses more often than not, turns away and comes back. First on the reef, with one jack and a few hundred fish.
+4. **The bait ball.** Several kinds of hunters at once, each with its own part.
+5. **The run.** Many balls that form and dissolve, birds that find them from the air, and a hunt that starts and ends by itself and never goes the same way twice.
+
+Nothing is played from a script: hunters and fish follow their own rules, and the scene comes out of that. New animals for it: Cape gannet, copper shark, Bryde's whale and Cape fur seal. Common dolphins are here already.
