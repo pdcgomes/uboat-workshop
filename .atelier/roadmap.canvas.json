@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T21:43:50+00:00",
+ "updated": "2026-12-31T22:05:22+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -634,6 +634,11 @@
        "title": "Real dive planning and equipment",
        "state": "todo",
        "note": "Idea, not chosen yet: gas, depth and time follow real dive physics, and each site asks for the right equipment and training (dry suit, nitrox, lamps for a cenote). New sites could be sold later; safety never is."
+      },
+      {
+       "title": "A buddy and other divers",
+       "state": "todo",
+       "note": "Divers with real buoyancy and trim: weight, lungs and suit decide how they float, breath by breath. Every position an experienced diver can hold: level, upright, on the back, head down, on the side. Frog kick, back kick, helicopter turn. Hand signals both ways, and a buddy who points things out. First on a bench."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -3480,6 +3485,10 @@
   {
    "at": "2026-12-31T21:43:39+00:00",
    "text": "Rocks: the natural outline is right in all four test views. Straight runs in the outline fell from about 14 to 3 in 100. The sea floor must stay as it is, then the tests."
+  },
+  {
+   "at": "2026-12-31T22:05:22+00:00",
+   "text": "Algae fix held back: a proper test showed that most small animals near rock did not come. Repaired, all tests running again. Two of my test runs before had tested nothing; the scripts now refuse a wrong call."
   }
  ]
 }
