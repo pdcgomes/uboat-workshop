@@ -49,7 +49,7 @@ vec4 burrow(vec2 p){ const float s=${on(B.cell)}; vec2 c=floor(p/s); vec4 r=rnd(
 /* a square's sign: xy its middle, z how much of it stands (0: none), r its four numbers */
 vec3 signIn(vec2 p, float s, int g, float turn, float e, vec2 share, float far1, out vec4 r){ vec2 c=floor(p/s); float u=turn+rnd(ivec2(c),g,-1).x; r=rnd(ivec2(c),g,int(floor(u))&${TURNS - 1}); vec2 m=(c+e+(1.-2.*e)*r.xy)*s; vec2 d=p-m; if(dot(d,d)>far1*far1) return vec3(m,0.); /* most of the floor ends here */ float h=fract(r.w*37.); if(h>share.x&&h>share.x+share.y*crowd(m,g)) return vec3(m,0.); vec2 b=min(fract(p/s),1.-fract(p/s)); return vec3(m,stands(fract(u))*smoothstep(0.,.13,min(b.x,b.y))); /* it fades out before its square ends: never a cut edge */ }
 /* a cone with a mouth on top: height and slope by the way out, 0 to 1 */
-vec2 coneAt(float q, float m){ if(q>=1.) return vec2(0.); float c=exp(-q*q/(m*m)), u=pow(1.-q,.35); return vec2(u*(1.-q)*(1.+.35*q)-.34*c,-u*(1.+.82*q)+.68*q/(m*m)*c); }
+vec2 coneAt(float q, float m){ if(q>=1.) return vec2(0.); float c=exp(-q*q/(m*m)), u=pow(max(1.-q,0.),.35); return vec2(u*(1.-q)*(1.+.35*q)-.34*c,-u*(1.+.82*q)+.68*q/(m*m)*c); }
 Sign signs(vec2 p, float D, float on, vec4 A, vec4 B, float px){ Sign o=Sign(vec2(0.),vec2(0.),0.,1.,1.,0.,0.); if(on<=.01||D>${on(X.mound[0])}) return o; float fine=smoothstep(3.,1.,D); vec2 w=(A.zw-.5); vec4 r; 
  /* the burrow of a shrimp: a dark slanting mouth, a trodden slope before it, the thrown-out sand beyond */
  vec4 b=burrow(p); if(b.w>.5&&D<${on(X.cast[0] + 3)}){ vec2 d=p-b.xy, a=vec2(cos(b.z),sin(b.z)), e=vec2(dot(d,a),dot(d,vec2(-a.y,a.x))); float l=length(d); if(l<.34){ float wob=(B.x-.5)*.5+(vn(vec3(p*26.,11.))-.5)*.55, k=smoothstep(.34,.22,l); o.flat1=k;

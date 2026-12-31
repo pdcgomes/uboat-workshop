@@ -7,7 +7,7 @@ if (!ask.has('grams')) card.grams *= 3; /* a finger ploughs deeper than the wash
 const S = { touch: ask.get('touch') || 'stir', sea: ask.get('sea') || 'normal', view: ask.get('view') || 'close' }, SEAS = { none: [0, 6], calm: [.10, 6], normal: [.26, 7], strong: [.50, 9] };
 const r = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' }), dpr = +ask.get('dpr') || Math.min(devicePixelRatio, 1.6); r.setPixelRatio(dpr); r.autoClear = true; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .03, 40), sun = new THREE.Vector3(.42, .86, .30).normalize(), stones = [[.28, .10, .115], [-.52, -.38, .07]];
-const FLOOR = `vec2 wob(vec2 p){ return vec2(sin(p.y*3.1+1.3*sin(p.x*1.7))*.05+sin(p.y*8.3+p.x*2.)*.012,0.); } float ripple(vec2 p){ float s=(p.x+wob(p).x)/.24; float t=fract(s); t=t<.5?t*2.:2.-t*2.; return pow(t,1.35); }
+const FLOOR = `vec2 wob(vec2 p){ return vec2(sin(p.y*3.1+1.3*sin(p.x*1.7))*.05+sin(p.y*8.3+p.x*2.)*.012,0.); } float ripple(vec2 p){ float s=(p.x+wob(p).x)/.24; float t=fract(s); t=t<.5?t*2.:2.-t*2.; return pow(max(t,0.),1.35); }
 float swellHill(vec2 p){ return .035*sin(p.x*.9+.4)*sin(p.y*.7)+.012*sin(p.x*2.3-p.y*1.9); }
 vec4 floorAt(vec2 p){ return vec4(swellHill(p),.25,.75+.25*sin(p.x*1.1+p.y*1.7),1.); }
 float topAt(vec2 p){ float t=-99.; ${stones.map(s => `{ vec2 q=p-vec2(${s[0]},${s[1]}); float d=length(q)/${s[2].toFixed(3)}; if(d<1.) t=max(t,swellHill(p)+${(s[2] * .85).toFixed(3)}*sqrt(1.-d*d)); }`).join(' ')} return t; } `;
