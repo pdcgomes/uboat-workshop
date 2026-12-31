@@ -1,7 +1,0 @@
-// Where the sea has to look for the mirror image of an animal: at most four circles round those that stand out of the water (x, z, radius, height over the sea).
-/** Q: the four of them, for the shader (uAnB). They only bound the search (water.js), so nothing shows when two are taken together or their order changes. */
-export function circles(Q, E, visits) {
-  const C = []; if (!Q) return; for (const v of visits) { if (!v.all || v.wait) continue; for (const S of v.all) { const B = S.body; if (!B?.pos || !(B.len > 0)) continue; const len = B.len, p = B.pos, pitch = B.pitch || 0, cp = Math.cos(pitch), top = p.y - E.level + .2 * len + .6 * len * Math.abs(Math.sin(pitch)) + .3; if (top < 0 || p.distanceToSquared(E.cam) > 4e4) continue; const o = ((B.com ?? .36) - .5) * len * cp; C.push([p.x + Math.cos(B.yaw) * o, p.z - Math.sin(B.yaw) * o, .56 * len * cp + .22 * len, top]); } }
-  while (C.length > 4) { let a = 0, b = 1, m = 1e9; for (let i = 0; i < C.length; i++) for (let j = 0; j < i; j++) { const d = Math.hypot(C[i][0] - C[j][0], C[i][1] - C[j][1]) + C[i][2] + C[j][2]; if (d < m) { m = d; a = j; b = i; } } /* the two that lie closest go into one */ const A = C[a], D = C.splice(b, 1)[0], d = Math.hypot(A[0] - D[0], A[1] - D[1]), r = Math.max(A[2], D[2], (d + A[2] + D[2]) / 2), k = d > 0 ? Math.min(1, Math.max(0, (r - A[2]) / d)) : 0; A[0] += (D[0] - A[0]) * k; A[1] += (D[1] - A[1]) * k; A[2] = r; A[3] = Math.max(A[3], D[3]); }
-  for (let i = 0; i < 4; i++) C[i] ? Q[i].set(...C[i]) : Q[i].set(0, 0, 0, 0);
-}

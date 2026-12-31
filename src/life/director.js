@@ -29,8 +29,6 @@ const TABLE = {
   'humpback ': { where: 'deep', north: 0, atlantic: .25, warm: .25, norway: .2, night: .4, fast: 3.5, to: 60 },
   'finWhale ': { where: 'deep', north: 0, atlantic: .3, warm: .2, norway: .3, night: .3, fast: 5 },
 };
-/** How often a large shark has remoras and pilot fish with it: in warm water mostly, in the open Atlantic often, in the North Sea and off Norway not. */
-const COMPANY = w => w.reduce((n, x) => n + ({ warm: .8, atlantic: .5 }[x] || 0), 0) / w.length;
 export class Director {
   constructor(life) { this.life = life; this.r = Math.random; this.next = { air: 12 + 25 * this.r(), top: 45 + 60 * this.r(), deep: 25 + 40 * this.r() }; this.quiet = 0; }
   /** What could be met here and now: [name, share]. */
@@ -41,6 +39,6 @@ export class Director {
     if (asked) { this.quiet = 20; for (const v of mine) if (v.auto !== 'air' && !v.leaving) v.leave(); } this.quiet -= dt; if (this.quiet > 0) return;
     for (const where of ['air', 'top', 'deep']) { if (where === 'deep' ? !deep : deep || !up && where === 'top') continue; if (mine.some(v => where === 'air' ? v.auto === 'air' : v.auto !== 'air')) continue; if ((this.next[where] -= dt) > 0) continue;
       const dark = clamp((s.depth - 40) / 120, 0, 1), few = L.level === 'light' ? 1.5 : 1; this.next[where] = few * (where === 'air' ? lerp(20, 90, r()) : where === 'top' ? lerp(110, 330, r()) : lerp(80, 260, r()) * (1 + 2 * dark)); if (r() < (where === 'air' ? .2 : .3)) continue; // nothing this time
-      const c = this.may(where, s); let x = r() * c.reduce((a, b) => a + b[1], 0); for (const [name, n] of c) if ((x -= n) < 0) { L.summon(name, { company: r() < COMPANY(L.waters || WATERS[s.boat?.id] || ['atlantic']) }).auto = where; break; } }
+      const c = this.may(where, s); let x = r() * c.reduce((a, b) => a + b[1], 0); for (const [name, n] of c) if ((x -= n) < 0) { L.summon(name, {}).auto = where; break; } }
   }
 }

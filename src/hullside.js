@@ -8,14 +8,8 @@ import { WAKE_GLSL } from './wake.js';
 const F = v => ({ value: v }), NL = 256, NH = 64, HZ = 32, H = 1.1, SKIN = { lo: 1.5, span: 5.4 };
 
 /** Waves reflected by the hull: height, slope along and across. */
-export const RIP_MORE = 264; // rows above the ripple map, in the same texture: the water the animals move (life/patch.js) is written there, so that the sea's shader needs no further sampler
-export const RIPPLE_GLSL = HEAD_GLSL + `
-#ifndef RIPT_DECL
-#define RIPT_DECL
-uniform sampler2D uRipT;
-#endif
-uniform vec4 uRip; uniform float uSideOn;
-vec4 ripAt(vec2 p, float lod){ vec2 t=(toBoat(p)-uRip.xy)*uRip.zw; if(uSideOn<.01||t.x<0.||t.x>1.||t.y<0.||t.y>1.) return vec4(0.); t.y*=1.-${RIP_MORE}./float(textureSize(uRipT,0).y); vec4 r=textureLod(uRipT,t,lod)*uSideOn; r.yz=toSea(r.yz); return r; }`; // the ripple map lies in the boat's axes; asked for at a point of the sea, slopes handed back in the sea's axes
+export const RIPPLE_GLSL = HEAD_GLSL + `uniform sampler2D uRipT; uniform vec4 uRip; uniform float uSideOn;
+vec4 ripAt(vec2 p, float lod){ vec2 t=(toBoat(p)-uRip.xy)*uRip.zw; if(uSideOn<.01||t.x<0.||t.x>1.||t.y<0.||t.y>1.) return vec4(0.); vec4 r=textureLod(uRipT,t,lod)*uSideOn; r.yz=toSea(r.yz); return r; }`; // the ripple map lies in the boat's axes; asked for at a point of the sea, slopes handed back in the sea's axes
 /** The waterline. Row 0: height on the hull (boat metres), climb rate, level inside the casing. Row 1: launch speed up and out, amount, splash. Row 2: cross flow, drift, run-up, gust. Row 3: how far the sea has carried the water at the wall along the hull, and how fast. */
 export const LINE_GLSL = `uniform sampler2D uLine; float lineX(float s, float sd){ return (clamp(s,${(.5 / NL).toFixed(6)},${(1 - .5 / NL).toFixed(6)})+(sd<0.?1.:0.))*.5; }
 vec4 lineAt(float s, float sd, float row){ return textureLod(uLine,vec2(lineX(s,sd),(row+.5)/4.),0.); }`;
@@ -163,7 +157,7 @@ export class HullSide {
   constructor(renderer, U, { rip = [768, 224], skin = [1024, 224], drops = 20000, cols = 320, deck = [128, 16, 1] } = {}) {
     this.r = renderer; this.U = U; this.scene = new THREE.Scene(); this.cam = new THREE.Camera(); this.quad = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), null); this.quad.frustumCulled = false; this.scene.add(this.quad);
     const fine = renderer.extensions.has('EXT_color_buffer_float') && renderer.extensions.has('OES_texture_float_linear') ? THREE.FloatType : THREE.HalfFloatType, rt = (w, h, type = fine, o = {}) => new THREE.WebGLRenderTarget(w, h, { type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...o }), two = (...a) => [rt(...a), rt(...a)];
-    this.line = two(NL * 2, 4); this.rip = two(...rip, fine, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.out = rt(rip[0], rip[1] + RIP_MORE, THREE.HalfFloatType, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.out.viewport.set(0, 0, rip[0], rip[1]); this.out.scissor.set(0, 0, rip[0], rip[1]); this.out.scissorTest = true; /* the rows above are the animals' patch */ this.skin = two(...skin, THREE.HalfFloatType); this.flow = two(...skin); this.hist = rt(NL * 2, NH, fine, { wrapT: THREE.RepeatWrapping }); this.dk = two(deck[0], deck[1]); this.di = 0; this.deckOn = false; this.li = this.ri = this.si = 0; this.t = 0; this.row = 0; this.idle = 9; this.cell = null;
+    this.line = two(NL * 2, 4); this.rip = two(...rip, fine, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.out = rt(...rip, THREE.HalfFloatType, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.skin = two(...skin, THREE.HalfFloatType); this.flow = two(...skin); this.hist = rt(NL * 2, NH, fine, { wrapT: THREE.RepeatWrapping }); this.dk = two(deck[0], deck[1]); this.di = 0; this.deckOn = false; this.li = this.ri = this.si = 0; this.t = 0; this.row = 0; this.idle = 9; this.cell = null;
     const m4 = () => ({ value: new THREE.Matrix4() }); Object.assign(U, { uLine: F(this.line[0].texture), uRipT: F(this.out.texture), uRip: { value: new THREE.Vector4(0, 0, 1, 1) }, uSideOn: F(0), uBoat: m4(), uHist: F(this.hist.texture), uDeckY: F(null), uDeck: F(this.dk[0].texture), uDeckPx: { value: new THREE.Vector2(1 / deck[0], 1 / deck[1]) }, uU: F(0), uT: F(0), uPx: F(600), uPace: F(.016), uWind: { value: new THREE.Vector2() } });
     const own = { dt: F(.016), uU: U.uU, uL: U.uL, uTime: U.uTime, uWl: F(1.77), uHullTex: U.uHullTex, uNoise: U.uNoise, uDeckY: U.uDeckY, uLine: F(null), uSlot: F(1.02), uFresh: F(1), src: F(null) }, raw = (fs, u) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { ...own, ...u }, vertexShader: VS, fragmentShader: HEAD + fs }); this.own = own;
     const pick = (...k) => Object.fromEntries(k.map(n => [n, U[n]])); this.mLine = raw(LINE, { uBoat: U.uBoat, uBoat0: m4(), ...pick('uLevel', 'uDisp', 'uSlope', 'uPatch', 'uScroll', 'uHd', 'uAn', 'uAm', 'uAnC', 'uWkA', 'uWkB', 'uWk', 'uWakeOn', 'uBowK', 'uRipT', 'uRip', 'uSideOn') });
