@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T05:52:17+00:00",
+ "updated": "2026-12-31T06:04:01+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "Not passed yet: the dash is wrong, four small things are slightly off (three allowed), and a gap in the column must be closed. In progress. Goes into the reef once it passes and the phone speed is known."
+       "note": "In progress. Anemone: sixth round live on the bench. Clownfish: new dash built, full checks running, skin painting to be made lighter. Then the biologist looks a seventh time; after that both go into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3162,6 +3162,10 @@
   {
    "at": "2026-12-31T05:52:17+00:00",
    "text": "Clownfish: the dash is rebuilt in the working copy. It now folds its side fins and gains speed only from the tail; full checks are running. Anemone: a low view beside the rim showed black cups at the foot of some arms and arms bent like pipes; both are being mended and that view joins the fixed ones."
+  },
+  {
+   "at": "2026-12-31T06:04:01+00:00",
+   "text": "Anemone bench updated: the arms at the rim widen into the column's own skin (no black cups), hang in soft bows, and take .55 to .70 s to drift half way back after a fish has passed (before: .25 to .30 s). Rounder tips near the eye, wet glints, crack at the column closed. Still to do: very near arms a little milky; in strong water one of the three crowns presses together slightly more than allowed."
   }
  ]
 }
