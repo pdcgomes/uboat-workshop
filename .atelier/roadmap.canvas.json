@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T01:05:45+00:00",
+ "updated": "2026-12-31T01:24:26+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench: arms finished for this round, black dots gone (checked by the user), fins now grow out of the body (waiting for a look on the phone). In progress: the expert's fifth look. Then speed, then into the live reef."
+       "note": "On the bench: black dots gone (checked by the user), fins grow out of the body (waiting for a look on the phone). Fifth look by the expert: fish nearly there, three small points; arms not yet. In progress: the arms (light through them, their foot, bends). Then speed, then into the live reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -3112,6 +3112,18 @@
   {
    "at": "2026-12-31T01:05:45+00:00",
    "text": "Corals grown onto the rock, round five: an unlabelled comparison of ten places prefers the new ones in 7, the live ones in 1, 2 even. Soft corals no longer show bare grey stalks. Last tests are running before they go into the live reef."
+  },
+  {
+   "at": "2026-12-31T01:24:26+00:00",
+   "text": "Live reef updated: corals now grow onto the rock as one body with it, soft corals show polyps down their stalks. Full reef test met, two swim tests (33,473 pictures) without entering anything, same speed as before within the noise, about 2 % more shapes. Left over: flat brown webs between some finger corals, a straight lower edge here and there."
+  },
+  {
+   "at": "2026-12-31T01:24:26+00:00",
+   "text": "Coral, Ground and Sand bench carry the repair against black patches on phones."
+  },
+  {
+   "at": "2026-12-31T01:24:26+00:00",
+   "text": "Clownfish and anemone, the expert's fifth look: the fish has nothing wrong and three small points (foot of the side fins, wine-red borders on the back, empty cheek). The arms do not pass: too solid, a ring at each foot, some cornered bends, two tips perhaps in one place. The arms are being repaired."
   }
  ]
 }
