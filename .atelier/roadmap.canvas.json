@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T00:34:00+00:00",
+ "updated": "2026-12-31T01:05:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -646,7 +646,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "On the bench: olive see-through arms; the black dots on the fish are gone (checked by the user on the phone). In progress: the visible joins where the fins meet the body, lip and gill edge. Then the expert looks again."
+       "note": "On the bench: arms finished for this round, black dots gone (checked by the user), fins now grow out of the body (waiting for a look on the phone). In progress: the expert's fifth look. Then speed, then into the live reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -1459,6 +1459,12 @@
    "at": "2026-12-31T00:34:00+00:00",
    "decision": "Auto never leaves the picture both soft and slow: if fewer points do not help, it settles near 72 % sharpness.",
    "why": "On this phone an earlier reading showed 14 pictures a second even at 43 % sharpness.",
+   "by": "you"
+  },
+  {
+   "at": "2026-12-31T01:05:45+00:00",
+   "decision": "The new anemone and clownfish go into the live reef only after the speed work; the corals go in now.",
+   "why": "The anemone draws about eight times as many shapes as the old one, and the reef runs at 10 to 14 pictures a second on the phone.",
    "by": "you"
   }
  ],
@@ -3098,6 +3104,14 @@
   {
    "at": "2026-12-31T00:34:00+00:00",
    "text": "Arms of the anemone finished for this round: slightly uneven in thickness, no clipping in 135 s. Marks not met are listed in the notes: fish a little less often among the arms than aimed for, cost near by 7 to 13 % above the old arms."
+  },
+  {
+   "at": "2026-12-31T01:05:45+00:00",
+   "text": "Anemone bench updated: the clownfish's fins now grow out of the body. The pale strips under the back fins, the ruled edge of the white dip and the hard edges on the belly and side fins are gone in the pictures; one uneven transition now carries colour, scales, relief and light together. Of 72 measured fin joins 44 were too hard before, 2 now, both in the white dip against the light. Lips, first back fin, tail edge and gill edge follow the expert's four points. Waiting for a look on the phone and for the expert's fifth look."
+  },
+  {
+   "at": "2026-12-31T01:05:45+00:00",
+   "text": "Corals grown onto the rock, round five: an unlabelled comparison of ten places prefers the new ones in 7, the live ones in 1, 2 even. Soft corals no longer show bare grey stalks. Last tests are running before they go into the live reef."
   }
  ]
 }
