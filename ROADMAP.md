@@ -61,6 +61,8 @@ In this order: the rich ocean first, the war patrol last.
 3. **A whole patrol** with a sea of its own: see [`PATROL_PLAN.md`](PATROL_PLAN.md).
 4. **The encyclopaedia,** built on the data in `research/`, and the interiors of the other three boats.
 
+Alongside all of it: **short articles about the making**, one subject each (the boats, foam and waves, clouds, whales, a diver's breath, the reef, sand, the clownfish), told with the pictures from every stage, failures included. The pictures are being kept from now on.
+
 Fitted in where they suit: overcast and storm skies with the new cloud model, clouds that grow and dissolve, perhaps rain and lightning.
 
 ## Milestone: destruction
