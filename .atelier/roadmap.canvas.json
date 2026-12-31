@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T16:01:01+00:00",
+ "updated": "2026-12-31T17:27:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -682,7 +682,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "Lighter anemone joined, feet of the arms repaired. In progress: belly fin through an arm, fish back among the arms in calm water. Then the biologist looks again."
+       "note": "Live in the reef. In progress: arms that bow softly where some still bend like an elbow. Then the biologist looks again."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -692,7 +692,7 @@
       {
        "title": "Reef fish, habitat by habitat",
        "state": "doing",
-       "note": "In progress: blue-spotted ribbontail ray, second round, on the reef animals bench. Next: giant moray."
+       "note": "In progress: blue-spotted ribbontail ray, third round: flicker, softer tail, silt behind the rim and not across the back. Next: giant moray."
       }
      ]
     }
@@ -1600,6 +1600,12 @@
    "at": "2026-12-31T14:39:24+00:00",
    "decision": "Shared water comes in the second week of January, the first hunting with the crowd rebuild.",
    "why": "Otherwise both would be built twice.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T17:27:18+00:00",
+   "decision": "The clownfish goes into the reef as it stands; the last faults are mended in the next pass.",
+   "why": "It is far better than the old one.",
    "by": "The user"
   }
  ],
@@ -3347,6 +3353,14 @@
   {
    "at": "2026-12-31T16:01:01+00:00",
    "text": "Clownfish and anemone, eighth look by the biologist: not passed, two things wrong. The rings round the arms' feet are repaired, the belly fin is in progress, and the fish must go back among the arms in calm water."
+  },
+  {
+   "at": "2026-12-31T17:27:18+00:00",
+   "text": "The new clownfish and anemone are in the reef as they stand. All 16 reef tests and the camera check in two places pass. The biologist has not passed them yet: softer bends of the arms come in the next pass."
+  },
+  {
+   "at": "2026-12-31T17:27:18+00:00",
+   "text": "Ray, second version on the bench. Found on the phone: flicker at the rim and in the shadow, and a stiff tail. One cause of the flicker found and mended for ray and clownfish: the moving shadow was drawn only in every second picture."
   }
  ]
 }
