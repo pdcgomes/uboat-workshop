@@ -1,4 +1,4 @@
-// What an arm shows of the fish beside it: its orange and its white bars, blurred and tinted, through the flesh of the arm, and a breath of orange on the side turned to it. Each fish is a bent, soft egg with three bars; no picture is read.
+// What an arm shows of the fish beside it: its orange and its white bars, blurred and tinted, through the flesh of the arm. Each fish is a bent, soft egg with three bars; no picture is read.
 import { POSE as OLD, poseOf, axesOf } from './fishbody.js';
 import { POSE as NEW } from './heroform.js';
 export const MANY = 4 /* fish at the most */, FAR = 1.6 /* metres: farther off nothing of it is seen */;
@@ -16,11 +16,11 @@ export const BEHIND = `uniform vec4 uFish[${MANY * 3}]; uniform int uFishN; cons
 vec3 fishSkin(float s, float y, float soft){ /* orange with three white bars. y: height in lengths; soft: how blurred */ vec3 d=abs(vec3(s)-vec3(.235-4.*y*y,.458,.738))-vec3(.034,.047,.034); vec3 b=1.-smoothstep(vec3(-soft),vec3(soft),d); float w=clamp(b.x+b.y+b.z,0.,1.)*min(1.,.045/soft+.35); return mix(vec3(.84,.145,.004),vec3(.80,.83,.88),w); }
 vec3 fishLight(vec3 n){ /* what falls on its skin there, a little under what the fish itself is given */ float up=.5+.5*n.y; return vec3(1.,.97,.90)*1.75*uSunPow*max(0.,(dot(n,uSunDir)+.3)/1.3)*mix(1.,.15+.85*gLiv,uLivK.x)+vec3(.60,.80,.95)*(.08+.50*up*up)+vec3(.06,.16,.18); }
 /* c: the arm as it is. thin: how much of what lies behind it lets through here. tint: what its flesh leaves of the light. path: how thick the arm is along the line of sight. skin: its own colour */
-void fishBeside(inout vec3 c, vec3 P, vec3 V, vec3 N, float thin, vec3 tint, float path, vec3 skin, vec3 lit){ vec3 back=vec3(0.), glow=vec3(0.); float cover=0.;
+void fishBeside(inout vec3 c, vec3 P, vec3 V, vec3 N, float thin, vec3 tint, float path, vec3 skin, vec3 lit){ vec3 back=vec3(0.); float cover=0.;
  for(int i=0;i<${MANY};i++){ if(i>=uFishN) break; vec4 A=uFish[i*3], B=uFish[i*3+1], S=uFish[i*3+2]; vec3 r=P-A.xyz; float L=A.w, reach=L*.56+.045; if(dot(r,r)>reach*reach) continue; vec3 Y=cross(S.xyz,B.xyz), o=vec3(dot(r,B.xyz),dot(r,Y),dot(r,S.xyz))/L, d=-vec3(dot(V,B.xyz),dot(V,Y),dot(V,S.xyz))/L;
   /* through the arm: the line of sight goes on to the egg, which is straightened where the line comes nearest */ vec3 q=o; float tm=0.; for(int k=0;k<2;k++){ float x=clamp(o.x+d.x*tm,-.5,.45); q=o; q.z-=B.w*x*x; vec3 a=q/EGG, b=d/EGG; tm=-dot(a,b)/dot(b,b); }
-  vec3 a=q/EGG, b=d/EGG; float bb=dot(b,b), m2=dot(a+b*tm,a+b*tm), t=tm-sqrt(max(0.,1.-m2)/bb), gap=max(0.,t-path); float hit=smoothstep(1.30,.55,m2)*(1.-smoothstep(.003,.034,gap))*smoothstep(-.002,.004,tm-path*.5)*S.w;
+  vec3 a=q/EGG, b=d/EGG; float bb=dot(b,b), m2=dot(a+b*tm,a+b*tm), t=tm-sqrt(max(0.,1.-m2)/bb), gap=max(0.,t-path); float hit=smoothstep(1.,.35,m2)*(1.-smoothstep(.002,.016,gap)) /* farther off another arm stands between them */*smoothstep(-.001,.012,tm-path*.5)*S.w;
   if(hit>.002){ vec3 e=q+d*max(t,0.), n=e/(EGG*EGG); n=normalize(B.xyz*n.x+Y*n.y+S.xyz*n.z); back+=hit*fishSkin(${S0}-e.x,e.y,.016+gap/L*.55)*fishLight(n); cover+=hit; }
-  /* and on the side turned to it */ float x=clamp(o.x,-.36,.32); vec3 w=vec3(o.x-x,o.y-clamp(o.y,-.10,.10),o.z-B.w*x*x); float l=length(w); vec3 to=-(B.xyz*w.x+Y*w.y+S.xyz*w.z)/max(l,1e-4); glow+=fishSkin(${S0}-x,o.y,.07)*fishLight(-to)*(1.-smoothstep(.0,.026,max(0.,l-.075)*L))*max(0.,.25+.75*dot(N,to))*S.w; }
- if(cover>.002){ back/=cover; float k=thin*min(cover,1.); c=mix(c,lit*back*tint,k); } c+=lit*skin*glow*.42; }
+}
+ if(cover>.002){ back/=cover; float k=thin*min(cover,1.); c=mix(c,lit*back*tint,k); } }
 `;
