@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T13:29:31+00:00",
+ "updated": "2026-12-31T14:39:24+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -682,7 +682,7 @@
       {
        "title": "Clownfish and their anemone",
        "state": "doing",
-       "note": "New fish and new arms joined; all tests passed. In progress: the fish swims against strong surge, and the anemone is made lighter for the phone. Then the biologist looks again."
+       "note": "Surge fix and lighter anemone joined. Full tests and the biologist's look are running, then into the reef."
       },
       {
        "title": "Moving shadows and translucent fins for all reef animals",
@@ -692,7 +692,7 @@
       {
        "title": "Reef fish, habitat by habitat",
        "state": "doing",
-       "note": "The list is ready: 112 kinds in 11 habitats. Now measuring the ribbontail ray and the giant moray from photographs and papers; building them starts after the clownfish."
+       "note": "In progress: blue-spotted ribbontail ray. Next: giant moray, Moorish idol, bullethead parrotfish, orange-lined triggerfish."
       }
      ]
     }
@@ -1570,6 +1570,36 @@
    "at": "2026-12-31T13:29:31+00:00",
    "decision": "The project goes on for months at a steady weekly cost: each week builds on the one before.",
    "why": "Less daily attention from January on, and costs that don't grow.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "decision": "A second, private repository for reference photos and private notes.",
+   "why": "They can't go into the public one and shouldn't live only on a temporary machine.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "decision": "About 55 % of the allowance a week, never above 65 %.",
+   "why": "Keeps the cost flat. To be looked at again once the first animals made with the clownfish's method have a measured price.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "decision": "Scheduled work sessions five days a week from the second week of January.",
+   "why": "The project moves on without daily attention.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "decision": "The private reef is updated without asking when all checks pass.",
+   "why": "The last version stays available. Public pages always wait.",
+   "by": "The user"
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "decision": "Shared water comes in the second week of January, the first hunting with the crowd rebuild.",
+   "why": "Otherwise both would be built twice.",
    "by": "The user"
   }
  ],
@@ -3301,6 +3331,14 @@
   {
    "at": "2026-12-31T13:29:31+00:00",
    "text": "Detailed plan for January to June written, with the measured cost of the first nine days. A private safety copy of all notes, tools and reference pictures is made. Five decisions wait."
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "text": "Clownfish hold their place in strong surge without touching an arm in the twelve test layouts. The anemone is much lighter to draw and looks the same in side-by-side pictures. Both joined; full tests and the biologist's next look are running."
+  },
+  {
+   "at": "2026-12-31T14:39:24+00:00",
+   "text": "Started: blue-spotted ribbontail ray, the first animal with a new body plan."
   }
  ]
 }
