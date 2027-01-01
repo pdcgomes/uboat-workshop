@@ -28,3 +28,5 @@ export const SMALL = [
   { id: 'hood', m: .15, v: .05, foam: .50, on: 'head', off: [0, .02, 0], est: 1 }, { id: 'glove R', m: .07, v: .03, foam: .15, on: 'handR', est: 1 }, { id: 'glove L', m: .07, v: .03, foam: .15, on: 'handL', est: 1 },
   { id: 'boot R', m: .45, v: .30, foam: .45, on: 'ankleR', est: 1 }, { id: 'boot L', m: .45, v: .30, foam: .45, on: 'ankleL', est: 1 },
   { id: 'fin R', m: 1.19, v: 1.19, on: 'toeR', fin: .16, src: 4 }, { id: 'fin L', m: 1.19, v: 1.19, on: 'toeL', fin: .16, src: 4 } ];
+/** Hood and gloves: worn when the card says so; if it says nothing, by how thick the suit is. */
+export const wears = s => ({ hood: s.mm > .2 && (s.hood ?? (s.mm >= 4.5 && s.cut !== 'shorty')), gloves: s.mm > .2 && (s.gloves ?? s.mm >= 2.5) });

@@ -14,7 +14,8 @@ mat4 boneMix(){
 #endif
 }`;
 /** Which garment lies where: suit, second layer, hood, glove, each 0 to 1. w: how soft the edges are taken. */
-const GARB = `uniform vec4 uCut, uOn; uniform float uHoodMm; const float COLLAR=.598;
+const GARB = `uniform vec4 uCut, uOn; uniform float uHoodMm, uHairLen; const float COLLAR=.598;
+/* where hair grows: above a line that is high on the brow and low at the nape, not on the ears */ float scalp(vec3 R, vec4 reg){ float line=mix(.786,.672,smoothstep(-.085,.035,R.y)); return step(.5,reg.z)*smoothstep(line,line+.012,R.x)*(1.-smoothstep(.074,.080,abs(R.z))*step(R.x,.745)); }
 vec4 garb(vec3 R, vec2 T, vec4 reg, float w){ float arm=step(.5,reg.x), leg=step(.5,reg.y), body=(1.-arm)*(1.-leg);
  float suit=uOn.w*(1.-arm*smoothstep(uCut.x-.03*w,uCut.x+.03*w,T.x))*(1.-leg*smoothstep(uCut.y-.03*w,uCut.y+.03*w,T.y))*(1.-body*smoothstep(COLLAR-.012*w,COLLAR+.012*w,R.x));
  float two=uOn.z*(1.-arm*smoothstep(.42-.03*w,.42+.03*w,T.x))*(1.-leg*smoothstep(.46-.03*w,.46+.03*w,T.y))*(1.-body*smoothstep(COLLAR-.035-.012*w,COLLAR-.035+.012*w,R.x));
@@ -22,12 +23,12 @@ vec4 garb(vec3 R, vec2 T, vec4 reg, float w){ float arm=step(.5,reg.x), leg=step
  float hood=uOn.x*body*smoothstep(COLLAR-.03-.012*w,COLLAR-.03+.012*w,R.x)*(1.-hole);
  float glove=uOn.y*arm*smoothstep(1.86-.03*w,1.86+.03*w,T.x); return vec4(suit,two,hood,glove); }`;
 export function wearMaterial(U) {
-  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, uFlex: F(new Float32Array(8)), uCut: F(new THREE.Vector4(1.93, 1.9, .005, 0)), uOn: F(new THREE.Vector4(1, 1, 0, 1)), uHoodMm: F(.005), uBreath: F(0), uSkin: F(new THREE.Vector3(...SKINS.light)), uHair: F(new THREE.Vector3(...HAIRS.brown)), uZip: F(1), uTint: F(new THREE.Vector3(.075, .08, .088)) },
+  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, uFlex: F(new Float32Array(8)), uCut: F(new THREE.Vector4(1.93, 1.9, .005, 0)), uOn: F(new THREE.Vector4(1, 1, 0, 1)), uHoodMm: F(.005), uBreath: F(0), uSkin: F(new THREE.Vector3(...SKINS.light)), uHair: F(new THREE.Vector3(...HAIRS.brown)), uZip: F(1), uHairLen: F(0), uTint: F(new THREE.Vector3(.075, .08, .088)) },
     vertexShader: SKIN + GARB + ` in vec4 aReg, aAng, aMore; in vec2 aT; uniform float uBreath; out vec3 vP, vN, vR, vT; out vec4 vReg, vAng; out float vBrow;
 void main(){ vec3 p=position, n=normalize(normal); vec4 g=garb(p,aT,aReg,1.); float body=(1.-step(.5,aReg.x))*(1.-step(.5,aReg.y));
  float br=body*smoothstep(-.02,.2,p.x)*(1.-smoothstep(.45,.54,p.x))*(.35+.65*smoothstep(.05,-.05,p.y));
 if(aReg.z>.5&&p.x>.66) p.z=sign(p.z)*mix(abs(p.z),min(abs(p.z),.0765),uOn.x);
- p+=n*(g.x*uCut.z+g.y*uCut.w+g.z*uHoodMm+g.w*.003+step(.5,aReg.y)*smoothstep(1.78,1.82,aT.y)*.0045+br*uBreath);
+ p+=n*(scalp(p,aReg)*uHairLen*(1.-g.z)+g.x*uCut.z+g.y*uCut.w+g.z*uHoodMm+g.w*.003+step(.5,aReg.y)*smoothstep(1.78,1.82,aT.y)*.0045+br*uBreath);
  mat4 sk=boneMix(); vec4 w=sk*vec4(p,1.); vP=w.xyz; vN=mat3(sk)*n; vR=position; vT=vec3(aT,aMore.y); vReg=aReg; vAng=aAng; vBrow=aMore.x; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: HEAD + light() + NOISE + GARB + ` uniform float uFlex[8]; uniform vec3 uSkin, uHair, uTint; uniform float uZip; in vec3 vP, vN, vR, vT; in vec4 vReg, vAng; in float vBrow; out vec4 col;
 float sq(float x){ return x*x; }
@@ -63,6 +64,7 @@ void main(){ vec3 N=normalize(vN), G=N, V=normalize(cameraPosition-vP), R=vR; fl
  else if(g.z>.5){ a=vec3(.033,.035,.039); gloss=.10; vec2 e=vec2((R.x-.703)/.084,R.z/.069); float rim=(1.-smoothstep(1.,1.16,dot(e,e)))*step(R.y,-.035), mid=smoothstep(.0035,.0015,abs(R.z))*step(.0,R.y+.02+(R.x-.74)*.9); a=mix(a,vec3(.022),rim); gloss=mix(gloss,.40,rim); a=mix(a,a*.5,mid*small); h-=.0004*mid*small; }
  else if(cloth>.5){ a=suit; }
  else { /* skin: a little redder where blood is near, lips, brows */ float n1=v3(R*70.), n2=v3(R*420.); a=uSkin*(.94+.12*n1)*(1.-.05*n2*small); vec3 blood=uSkin*vec3(1.02,.74,.70); float lip=smoothstep(.50,.78,vReg.w), flush=smoothstep(.55,.95,vReg.z)*smoothstep(-.02,-.09,R.y)*exp(-sq((R.x-.695)/.03))*smoothstep(.02,.05,abs(R.z)); a=mix(a,blood,.45*flush); a=mix(a,uSkin*vec3(.80,.48,.46),lip*.85); a=mix(a,uHair*1.4+.01,smoothstep(.60,.86,vBrow)*(.55+.45*v3(R*vec3(300.,300.,900.)))); a=mix(a,blood,.30*aw*smoothstep(2.28,2.4,tA)*step(0.,aA.y)); gloss=.20+.25*lip; wrap=.30; ao=.93; sheen=.25;
+  float hair=scalp(R,vReg)*step(.001,uHairLen); if(hair>.01){ float st=v3(vec3(R.z*900.,R.y*900.,R.x*70.)), cl=v3(R*55.); a=mix(a,uHair*(.55+.9*st)*(.8+.4*cl),smoothstep(.0,.6,hair)); gloss=mix(gloss,.35,hair); wrap=mix(wrap,.2,hair); h+=.0012*st*small*hair; }
   if(uOn.w<.5){ float tr=max(bw*step(R.x,.115),lw*step(tL,.40)); if(tr>.5){ a=vec3(.03,.05,.09)*(.9+.2*n2); gloss=.08; wrap=.08; h+=.0008*big*sq(sin(R.x*90.+wob))*lw; } } }
  a*=1.+(v3(R*1400.)-.5)*.30*tiny*step(.5,cloth+g.z+boot);
  /* the relief turns the normal: slopes of h across the picture */ { vec3 dx=dFdx(vP), dy=dFdy(vP); float hx=dFdx(h), hy=dFdy(h); vec3 r1=cross(dy,N), r2=cross(N,dx); float det=dot(dx,r1); vec3 gr=sign(det)*(hx*r1+hy*r2); N=normalize(abs(det)*N-gr); }

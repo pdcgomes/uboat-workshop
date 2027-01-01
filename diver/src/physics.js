@@ -1,7 +1,7 @@
 // One diver as a sum of parts: weight, lift, where both act, drag, and what follows from them. No drawing, no library. World: y up, 0 at the surface, metres; masses kg, volumes litres, forces newton.
 import { G, MIXES, pressure, density, amount, pressureOf, SURFACE } from './gas.js';
 import { makeBody, pose, POSTURES, LIMITS } from './body.js';
-import { suit, foam, CYLINDERS, shellVolume, BCDS, LEAD_AT, SMALL, tankY } from './kit.js';
+import { suit, foam, CYLINDERS, shellVolume, BCDS, LEAD_AT, SMALL, tankY, wears } from './kit.js';
 import { Breather } from '../template/src/seascape/breather.js';
 const { min, max, abs, sqrt, exp, hypot, cos, sin, PI } = Math, cl = (x, a, b) => min(b, max(a, x)), sst = x => { x = cl(x, 0, 1); return x * x * (3 - 2 * x); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -35,7 +35,7 @@ export class Diver {
     const T = this.body.len.trunk; for (const [k, x, r] of [['hips', .08, .12], ['belly', .44, .13], ['chest', .86, .14]]) { put(k, 'body', S[k].m, S[k].v, x * T, 0, 0, r); put('suit ' + k, 'suit', su.m * su.at[k], su.v * su.at[k] * f, x * T, 0, 0, r); } put('head', 'body', S.head.m, S.head.v, ...J.head, .12); put('lungs', 'lung', lungV * p * this.gasKg, lungV, T * .80, .005, 0, .12);
     limb('upperarm', 'shoulder', 'elbow', .577, .05); limb('forearm', 'elbow', 'wrist', .457, .04); limb('hand', 'wrist', 'hand', .6, .03); limb('thigh', 'hip', 'knee', .41, .08); limb('shank', 'knee', 'ankle', .446, .06); limb('foot', 'ankle', 'toe', .44, .04);
     const c = this.cyl; put('cylinder', 'tank', c.m + nTank * this.gasKg, this.shell, .21, tankY(c, this.set.bcd), 0, c.d / 2); for (const e of this.bc.parts) put(e.id, 'bcd', e.m, e.v, ...e.at, .1);
-    for (const e of SMALL) { let a = e.at, x, y, z; if (e.on) { const b = J[e.on], o = e.off || [0, 0, 0]; x = b[0] + o[0]; y = b[1] + o[1]; z = b[2] + o[2]; if (e.fin) { const d = J['fin' + e.on.slice(-1)]; x += d[0] * e.fin; y += d[1] * e.fin; } } else [x, y, z] = a; put(e.id, e.fin ? 'fin' : 'small', e.m, e.v + (e.foam || 0) * f, x, y, z, .05); }
+    const on = wears(this.set); for (const e of SMALL) { if (e.id === 'hood' && !on.hood || e.id.startsWith('glove') && !on.gloves) continue; let a = e.at, x, y, z; if (e.on) { const b = J[e.on], o = e.off || [0, 0, 0]; x = b[0] + o[0]; y = b[1] + o[1]; z = b[2] + o[2]; if (e.fin) { const d = J['fin' + e.on.slice(-1)]; x += d[0] * e.fin; y += d[1] * e.fin; } } else [x, y, z] = a; put(e.id, e.fin ? 'fin' : 'small', e.m, e.v + (e.foam || 0) * f, x, y, z, .05); }
     for (const [a, k] of LEAD_AT[this.set.place].at) put('lead', 'lead', lead * k, lead * k / 11.34, a[0], a[1], a[2], .05); P.length = n; return P;
   }
   /** Where the gas in the BCD is: the highest cells fill first, down to one common level. k: how far it gets there in this step. */
