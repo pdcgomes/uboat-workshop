@@ -24,4 +24,4 @@ export function stream(h, q, v0 = .5) { const I = impact(h, q, v0), s = share(h,
 /** Sizes of the bubbles: number falls as d^-1.5 up to the size that turbulence tears (some 1.5 to 2 mm across), then as d^-3.33. Draws one by volume, so that equal parcels of air can carry it. */
 export function size(rnd, d0 = 1.5e-3, lo = 3e-4, hi = 6e-3) { const a = Math.pow(d0, 2.5) - Math.pow(lo, 2.5), A = a / 2.5 * Math.pow(d0, 1.5), B = Math.pow(d0, 3.33) * (Math.pow(hi, .67) - Math.pow(d0, .67)) / .67, t = rnd() * (A + B); return t < A ? Math.pow(Math.pow(lo, 2.5) + t / A * a, .4) : Math.pow(Math.pow(d0, .67) + (t - A) / B * (Math.pow(hi, .67) - Math.pow(d0, .67)), 1 / .67); }
 /** How long a bubble lasts on the sea, by its diameter: mean in seconds. */
-export const lasts = d => .8 + 2.2 * Math.exp(-(((d - 2.5e-3) / 2.5e-3) ** 2));
+export const lasts = d => .6 + 1.8 * Math.exp(-(((d - 2.5e-3) / 2.5e-3) ** 2));
