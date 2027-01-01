@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. On the bench: hands that really hold inflator, knob and gauge, joined hands that live, fins side by side in the frog glide, a flutter kick at normal pace.",
-  "updated": "2027-01-01T20:29:40+00:00",
+  "updated": "2027-01-01T21:12:38+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -214,6 +214,18 @@
       "decision": "Hands interlocked at the waist is the first stance and gets the most care",
       "why": "Hard to make natural",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "decision": "The subtitles tell what the diver thinks, in the first person, with a voice for every skill",
+      "why": "It gives him character",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "decision": "All controls can be hidden; only the subtitles stay",
+      "why": "To enjoy the dive",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -270,6 +282,16 @@
     {
       "at": "2027-01-01T20:29:40+00:00",
       "text": "The fins' blades were drawn bent the wrong way; put right and checked. All checks of the hoses pass again; the hand leaves the clasp more calmly and comes back from the gauge the way it went. Joined hands renew their grip now and then.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T20:53:28+00:00",
+      "text": "The cord of the dump at the back is a limp line from a valve on the bladder to its knob; it was drawn as a stick up to the cylinder. The phone shows 31 fps again: to be looked at.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "text": "The dump's knob hangs free at a short cord. The diver thinks aloud: 250 lines, four voices. A button hides everything but the subtitles. The phone showed 59 fps.",
       "who": "Workshop"
     }
   ],

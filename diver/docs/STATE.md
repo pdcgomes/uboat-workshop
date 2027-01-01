@@ -177,3 +177,11 @@ Of the seven parts asked next, 1, 2 and 3 are done as far as told below; from 5 
 - Strips of the page itself from `waist` for the valves and the gauge after these changes: the checks start from all stances, the pictures looked at were the gauge from the eye only.
 
 **The blades were drawn bent the wrong way** (seen by the person on the flutter kick): the sums had it right, the drawing took the bend with the wrong sign, so on the kick down the tip went down instead of staying up behind. Put right in `figure.js`; `tests/fins.test.mjs` measures it on the drawn fin for flutter, frog, back kick and turn. Still different: the sums set the blade 25 degrees flatter than the sole, the drawn blade only 7.
+
+**The cord of the valve at the back** was one straight stick from the hip to a place up at the cylinder (seen by the person). Now the valve is a housing on the lower edge of the bladder and rises with it as it fills, and the cord is a limp line of fixed length (wing 20 cm, jacket 10) from there to the knob, which swings a little and hangs down when he is upright. Pulled, the slack goes first. Bubbles leave at the valve. In the sums the valve keeps its old place (`kit.js`), a few centimetres off.
+
+**The cord again:** the knob was held at a place beside the hip and the line moved between two fixed ends. Now the line (9.5 cm on the wing, 8 on the jacket) is fast at the valve alone, and the knob hangs at its end: weight, water and body move it (`figure.js`). The hand goes to where the knob hangs; only then is it held. The chain of `hoses.js` takes the water's pull five times too strongly for a free end; the cord gets its own share.
+
+**What he thinks** (`src/thoughts.js`): subtitles in the first person, 250 lines, a voice for every skill. It only listens to the mind and the sums. A number is said when the eyes have read it, never before. Warnings of the bench come first. Page Mind has a button for it. `node diver/tests/thoughts.test.mjs [skill]` prints three minutes of a life.
+
+**Hide all:** everything but the subtitles goes; a tap on the water (or Escape) brings it back; the key h does both.
