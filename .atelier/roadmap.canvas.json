@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T22:28:17+00:00",
+ "updated": "2027-01-01T22:30:10+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -263,6 +263,11 @@
      "name": "Then",
      "items": [
       {
+       "title": "Great white: bite in two movements, slow pass, light and air",
+       "state": "doing",
+       "note": "second after the humpback; then the pilot whale"
+      },
+      {
        "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves",
        "state": "doing",
        "note": "passed for pilot whale, dolphin, blue shark and humpback; other kinds to follow"
@@ -282,7 +287,7 @@
        "note": "swimming passed; body and skin after the whales"
       },
       {
-       "title": "Great white, hammerheads, bluefin tuna, porpoise, mauve stinger",
+       "title": "Hammerheads, bluefin tuna, porpoise, mauve stinger",
        "state": "todo"
       },
       {
@@ -1898,6 +1903,12 @@
    "decision": "The dive torch is built early: as a light in the water, seen from inside and from outside.",
    "why": "Wrecks, caves and the reef below 15 m all need it. At depth it is what brings the colours back.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-01T22:30:10+00:00",
+   "decision": "Of the big animals the great white comes second, after the humpback and before the pilot whale.",
+   "why": "A film of a bite and a close pass has come; it shows most of what its round needs.",
+   "by": "The user"
   }
  ],
  "log": [
