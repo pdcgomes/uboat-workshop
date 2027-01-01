@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T04:57:09+00:00",
+ "updated": "2027-01-01T07:09:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -697,7 +697,7 @@
       {
        "title": "Natural rock outlines from close up",
        "state": "doing",
-       "note": "In progress: shape built into the rock. Good from 1 to 5 m in the first pictures; the ledge from close up and the old places of the corals still to do."
+       "note": "Finished and tested; waits for its drawing time at the start view."
       },
       {
        "title": "Clownfish and their anemone",
@@ -1702,6 +1702,12 @@
    "at": "2027-01-01T04:57:09+00:00",
    "decision": "Shorter skins by distance stay out of the reef.",
    "why": "Measured: no gain. Corals are a third of a frame, so that is where to look next.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T07:09:45+00:00",
+   "decision": "Drawing time of two versions is compared with both open at once, measured in turn at the same places",
+   "why": "Single runs differ by more than what is being looked for; in turn the noise is about 1 %.",
    "by": "you"
   }
  ],
@@ -3577,6 +3583,18 @@
   {
    "at": "2027-01-01T04:57:09+00:00",
    "text": "Giant moray at home in the reef, two homes: fourth outside look not passed for one thing, the inside of the mouth is lit three times as bright as the cheek. Being mended."
+  },
+  {
+   "at": "2027-01-01T07:09:45+00:00",
+   "text": "Giant moray passed its outside review (mouth dark, head on its shadow, startle back to 33 cm in 1.1 s). Its preparation in the first minute cut from about 7 to 1.3 ms a frame. Full tests on the joint version running."
+  },
+  {
+   "at": "2027-01-01T07:09:45+00:00",
+   "text": "New rocks: the camera now keeps its distance from exactly the rock it shows. Every test as good as the live reef, but about 5 % slower to draw on average and 16 % at the start view. They wait until that is found."
+  },
+  {
+   "at": "2027-01-01T07:09:45+00:00",
+   "text": "Lighter corals: 10 to 26 % less drawing close to corals here, in two ways. Which is faster on a phone can only be measured on the phone. Haze and sun shafts take up to 18 % in wide views: looked at next."
   }
  ]
 }
