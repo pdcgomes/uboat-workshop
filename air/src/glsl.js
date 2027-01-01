@@ -7,7 +7,9 @@ export const SEA = `uniform sampler2D uDisp[3], uH; uniform vec3 uPatch; uniform
 vec2 inBox(vec2 p){ return vec2(p.x/${SPAN}.+.5,p.y/${SPAN}.); }
 float edge(vec2 t){ return smoothstep(0.,.08,t.x)*smoothstep(1.,.92,t.x)*smoothstep(1.,.92,t.y)*step(0.,t.y+.02); }
 float swell(vec2 p){ vec2 q=p+uScroll; return textureLod(uDisp[0],q/uPatch.x,0.).y+textureLod(uDisp[1],q/uPatch.y,0.).y+textureLod(uDisp[2],q/uPatch.z,1.).y; }
-float eta(vec2 p){ vec2 t=inBox(p); return swell(p)+textureLod(uH,t,0.).x*edge(t); }
+/* the hollow the stream presses in, with its raised rim. uPitF: foot, radius, depth */
+uniform vec4 uPitF; float pit(vec2 p){ vec2 e=(p-uPitF.xy)/uPitF.z; float r=dot(e,e); return r>9.?0.:uPitF.w*(1.5*r-1.)*exp(-r*1.15); }
+float eta(vec2 p){ vec2 t=inBox(p); return swell(p)+textureLod(uH,t,0.).x*edge(t)+pit(p); }
 `;
 export const WORLD = SKY_GLSL + WATER_GLSL + `uniform sampler2D uNoise; uniform float uLip, uWetness, uWide, uLevel; uniform vec3 uEye;
 vec3 day(float dep){ return exp(-uExt*max(dep,0.)*1.25); }

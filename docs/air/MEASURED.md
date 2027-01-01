@@ -40,11 +40,21 @@ Computing keeps the budget of 1.5 ms (2600 parcels, Medium). **The phone has not
 
 **Found wrong and mended** in two rounds: snowballs (each parcel drawn denser than its bubbles are; fine bubbles in one lump); a blurred white veil in place of foam; domes cut in half by the surface; the sea's underside missing; round bubbles; straight corners of the sheet at the lip; the stream not mirrored in the sea; foam too bright from below; air turned away when the parcels ran out.
 
+**Third round** (2 x old beside new: 1 m, 1 l/s and 1.6 m, 6 l/s).
+
+![old, new, old, new](img/old_new.jpg)
+
+Aimed at two photographs of our very case, looked at, not copied (Wikimedia Commons): *Wawona - pumping bilge water* (thin stream from a ship's side: a clear rope in the hull's colour with bright and dark lines, a see-through mound at the foot with small leaping drops, thin lace around it, the hull strongly mirrored) and *Tugboat Boss discharging ballast water* (thick stream: glittering lumps, ragged edge).
+- Stream: a sheet over the lip that gathers, overshoots and narrows again at the pace of a drop of its size; lines along it; waists that are never alike; thick ones grainy. No white patches.
+- Froth: grey-white, clearer where it is thin; domes flatten when seen along the water. `?light=overcast` for a grey sky.
+- Foot: a hollow with a raised rim, more rings. Water: mirrors sky and hull more, less black.
+- Cloud: each parcel goes its own depth and the stream fades out below; every bubble its own brightness.
+- Coarser picture on a slow phone: the canvas keeps its full size, edges are smoothed (`?scale=.5` shows the coarsest).
+- Cost of the drawing here: above +7 %, line +18 %, below +40 %; after that the white body was put back to a quarter of the size, where it costs about half. The law and the books are as before.
+
 **What looks wrong still**, worst first
-1. The stream's skin is noise, not braided ropes; a glaring patch remains below the lip; it casts no shadow.
-2. Thick streams (4 l/s and more): the far part of the cloud is smooth fog, since single bubbles are only a small share of what is there.
-3. The splash at the foot: some 50 to 100 single drops, no crown.
-4. Large bubbles turn and bend, but never split or join.
-5. The eye at the waterline: no drops on the glass, and a slope of water in front can hide the foot.
-6. From above the water by the hull is nearly black: true of a dark hull in clear water, but dull.
-7. No sound yet; the module counts what the sound would need (air per second, bursts).
+1. Thick streams from below: better, but still part fog.
+2. A single upright boil and no fingers of water at the foot, only drops.
+3. Large bubbles turn and bend, but never split or join.
+4. The thick stream has no holes or torn strings, as the photograph shows lower down.
+5. No drops on the glass at the waterline; no sound.
