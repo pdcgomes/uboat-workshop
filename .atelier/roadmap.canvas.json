@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T11:46:23+00:00",
+ "updated": "2027-01-01T11:52:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -642,8 +642,8 @@
       },
       {
        "title": "A buddy and other divers",
-       "state": "todo",
-       "note": "Divers with real buoyancy and trim: weight, lungs and suit decide how they float, breath by breath. Every position an experienced diver can hold: level, upright, on the back, head down, on the side. Frog kick, back kick, helicopter turn. Hand signals both ways, and a buddy who points things out. First on a bench."
+       "state": "doing",
+       "note": "Divers with real buoyancy and trim: weight, lungs and suit decide how they float, breath by breath. Every position an experienced diver can hold: level, upright, on the back, head down, on the side. Frog kick, back kick, helicopter turn. Hand signals both ways, and a buddy who points things out. First on a bench. In progress in a session of its own: a diver bench. The diver is handled like a new animal, with body, kit, physics, mind and behaviours. Buoyancy comes from lungs, suit, BCD, cylinder gas and lead. The kit is made of exchangeable pieces. Order: study, physics with tests, bench to play with buoyancy, full body and kit, mind, hand signals, dive computer."
       },
       {
        "title": "A diver with a body: the camera glides along things and never enters them, first on the reef, then at the boat and the animals",
@@ -1828,6 +1828,18 @@
    "decision": "The dive simulation gets real gas consumption, gas mixtures, gauges and a dive computer.",
    "why": "They are what a real dive is steered by.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-01T11:52:18+00:00",
+   "decision": "The diver gets a bench and a session of its own, starting today.",
+   "why": "It is a large piece of work that stands on its own.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-01T11:52:18+00:00",
+   "decision": "Diver: physics before looks. Shapes follow real equipment, without logos.",
+   "why": "Position and movement should follow from weight and lift; the repository is public.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3866,6 +3878,10 @@
   {
    "at": "2027-01-01T11:46:23+00:00",
    "text": "Morays: when turning back they sometimes rolled on themselves. Cause: the way went over the top when the target lay behind, and the direction of the back was worked out anew in every frame. Now they turn to the side, keep their bearing, and come into the door in a bow they can swim. 27 turn-backs and 16 hunts: fastest roll about 370 degrees a second (was over 10,000), always home, never in the rock. Also mended: a crash of the honeycomb moray at the low ledge. New on the bench with it: the soft skin, measured against film. Next: a deeper throat and a blunter head for the honeycomb moray."
+  },
+  {
+   "at": "2027-01-01T11:52:18+00:00",
+   "text": "Diver bench started. Humpback: the repaired tail dive is better in every measure and can go in; the leap moves better but its landing needs one more round. The new air beside the boat can be tried on the private page."
   }
  ]
 }
