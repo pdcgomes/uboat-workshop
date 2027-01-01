@@ -6,13 +6,13 @@ const { min, max, sin, PI, floor } = Math, sst = x => { x = min(1, max(0, x)); r
 export const STROKES = {
   /* frog: heels up with pointed feet, feet out and soles on the water, one whip from hip to blade, fins meet, glide stretched */
   frog: { T: 4.1, glide: 2.2, enter: .5, first: .82, lag: .045, R: {
-    hip: [[0, 1.9], [0.56, 20], [1.08, 29.8], [1.2, 18], [1.46, 13.2], [1.78, -1.1], [2, 1], [2.4, 2], [3.31, -2.6]],
-    knee: [[0, 39.5], [0.66, 88], [1.11, 114], [1.22, 112], [1.38, 96], [1.52, 70], [1.66, 53], [1.88, 38.3], [2.1, 27], [3.32, 28]],
-    ankle: [[0, -23.3], [0.51, -20.7], [1.09, -10], [1.29, 11], [1.56, 11], [1.82, -17], [2.1, -44], [2.3, -41.8], [3.18, -40]],
-    spread: [[0, 3], [0.63, 24.9], [1.06, 17.2], [1.26, 20.2], [1.45, 18.1], [1.75, 19.5], [2.13, -6.3], [2.21, 3.4], [3.48, 2]],
-    twist: [[0, -7.6], [0.53, -15.8], [1.04, 11.7], [1.29, 42], [1.51, 12.4], [1.71, -0.6], [2.21, -17.8], [2.53, -6.2]],
-    toe: [[0, 7.1], [0.5, 8.9], [0.93, 22.4], [1.3, 19.1], [1.55, 30.7], [1.76, 20.9], [1.91, -1.2], [2.03, -8.9], [3.55, 0.7]],
-    roll: [[0, 12.6], [1.19, -6.4], [1.53, 9.6], [1.98, 7.6], [2.36, -13.3]] },
+    hip: [[0, -8], [0.56, 20], [1.08, 22], [1.2, 18], [1.49, 13], [1.78, 2], [2, 1], [2.4, 2], [3.3, -5]],
+    knee: [[0, 42], [0.66, 88], [1.11, 114], [1.22, 112], [1.38, 96], [1.52, 70], [1.66, 53], [1.88, 34], [2.1, 27], [3.32, 28]],
+    ankle: [[0, -33], [0.54, -27], [1.09, -10], [1.29, 11], [1.56, 11], [1.82, -17], [2.1, -44], [2.3, -41], [3.24, -50]],
+    spread: [[0, 3], [0.58, 11], [1.08, 15], [1.31, 20], [1.48, 19], [1.75, 16], [2.13, -8], [2.21, 3], [3.48, 2]],
+    twist: [[0, -3], [0.55, -10], [1, 17], [1.27, 30], [1.51, 14], [1.74, -2], [2.17, -18], [2.55, -7]],
+    toe: [[0, -3], [0.55, 3], [1.04, 22], [1.32, 30], [1.55, 31], [1.73, 20], [1.91, 2], [2.07, -4], [3.53, 0]],
+    roll: [[0, 0], [1.21, -12], [1.46, 3], [1.99, 7], [2.3, -17]] },
     spine: { bend: [[0, 0], [1.05, 5], [1.35, 3], [1.68, -4.5], [2.15, -2.5], [3.2, -.5]] } },
   /* back kick: the feet are set quietly (ankles first, then toes out), then a long pull with the blades square to the way; the fins point before the legs go back */
   back: { T: 3.8, glide: 3.3, enter: 2.12, first: .85, lag: .07, R: {
@@ -29,9 +29,9 @@ export const STROKES = {
     hip: [[0, 14], [0.55, 20], [0.93, 4], [1.45, -1], [2.03, 18]], knee: [[0, 84], [0.55, 65], [0.93, 56], [1.46, 99], [2.05, 98]], ankle: [[0, -15], [0.45, -40], [1.01, 12], [1.41, 11], [2.03, -43]], spread: [[0, 9], [0.56, 4], [1.03, 37], [1.38, 6], [2.03, 6]], twist: [[0, 0], [0.54, 2], [1.01, 9], [1.39, 42], [2.01, 8]], toe: [[0, 2], [0.55, -7], [0.95, 37], [1.45, 30], [1.99, 7]], roll: [[0, 8], [0.96, 3], [1.41, -8], [2.01, 1]] },
     L: { hip: [[0, 16], [0.95, 26], [1.15, 17], [1.72, -11], [2.22, 24]], knee: [[0, 103], [0.93, 113], [1.15, 114], [1.72, 67], [2.22, 94]], ankle: [[0, -32], [0.91, -2], [1.2, 15], [1.7, -2], [2.14, -23]], spread: [[0, 13], [0.86, 10], [1.15, 20], [1.64, 9], [2.23, -4]], twist: [[0, -6], [0.87, 17], [1.15, 34], [1.72, 18], [2.38, -20]], toe: [[0, -10], [0.9, 28], [1.13, 23], [1.72, 14], [2.18, 1]], roll: [[0, -2], [0.9, -7], [1.87, -11], [2.24, 7]] },
     spine: { twist: [[0, 0], [.8, 5], [1.5, -3], [2.2, 0]] } },
-  /* the classic flutter, long legs from the hip: the thigh swings some 25 degrees round a middle that lies 4 degrees behind the body's line (it was 11: the legs looked high behind him), the knee gives most in the middle of the down stroke (30 degrees in all) and the leg comes up nearly straight; the ankle gives to the water a little behind the knee. It needs the blade set flatter than the sole (physics.js): else the water lifts the legs and the nose goes down */
+  /* the classic flutter, long legs from the hip: the thigh swings some 20 degrees round a middle that lies behind the body's line, the knee gives most in the middle of the down stroke (25 degrees in all) and the leg comes up nearly straight; the ankle gives to the water a little behind the knee. It needs the blade set flatter than the sole (physics.js): else the water lifts the legs and the nose goes down */
   flutter: { T: 1.7, long: true, even: true, lag: 0, R: {
-    hip: [[0, -13.5], [0.23, -1.3], [0.74, 8.1], [1.18, -1]], knee: [[0, 24.1], [0.42, 41.3], [0.73, 22.3], [0.95, 19.3], [1.44, 14.5]], ankle: [[0, -39.3], [0.37, -50], [0.74, -50], [1.16, -30.8], [1.51, -37.7]], spread: [[0, 4], [.8, 6]], twist: [[0, 0]], toe: [[0, -3], [.8, 3]], roll: [[0, 0]] },
+    hip: [[0, -23.8], [.37, -12.1], [.74, -3.1], [1.22, -13.9]], knee: [[0, 19], [.37, 34], [.71, 15], [1.0, 12], [1.45, 13]], ankle: [[0, -34], [.37, -50], [.75, -45], [1.15, -27], [1.5, -28]], spread: [[0, 4], [.8, 6]], twist: [[0, 0]], toe: [[0, -3], [.8, 3]], roll: [[0, 0]] },
     spine: { twist: [[0, -6.5], [.85, 6.5]] } },
   /* the beginner's kick: a bicycle. Knees come far up and push back, fast and uneven */
   bicycle: { T: 1.1, long: true, even: true, lag: 0, loose: .15, R: {

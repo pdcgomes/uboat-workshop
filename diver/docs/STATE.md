@@ -215,3 +215,5 @@ Four parts, each with a check that fails for the state before. Parting and meeti
 **Not looked at**
 - Back kick and turn on the page after the blade was drawn anew (the fins' check runs them). The fins on a standing diver close up. The computer's look from his own eye as a picture (the check casts lines; no picture from the eye). The glance on the page (pictures were of the long look). Woman, heavy build, jacket. The phone.
 - The recorder was run for the two frog movements and the flutter only.
+
+**Kicks taken back:** the frog and flutter found last (0daca38) felt jerky and aggressive to the person, and the body answered differently. They had been tuned for rocking, depth and holding force; nothing asked how they feel. Measured since (`node diver/tools/feel.mjs`): joint jolts near 2000 degrees/s2, pushes of 120 to 160 N, rolling at 50 to 67 degrees a second. `strokes.js` and its check are the ones from before. From now on a stroke is changed only with `feel.mjs` beside it, and a new one goes beside the old one to be compared, not in its place.
