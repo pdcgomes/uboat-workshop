@@ -14,7 +14,7 @@ const foot = () => .02 + s.v0 * Math.sqrt(2 * Math.max(.02, view.lip - view.leve
 function set() { s.flow = on ? flow / 1000 : 0; view.lip = fall; $('fo').textContent = fall.toFixed(2) + ' m'; $('wo').textContent = say(flow); }
 function step(dt) { s.fall = Math.max(.03, fall - view.level(0, s.at[1])); s.at[1] = foot(); air.sun = [view.u.uSunDir.value.x * .6, view.u.uSunDir.value.y * 1.25, view.u.uSunDir.value.z * .6]; air.eye = [cam.position.x, cam.position.y - view.u.uLevel.value, cam.position.z]; drops.step(dt, { lip: fall, foot: s.at, level: (x, z) => view.level(x, z), air, s, width: 1 }); air.step(dt); view.step(dt); }
 // at the waterline the eye floats with the swell, a little behind it
-let ride = null; function show() { orb.update(); const to = which === 'line' ? .5 * (view.level(cam.position.x, cam.position.z) + view.level(0, s.at[1])) + .01 : 0; ride = ride === null ? to : ride + (to - ride) * .3; cam.position.y += ride; view.draw(); cam.position.y -= ride; }
+let ride = null; function show(dt = 1 / 60) { orb.update(); const to = which === 'line' ? .5 * (view.level(cam.position.x, cam.position.z) + view.level(0, s.at[1])) + .01 : 0; ride = ride === null ? to : ride + (to - ride) * (1 - Math.exp(-dt / .045)); /* by time, not by picture: at a few fps it hung behind and looked through the swell */ cam.position.y += ride; view.draw(); cam.position.y -= ride; }
 function fit() { const c = $('c'), w = c.clientWidth, h = c.clientHeight; if (w && h) view.size(w, h, Math.min(devicePixelRatio || 1, num('dpr', 2))); }
 addEventListener('resize', fit); document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => look(b.dataset.v));
 $('fall').oninput = e => { fall = .2 * 15 ** +e.target.value; set(); }; $('flow').oninput = e => { flow = Q(+e.target.value); set(); }; $('run').onclick = e => { on = !on; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Flowing' : 'Stopped'; set(); }; $('slow').onclick = e => { slow = slow < 1 ? 1 : .2; e.target.setAttribute('aria-pressed', slow < 1); };
@@ -23,7 +23,7 @@ window.bench = { air, s, drops, view, cam, orb, look, set: o => { if ('fall' in 
 if (P.has('scale')) { view.scale = num('scale', 1); fit(); }
 air.drift[0] = .02; // the water by the hull is never quite at rest
 let last = 0, fps = 60, t1 = 0, wait = 3;
-function tick(t) { requestAnimationFrame(tick); const d = Math.min(.05, (t - (last || t)) / 1000); const real = (t - (last || t)) / 1000; last = t; if (document.hidden || d <= 0) return; fps += (1 / Math.max(real, .001) - fps) * .05; view.u.uShut.value = slow / 110; step(d * slow); show(); wait -= real;
+function tick(t) { requestAnimationFrame(tick); const d = Math.min(.05, (t - (last || t)) / 1000); const real = (t - (last || t)) / 1000; last = t; if (document.hidden || d <= 0) return; fps += (1 / Math.max(real, .001) - fps) * .05; view.u.uShut.value = slow / 110; step(d * slow); show(d); wait -= real;
   // when the phone cannot keep up the picture gets a little coarser, and finer again when it can
   if (wait < 0) { const S = view.scale; if (fps < 33 && S > .5) { view.scale = Math.max(.5, S * .85); fit(); wait = 2; } else if (fps > 56 && S < 1) { view.scale = Math.min(1, S * 1.08); fit(); wait = 5; } }
   if (t - t1 > 500) { t1 = t; const o = air.sum(); $('note').textContent = `${fps.toFixed(0)} fps · air ${air.ms.toFixed(1)} ms · cloud ${(o.deep * 100).toFixed(0)} cm deep · foam ${o.area.toFixed(2)} m²`; } }
