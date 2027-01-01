@@ -27,7 +27,7 @@ header a { text-decoration: none; padding-block: 12px; } header a:hover { text-d
 header nav { display: flex; gap: clamp(16px, 2.4vw, 36px); font-size: 16px; font-weight: 500; }
 
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 540px; display: flex; align-items: flex-end; overflow: hidden; color: #fff; background: #123; }
-.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 31% 50%; }
 .hero::before, .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(#04101c80, #04101c00); z-index: 1; }
 .hero::after { inset: auto 0 0; height: 55%; background: linear-gradient(#04101c00, #04101cb8); }
 .hero .in { position: relative; z-index: 2; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding-bottom: clamp(28px, 5vh, 56px); }
