@@ -24,14 +24,14 @@ export default function Page() {
           <div className="in">
             <h1>Undersea</h1>
             <div>
-              <p>A simulated ocean you can explore in your browser.</p>
+              <p>A simulated ocean, rendered in real time in your browser.</p>
               <p className="acts"><a className="go" href={REEF}>Dive the reef</a><a className="go clear" href={SUB}>Board the submarine</a></p>
             </div>
           </div>
         </section>
 
         <section className="lead in">
-          <p>Swim around a coral reef, or take a submarine out into the Atlantic. The waves, the light and the animals are all simulated live, so nothing you see is a recording.</p>
+          <p>Swim around a coral reef, or take a submarine out into the Atlantic. None of it is video. The waves, the clouds, the light and the animals are all drawn live, wherever you go.</p>
         </section>
 
         <section id="explore" className="doors" aria-label="Explore">
@@ -107,7 +107,7 @@ export default function Page() {
           </section>
 
           <footer className="in">
-            <p>Every picture on this page comes from the simulation. It’s built with <a href="https://threejs.org">three.js</a> and the code is on <a href={REPO}>GitHub</a>.</p>
+            <p>Every picture on this page was taken in the simulation. It’s built with <a href="https://threejs.org">three.js</a> and the code is on <a href={REPO}>GitHub</a>.</p>
             <p>U-boats were weapons. Tens of thousands of merchant seamen and most U-boat crews died in the war they were built for. Undersea shows the engineering and contains no Nazi symbols.</p>
             <p>Clouds based on <a href="https://github.com/takram-design-engineering/three-geospatial">@takram/three-clouds</a> (MIT). Water recording by Luftrum (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited). <a href={`${REPO}#credits-and-licences`}>All credits</a>.</p>
           </footer>

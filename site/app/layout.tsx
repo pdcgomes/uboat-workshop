@@ -6,7 +6,7 @@ const font = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font', d
 
 const site = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
-const description = 'A simulated ocean you can explore in your browser. Swim around a coral reef or take a submarine out to sea.';
+const description = 'A simulated ocean, rendered in real time in your browser. Swim around a coral reef or take a submarine out to sea.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
