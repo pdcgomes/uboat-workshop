@@ -1,7 +1,7 @@
 // How a wanted movement runs in time. Nobody moves a limb by chasing a goal: a movement is planned, from where the limb is and how fast it goes now, to a goal, in a set time, with a bell of pace that peaks a little before the middle. Plain sums, no drawing.
 const { min, max, abs, pow, sqrt, sin, cos, hypot, acos } = Math;
-/** The way of one stroke, 0 to 1 over u = 0 to 1: the fifth-order curve of least jerk, run on a clock that is a little ahead, so that the pace peaks at 39 % of the time and is 1.8 times the mean. */
-export const bell = u => { if (u <= 0) return 0; if (u >= 1) return 1; const w = pow(u, .8); return w * w * w * (10 - 15 * w + 6 * w * w); };
+/** The way of one stroke, 0 to 1 over u = 0 to 1: the fifth-order curve of least jerk, run on a clock that is a little ahead, so that the pace peaks at 43 % of the time and is 1.8 times the mean (a clock further ahead makes the start too hard). */
+export const bell = u => { if (u <= 0) return 0; if (u >= 1) return 1; const w = pow(u, .87); return w * w * w * (10 - 15 * w + 6 * w * w); };
 /** A bump, 0 at both ends and 1 in the middle, with no pace at the ends: for going a little too far and coming back. */
 export const bump = u => u <= 0 || u >= 1 ? 0 : 64 * u * u * u * (1 - u) * (1 - u) * (1 - u);
 /** Seconds a hand takes for a way of so many metres. */
