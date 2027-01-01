@@ -23,7 +23,7 @@ for (const bcd of ['wing', 'jacket']) for (const mm of [3, 7]) { const d = fit({
 // the rise lags behind the breath
 { const d = fit({ depth: 10 }); d.holdDepth = false; d.mode = 'hold'; d.lungV = d.mean; d.n.lung = d.mean * pressure(10); d.place(10, { bar: 200 }); const y0 = d.c[1]; d.mode = 'full'; let t1 = 0; run(d, 8, (d, t) => { if (!t1 && d.c[1] - y0 > .05) t1 = t; }); ok('full breath: 5 cm up only after, s', t1, .8, 3); ok('   after 8 s up, m', d.c[1] - y0, .5, 5); }
 // depth is not stable by itself: without any help it runs away from where it was even
-{ const go = s => { const d = fit({ depth: 10 }); d.holdDepth = false; d.mode = 'hold'; d.n.lung = (d.mean + .15) * pressure(10); d.v[1] = s * .04; run(d, 60); return d.c[1] + 10; }; ok('a push up goes on rising, m', go(1), .5, 11); ok('a push down goes on sinking, m', go(-1), -60, -.5); }
+{ const go = s => { const d = fit({ depth: 10 }); d.loose = 0; d.holdDepth = false; d.mode = 'hold'; d.n.lung = (d.mean + .15) * pressure(10); d.v[1] = s * .04; run(d, 60); return d.c[1] + 10; }; ok('a push up goes on rising, m', go(1), .5, 11); ok('a push down goes on sinking, m', go(-1), -60, -.5); }
 // runaway
 { const d = fit({ depth: 30 }); d.holdDepth = false; d.attitude = 'up'; run(d, 6); d.hands.inflate = 1; let v = 0, over = 0; run(d, 75, d => { v = Math.max(v, d.v[1] * 60); over = Math.max(over, d.out.over); }); ok('inflator stuck open, fastest rise, m/min', v, 30, 110, 'logged 34 from 4.7 m; told about 110 from 27 m'); ok('   over-pressure valve opened, bar litres/s', over, .1, 40); ok('   ends at the surface, m', d.depth, 0, .8); ok('   floats, not flies: speed', Math.abs(d.v[1]), 0, .2); }
 // valves need gas at the valve

@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. The diver in full body, suit and kit is on the bench and waits for a look on the phone.",
-  "updated": "2027-01-01T13:46:47+00:00",
+  "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
+  "updated": "2027-01-01T14:06:52+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -61,12 +61,12 @@
     {
       "id": "mind",
       "step": "Mind and behaviours",
-      "status": "not started"
+      "status": "in progress"
     },
     {
       "id": "hands",
       "step": "Hands and signals",
-      "status": "not started"
+      "status": "in progress"
     },
     {
       "id": "computer",
@@ -80,6 +80,12 @@
       "decision": "The air is the workshop's own: the reef's breath and the shared air module",
       "why": "One kind of air everywhere, no third kind of bubble",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T14:06:52+00:00",
+      "decision": "A diver is never still: small corrections of hands, fingers, legs and fins at all times",
+      "why": "It must feel alive and real",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -91,6 +97,11 @@
     {
       "at": "2027-01-01T13:46:47+00:00",
       "text": "Skinned body, suit, head, kit, hoses and live dials in place of the simple figure. Second round: hoses no longer jump, sharper edges, face, hands, fins and jacket.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T14:06:52+00:00",
+      "text": "Kicks that push real water, four skills, eight signs, wishes of its own, small movements all the time. Arms can no longer bend the wrong way.",
       "who": "Workshop"
     }
   ]

@@ -35,3 +35,14 @@ All in progress. Steps 1 to 4 of the order of work are there: study, physics, be
 - The sand is flat; landing stirs nothing up. Mixes change only the weight of the gas.
 
 **Next:** the phone: pace and looks. Then step 5, strokes.
+
+## Step 5, mind and movement (1 January, in progress)
+
+- `src/strokes.js`, `tools/strokes.mjs`: frog kick, back kick, helicopter turn, flutter kick as paths of the joints. Way and turn come only from the push of the fins on the water (`physics.js`, thin plates that bend). The paths were found by a search inside the limits of the joints. Frog .24 m/s with glides, back .20, turn 15 degrees a second on the spot.
+- `src/mind.js`: four skills, wishes of its own, eight signs, instruments, going down and up at a safe pace, the 5 m stop, low on air. It has only breath, buttons, fins, hands and eyes.
+- `physics.js` `live()`: nobody is ever still. Ankles, knees, hands and head answer the force it costs to stay, each side for itself, over a slow unrest, with a shift now and then. It is real movement: it has mass and pushes water.
+- `person.js`: bones never change their length (poses are mixed as directions), `human()` keeps shoulder, elbow and the turn of the upper arm inside what a body can do, wrists bend 65 degrees at most, finger bones hang on one another.
+- `look.js` `Silt`: the fins' wash stirs up sand, with the reef bench's grains.
+- Checks: `tests/mind.test.mjs`.
+
+**Wrong:** `tests/hoses.test.mjs` fails in the turns between attitudes: the octopus hose stretches by a tenth and dips 2 cm into the shoulder, since the arms move more freely. A raised right arm lifts the breathing hose over the shoulder. The thumb in the sign "up" leans to one side. The gauge console stays at the hip when it is looked at. No buddy yet. Limbs that swing do not push the trunk back, only the water does.
