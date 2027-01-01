@@ -1,5 +1,7 @@
 # How a diver reaches: inflator, two dumps, computer, gauge
 
+**Correction from the person, counts before all below:** the gauge is never dropped. He carries it back to its place at the hip, clips or tucks it, feels that it holds, and only then the fingers open. It does not swing home by itself. The inflator is led back in the same way, and a cord is let go only when it is slack.
+
 **[M]** measured in copy `judge1` (strips `judgework/h/inf, sho, rea, com, gau.png`; path in `skin.mjs`). **[S]** source, at the end. All the rest is my own judgement as a watcher of divers; the points are solved for our arm lengths (.305, .27 m) so they can be reached, but not tried in the figure.
 
 Body frame: x to the head, y to the back, **out** = to the left side (our z negative). Left shoulder (.50, 0, out .19). A point is the **wrist**. Shoulder = upper arm from the trunk line (0 to the feet, 90 straight before the chest). "In" = toward the middle line.
