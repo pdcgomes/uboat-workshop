@@ -16,7 +16,7 @@ export const ATTITUDES = { level: [[1, 0, 0], [0, 1, 0], 'trim'], up: [[.08, 1, 
 export class Diver {
   constructor(o = {}) {
     this.set = { body: {}, water: 1.025, mix: 'air', mm: 5, cut: 'full', cylinder: 'al12', bcd: 'wing', lead: 6, place: 'split', ...o }; this.P = []; this.C = { a: 0 }; this.kit();
-    this.seed = 7; const rnd = () => (this.seed = this.seed * 16807 % 2147483647) / 2147483647; this.lung = new Breather({ outs: [3.5, 3.9, 4.3], rnd }); this.lung.on = true; this.mode = 'normal'; this.hands = { inflate: 0, shoulder: 0, rear: 0 };
+    this.seed = 7; const rnd = () => (this.seed = this.seed * 16807 % 2147483647) / 2147483647; this.lung = new Breather({ outs: [3.5, 3.9, 4.3], rnd }); this.lung.on = true; this.mode = 'normal'; this.hands = { inflate: 0, shoulder: 0, rear: 0 }; this.open = { inflate: 0, shoulder: 0, rear: 0 }; this.contact = { inflate: 0, shoulder: 0, rear: 0 }; this.figure = false; this.stuck = 0;
     this.q = [0, 0, 0, 1]; this.c = [0, -10, 0]; this.v = [0, 0, 0]; this.w = [0, 0, 0]; this.turnI = [0, 0, 0]; this.joint = { ...POSTURES.trim }; this.attitude = 'level'; this.holdTrim = true; this.holdDepth = true; this.want = null; this.lean = 0; this.bias = 0; this.biasI = 0; this.floor = 1e3; this.kick = new Kick(); this.loose = 1; this.restless = 0; this.tilt = 0; this.heading = 0; this.sense = { late: .12, sure: 1, room: 1 }; this.gaze = { yaw: 0, pitch: null }; this.side = { L: {}, R: {} }; this.fid = { t: 2, who: 'L', k: 0 }; this.push = [0, 0, 0]; this.t = 0; this.acc = 0; this.out = { valve: 0, mouth: 0, over: 0 }; this.place(o.depth ?? 10, { bar: o.bar ?? null });
   }
   /** Take the cards again after a change of kit. Amounts of gas stay. */
@@ -50,7 +50,7 @@ export class Diver {
   flow(name) { const h = dot(back(this.q, [0, 1, 0]), this.bc.valves[name]), d = h - this.gasLow; if (d <= 0 || this.bcdV < 1e-6) return 0; return RATES.valve * sqrt(2 * (this.rho * 1e3 * G * d + this.over * 1e5) / (this.gasKg * 1e3 * this.pBcd)) * 1000 * sst(d / .03); }
   step(dt) { this.acc = min(this.acc + dt, .25); const h = 1 / 120; while (this.acc >= h - 1e-9) { this.tick(h); this.acc -= h; } }
   tick(dt) {
-    this.t += dt; const n = this.n, L = this.body.lungs, R = RATES, pM = pressure(-this.c[1], this.rho), a = this.hands;
+    this.t += dt; const n = this.n, L = this.body.lungs, R = RATES, pM = pressure(-this.c[1], this.rho), wish = this.hands, C = this.figure ? this.contact : null, a = this.open; /* hands: what is wanted. With a body that is seen, a valve opens only when its hand is there and has pressed (contact); without one, at once */ a.inflate = max((C || wish).inflate, this.stuck || 0); a.shoulder = (C || wish).shoulder; a.rear = (C || wish).rear;
     // --- what the diver wants: depth by the mean of the breath, and the trim
     let bias = 0; if (this.holdDepth && this.want !== null) { /* what is felt comes late, and with little practice it comes very late */ const S = this.sense, k = 1 - exp(-dt / S.late); S.y = (S.y ?? -this.c[1]) + (-this.c[1] - (S.y ?? -this.c[1])) * k; S.v = (S.v || 0) + (-this.v[1] - (S.v || 0)) * k; const e = S.y - this.want + (S.stray || 0) * (sin(this.t * .19) + .6 * sin(this.t * .083 + 2)), v = S.v; this.biasI = cl(this.biasI + e * dt * .05, -.9, .9); if (abs(this.biasI + e) > 2) this.biasI *= 1 - dt * .2; bias = cl((1.1 * e + 8 * v) * S.sure + this.biasI, -1.3 * S.room, 1.6 * S.room); } else this.biasI *= 1 - dt; this.bias += cl(bias - this.bias, -dt, dt);
     // --- breath: gas goes from the cylinder to the lungs and from the lungs to the water
