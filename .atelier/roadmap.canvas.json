@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2026-12-31T23:45:18+00:00",
+ "updated": "2027-01-01T00:23:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3519,6 +3519,14 @@
   {
    "at": "2026-12-31T23:45:18+00:00",
    "text": "Smoother anemone is in the reef: it is made ready before one arrives, a slow phone lets fewer arms touch, the clownfish's back fin is whole. On the test machine the anemone's share of the work per picture fell from about 50 to 6 ms on arrival."
+  },
+  {
+   "at": "2027-01-01T00:23:52+00:00",
+   "text": "First study of shaped terrain done: a trial site of 120 by 80 m with wall, overhang, sand gully and fallen blocks, and a first dive map. Way chosen: one plain body of the whole site, and today's detail in squares of 8 m near the diver."
+  },
+  {
+   "at": "2027-01-01T00:23:52+00:00",
+   "text": "Ray, fifth look: nothing wrong any more, wave right; two small things left. Next step for speed ready and in test: about a third less work per picture when holding still."
   }
  ]
 }
