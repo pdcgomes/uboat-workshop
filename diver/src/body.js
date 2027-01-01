@@ -19,7 +19,7 @@ export function makeBody({ mass = 80, height = 1.8, fat = .17, sex = 'm', age = 
 }
 /** Joint angles in degrees. Limits are a healthy adult's. */
 export const LIMITS = { hip: [-20, 120], knee: [0, 140], ankle: [-50, 20], shoulder: [-45, 180], elbow: [0, 145], neck: [-45, 60], spread: [0, 40] };
-export const POSTURES = { trim: { hip: 12, knee: 88, ankle: -18, shoulder: 118, elbow: 62, neck: 42, spread: 11 }, long: { hip: 4, knee: 14, ankle: -42, shoulder: 20, elbow: 25, neck: 30, spread: 6 }, stand: { hip: 14, knee: 26, ankle: -12, shoulder: 32, elbow: 82, neck: 6, spread: 9 } };
+export const POSTURES = { trim: { hip: 12, knee: 88, ankle: -18, shoulder: 118, elbow: 62, neck: 42, spread: 11 }, long: { hip: 4, knee: 14, ankle: -42, shoulder: 12, elbow: 16, neck: 30, spread: 6 }, stand: { hip: 14, knee: 26, ankle: -12, shoulder: 32, elbow: 82, neck: 6, spread: 9 } };
 /** Where the joints are. Turning is about z: 0 points to the feet (-x), plus turns toward the belly (-y). */
 export function pose(body, a) {
   const L = body.len, J = {}, d = t => [-cos(t * D), -sin(t * D), 0], add = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];

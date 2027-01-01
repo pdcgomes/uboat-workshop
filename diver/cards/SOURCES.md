@@ -8,4 +8,4 @@ Only public-domain or CC0 material is in this folder.
 
 `body.bin` is made by `tools/bake_body.py` from those files. The tool folds the bones, cuts the feet off, and thins the mesh with pyfqmr (a tool only, nothing of it is in the file).
 
-All kit (cylinder, regulator, BCD, fins, mask, computer, gauge) is built here from plain shapes, modelled after published dimensions and photographs that were looked at and measured, never copied. No logos, no brand lettering.
+All kit (cylinder, regulator, BCD, fins, mask, computer, gauge) is built here from plain shapes, modelled from knowledge of the products and their published dimensions; no photographs were fetched. No logos, no brand lettering.

@@ -5,7 +5,7 @@
   "status": "In progress. Study, physics and a first bench with a simple figure are there. Full detail is next.",
   "updated": "2027-01-01T12:11:08+00:00",
   "links": [ { "label": "Where it stands", "path": "diver/docs/STATE.md" }, { "label": "The study", "path": "diver/docs/STUDY.md" } ],
-  "stats": [ { "label": "Checks of the physics", "value": "72 of 72", "tone": "success" } ],
+  "stats": [ { "label": "Checks of the physics", "value": "73 of 73", "tone": "success" } ],
   "needsYou": [ { "id": "try-bench", "title": "Try the bench on the phone", "detail": "Does the weight feel right when you inflate, dump and breathe? What fps does the last line show?" } ],
   "plan": [
     { "id": "study", "step": "Study of the numbers", "status": "done" },
