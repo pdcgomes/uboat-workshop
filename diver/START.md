@@ -12,5 +12,10 @@ In progress. The diver is handled like one more animal: a **card** (data), a **f
   - `diver.js`, `touch.js`: the camera as a diver with a body of .07 m: glides along things, never enters them.
 - In the main tree: `src/bench/breath.js` the finer breath. Branch `air-study`, folder `air/`: one shared air module for boat, whales and divers.
 
+## The diver itself
+- `docs/STUDY.md` the numbers · `docs/STATE.md` where it stands · `index.html` the bench · `tests/physics.test.mjs` the checks
+- `src/gas.js`, `body.js`, `kit.js`, `physics.js`: plain sums, no drawing · `look.js` water, sand, line · `figure.js` the simple figure · `overlay.js` forces and graph · `bench.js` the page
+- `src/diverair.js`, `air/`: the air is the workshop's own. Breath: the reef's `plume.js`. Gas from the BCD: the shared module of branch `air-study`. No third kind of bubble.
+
 ## Wishes that hold for all work here
 Realism first; fake what can be faked, simulate what must be. Closer shows more. Nothing flickers, snaps or repeats. All changes smooth. Movement is judged as strips over time and live, never from one picture. Numbers are checked against a source. The maker does not judge the own work. 30 fps or more on a phone held upright, 60 is the aim.

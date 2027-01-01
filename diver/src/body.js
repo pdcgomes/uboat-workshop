@@ -1,5 +1,5 @@
 // The human body as segments: mass, volume without lung air, and where each one is for a given posture. Body frame: x to the head, y to the back (up when lying level), z to the right hand. Metres from the middle of the hips.
-const { sin, cos, PI } = Math, D = PI / 180;
+const { sin, cos, PI } = Math, D = PI / 180, cl01 = x => Math.min(1, Math.max(0, x));
 /** Mass shares and centres after de Leva 1996 (men); densities after Dempster 1955, the trunk takes what is left so that the whole has the body's own density. */
 export const SHARES = { head: .0694, chest: .1596, belly: .1633, hips: .1117, upperarm: .0271, forearm: .0162, hand: .0061, thigh: .1416, shank: .0433, foot: .0137 };
 const DENSE = { head: 1.11, upperarm: 1.07, forearm: 1.13, hand: 1.16, thigh: 1.05, shank: 1.09, foot: 1.10 };
@@ -25,6 +25,6 @@ export function pose(body, a) {
   const L = body.len, J = {}, d = t => [-cos(t * D), -sin(t * D), 0], add = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];
   J.hips = [0, 0, 0]; J.waist = [L.trunk * .36, .004, 0]; J.chest = [L.trunk * .72, .012, 0]; J.neck = [L.trunk * 1.06, .022, 0]; const n = a.neck * D; J.head = [J.neck[0] + .145 * cos(n * .5), J.neck[1] + .145 * sin(n * .5), 0]; J.look = [cos(n), sin(n), 0];
   for (const s of [-1, 1]) { const e = s < 0 ? 'L' : 'R', out = Math.tan(a.spread * D); J['hip' + e] = [0, 0, L.hip * s]; let t = d(a.hip); J['knee' + e] = add([0, 0, (L.hip + L.thigh * out) * s], t, L.thigh); t = d(a.hip - a.knee); J['ankle' + e] = add(J['knee' + e], t, L.shank); J['ankle' + e][2] = (L.hip + L.thigh * out + .03) * s; const f = d(a.hip - a.knee + 90 + a.ankle); J['toe' + e] = add(J['ankle' + e], f, L.foot); J['fin' + e] = f;
-    J['shoulder' + e] = [L.trunk * .98, -.005, L.shoulder * s]; let u = d(a.shoulder); J['elbow' + e] = add([L.trunk * .98, -.005, (L.shoulder + .05) * s], u, L.upperarm); u = d(a.shoulder + a.elbow); J['wrist' + e] = add(J['elbow' + e], u, L.forearm); J['wrist' + e][2] = (L.shoulder - .03) * s; J['hand' + e] = add(J['wrist' + e], u, L.hand); }
+    J['shoulder' + e] = [L.trunk * .98, -.005, L.shoulder * s]; let u = d(a.shoulder); J['elbow' + e] = add([L.trunk * .98, -.005, (L.shoulder + .05) * s], u, L.upperarm); u = d(a.shoulder + a.elbow); J['wrist' + e] = add(J['elbow' + e], u, L.forearm); J['wrist' + e][2] = (L.shoulder + .05 - .125 * cl01((a.shoulder - 20) / 90)) * s; J['hand' + e] = add(J['wrist' + e], u, L.hand); J['hand' + e][2] -= .035 * s * cl01((a.shoulder - 20) / 90); }
   return J;
 }

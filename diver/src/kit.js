@@ -18,7 +18,7 @@ export const BCDS = {
   wing: { name: 'Wing and plate', lift: 18, cells: ring(), high: .035, parts: [{ id: 'plate', m: 2.7, v: .34, at: [.24, .135, 0] }, { id: 'harness', m: .9, v: .5, at: [.22, .05, 0] }, { id: 'bladder', m: 1.3, v: 1.15, at: [.235, .18, 0] }], valves: { shoulder: [.49, .25, -.14], rear: [-.01, .24, -.10] }, est: 'split of the masses' },
   jacket: { name: 'Jacket', lift: 17.3, cells: vest(), high: .05, parts: [{ id: 'shell', m: 2.1, v: 1.9, at: [.22, .06, 0] }, { id: 'frame', m: .9, v: .8, at: [.24, .12, 0] }, { id: 'pad', m: .2, v: .6, at: [.24, .11, 0] }], valves: { shoulder: [.51, .09, -.13], rear: [-.02, .10, -.16] }, src: 8 } };
 /** Lead: shares by place. */
-export const LEAD_AT = { belt: { name: 'Belt', at: [[[.06, -.05, 0], 1]] }, pockets: { name: 'Pockets', at: [[[.13, -.04, .17], .5], [[.13, -.04, -.17], .5]] }, trim: { name: 'Shoulders', at: [[[.46, .17, .09], .5], [[.46, .17, -.09], .5]] }, split: { name: 'Split', at: [[[.06, -.05, 0], .7], [[.46, .17, .09], .15], [[.46, .17, -.09], .15]] } };
+export const LEAD_AT = { belt: { name: 'Belt', at: [[[.06, -.05, 0], 1]] }, pockets: { name: 'Pockets', at: [[[.13, -.04, .17], .5], [[.13, -.04, -.17], .5]] }, trim: { name: 'Shoulders', at: [[[.46, .17, .09], .5], [[.46, .17, -.09], .5]] }, split: { name: 'Split', at: [[[.06, -.05, 0], .6], [[.46, .17, .09], .2], [[.46, .17, -.09], .2]] } };
 /** Small kit. on: a joint of the body, else at. */
 export const SMALL = [
   { id: 'first stage', m: .57, v: .07, at: [.60, .24, 0], src: 6 }, { id: 'second stage', m: .22, v: .13, on: 'head', off: [.05, -.10, 0], est: 1 }, { id: 'octopus', m: .22, v: .13, at: [.22, -.13, .10], est: 1 }, { id: 'hoses', m: .55, v: .33, at: [.42, .05, .10], est: 1 },

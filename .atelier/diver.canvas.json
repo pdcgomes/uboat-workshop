@@ -1,0 +1,21 @@
+{
+  "template": "workstream",
+  "title": "The diver",
+  "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
+  "status": "In progress. Study, physics and a first bench with a simple figure are there. Full detail is next.",
+  "updated": "2027-01-01T12:11:08+00:00",
+  "links": [ { "label": "Where it stands", "path": "diver/docs/STATE.md" }, { "label": "The study", "path": "diver/docs/STUDY.md" } ],
+  "stats": [ { "label": "Checks of the physics", "value": "72 of 72", "tone": "success" } ],
+  "needsYou": [ { "id": "try-bench", "title": "Try the bench on the phone", "detail": "Does the weight feel right when you inflate, dump and breathe? What fps does the last line show?" } ],
+  "plan": [
+    { "id": "study", "step": "Study of the numbers", "status": "done" },
+    { "id": "physics", "step": "Physics as plain sums", "doneWhen": "Published figures are met, a right-weighted diver holds 5 m with an empty BCD", "status": "done" },
+    { "id": "bench", "step": "Bench with a simple figure", "doneWhen": "It is a joy to play with on the phone", "status": "in progress", "note": "Built, not yet tried on the phone" },
+    { "id": "body", "step": "Body, suit and kit in full detail", "status": "not started" },
+    { "id": "mind", "step": "Mind and behaviours", "status": "not started" },
+    { "id": "hands", "step": "Hands and signals", "status": "not started" },
+    { "id": "computer", "step": "Dive computer with a published decompression model", "status": "not started" }
+  ],
+  "decisions": [ { "at": "2027-01-01T12:11:08+00:00", "decision": "The air is the workshop's own: the reef's breath and the shared air module", "why": "One kind of air everywhere, no third kind of bubble", "by": "Owner" } ],
+  "log": [ { "at": "2027-01-01T12:11:08+00:00", "text": "First bench: inflate, dump, breathe, change kit and water, see forces and the last minute as lines.", "who": "Workshop" } ]
+}

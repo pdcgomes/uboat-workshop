@@ -1,0 +1,24 @@
+// The air that leaves the diver, all with what the workshop has: a breath is one of the reef's packed breaths (plume.js), gas from the valves of the BCD are parcels of the shared air module (air.js), and both are drawn by the breath's own bubble skin.
+// Nothing is made here: the physics says how many litres leave, where and when. Heights: 0 is the surface, as in both of them.
+import { Plume } from '../template/src/seascape/plume.js'; import { Swell } from '../template/src/seascape/swell.js'; import { Air, Burst } from '../air/air.js'; import { rng } from '../template/src/seascape/rand.js'; import { pressure } from './gas.js';
+const MOST = 1100, WIDE = 8, GRAINS = 7; /* as in plumeroof.js */
+export class DiverAir {
+  constructor(r, scene, U, url) {
+    const swell = this.swell = new Swell({ swell: { high: .05, period: 6, toward: 20 }, current: { toward: 25, speed: .03 } }), p = this.plume = new Plume({ U, scene, r, B: new Map(), gap: () => 9 }, null, { swell, rnd: rng(17), bob: false });
+    this.air = new Air({ most: 700, grains: GRAINS, seed: 5 }); this.air.plain = true; this.air.drift = swell.stream; /* two places where gas can leave: the valve in use, and the over-pressure valve */ this.src = [0, 1].map(() => this.air.add(new Burst({ air: 0, last: 1e9, width: .035, speed: .5, dir: [0, 1, 0], hold: .15, sizes: [1.5e-3, 7e-3, 3.5e-2] })));
+    this.born = new Float32Array(700); this.left = 0; this.L = { n: 0, A: new Float32Array(MOST * WIDE), step() { }, add() { return false; } }; this.ready = false; this.eye = { fov: 40, aspect: .9 };
+    p.open(url).then(() => { /* the physics breathes; the plume only plays what is told */ p.B = { on: true, step: () => 0, phase: '', left: 0 }; p.L = this.L; /* it was made for the breather's own view and sent the air .3 m forward, round what one looks at; seen from outside it stays by the cheeks */ const m = p.mesh.material; m.vertexShader = m.vertexShader.replace('f=.30*smoothstep', 'f=.05*smoothstep'); m.needsUpdate = true; this.ready = true; });
+  }
+  /** Lengths of the packed breaths, so that the physics breathes out just as long. */
+  get outs() { return this.plume.h.list.map(o => o.blow); }
+  /** mouth, valve, over: places in the world; yaw: where the face looks. */
+  step(dt, d, { mouth, yaw, valve, over, cam }) {
+    if (!this.ready) return; const P = this.plume, p = pressure(d.depth, d.rho), flow = d.out.mouth / p, h = P.h.list; if (this.tied !== d) { this.tied = d; d.lung.outs = this.outs; d.lung.last = -1; }
+    this.swell.set(P.t + dt, Math.max(2, d.floor)); this.left -= dt; const eye = [mouth[0] - Math.sin(yaw) * .08, mouth[1] + .12, mouth[2] + Math.cos(yaw) * .08];
+    if (flow > .22 && this.left <= 0) { /* a breath begins: the packed one nearest in litres, made a little larger or smaller to fit */ const span = d.mode === 'deep' ? 3.6 : 1.7, V = d.mode === 'normal' || d.mode === 'deep' ? Math.max(.5, (d.lungs_ = (d.lung.was - d.lung.goal) * span)) : Math.max(.6, d.lungV - d.body.lungs.residual - .25); let k = 0, best = 9; h.forEach((o, i) => { const q = Math.abs(Math.log(V / o.litres)) + (i === this.was ? .25 : 0); if (q < best) { best = q; k = i; } }); this.was = k; const s = Math.min(1.22, Math.max(.78, Math.cbrt(V / h[k].litres))); P.at = [...mouth, yaw]; P.rim = .42; P.start(k, s); for (const o of P.S) o.part = 0; this.left = h[k].blow * Math.sqrt(s) * .96; }
+    P.step(dt, { on: true, eye, yaw, cam: { fov: cam.fov, aspect: .9, position: cam.position, matrixWorld: cam.matrixWorld, updateMatrixWorld() { } }, top: 0 });
+    // gas from the valves, in cubic metres a second
+    const [a, b] = this.src; a.at = [valve[0], Math.min(-.02, valve[1]), valve[2]]; a.air = d.out.valve / p / 1000; b.at = [over[0], Math.min(-.02, over[1]), over[2]]; b.air = d.out.over / p / 1000; a.body = b.body = d.v; if (this.air.n || a.air || b.air) this.air.step(dt); this.hand(dt); }
+  /** The parcels as loose bubbles for the plume's skin; on the way up they grow. */
+  hand(dt) { const { p, q, r, most } = this.air, A = this.L.A, k = this.air.n * GRAINS > MOST ? MOST / (this.air.n * GRAINS) : 1; let n = 0; for (let i = 0; i < most && n < MOST - GRAINS; i++) { const a = i * 4; if (!q[a + 2]) continue; if (q[a] <= dt * 1.01) this.born[i] = p[a + 1]; if (q[a + 3] >= 0) continue; const s = q[a + 1], c = Math.max(1, Math.round(q[a + 2] * k)), grow = Math.cbrt((10.1 - this.born[i]) / (10.1 - p[a + 1])), w = r[a + 2] * 1.5, d = p[a + 3] * grow; for (let j = 0; j < c; j++) { const u = s * 91.7 + j * 2.39996, e = Math.sqrt((j + .5) / c) * (j ? 1 : .3), t = q[a] * (1.5 + 2 * s) + j; A.set([p[a] + w * e * Math.cos(u) + .004 * Math.sin(t * 5), p[a + 1] + w * .8 * Math.sin(u * 1.7), p[a + 2] + w * e * Math.sin(u) + .004 * Math.cos(t * 4.3), d * (.7 + .5 * ((s * 37 + j * .618) % 1)), d < .004 ? .7 : d < .009 ? .45 : .28, (s + j * .377) % 1, Math.min(1, q[a] * 12 + .2), 0], n * WIDE); n++; } } this.L.n = n; }
+}
