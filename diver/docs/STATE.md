@@ -250,3 +250,27 @@ The first try met the judge's numbers level with the arm let down to the sand an
 
 **Not looked at**
 - The glance upright as a strip. Woman, heavy build, jacket. The phone.
+
+## Joined hands part and meet without fingers passing through each other (in progress)
+
+**Built**
+- The way out of each other and back in is worked out once, as the hold itself was (`tools/part.mjs`, stored in `src/clasp.js` as `part`): seven key poses from the hold to open hands 6 mm clear, each with every joint, place and attitude of both hands, found step by step so that the fingers straighten while the hands draw back along them and no finger bone passes through another, at the step and on the way to it; then five even steps of 1.2 cm further back. `node diver/tools/part.mjs check`: along the whole way never more than the hold itself presses (2.0, 3.1, 4.1 mm for bare, 3 mm, 5 mm, with nothing that gives), .2 to .6 mm from the fourth step on, 26 to 28 mm clear at the end.
+- The movement goes along these poses on a smooth curve (`clasp.js` `onWay()`, `figure.js` `clKey()`), at an even pace by the length of the way. A hand that is wanted elsewhere (valve, gauge, computer, sign, another stance) stays until the hands have come apart and are at rest (.85 s), and only then leaves; the sign's or the look's clock waits as long. Coming back, both hands wait 4 cm short with loosely curled fingers until both are there, then slide in and into each other (.35 s and .95 s). A hand comes to the other along its own fingers, from behind and below. The renewing of the grip goes along the same way (28 mm apart, 1 s each way).
+- Upright the arm left the wrist 2 to 8 mm short of its place in the pair, so the joined hold lay 5 to 7 mm through: what is missing is made up slowly while the hands lie joined (upright only; level the hold is as it was: 2.9 mm as it lies, by `tests/hold.test.mjs`, as before). Upright it now lies 3.7 mm through, the wrists 167.6 mm apart (level 168.7).
+- Found on the way and put right, because it made valves fail: what was left of the thumb's circling in joined hands stayed in the grip of a valve, a few degrees one time and none the next; with 3.7 degrees the thumb's pad was off its button, fingers lay 2 to 3 mm in the inflator, and in thick gloves the valve never opened. It now belongs to joined hands only.
+- Out of joined hands a new shape of the fingers begins from an open hand, not from a fist.
+
+**Checks**
+- New: `tests/part.test.mjs`, 88 lines, all hold; the state before fails with 17 to 25 mm. Every picture from the wish until the hands are joined again: fingers through each other at most 4 mm beyond what glove and flesh give; no hand in the trunk; apart when the hand leaves; joined again within 3 s. Inflator, sign and renewing; level and upright; waist and ahead; bare, 3 mm and 7 mm.
+- `tests/wait.test.mjs` holds (72). The waiting hand turns to its place only when its partner has gone by (.4 s later), its fingers curl in .42 s.
+
+**Does not hold**
+- `tests/reach.test.mjs`, 3 of 33 lines, from the waist: "second peak of the wrist's pace" 49, 42 and 55 in a hundred (it stood at 15, 42 and 22). The check counts the wrist's pace from the wish: the parting is now a movement of its own before the reach, so there are two bells with a rest between. The check is left as it is.
+- It takes longer: from the wish to the touch 2.03 s at the inflator, 2.12 at the knob, 2.23 at the gauge (were about 1.2 to 1.5 from the waist); gas flows after 2.5 s (was 1.6). .85 s of it is the parting.
+- Largest jolt of the arm's joints, degrees a second squared, before and now: the left hand to the inflator and back, from the waist level 10133 and 11109, upright 1861 and 2413; from hands ahead level 3822 and 6671, upright 208050 and 11349. A sign with the right hand: about 1400 before, 2400 to 3200 now. Renewing: about 140 before (the arms hardly moved), 390 to 400 now. Fingers: 123888 before and 72820 now at the inflator, 225000 and 106416 at a sign, 7664 and 1245 at the renewing. The arm's jolts are higher than before where there was no parting movement before; they fall with a slower parting (1 s gave 1872 upright and 10038 level at the inflator) at the price of more waiting.
+
+**Seen**
+- Strips close up of parting and meeting at the inflator, level from below and upright from ahead, 3 mm gloves: the hands slide apart along their fingers and back; the picture is too small under the chest to judge single fingers.
+
+**Not looked at**
+- Parting for a sign, the gauge, the computer and a change of stance as pictures; bare hands and thick gloves as pictures; hands joined ahead as pictures. The phone.
