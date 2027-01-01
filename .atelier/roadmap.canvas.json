@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T09:40:04+00:00",
+ "updated": "2027-01-01T09:43:04+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3743,6 +3743,10 @@
   {
    "at": "2027-01-01T09:40:04+00:00",
    "text": "Air study started on a machine of its own: nature in numbers, what the boat does today, one module for every source, and a bench with a drain falling onto the waterline."
+  },
+  {
+   "at": "2027-01-01T09:43:04+00:00",
+   "text": "Humpback plan now has air from start to finish; the same leap will be shown from below as its second step. Repairs of the leap itself (fall, jerks, bend of the body, tail dive) started a day early."
   }
  ]
 }
