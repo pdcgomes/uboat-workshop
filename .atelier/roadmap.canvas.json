@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T22:00:34+00:00",
+ "updated": "2027-01-01T22:15:14+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1892,6 +1892,12 @@
    "decision": "The website lives in site/ and carries the simulation with it.",
    "why": "One repository and one deploy: a visitor goes from the page straight into the sea, and always gets the version on main.",
    "by": "The workshop, open to your correction"
+  },
+  {
+   "at": "2027-01-01T22:14:35+00:00",
+   "decision": "The dive torch is built early: as a light in the water, seen from inside and from outside.",
+   "why": "Wrecks, caves and the reef below 15 m all need it. At depth it is what brings the colours back.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3974,6 +3980,10 @@
   {
    "at": "2027-01-01T22:00:34+00:00",
    "text": "Website: the opening film, the storm and the rough sea are in. The first screen now says that everything is rendered in real time. What is left is putting it on Vercel."
+  },
+  {
+   "at": "2027-01-01T22:14:35+00:00",
+   "text": "Wreck look studied from eight short scenes: light, torch beams, silt, growth, and how trained divers hold themselves and kick. Written down for the wrecks and handed to the diver session."
   }
  ]
 }
