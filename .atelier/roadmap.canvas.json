@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T03:26:21+00:00",
+ "updated": "2027-01-01T04:57:09+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1696,6 +1696,12 @@
    "at": "2027-01-01T03:26:21+00:00",
    "decision": "Places where animals lie or live are searched beforehand and shipped with the reef, not on the phone.",
    "why": "The search is the same every time and costs most at the moment a person starts to swim.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T04:57:09+00:00",
+   "decision": "Shorter skins by distance stay out of the reef.",
+   "why": "Measured: no gain. Corals are a third of a frame, so that is where to look next.",
    "by": "you"
   }
  ],
@@ -3559,6 +3565,18 @@
   {
    "at": "2027-01-01T03:26:21+00:00",
    "text": "Ray and speed step joined. Fish behave as in today's reef. Held back: the ray's one-off search for places to lie costs about 5 ms a frame just when one starts to swim, so the places will travel with the reef instead."
+  },
+  {
+   "at": "2027-01-01T04:57:09+00:00",
+   "text": "Reef updated: the blue-spotted ribbontail ray lives there (two of them), the anemone's arms bend softly and evenly, and there is less work in every frame. Measured against the version before: script about a third less at rest, 245 to 138 and 226 to 126 ms at two stops on the test machine; drawing equal or slightly less."
+  },
+  {
+   "at": "2027-01-01T04:57:09+00:00",
+   "text": "New rock outlines joined onto that version (turf within 0.7 % of today's); whole test series running."
+  },
+  {
+   "at": "2027-01-01T04:57:09+00:00",
+   "text": "Giant moray at home in the reef, two homes: fourth outside look not passed for one thing, the inside of the mouth is lit three times as bright as the cheek. Being mended."
   }
  ]
 }
