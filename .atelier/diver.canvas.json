@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
-  "updated": "2027-01-01T15:07:43+00:00",
+  "updated": "2027-01-01T17:07:50+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -132,6 +132,11 @@
     {
       "at": "2027-01-01T15:07:43+00:00",
       "text": "Judge's round 0: mean 2.3 of 10, none passes. Causes: no trunk, movement that starts and stops in one picture, one clock for all joints, exact copies, effect before cause.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T17:07:50+00:00",
+      "text": "Movement layer built: planned strokes, spine and shoulder blades, joints one after another, hand before effect, new kicks, life in bouts. Round 1 is with the judge.",
       "who": "Workshop"
     }
   ],
