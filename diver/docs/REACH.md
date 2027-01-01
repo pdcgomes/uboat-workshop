@@ -73,7 +73,7 @@ Gas leaves only where it is highest. Common teaching: go upright, stretch the ho
 
 **(b) Hose up, head up 30° or upright**
 1. Body: head up at least 30° (beginner goes to 50 to 60°), 1.2 to 1.8 s.
-2. Takes the inflator as in 2. Thumb already on the **grey** button.
+2. Takes the inflator as in 2. Forefinger already on the deflate button.
 3. Elbow goes out and up first, hand follows past the jaw: wrist .50, -.24, .25 → .62, -.10, .27 → .72, .02, .27. Elbow .48, -.03, .49 → .61, -.16, .44. 1.0 s. Blade up 3.5 cm. Shoulder 105, elbow 140: hand beside and behind the ear, **above** the shoulder. Hose without a bend: a kink keeps the gas in [S1].
 4. Palm faces ahead, thumb up. Presses 1 to 3 s. Bubbles at the inflator's mouthpiece. Looks up at it.
 5. Down in 1.0 s along the same way.
