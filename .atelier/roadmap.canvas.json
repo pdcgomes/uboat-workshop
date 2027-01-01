@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T12:10:08+00:00",
+ "updated": "2027-01-01T12:12:40+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3890,6 +3890,10 @@
   {
    "at": "2027-01-01T12:10:08+00:00",
    "text": "Honeycomb moray on the bench: teeth hidden in a quiet breath, back line runs on without a hump, stronger folds, quieter eye. Both morays: no second round on the way home when a diver is near (77 s down to 33 s in the worst case of before). Left: gaze at the diver, lying in one hole, yawn skin, own holes in the reef."
+  },
+  {
+   "at": "2027-01-01T12:12:40+00:00",
+   "text": "Diver: study, physics with 72 checks and a first bench to play with buoyancy are ready. The figure is still simple. Next, from Saturday: full body, suit and kit."
   }
  ]
 }
