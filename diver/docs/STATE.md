@@ -2,7 +2,7 @@
 
 All in progress. Steps 1 to 4 of the order of work are there: study, physics, bench, and body, suit and kit in detail.
 
-**To see it:** serve `diver/` and open `index.html` (`?bare`: no buttons, moved by hand with `__go(seconds)`, `__shot({ a, e, d })`). Checks: `node diver/tests/physics.test.mjs`, 73 of 73 pass.
+**To see it:** serve `diver/` and open `index.html` (`?bare`: no buttons, moved by hand with `__go(seconds)`, `__shot({ a, e, d })`). Checks: `node diver/tests/physics.test.mjs` (73), `node diver/tests/mind.test.mjs` (44), `node diver/tests/hoses.test.mjs wing` and the same with `jacket` (36 each): all pass.
 
 **How it hangs together**
 - `src/physics.js` `Diver`: every 1/120 s the parts are added up (`build`), the gas finds its level in the BCD (`level`), and weight, lift, drag, sand and the small force of fins and hands move the body. `weigh()`, `rightLead()`, `place()` are questions to the same sum. Swapping a card: change `d.set`, call `d.kit()`.
@@ -56,3 +56,38 @@ All in progress. Steps 1 to 4 of the order of work are there: study, physics, be
 - Cost, software drawing, same close view: a picture took 93 ms before the new textures and 166 ms after (10 texture looks in the suit, 10 in the kit; software drawing is slow at these, a phone's chip is not, but this is not measured). Shader text: suit 23 900 characters (20 500 before), kit 15 900 (14 700). 15 textures in all, at most 7 in one shader.
 
 **Wrong or not done in this round:** the life where the skeleton does not reach (shoulders rising with the breath, toes, fingers one by one) is not added. The gauge comes up before the chest, not before the mask: its hose is 80 cm. The knit shows as ribs from one side and fades on slanted faces. Bare skin was changed but not looked at in the shorty. The sun behind, in front and beside was looked at only at 1.5 m and .6 m. Where leg panel meets trunk panel at the hip there is still a hard edge in the tone. D rings and buckles get no shade of their own.
+
+## Movement after the first verdict (in progress)
+
+`docs/MOVEMENT.md` is the verdict of a judge of anatomy and of movement under water, with the bar. This round rebuilt how everything moves. It is not judged yet: the maker does not score the own work. `node diver/tools/motion.mjs <folder>` records every movement and prints each rule and each line of the bar as held or not (`check_all.txt`); `python3 diver/tools/motion.py <folder>` draws the strips.
+
+**What is new**
+- `src/motor.js`: a wanted movement is a planned stroke, never a chase. `Track`: a number that goes from where it is, at the pace it has, to a goal in a set time, with a bell of pace that peaks at 43 % of the time; it can go a little too far and settle. `Turn`: the same for attitudes; on a new goal the old movement fades out from its own pace. `Spring`: only for what the body answers to forces. `Script`: things one after the other.
+- `src/arm.js`: an arm is a plan. Shoulder blade, upper arm, elbow, forearm turn, wrist bend and each finger have their own clock. The wrist goes on a nearly straight way (its direction from the shoulder and its distance are mixed, the arm is solved from them). Reaches lie in layers, so a second goal follows the first without a stop. The hand's attitude is the forearm's frame, a turn about the forearm and a bend of the wrist: it cannot flip. All limits are soft. A held hand floats and stays behind what the body does. At rest: bouts of sculling (a turn of the forearm, the wrist behind it), fingers one by one; a beginner paddles.
+- Low back (`body.js` `pose()`, `person.js`): the chest with plate and cylinder is the frame; pelvis and legs bend, lean and turn against it about the waist, and the physics feels it. Hard kit rides on the chest, the belt on the pelvis. The neck takes 45 % of the head's turn, the head can lean.
+- `physics.js`: posture, head and the attitude wanted go by strokes. A change of attitude travels on a planned way; the head goes first, the knees come under before the body stands up, in a roll the chest leads the pelvis. What holds the attitude unseen is 15 Nm at most (30 while the whole body is turned on purpose, more only when it is far off). Limbs that swing turn the trunk the other way. The arms as drawn go back to the physics (mass and drag). The blade of a fin is a damped spring. For a valve the body turns so that the valve is the highest point.
+- Cause before effect (`figure.js`): the left hand goes to where the inflator or the knob of the cord hangs in that picture, closes, and only then is the thing one with the hand. A finger presses (or the hand pulls) and the valve opens .08 s later (`d.contact`; without a figure `d.hands` opens at once, as the tests need). A short tap is kept and given as one burst when the hand is there. The hand stays for 3.5 s. The console is taken the same way. The corrugated hose of the wing is longer now (60 cm) and comes over the shoulder to the chest ring, so the inflator lies on the left chest where a hand can find it.
+- `src/strokes.js`: every joint of a kick has its own key times; curves are rounded so that no pace changes hard; the glide is part of the round, stretched, with the fins together, and never frozen; the legs enter from the hover and return to it as one stroke; left and right differ in time, size and shape; no two rounds are alike; the low back takes part. `bicycle` is the beginner's own kick. `tools/strokes.mjs` tries a stroke in the sums and searches near it.
+- Life (`physics.js` `live()`, `mind.js` `glance()`): the breath moves the low back and the shoulders; a small drift; bouts with pauses (a flick of a fin, a shift of the knees, scissors when upright, constant work for a beginner). The head rests on something for 1 to 4 s and then moves, the eyes a moment before it; the head goes 78 % of the way and is held against what the trunk does.
+- Signs, looks and instruments are done anew from the verdict: look first, pumps from the elbow that fade, a knock that touches, two fingers at the own mask and then the arm to the place, the computer with a bent elbow and a straight wrist, the gauge taken at the hip.
+
+**Changed on purpose, against the plan or the tests**
+- The valve at the shoulder is opened by a pull on the hose (4 cm), and the gas leaves at the shoulder. Lifting the inflator above the shoulder was tried: with this hose the hand has to go round its own shoulder joint, and the arm turned faster than an arm can.
+- `tests/hoses.test.mjs`: a hose the left hand goes for or holds rides on the hand as on a fitting; its last two points and the forearm of that hand are not counted then.
+- `tests/mind.test.mjs`: each stroke is tried at the size the mind now kicks it with.
+- `body.js`: legs can come 8 degrees toward each other (fins meet); the neck's stop is 68 degrees (was 60); upright the knees are bent 41 degrees and the feet point.
+- The bell's clock is u^.87 (peak at 43 %), not u^.8: the earlier peak makes the start too hard.
+
+**What the recorder says does not hold yet** (numbers in the maker's report of this round)
+- Frog kick: the trunk still pitches 6 to 7 degrees in a round (bar 5) and the pace is .09 to .32 m/s, mean .17 (asked .26): the glide loses more pace in these sums than the verdict assumes. Only 15 Nm hold the trim against the kick now.
+- What holds the attitude unseen is above 10 Nm in the kicks and in changes of attitude (15 and 30). The limbs move with a change of attitude now, but they do not make it.
+- Pace changes of the upper arm and the elbow are above the rule's 6 in reaches to the own chest and hip (8 to 16).
+- Overshoot at the end of a change of pitch is under 1 degree (asked 4 to 10).
+- Rule 6 (the trunk turned back by an arm) is at the lower edge: .2 to .6 degrees.
+
+**Not looked at**
+- The phone. Cost on this machine, no drawing: mind .01 ms, physics .16 ms, figure 1.3 ms a picture, of which the hoses take 1 ms as before.
+- Strips of every movement with the skin: only rest, frog kick, level to up, the signs at their hold and the inflator were looked at, small.
+- The heavy build, the woman, the shorty; the jacket only in the checks.
+- Fingers round the inflator and the console close up; the knob of the cord is a ball on a straight line.
+- Long stretches with a mind of its own.
