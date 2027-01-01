@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T22:55:27+00:00",
+ "updated": "2027-01-01T23:11:58+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4007,6 +4007,10 @@
   {
    "at": "2027-01-01T22:55:27+00:00",
    "text": "Great white on the Animal bench: new bite in two movements, lower jaw first, then the upper jaw with gum and folds, and a slow opening while passing. All tests met. Still to come: turning aside after the bite, air cloud, light on the flank."
+  },
+  {
+   "at": "2027-01-01T23:11:58+00:00",
+   "text": "Humpback: the leap's landing is mended, 5 red marks of 71 left (16 before). Seen with skin, the long flippers lie against the body in the air; photographs show one standing well out. One small round for that in progress before it is shown."
   }
  ]
 }
