@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. Round 2 is judged: 6.1 of 10. Next: hands that really hold, joined hands that live, a gauge that can be read, and the flutter kick's pace.",
-  "updated": "2027-01-01T19:04:29+00:00",
+  "status": "In progress. On the bench: hands that really hold inflator, knob and gauge, joined hands that live, fins side by side in the frog glide, a flutter kick at normal pace.",
+  "updated": "2027-01-01T19:51:38+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -34,9 +34,14 @@
       "tone": "success"
     },
     {
-      "label": "Checks of the hoses",
-      "value": "72 of 72",
+      "label": "Checks of the grips",
+      "value": "108 of 108",
       "tone": "success"
+    },
+    {
+      "label": "Checks of the hoses",
+      "value": "65 of 72",
+      "tone": "warning"
     }
   ],
   "needsYou": [
@@ -255,6 +260,11 @@
     {
       "at": "2027-01-01T19:04:29+00:00",
       "text": "Judge's round 2: hands up from about 3.5 to 5.7, interlocked hands upright and bare 7, hand on wrist 7. Mean over the old columns 6.1. The hand gets to inflator, knob and gauge but does not hold them, joined hands do not live, and the gauge cannot be read from his own eye. Ten corrections are in work.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T19:51:38+00:00",
+      "text": "Grips worked out skin to skin: thumb on the button, fingers round the inflator, the knob between thumb and forefinger; no gas before the finger is there. The gauge is turned to the eyes and held by its edges. Joined hands live. The fin's blade is set as a real one: flutter .45 m/s (was .27). Frog glide with the fins side by side. Found and mended: from interlocked hands no valve opened. Seven checks of the hoses and one of the reaches do not pass yet.",
       "who": "Workshop"
     }
   ],

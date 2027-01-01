@@ -152,3 +152,7 @@ Correction 2 (fingertips of the interlock, `src/clasp.js`, `tools/clasp.mjs`) is
 **Not looked at**
 - Strips of the changed frog, back kick and turn beyond one strip each of frog (from above) and flutter (from the side). Woman, heavy build, jacket. The phone.
 - The recorder was not run whole after these steps; its old lines about contact are not to be trusted (the new checks measure by name).
+
+**Found when looking at it on the page:** the grips worked only when the hands had been open before. From interlocked hands, the usual stance, the free hand's code loosened the fingers the valve's grip had just shaped, so the pad never came to its button and neither Inflate nor a dump ever opened. Put right in `figure.js`: joined hands open first (.18 s), then the hand leaves, and the fingers belong to the valve until it is done. `tests/grip.test.mjs` now starts from all five stances (`node diver/tests/grip.test.mjs waist`).
+
+**Does not pass since then, to be put right:** `tests/hoses.test.mjs` (wing 3, jacket 4 of 36): coming back from the gauge to another stance the left forearm passes through the gauge hose for less than .1 s, and with the jacket the corrugated hose dips 17 mm into the trunk at the rear dump. `tests/reach.test.mjs` (1 of 15): the hand turns 305 degrees a second on the way to the inflator, the test allows 300, the bar is 250. From interlocked hands the wrist's pace has a second peak of 20 to 38 % in the reaches (bar 15); the test starts from open hands and does not see it.
