@@ -1,7 +1,7 @@
-// A block near the eye, square by square: far squares from the coarser list, those within some metres from level 0, those within 1.5 m from the finest list (wornbake.js; turf has its roots on that one, and is thin beyond), and within an arm's length broken once more where they are seen at a slant (chips.js). All squares have the same border points in every list, so any may lie beside any.
+// A block near the eye, square by square: far squares from the coarser list, those within some metres from level 0, those within about 1 m from the finest list (wornbake.js; turf has its roots on that one, and is thin beyond), and within an arm's length broken once more where they are seen at a slant (chips.js). All squares have the same border points in every list, so any may lie beside any.
 // A block stays one drawn body; only while squares change there are more, some coming, some going, for half a second.
 import * as THREE from '../../vendor/three.module.min.js';
-export const LAYS = [[1.5, 2], [2.6, 1]], SPAN = .45, ARM = 1, AGAIN = .22; /* metres to the nearest point of a square, and what it shows then: 0 mid, 1 level 0, 2 finest (3 chips); seconds of a change; how far chips reach; how far the eye goes before they are made anew */
+export const LAYS = [[1.1, 2], [2.6, 1]], SPAN = .45, ARM = 1, AGAIN = .22; /* metres to the nearest point of a square, and what it shows then: 0 mid, 1 level 0, 2 finest (3 chips); seconds of a change; how far chips reach; how far the eye goes before they are made anew */
 let hand = null, ids = 0; const who = new Map(), hire = () => { if (hand !== null) return hand; try { hand = new Worker(new URL('./chips.js', import.meta.url), { type: 'module' }); hand.onmessage = e => who.get(e.data.id)?.got(e.data); hand.onerror = () => { hand = false; }; } catch { hand = false; } return hand; };
 export class Near {
   /** b: a block of GroundView with b.s.near. first: makes the copy that only fills the depth. */

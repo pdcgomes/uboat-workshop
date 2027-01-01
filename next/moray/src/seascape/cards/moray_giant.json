@@ -17,5 +17,5 @@
   "home": { "out": [0.31, 0.40], "deep": 0.10, "turn": 28, "rise": [15, 45], "near": 1.0, "close": 0.6, "back": 0.09, "again": 0.045, "flee": 0.95, "sink": 0.085, "press": 0.021 },
   "colour": {
     "ground": ["#745741", "#6f6245", "#7b7a64", "#664d3d"], "body": ["#4e3b2e", "#4b3f31", "#524a39", "#483527"], "belly": "#7d6b59", "spot": "#17130f", "pale": "#a48f70",
-    "gill": "#07080a", "lip": "#7d6c58", "iris": "#443a37", "irisOut": "#38291b", "mouth": "#5d6475", "throat": "#1c080a", "tooth": "#e9e6da", "fin": "#b9a988" }
+    "gill": "#07080a", "lip": "#7d6c58", "iris": "#443a37", "irisOut": "#38291b", "mouth": "#75666e", "throat": "#1c080a", "tooth": "#e9e6da", "fin": "#b9a988" }
 }
