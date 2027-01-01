@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T07:09:45+00:00",
+ "updated": "2027-01-01T07:33:26+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1709,6 +1709,18 @@
    "decision": "Drawing time of two versions is compared with both open at once, measured in turn at the same places",
    "why": "Single runs differ by more than what is being looked for; in turn the noise is about 1 %.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-01T07:33:26+00:00",
+   "decision": "Nothing is deliberately hidden and nothing is pointed out: how hard an animal is to spot follows from the animal and its habitat",
+   "why": "That is how a dive is: one never knows what one will see, and has to pay attention and explore.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-01T07:33:26+00:00",
+   "decision": "One button Places opens a list of animals and places to jump to",
+   "why": "A button for each would run out of room on a phone; a new guest now takes one line.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -3595,6 +3607,14 @@
   {
    "at": "2027-01-01T07:09:45+00:00",
    "text": "Lighter corals: 10 to 26 % less drawing close to corals here, in two ways. Which is faster on a phone can only be measured on the phone. Haze and sun shafts take up to 18 % in wide views: looked at next."
+  },
+  {
+   "at": "2027-01-01T07:33:26+00:00",
+   "text": "Giant moray live in the reef: two at home in the rock. Full tests as good as the version before, no slower at the start."
+  },
+  {
+   "at": "2027-01-01T07:33:26+00:00",
+   "text": "A film of a breathing moray has come. Breathing rate was right (about 25 a minute); the yawn is far too small and is being corrected from measurements."
   }
  ]
 }
