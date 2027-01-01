@@ -19,12 +19,12 @@ export function makeBody({ mass = 80, height = 1.8, fat = .17, sex = 'm', age = 
 }
 /** Joint angles in degrees. Limits are a healthy adult's. */
 export const LIMITS = { hip: [-20, 120], knee: [0, 140], ankle: [-50, 20], shoulder: [-45, 180], elbow: [0, 145], neck: [-45, 60], spread: [0, 40] };
-export const POSTURES = { trim: { hip: 12, knee: 88, ankle: -18, shoulder: 118, elbow: 62, neck: 58, spread: 11 }, long: { hip: 4, knee: 14, ankle: -42, shoulder: 12, elbow: 16, neck: 30, spread: 6 }, stand: { hip: 14, knee: 26, ankle: -12, shoulder: 32, elbow: 82, neck: 6, spread: 9 } };
+export const POSTURES = { trim: { hip: 12, knee: 88, ankle: -18, shoulder: 118, elbow: 62, neck: 58, spread: 11 }, long: { hip: 4, knee: 14, ankle: -42, shoulder: 12, elbow: 16, neck: 30, spread: 6 }, stand: { hip: 14, knee: 26, ankle: -12, shoulder: 14, elbow: 104, neck: 6, spread: 9 } };
 /** Where the joints are. Turning is about z: 0 points to the feet (-x), plus turns toward the belly (-y). */
 export function pose(body, a) {
   const L = body.len, J = {}, d = t => [-cos(t * D), -sin(t * D), 0], add = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];
   J.hips = [0, 0, 0]; J.waist = [L.trunk * .36, .004, 0]; J.chest = [L.trunk * .72, .012, 0]; J.neck = [L.trunk * 1.206, -.02, 0]; /* the middle of the neck: the head's middle is .145 m beyond, as in the mesh */ const n = a.neck * D; J.head = [J.neck[0] + .145 * cos(n * .5), J.neck[1] + .145 * sin(n * .5), 0]; J.look = [cos(n), sin(n), 0];
   for (const s of [-1, 1]) { const e = s < 0 ? 'L' : 'R', out = Math.tan(a.spread * D); J['hip' + e] = [0, 0, L.hip * s]; let t = d(a.hip); J['knee' + e] = add([0, 0, (L.hip + L.thigh * out) * s], t, L.thigh); t = d(a.hip - a.knee); J['ankle' + e] = add(J['knee' + e], t, L.shank); J['ankle' + e][2] = (L.hip + L.thigh * out + .03) * s; const f = d(a.hip - a.knee + 90 + a.ankle); J['toe' + e] = add(J['ankle' + e], f, L.foot); J['fin' + e] = f;
-    J['shoulder' + e] = [L.trunk * .98, -.005, L.shoulder * s]; let u = d(a.shoulder); J['elbow' + e] = add([L.trunk * .98, -.005, (L.shoulder + .05) * s], u, L.upperarm); u = d(a.shoulder + a.elbow); J['wrist' + e] = add(J['elbow' + e], u, L.forearm); J['wrist' + e][2] = (L.shoulder + .05 - .125 * cl01((a.shoulder - 20) / 90)) * s; J['hand' + e] = add(J['wrist' + e], u, L.hand); J['hand' + e][2] -= .035 * s * cl01((a.shoulder - 20) / 90); }
+    J['shoulder' + e] = [L.trunk * .98, -.005, L.shoulder * s]; let u = d(a.shoulder); J['elbow' + e] = add([L.trunk * .98, -.005, (L.shoulder + .05) * s], u, L.upperarm); u = d(a.shoulder + a.elbow); J['wrist' + e] = add(J['elbow' + e], u, L.forearm); const inw = Math.max(cl01((a.shoulder - 20) / 90), cl01((a.elbow - 65) / 40)); /* hands come toward each other when the arm is forward or the elbow well bent */ J['wrist' + e][2] = (L.shoulder + .05 - .125 * inw) * s; J['hand' + e] = add(J['wrist' + e], u, L.hand); J['hand' + e][2] -= .035 * s * inw; }
   return J;
 }
