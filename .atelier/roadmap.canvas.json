@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T10:31:18+00:00",
+ "updated": "2027-01-01T10:43:34+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3799,6 +3799,14 @@
   {
    "at": "2027-01-01T10:31:18+00:00",
    "text": "Morays: skin to move as thick, soft layers with breath and jaw. In the film the outline of the throat hardly changes; the skin slides and folds instead. To be measured on film, then built for both species, after neck and stillness."
+  },
+  {
+   "at": "2027-01-01T10:43:34+00:00",
+   "text": "Bench: both morays have visible, uneven teeth; gill and spot size of the honeycomb corrected. Neck, stillness and skin still to come."
+  },
+  {
+   "at": "2027-01-01T10:43:34+00:00",
+   "text": "Anemone arms: none run through each other any more on 13 test grounds (the live version fails on 11). Full test series for the reef running."
   }
  ]
 }
