@@ -14,7 +14,7 @@ def draw():
         if k in v: v[k]=min(hi if 'vary' not in k else .45,max(lo,v[k]+rng.gauss(0,sd)*(hi-lo)))
     return {k:round(x,4) for k,x in v.items()}
 def work(i):
-    D=f'/tmp/claude-0/sw{i}'; shutil.rmtree(D,ignore_errors=True); os.makedirs(D+'/out'); [shutil.copytree(f'{B}/{d}',f'{D}/{d}') for d in ('src','test','tools')]; [os.symlink(os.path.realpath(f'{B}/{d}'),f'{D}/{d}') for d in ('vendor','assets','node_modules')]; shutil.copy(B+'/package.json',D); base=open(B+'/out/kinds_r5.js').read()
+    D=f'/tmp/sw{i}'; shutil.rmtree(D,ignore_errors=True); os.makedirs(D+'/out'); [shutil.copytree(f'{B}/{d}',f'{D}/{d}') for d in ('src','test','tools')]; [os.symlink(os.path.realpath(f'{B}/{d}'),f'{D}/{d}') for d in ('vendor','assets','node_modules')]; shutil.copy(B+'/package.json',D); base=open(B+'/out/kinds_r5.js').read()
     while time.time()<T:
         with L: v=draw()
         open(D+'/src/life/rig/kinds.js','w').write(base); json.dump({'kv':v},open(D+'/out/v.json','w')); subprocess.run(['python3',D+'/test/apply.py',D+'/out/v.json'])
