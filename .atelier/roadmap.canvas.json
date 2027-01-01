@@ -1,8 +1,8 @@
 {
  "template": "studio",
- "title": "U-boat workshop roadmap",
+ "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T15:34:35+00:00",
+ "updated": "2027-01-01T18:05:33+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1857,6 +1857,12 @@
    "at": "2027-01-01T15:34:35+00:00",
    "decision": "The giant morays' three new holes are good for now; refine later.",
    "why": "Seen in pictures: tight, head slightly up.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-01T18:05:33+00:00",
+   "decision": "The project is now called Undersea.",
+   "why": "It has grown from U-boats to reefs, animals, divers and wrecks. Short, plain and easy to remember. The boat keeps \"U-boat workshop\" as the name of its section.",
    "by": "The user"
   }
  ],
@@ -3920,6 +3926,10 @@
   {
    "at": "2027-01-01T15:34:35+00:00",
    "text": "Live in the reef: new anemone arms. Morays in shaded holes are no longer blue (in the copy). Rocks, holes and morays go in together once the speed at the shaded hole is right."
+  },
+  {
+   "at": "2027-01-01T18:05:33+00:00",
+   "text": "New name: Undersea. Also found: a long first picture near animals, in the live reef too; half of it is gone in the copy. The last tests of the new rocks are running."
   }
  ]
 }

@@ -1,6 +1,6 @@
-# U-boat workshop
+# Undersea
 
-An interactive 3D workshop of German U-boats, from blueprints to working machinery, made with [three.js](https://threejs.org). It runs in the browser, on a computer or a phone, with nothing to install and no build step.
+A 3D world beneath the surface, made to be explored. It began as a workshop of German U-boats, from blueprints to working machinery, and that is what this version holds; reefs, divers and wrecks are being built. Made with [three.js](https://threejs.org). It runs in the browser, on a computer or a phone, with nothing to install and no build step.
 
 ![A Type IXC/40 under way](docs/img/under-way.jpg)
 
