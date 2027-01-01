@@ -76,22 +76,24 @@ lips, brow = raw('oris'), raw('oculi')
 # --- where along arm and leg: everything is worked out on the right side and mirrored
 B = lambda n: names.index(n); P = X[:NB].copy(); sgn = np.where(P[:, 2] < 0, -1., 1.); Pm = P * [1, 1, 1]; Pm[:, 2] = np.abs(Pm[:, 2])
 unit = lambda v: v / np.linalg.norm(v)
-def chain(pts, e1s, groups):
-    """pts: joints of the chain. e1s: for every piece the direction where the angle is zero. groups: bones of every piece. Gives t and (cos, sin) of the angle round."""
-    t = np.zeros(NB); cs = np.zeros((NB, 2)); ws = np.zeros(NB)
-    for k in range(len(pts) - 1):
+def chain(pts, e1s, Pm=None):
+    if Pm is None: Pm = globals()["Pm"]
+    NB = len(Pm)
+    """pts: joints of the chain. e1s: for every piece the direction where the angle is zero. Gives for every corner t (pieces along the chain, by the nearest place on it; before the first and after the last it runs on) and (cos, sin) of the angle round."""
+    t = np.zeros(NB); cs = np.zeros((NB, 2)); ws = np.zeros(NB); m = len(pts) - 1
+    for k in range(m):  # every piece gives its own answer; near a joint the two are mixed by how near each is, so nothing jumps in the crook
         a, b = pts[k], pts[k + 1]; u = unit(b - a); L = np.linalg.norm(b - a); e1 = unit(e1s[k] - u * (e1s[k] @ u)); e2 = np.cross(u, e1)
-        w = sum(np.where(sgn > 0, wt[:, B(n + '.R')], wt[:, B(n + '.L')]) for n in groups[k]) + 1e-6 * (k == 0)
-        r = Pm - a; along = r @ u; t += w * (k + along / L); rr = r - np.outer(along, u); n = np.linalg.norm(rr, axis=1) + 1e-9
-        cs += (w / n)[:, None] * np.stack([rr @ e1, rr @ e2], 1); ws += w
-    return t / ws, cs / (np.linalg.norm(cs, axis=1, keepdims=True) + 1e-9), np.minimum(1, ws)
+        r = Pm - a; f = (r @ u) / L; fc = np.clip(f, -9 if k == 0 else 0, 9 if k == m - 1 else 1); d = np.linalg.norm(r - np.outer(fc * L, u), axis=1); w = 1 / (d ** 4 + 1e-9)
+        fs = np.clip(f, -9 if k == 0 else -.35, 9 if k == m - 1 else 1.35); rr = r - np.outer(f * L, u); n = np.linalg.norm(rr, axis=1) + 1e-9
+        t += w * (k + fs); cs += (w / n)[:, None] * np.stack([rr @ e1, rr @ e2], 1); ws += w
+    return t / ws, cs / (np.linalg.norm(cs, axis=1, keepdims=True) + 1e-9)
 sh, el, wr, kn3, tip = head('upperarm01.R'), head('lowerarm01.R'), head('wrist.R'), head('finger3-1.R'), tail('finger3-3.R')
 hinge = unit(np.cross(el - sh, wr - el)); across = unit(head('finger2-1.R') - head('finger5-1.R'))
 fing = ['hand'] + ['f%d%d' % (f, k) for f in range(1, 6) for k in range(1, 4)]
-tA, aA, wA = chain([sh, el, wr, tip], [hinge, hinge, across], [['clavicle', 'cap', 'upperarm'], ['forearm', 'forearm2'], fing])
+ARM = ([sh, el, wr, tip], [hinge, hinge, across]); tA, aA = chain(*ARM)
 wA = np.minimum(1, sum(np.where(sgn > 0, wt[:, B(n + '.R')], wt[:, B(n + '.L')]) for n in ['cap', 'upperarm', 'forearm', 'forearm2'] + fing))
 hp, kn, an, toe = head('upperleg01.R'), head('lowerleg01.R'), head('foot.R'), tail('toe3-3.R') if 'toe3-3.R' in skel['bones'] else tail('foot.R')
-out_ = np.array([0, 0, 1.]); tL, aL, wL = chain([hp, kn, an, toe], [out_, out_, out_], [['hipcap', 'thigh'], ['shin'], ['foot']])
+out_ = np.array([0, 0, 1.]); LEG = ([hp, kn, an, toe], [out_, out_, out_]); tL, aL = chain(*LEG)
 wL = np.minimum(1, sum(np.where(sgn > 0, wt[:, B(n + '.R')], wt[:, B(n + '.L')]) for n in ['hipcap', 'thigh', 'shin', 'foot']))
 wH = wt[:, [B(n) for n in ['head', 'jaw', 'lidU.L', 'lidU.R', 'lidL.L', 'lidL.R']]].sum(1) + .5 * wt[:, B('neck')]
 # --- faces: quads to triangles; the feet go (boots are drawn as kit)
@@ -107,10 +109,11 @@ def top4(w):
     i = np.argsort(-w, 1)[:, :4]; v = np.take_along_axis(w, i, 1); v = np.round(v / v.sum(1, keepdims=True) * 255); v[:, 0] += 255 - v.sum(1); return i.astype(np.uint8), v.astype(np.uint8)
 def pack(ids, T):
     """One level: the corners ids (of the full mesh, or new places with a nearest full corner) and triangles T."""
-    p, src = ids; n = N0[src]; si, sw = top4(wt[src]); u8 = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)
+    p, src = ids; n = normals(p, T); same = ((p - P[src]) ** 2).sum(1) < 1e-12; n[same] = N0[src[same]]; si, sw = top4(wt[src]); u8 = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)
+    pm = p.copy(); pm[:, 2] = np.abs(pm[:, 2]); ta, aa = chain(ARM[0], ARM[1], pm); tl, al = chain(LEG[0], LEG[1], pm)  # where along arm and leg: from the corner's own place, so that lines across a limb run straight
     reg = np.stack([u8(wA[src]), u8(wL[src]), u8(np.minimum(1, wH[src])), u8(np.clip(lips[src], 0, 1))], 1)
-    tt = np.clip(np.round(np.stack([tA[src], tL[src]], 1) * 4096), -32767, 32767).astype(np.int16)
-    ang = np.clip(np.round(np.concatenate([aA[src], aL[src]], 1) * 127), -127, 127).astype(np.int8)
+    tt = np.clip(np.round(np.stack([ta, tl], 1) * 4096), -32767, 32767).astype(np.int16)
+    ang = np.clip(np.round(np.concatenate([aa, al], 1) * 127), -127, 127).astype(np.int8)
     extra = np.stack([u8(np.clip(brow[src], 0, 1)), u8(sgn[src] * .5 + .5), np.zeros(len(src), np.uint8), np.zeros(len(src), np.uint8)], 1)
     nn = np.concatenate([np.round(n * 127).astype(np.int8), np.zeros((len(n), 1), np.int8)], 1)
     mor = [np.clip(np.round(M[k][src] * 32767 / .08), -32767, 32767).astype(np.int16) for k in M]
