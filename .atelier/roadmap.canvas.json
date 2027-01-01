@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T13:14:55+00:00",
+ "updated": "2027-01-01T15:34:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1846,6 +1846,18 @@
    "decision": "The anemone's new arms wait.",
    "why": "They cut into one another far less in a strong swell, but an outside reviewer who did not know which was new found today's arms more natural: neighbours lean together, in the new ones they point different ways.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-01T15:34:35+00:00",
+   "decision": "The anemone's new arms go into the reef.",
+   "why": "Their own disorder was four times too strong and has been turned down. The reviewer who did not know which was new lets both in. They cut into one another far less in a swell; drawing costs about 2 % more there.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T15:34:35+00:00",
+   "decision": "The giant morays' three new holes are good for now; refine later.",
+   "why": "Seen in pictures: tight, head slightly up.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -3904,6 +3916,10 @@
   {
    "at": "2027-01-01T13:14:55+00:00",
    "text": "Anemone arms: measured again without a hand passing through, to see whether the disorder is their own. Air beside the boat: reworked after a look on the phone, two clear streams a slot, waits for a verdict."
+  },
+  {
+   "at": "2027-01-01T15:34:35+00:00",
+   "text": "Live in the reef: new anemone arms. Morays in shaded holes are no longer blue (in the copy). Rocks, holes and morays go in together once the speed at the shaded hole is right."
   }
  ]
 }
