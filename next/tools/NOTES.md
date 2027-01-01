@@ -202,3 +202,8 @@ All of it again: `tmp/film/` (stab, track, marks, kinq, skin .py); ours in the s
 - cliptest.mjs mixed in the giant's card through breathstrip.mjs until now: its figures for the honeycomb in round 13 were wrong. HIDE=1 tests the teeth drawn back.
 - Way home with a diver near, first home, called at 29 s (tmp/late.mjs): new mind 78 s and 18.8 m swum, old one (live/tb) 48 s and 11.7 m, both .24 m/s. An extra loop, not a slower swim. Not mended.
 - Yawn, parked for later: tmp/morayskin_yawn_saturday.js and tmp/giant_yawn_saturday.json are BROKEN as they stand: in BEND the card is called `c`, not `card`, and "rolls" went into the wrong place of the card (the text entry under `from`). Idea and film reading: in front the sack stays one smooth ball, at the side below the corner of the mouth about four thick rolls. Tool: yawnstrip.sh.
+
+## Homes on the final rock (from the rocks maker, work_rh)
+- work_rh/src/seascape/cards/moray_homes.json: 3.18,3.02,-4.99 (goes out); -9.68,4.29,-13.21; 0.73,3.37,-12.81. Outputs: rf/den/homes_final.txt, rf/den/last2/homestest.txt.
+- Keep its fishroom.js and fishrock.js when copying over: dens behind thin walls had been counted as solid.
+- To do: the trial in the search should also ask for the jump. It passed -2.30,4.28,-12.35, where morayhomestest then saw 4 to 5 mm in a sixtieth of a second; the hole was narrowed instead.
