@@ -1,174 +1,118 @@
 import Image from 'next/image';
 import { Film } from '@/components/Film';
-import { Gauge } from '@/components/Gauge';
-import { SameSea } from '@/components/SameSea';
+import { Weather } from '@/components/Weather';
 import { Wipe } from '@/components/Wipe';
-import { benches, boats, methods, places, REEF, REPO, roadmap, rooms, SIM } from '@/lib/content';
+import { experiments, REEF, REPO, roadmap, SUB } from '@/lib/content';
 
-const LONGEST = Math.max(...boats.map(b => b.length));
-
-function Shot({ src, alt, title, children, sizes = '(max-width: 760px) 100vw, 50vw', className = '' }: { src: string; alt: string; title: string; children?: React.ReactNode; sizes?: string; className?: string }) {
-  return (
-    <figure className={className}>
-      <div><Image src={`/img/${src}.jpg`} alt={alt} fill sizes={sizes} /></div>
-      <figcaption><b>{title}</b>{children && <> {children}</>}</figcaption>
-    </figure>
-  );
+/** A picture with its name on it. */
+function Tile({ src, name, alt, className, sizes = '(max-width: 760px) 100vw, 50vw' }: { src: string; name: string; alt: string; className?: string; sizes?: string }) {
+  return <figure className={className}><Image src={`/img/${src}.jpg`} alt={alt} fill sizes={sizes} quality={85} /><figcaption>{name}</figcaption></figure>;
 }
 
 export default function Page() {
   return (
     <>
-      <a className="skip" href="#sea">Skip to the content</a>
-      <header className="top"><div className="wide">
+      <a className="skip" href="#explore">Skip to the content</a>
+      <header>
         <a href="#top" className="mark">Undersea</a>
-        <nav aria-label="On this page">
-          <a href="#sea">Sea</a><a href="#life">Life</a><a href="#reef">Reef</a><a href="#boats">Boats</a><a href="#roadmap">Roadmap</a>
-        </nav>
-        <a className="go" href="#try">Try it</a>
-      </div></header>
-      <Gauge />
+        <nav aria-label="Main"><a href="#explore">Explore</a><a href="#experiments">Experiments</a><a href="#roadmap">Roadmap</a><a href={REPO}>GitHub</a></nav>
+      </header>
+
       <main id="top">
-        <section className="hero" data-depth="0">
-          <Film name="waterline" eager alt="A submarine seen from the waterline. Half the picture is above the surface and half below, and the line between them moves with the waves." />
-          <div className="wide">
+        <section className="hero">
+          <Film name="waterline" eager alt="A submarine at the surface, seen half above and half below the water" />
+          <div className="in">
             <h1>Undersea</h1>
-            <p>An ocean you can explore in your browser. The waves, the clouds and the animals are all computed as you watch.</p>
-            <p className="acts"><a className="go" href={SIM}>Explore the sea</a><a className="quiet" href="#try">Everything you can try</a></p>
-          </div>
-        </section>
-
-        <section className="say wide" data-depth="0">
-          <h2>What is it?</h2>
-          <div>
-            <p>It started as a companion to a book, ‘Shadow Divers’ by Robert Kurson. The idea was to have a few U-boats you could open up and look inside, with blueprints and machinery that works. Of course, a boat also needs some water around it, and the water needs some animals, and so on.</p>
-            <p>Now I’d like it to be a whole ocean, simulated well enough that you want to go down and have a look. The sea and its animals come first, then reefs, caves and wrecks in real places. None of it is filmed. It’s all worked out while you look at it.</p>
-          </div>
-        </section>
-
-        <section className="say why wide" data-depth="0">
-          <h2>Why am I building it?</h2>
-          <div>
-            <p>I grew up on ocean documentaries and wanted to be a marine biologist and a diver. Well, I became a software engineer. I do dive, though (I’m a rescue diver), and I’ve never stopped being fascinated by what’s down there.</p>
-            <p>I also like building systems, mostly because it’s the best way I know to understand them, and an ocean is about as big a system as you can pick. It should be beautiful to look at too. And with a bit of luck, I’ll get better at telling one fish from another along the way.</p>
-            <p>Will it ever be finished? Probably not, and I don’t mind. I wanted something big enough to keep playing with for years.</p>
-          </div>
-        </section>
-
-        <section id="sea" data-depth="0">
-          <div className="wide head">
-            <h2>Pick your weather</h2>
-            <p>Same boat and same camera every time, in four kinds of sea, plus dusk and moonlight.</p>
-          </div>
-          <SameSea />
-          <div className="wide pair">
-            <Shot src="sea-along-hull" alt="Foam and green water along grey plating" title="Along the hull.">Waves bounce off the plating, and the foam goes where the water goes (which is harder than it sounds).</Shot>
-            <Shot src="water-running-off" alt="Water pouring down the side of the hull from a row of slots" title="Draining.">When the boat lifts, water runs down the steel and pours out of the flood slots. Those are actual holes in the model.</Shot>
-          </div>
-        </section>
-
-        <section className="full" data-depth="2">
-          <Film name="storm" alt="The bow of the boat working through a storm sea" />
-          <div className="wide note"><h2>In a storm</h2><p>The boat has its real weight, so it pitches and heaves accordingly. Any water that lands on deck has to find its way off again, off the sides and out through the slots.</p></div>
-        </section>
-
-        <section id="life" data-depth="5">
-          <div className="wide head"><h2>There are animals too</h2><p>Seventeen kinds so far, from whales and sharks to jellyfish and seabirds. Which ones turn up depends on where you are, how deep, the weather and the time of day. They’re all being reworked at the moment, more on that in the roadmap.</p></div>
-          <div className="wide pair">
-            <Shot src="humpback-dive" alt="The flukes of a humpback whale going down, water streaming from the edge" title="Humpback, diving.">The water comes off the tail in threads and then breaks into drops.</Shot>
-            <Shot src="pilot-whales" alt="Two pilot whales surfacing near the boat" title="Pilot whales.">Look at the water just before one comes up: it lifts first, then the back comes through.</Shot>
-            <Shot src="breach" alt="A humpback whale leaping out of the sea" title="Humpback, jumping.">They do this on about one visit in eight. If you don’t feel like waiting, there’s a button for it once one is near.</Shot>
-            <Shot src="blue-shark" alt="A blue shark passing the submerged hull, with patterns of sunlight on the steel" title="Blue shark.">Go below the surface if you want to meet this one.</Shot>
-          </div>
-        </section>
-
-        <section id="reef" data-depth="12">
-          <div className="full"><Image src="/img/reef.jpg" alt="A coral reef in clear blue water" fill sizes="100vw" quality={85} />
-            <div className="wide note"><h2>The first reef</h2><p>The rock, sand and corals are all generated from a set of rules, and then the animals move in. It’s very much work in progress, so expect a few rough edges.</p><p className="acts"><a className="quiet" href={REEF}>Swim around the reef</a></p></div>
-          </div>
-          <div className="wide pair">
-            <Shot src="clown" alt="A clownfish among the arms of an anemone" title="Clownfish.">The closer you get, the more there should be to see. I want that to be true everywhere, not only on the reef.</Shot>
-            <Shot src="diver" alt="A scuba diver hovering in blue water" title="The diver.">There’s no recorded animation here. Buoyancy, trim, kicks and breathing are all worked out from the physics.</Shot>
-          </div>
-        </section>
-
-        <section id="boats" data-depth="40">
-          <div className="wide head">
-            <h2>It started with four U-boats</h2>
-            <p>The hulls are generated from the real dimensions, and the blueprints are drawn from the 3D models. So if a valve gets added to a boat, it also shows up on its blueprint.</p>
-          </div>
-          <div className="sheet">
-            <div className="wide">
-              <Image className="plan" src="/img/plan-inboard.webp" alt="Blueprint of a Type IXC/40, cut along the centreline to show every room" width={3600} height={656} sizes="(max-width: 760px) 190vw, 1240px" quality={85} />
-              <ul>
-                {boats.map(b => (
-                  <li key={b.id}>
-                    <div><Image src={`/img/plan-${b.id}.webp`} alt={`Side view of the ${b.name}`} width={b.plan[0]} height={b.plan[1]} sizes="(max-width: 760px) 90vw, 800px" style={{ width: `${(b.length / LONGEST) * 100}%` }} /></div>
-                    <p><b>{b.name}</b><span>{b.role}, {b.year}</span><span>{b.length.toFixed(1)} m, crew of {b.crew}</span></p>
-                  </li>
-                ))}
-              </ul>
+            <div>
+              <p>A simulated ocean you can explore in your browser.</p>
+              <p className="acts"><a className="go" href={REEF}>Dive the reef</a><a className="go clear" href={SUB}>Board the submarine</a></p>
             </div>
           </div>
-          <div className="wide head"><h2>Look inside</h2><p>Drag across the hull to open it. You can do the same in the workshop, with the sea still moving around the boat.</p></div>
-          <div className="wide"><Wipe /></div>
-          <div className="wide rooms">
-            {rooms.map(r => <Shot key={r.img} src={`room-${r.img}`} alt={`Inside the ${r.name.toLowerCase()}`} title={`${r.name}.`}>{r.text}</Shot>)}
+        </section>
+
+        <section className="lead in">
+          <p>Swim around a coral reef, or take a submarine out into the Atlantic. The waves, the light and the animals are all simulated live, so nothing you see is a recording.</p>
+        </section>
+
+        <section id="explore" className="doors" aria-label="Explore">
+          <a href={REEF}>
+            <Image src="/img/reef.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" quality={85} />
+            <div><h2>The reef</h2><p>A coral reef like the ones off Thailand’s west coast. Look for clownfish, stingrays and moray eels.</p><span className="go">Dive in</span></div>
+          </a>
+          <a href={SUB}>
+            <Image src="/img/sea-dusk.jpg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" quality={85} />
+            <div><h2>The submarine</h2><p>A German U-boat from 1942. Walk through it, take it under, or ride out a storm on the surface.</p><span className="go">Go aboard</span></div>
+          </a>
+        </section>
+
+        <Weather />
+
+        <section className="split in">
+          <h2>Inside the submarine</h2>
+          <p>It’s 77 metres long and modelled room by room, from the engines to the captain’s bunk. Drag the handle to cut it open.</p>
+        </section>
+        <Wipe />
+        <div className="rooms">
+          <Tile src="room-control" name="Control room" alt="Control room with valve wheels, pipes and a ladder to the tower" className="big" sizes="(max-width: 760px) 100vw, 66vw" />
+          <Tile src="room-diesel" name="Engine room" alt="Two diesel engines with a narrow passage between them" />
+          <Tile src="room-bow" name="Torpedo room" alt="Four torpedo tubes at the end of the bow room" />
+        </div>
+        <div className="plan">
+          <Image src="/img/plan-inboard.webp" alt="Blueprint of the submarine, cut lengthwise to show every room" width={3600} height={656} sizes="(max-width: 760px) 220vw, 100vw" quality={85} />
+        </div>
+
+        <div className="deep">
+          <section className="split in">
+            <h2>The animals</h2>
+            <p>Their size, shape and swimming are based on measurements of the real thing. You may have to wait for a whale, but you can also call one.</p>
+          </section>
+          <div className="tiles">
+            <Tile src="blue-shark" name="Blue shark" alt="Blue shark swimming through shafts of sunlight" className="w12" sizes="100vw" />
+            <Tile src="humpback" name="Humpback whale" alt="Humpback whale under water" className="w7" />
+            <Tile src="clown" name="Clownfish" alt="Clownfish among the arms of an anemone" className="w5" />
+            <Tile src="ray" name="Stingray" alt="Stingray on the sand beside the reef" className="w4" />
+            <Tile src="moray" name="Giant moray" alt="Moray eel looking out of a hole in the reef" className="w4" />
+            <Tile src="pilot-whales" name="Pilot whales" alt="Two pilot whales coming up beside the submarine" className="w4" />
           </div>
-        </section>
 
-        <section id="try" data-depth="70">
-          <div className="wide head"><h2>Try it yourself</h2><p>There are two places to explore. Further down are the benches, where one difficult thing at a time gets worked on before it goes into the sea.</p></div>
-          <ul className="wide places">
-            {places.map(p => (
-              <li key={p.href}><a href={p.href}>
-                <Image src={`/img/${p.img}.jpg`} alt="" fill sizes="(max-width: 760px) 100vw, 650px" quality={85} />
-                <div><h3>{p.name}</h3><p>{p.text}</p><span className="go">{p.act}</span></div>
+          <section id="experiments" className="split in">
+            <h2>Experiments</h2>
+            <p>Before something goes into the ocean, I work on it on a page of its own. They’re rough, but fun to play with.</p>
+          </section>
+          <ul className="list in">
+            {experiments.map(e => (
+              <li key={e.href}><a href={e.href}>
+                <span><Image src={`/img/${e.img}.jpg`} alt="" fill sizes="200px" /></span>
+                <div><h3>{e.name}</h3><p>{e.text}</p></div>
               </a></li>
             ))}
           </ul>
-          <div className="wide"><h3 className="sub">The benches</h3><p className="dim">These are experiments, so some of them will look odd or break. Have a play anyway.</p></div>
-          <ul className="wide benches">
-            {benches.map(b => (
-              <li key={b.href}><a href={b.href}>
-                <span><Image src={`/img/${b.img}.jpg`} alt="" fill sizes="(max-width: 760px) 50vw, 250px" /></span>
-                <h4>{b.name}</h4><p>{b.text}</p>
-              </a></li>
-            ))}
-          </ul>
-        </section>
 
-        <section className="how wide" data-depth="90">
-          <h2>How it works</h2>
-          <dl>{methods.map(m => <div key={m.name}><dt>{m.name}</dt><dd>{m.text}</dd></div>)}</dl>
-          <p>If somebody has already published a good way of doing something, I’d rather start from that than invent my own. The rest is plain JavaScript with <a href="https://threejs.org">three.js</a>, and it’s meant to run on a phone too. <a href={`${REPO}/blob/main/docs/ARCHITECTURE.md`}>Here’s how the code is laid out</a>.</p>
-        </section>
-
-        <section id="roadmap" data-depth="110">
-          <div className="wide head"><h2>What’s done and what isn’t</h2><p>The further you scroll, the longer you’ll have to wait for it.</p></div>
-          <ol className="wide road">
-            {roadmap.map((r, i) => (
-              <li key={r.id} id={r.id} data-depth={[115, 140, 170, 200][i]}>
-                <div><h3>{r.when}</h3><p>{r.note}</p></div>
-                <ul>{r.items.map(([name, text]) => <li key={name}><b>{name}</b><span>{text}</span></li>)}</ul>
-              </li>
-            ))}
+          <section id="roadmap" className="split in">
+            <h2>Roadmap</h2>
+            <p>I’d like this to become a whole ocean, with real places you can visit.</p>
+          </section>
+          <ol className="road in">
+            {roadmap.map(r => <li key={r.when}><h3>{r.when}</h3><ul>{r.items.map(i => <li key={i}>{i}</li>)}</ul></li>)}
           </ol>
-          <p className="wide more"><a href={`${REPO}/blob/main/ROADMAP.md`}>Read the full roadmap</a></p>
-        </section>
 
-        <section className="end" data-depth="230">
-          <div className="wide">
-            <h2>That’s it, have a go</h2>
-            <p>It works on a computer or a phone, in any browser that supports WebGL 2 (if yours is fairly recent, it does). There’s nothing to install.</p>
-            <p className="acts"><a className="go" href={SIM}>Explore the sea</a><a className="quiet" href={REPO}>See the source</a></p>
-          </div>
-        </section>
+          <section className="why">
+            <figure><Image src="/img/diver.jpg" alt="Scuba diver swimming above the sand" fill sizes="(max-width: 760px) 100vw, 50vw" quality={85} /></figure>
+            <div>
+              <h2>Why I’m making this</h2>
+              <p>I grew up watching ocean documentaries and wanted to be a marine biologist. I became a software engineer instead, but I do dive, and I’m a qualified rescue diver.</p>
+              <p>Undersea brings the two together. I learn how the ocean works by building it, and I get better at recognising the animals I see on a dive.</p>
+              <p>It’s a personal project with no deadline. I plan to keep adding to it for years.</p>
+            </div>
+          </section>
+
+          <footer className="in">
+            <p>Every picture on this page comes from the simulation. It’s built with <a href="https://threejs.org">three.js</a> and the code is on <a href={REPO}>GitHub</a>.</p>
+            <p>U-boats were weapons. Tens of thousands of merchant seamen and most U-boat crews died in the war they were built for. Undersea shows the engineering and contains no Nazi symbols.</p>
+            <p>Clouds based on <a href="https://github.com/takram-design-engineering/three-geospatial">@takram/three-clouds</a> (MIT). Water recording by Luftrum (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited). <a href={`${REPO}#credits-and-licences`}>All credits</a>.</p>
+          </footer>
+        </div>
       </main>
-      <footer className="wide">
-        <div><h2>About the subject</h2><p>These boats were weapons. Most of the men who served in them died, and so did tens of thousands of merchant seamen. This project is about the engineering and the history. It shows no Nazi symbols.</p></div>
-        <div><h2>Credits</h2><p>All the pictures on this page were rendered by the simulation. Built with three.js. Cloud shapes and density model from <a href="https://github.com/takram-design-engineering/three-geospatial">@takram/three-clouds</a>, MIT. Water recording by Luftrum, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited. <a href={`${REPO}#credits-and-licences`}>All credits and licences</a>.</p></div>
-      </footer>
     </>
   );
 }

@@ -1,4 +1,3 @@
 [
-{"n": "fw", "w": 1600, "h": 900, "js": "__float.set(true);__flyNow();", "pre": 20, "frames": 150, "step": 0.041666666666666664, "sub": 1},
-{"n": "fs", "w": 1600, "h": 900, "js": "{const C=(k,v)=>{const c=__app.cur.controls.find(c=>c.id==='b-'+k);c.set?.(v);c.on(v)};const G=n=>__app.cur.controls.find(c=>c.id==='b-life').items.find(i=>i.id==='b-life-'+n).on();C('weather','storm');C('light','overcast');}", "pre": 40, "js2": "__cam.position.set(52,7,22);__orbit.target.set(8,1,0);__cam.lookAt(8,1,0);__orbit.update();", "frames": 150, "step": 0.041666666666666664, "sub": 1}
+{"n": "fw", "w": 1600, "h": 900, "js": "__float.set(true);__flyNow();", "pre": 20, "frames": 150, "step": 0.041666666666666664, "sub": 1}
 ]

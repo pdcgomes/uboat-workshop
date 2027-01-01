@@ -18,12 +18,16 @@ These come from branches that are not on `main` yet. `benches.json` names the ex
 2. Leave **Include files outside the root directory in the Build Step** on. The simulation lies there.
 3. With a domain of its own, set `NEXT_PUBLIC_SITE_URL` to it, such as `https://example.com`. It is only used for the picture shown when a link is shared.
 
+## Words
+
+Write for someone who has never heard of the project: no names of tools, tests or earlier versions, and nothing that needs explaining.
+
 ## Where things are
 
 | | |
 |---|---|
-| `lib/content.ts` | Words, rooms, boats and the roadmap. Change it together with `ROADMAP.md` |
-| `app/page.tsx` | The page, from the surface down. `data-depth` on a section sets what the depth gauge shows there |
+| `lib/content.ts` | The experiments, the weather and the roadmap. Change it together with `ROADMAP.md` |
+| `app/page.tsx` | The page and its other words |
 | `app/globals.css` | Colours, type and layout |
 | `public/img`, `public/film` | Pictures and loops, all rendered by the simulation |
-| `tools/` | How they were rendered: `render-boat.cjs`, `render-page.cjs` and their `jobs`, then `pictures.py` and `loop.sh` |
+| `tools/` | How they were rendered: `render-boat.cjs`, `render-page.cjs`, `render-animals.cjs` and their `jobs`, then `pictures.py` and `loop.sh` |
