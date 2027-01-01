@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Barlow, Barlow_Semi_Condensed } from 'next/font/google';
 import './globals.css';
+import './looks.css';
 
 const text = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-text', display: 'swap' });
 const title = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-title', display: 'swap' });
