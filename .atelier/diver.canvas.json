@@ -2,7 +2,7 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
+  "status": "In progress. The diver swims, turns, signs and is never still. Hands, reaches, arm stances and a classic flutter kick are being rebuilt; then the judge scores round 2.",
   "updated": "2027-01-01T17:54:42+00:00",
   "links": [
     {
@@ -34,7 +34,26 @@
     {
       "id": "try-bench",
       "title": "Try the bench on the phone",
-      "detail": "Does the weight feel right when you inflate, dump and breathe? What fps does the last line show?"
+      "detail": "Done: tried on the phone. It ran at 60 fps, later at 28 with a soft picture; the rule that sets the pace was changed.",
+      "done": true
+    },
+    {
+      "id": "stance",
+      "title": "Pick the usual way the hands are held",
+      "detail": "Round the waist with fingers interlocked, one hand on the other wrist, interlocked further ahead, or open. Each diver has a favourite; which one should be seen first?",
+      "unblocks": "Arm stances"
+    },
+    {
+      "id": "inflator-fingers",
+      "title": "Say how you hold the inflator",
+      "detail": "Which finger or thumb presses inflate, and which deflate?",
+      "unblocks": "Reach to the inflator"
+    },
+    {
+      "id": "gauge-home",
+      "title": "Say where the gauge lives",
+      "detail": "Clipped to the left hip ring, tucked under a strap, or through the jacket's pocket?",
+      "unblocks": "Gauge placed back after a look"
     }
   ],
   "plan": [
@@ -54,7 +73,7 @@
       "step": "Bench with a simple figure",
       "doneWhen": "It is a joy to play with on the phone",
       "status": "in progress",
-      "note": "Built, not yet tried on the phone"
+      "note": "Runs on the phone; pace to be looked at again"
     },
     {
       "id": "body",
@@ -73,7 +92,7 @@
       "step": "Movement like a human's, judged round by round",
       "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
       "status": "in progress",
-      "note": "Round 1: 6.2 of 10, four of 27 pass"
+      "note": "Round 1: 6.2 of 10, four of 27 passed. Round 2 comes after the hands and reaches"
     },
     {
       "id": "reach",
