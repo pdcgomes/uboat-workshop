@@ -3,7 +3,7 @@
 Both use `air/src/air.js` as it is for everything after the air is in the water: parcels, rise, light, foam, books. What changes is who brings the air and which flow carries it. All numbers here are own estimates unless the study gives a source.
 
 **What the module needs first, for both**
-- *A flow per source.* Today the cone of a stream is written into `move()`. It becomes a function of the source (`flow(x, t)` gives speed and size of the whirls), and `Stream` the first of them.
+- *A flow per source.* Today the cone of a stream is written into `move()`. `Burst` (air brought along, no stream) is there and passes the whale's four cases by number, not yet by eye. A plate, a ring whirl and a screw still need their own flow (`flow(x, t)`: speed and size of the whirls).
 - *A moving body.* Parcels stay outside the hull or the whale: a distance and a normal per source (the hull from `uHullTex` read back once, the whale as some ten balls), pushed out and dragged along near the skin.
 - *The water going past.* `drift` exists; the axis of each parcel goes with it, as needed for a boat at 17 knots.
 - *Levels.* Parcels to 15 m, beyond that one soft body and only the foam record (study, part c). Foam goes into the map of `wake.js`: in `void main()`, as rows of place, area and age, in place of the terms "slots pouring" and "sheets falling back".

@@ -46,10 +46,10 @@ In progress. Marks: **[R]** measured, read in a search extract of the paper (the
 |---|---|---|
 | slots pour | `hullside.js` POUR_V / POUR_F: a sheet per slot, its flow from the level inside the casing (LINE, row 0) | ends at a height set by a pattern, not at the sea; it makes nothing there |
 | foam under them | `wake.js` FOAM, term "slots pouring": white along the whole side by the head of water | no air, no height of fall, no single places; the foam does not know of any cloud |
-| cloud under them | `motes.js` `plume`: 96 upright sheets turned to the camera, cut by running noise | **the sheet texture we do not want**; 1 to 3.6 m deep whatever the flow (nature: .2 to 1 m); does not rise, does not reach the surface; only in the underwater view |
+| cloud under them | `motes.js` `plume`: 96 upright sheets turned to the camera, cut by running noise | **the sheet texture we do not want**; 1 to 3.6 m deep whatever the flow (nature: .2 to 1 m); does not rise, does not reach the surface; only while the eye is under water; fed by `seascene.js` `jets()`, which has its own rule for the flow, apart from the stream's |
 | thrown water falling back | `hullside.js` SHEET, DROP; `wake.js` "sheets falling back" | foam at the right line, nothing beneath |
 | bow, side in the swell | `wake.js` bow terms; `hullside.js` LINE row 1 | white and "churned" share (b) only |
-| vents, screws | `seascene.js` `bubbles()`, `spray()`: 640 a second from 7 vents, 60 from the screws into `motes.js` (6000 points) | rise .25 to .55 m/s by a rule of thumb; each ends at the surface without trace; large ones are noise discs |
+| vents, screws | `seascene.js` `bubbles()`, `spray()`: 640 a second from 7 vents, 60 from the screws into `motes.js` (6000 points) | the same seven places on every boat, though `boats.js` lists the tanks; screws by speed, not by depth of the blades; blowing the tanks is only heard; rise .25 to .55 m/s by a rule of thumb; each ends at the surface without trace; large ones are noise discs |
 | breaking crests | `breakers.js`, `ocean.js` SLOPE | nothing beneath |
 | animals | `life/splash.js` STEP: 3 in 10 pieces that land go on as bubbles | the nearest to one truth; but what comes up is not what makes the foam |
 | breath | branches `bubbles-in-progress`, `reef-in-progress` | the best bubbles we have (`plume.js` `ball()`, `crowd()`); played back, not caused |
