@@ -46,6 +46,15 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="say why wide" data-depth="0">
+          <h2>Why am I building it?</h2>
+          <div>
+            <p>I grew up on ocean documentaries and wanted to be a marine biologist and a diver. Well, I became a software engineer. I do dive, though (I’m a rescue diver), and I’ve never stopped being fascinated by what’s down there.</p>
+            <p>I also like building systems, mostly because it’s the best way I know to understand them, and an ocean is about as big a system as you can pick. It should be beautiful to look at too. And with a bit of luck, I’ll get better at telling one fish from another along the way.</p>
+            <p>Will it ever be finished? Probably not, and I don’t mind. I wanted something big enough to keep playing with for years.</p>
+          </div>
+        </section>
+
         <section id="sea" data-depth="0">
           <div className="wide head">
             <h2>Pick your weather</h2>

@@ -21,6 +21,7 @@ img, video { display: block; }
 main { background: linear-gradient(#0b5058 0, #0a4b56 12%, #07404c 30%, #04303b 50%, #021f28 68%, #01131a 84%, #010a0e 100%); }
 
 .top { position: fixed; inset: 0 0 auto; z-index: 5; padding-block: max(12px, env(safe-area-inset-top)) 12px; background: linear-gradient(#01161cb8, #01161c00); }
+.top::before { content: ''; position: absolute; inset: 0 0 -18px; z-index: -1; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgb(3 30 37 / .86); mask: linear-gradient(#000 62%, transparent); -webkit-mask: linear-gradient(#000 62%, transparent); }
 .top > div { display: flex; align-items: center; gap: 8px 28px; }
 .mark { font: 600 22px/1 var(--title); text-decoration: none; padding-block: 12px; }
 .top nav { display: flex; gap: 2px; margin-left: auto; }
@@ -44,6 +45,7 @@ h1 { font-size: clamp(76px, 15vw, 216px); line-height: .82; letter-spacing: -.03
 
 .say { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px 72px; padding-block: clamp(80px, 13vw, 190px); }
 .say h2 { font-size: clamp(42px, 6.4vw, 92px); }
+.why { padding-top: 0; } .why h2 { font-size: clamp(34px, 4.4vw, 62px); text-wrap: balance; }
 .say div { display: grid; gap: 20px; align-content: end; font-size: clamp(18px, 1.5vw, 21px); }
 
 .head { display: grid; gap: 14px; padding-block: clamp(64px, 9vw, 130px) clamp(24px, 3vw, 40px); }
