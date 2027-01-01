@@ -2,6 +2,13 @@
 
 **Correction from the person, counts before all below:** the gauge is never dropped. He carries it back to its place at the hip, clips or tucks it, feels that it holds, and only then the fingers open. It does not swing home by itself. The inflator is led back in the same way, and a cord is let go only when it is slack.
 
+**Second correction from the person, counts before all below**
+- **Inflator: the thumb presses inflate, the forefinger presses deflate.** Section 2 and the bar had it the other way round.
+- **The gauge lives tucked under a strap**, and mostly it stays there. The usual look is way 1: the hand goes to it, holds it, tips it just enough that the face meets the eyes, he reads, tips it back, feels that it lies flat under the strap, and only then the fingers open. Nothing is pulled out and nothing is carried to the chest. About nine looks in ten.
+- Way 2 (brought up) is the exception: a beginner who cannot read it from there, bad visibility, or showing it to a buddy. Then it is tucked back under the strap.
+- What makes way 1 readable is the whole body: eyes first, then the head down and to that side, a small bend of the chest and a small roll, so hip and eye come toward each other. The gauge moves least of all: it turns 30 to 60 degrees and lifts at most 5 cm, still held by the strap at its hose end.
+- Bar for it: the face within 25 degrees of the line to the eye; the strap never lets go of it; whole look 2 to 3.5 s; the head is back before or with the hand.
+
 **[M]** measured in copy `judge1` (strips `judgework/h/inf, sho, rea, com, gau.png`; path in `skin.mjs`). **[S]** source, at the end. All the rest is my own judgement as a watcher of divers; the points are solved for our arm lengths (.305, .27 m) so they can be reached, but not tried in the figure.
 
 Body frame: x to the head, y to the back, **out** = to the left side (our z negative). Left shoulder (.50, 0, out .19). A point is the **wrist**. Shoulder = upper arm from the trunk line (0 to the feet, 90 straight before the chest). "In" = toward the middle line.
@@ -40,7 +47,7 @@ Shoulder 117 to 34, elbow 89, 113, 126, 118. Elbow at most 17 cm further out tha
 **Last 10 cm**
 - Hand comes from below and outside. At contact: fingers point up to the head and in [.7, 0, in .7], **palm faces the chest and the middle** [0, .6, in .8], thumb toward the head, above. Forearm straight behind the hand.
 - Opens to 55 mm between thumb and fingers, closes round 38 mm. Little and ring finger take the body first: 50/62/30; they hold. Middle finger too.
-- **Thumb on the grey button (out), forefinger on the red one (in).** With thumb bent 20/30. Other divers use the thumb for both; models differ.
+- **Thumb on the inflate button (in), forefinger on the deflate one (out).** With thumb bent 20/30.
 - Press: that one finger 8 to 10° at the middle joint, 5 mm, .12 s. The other fingers squeeze 3° with it.
 - Use: bursts of .2 to .5 s, .6 to 1.5 s between, feels the lift, next. Seldom more than three.
 

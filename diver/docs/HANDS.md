@@ -111,6 +111,18 @@ Knuckle/middle/end. Spread in the order fore, middle, ring, little.
 
 ## 6. Stances
 
+**First and with most care: A, interlocked at the waist** (asked for by the person; it is the one a diver shows first on the bench). Two hands of ten fingers that only lie near each other look wrong at once. What makes it right:
+- **One thing, not two.** The pair has one frame. Both wrists hang from it, both arms are solved to it, and what is left over goes into elbows and shoulders. The hands never drift against each other by more than 3 mm.
+- **The fingers truly alternate** all along: thumb, thumb, forefinger, forefinger, and so on. The hand whose thumb is on top also has its forefinger on top. Same order every time for the same person.
+- **No finger goes through another** and none floats: the gap between two neighbours' skins is -1 to +2 mm where they touch. Measure it with a round stick for each finger bone, in a check.
+- **Each finger has its own depth and bend.** Forefinger and middle finger go in deepest, the little finger least. No two with the same angles. Ends loose on the back of the other hand.
+- **The glove decides how deep:** bare hands nearly to the root, 3 mm to between root and middle joint, 5 mm only to the middle joint. If that does not look right in 5 mm, one hand lies simply in the other.
+- **Soft wrists, a V of forearms:** wrists bent 10 to 20 degrees, palms toward the belly and half up, elbows loose and 7 to 10 cm off the ribs, one 2 to 4 cm further out. Shoulders hang. The arms rest in it, they do not hold it up.
+- **Where:** 2 to 4 cm before waist strap and buckle, touching now and then. Never in the belly, the strap, or the inflator, which hangs above.
+- **Life:** the pair goes with the breath and floats late after the body. Thumbs move most. A squeeze runs through the fingers, not all at once. Grip renewed now and then.
+- **Meeting and parting are seen**, never a jump: touch, feel, slide in one after the other, settle. A reach begins only when the fingers are out.
+- **Look at it close:** from ahead, from below and from both sides at .3 m, bare, in 3 mm and in 5 mm; level and upright; at rest, in both kicks, and in the meeting and parting.
+
 Divers have one of their own and keep it. In one forum poll "hands out front" was the most common, about 40 %; clasped at the waist, crossed on the chest, behind the back and at the sides are all named [S9]. Instructors teach clasping to cure sculling [S9].
 
 Places for **one** wrist: x to the head, y to the back, out = to the side; the angles fit these places and our arm lengths (.305, .27 m). Shoulder = upper arm from the trunk line (0 = along the body to the feet, 90 = straight before the chest). For persons of other size, scale.
