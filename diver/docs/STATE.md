@@ -217,3 +217,5 @@ Four parts, each with a check that fails for the state before. Parting and meeti
 - The recorder was run for the two frog movements and the flutter only.
 
 **Kicks taken back:** the frog and flutter found last (0daca38) felt jerky and aggressive to the person, and the body answered differently. They had been tuned for rocking, depth and holding force; nothing asked how they feel. Measured since (`node diver/tools/feel.mjs`): joint jolts near 2000 degrees/s2, pushes of 120 to 160 N, rolling at 50 to 67 degrees a second. `strokes.js` and its check are the ones from before. From now on a stroke is changed only with `feel.mjs` beside it, and a new one goes beside the old one to be compared, not in its place.
+
+**The drawn blade is taken back too** (`gear.js`, `tests/fins.test.mjs`): drawn 25 degrees flatter than the sole, its own angle hid the bend on the way up, and the fin looked stiff in that direction. It is drawn 7 degrees flat again, as the person knew it. The sums keep their 25 degrees, so drawing and sums differ there; known and left.
