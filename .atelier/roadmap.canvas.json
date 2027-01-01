@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T08:09:03+00:00",
+ "updated": "2027-01-01T08:10:30+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1726,6 +1726,12 @@
    "at": "2027-01-01T08:09:03+00:00",
    "decision": "Morays live in tight holes with only head and neck out, head tilted up, and now and then they come out",
    "why": "That is how they are met on a dive.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-01T08:10:30+00:00",
+   "decision": "A spotted moray follows the giant one, on the same skeleton; suggested: the honeycomb moray",
+   "why": "Beautiful, lives on the same reefs, and most of the work can be used again.",
    "by": "The user"
   }
  ],
