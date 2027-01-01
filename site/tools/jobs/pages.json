@@ -1,0 +1,14 @@
+[
+{"n": "b-coral", "url": "try/reef/coral.html?bare", "ready": "window.__seen", "w": 1280, "h": 960, "most": 200000, "wait": 12000},
+{"n": "b-ground", "url": "try/ground/ground.html?bare", "ready": "window.__maps", "w": 1280, "h": 960, "most": 150000, "wait": 20000},
+{"n": "b-sand", "url": "try/reef/sandcloud.html", "ready": "window.__done", "hide": 1, "w": 1280, "h": 960, "most": 200000, "wait": 12000},
+{"n": "b-animals", "url": "sim/bench.html", "hide": 1, "ready": "document.querySelector(\"canvas\")", "w": 1280, "h": 960, "most": 200000, "wait": 40000},
+{"n": "b-reefanimals", "url": "try/diver/diver/template/index.html", "hide": 1, "ready": "window.__done", "w": 1280, "h": 960, "most": 200000, "wait": 12000},
+{"n": "b-breath", "url": "try/breath/bubbles/breath.html", "hide": 1, "ready": "document.querySelector(\"canvas\")", "w": 1280, "h": 960, "most": 200000, "wait": 40000},
+{"n": "b-bubble", "url": "try/breath/bubbles/index.html", "hide": 1, "ready": "document.querySelector(\"canvas\")", "w": 1280, "h": 960, "most": 200000, "wait": 20000},
+{"n": "b-air", "url": "try/air/air/index.html", "hide": 1, "ready": "document.querySelector(\"canvas\")", "w": 1280, "h": 960, "most": 200000, "wait": 40000},
+{"n": "reef", "url": "try/reef/reef.html?bare&quality=high&dpr=1", "ready": "window.__done && window.__fishes && window.__info?.full", "js": "document.querySelector('[data-deep=\"5\"]').click()", "wait": 25000},
+{"n": "clown", "url": "try/reef/clown.html?bare", "ready": "window.__hand && window.__fish", "wait": 25000, "frames": 2, "gap": 6000},
+{"n": "diver", "url": "try/diver/diver/index.html?bare", "ready": "window.__done", "js": "__go(6);__shot({});JSON.stringify(__eye).slice(0,300)", "wait": 1500},
+{"n": "r-a", "url": "try/reef/reef.html?bare&quality=high&dpr=1", "ready": "window.__done && window.__fishes && window.__info?.full", "js": "document.querySelector('[data-deep=\"5\"]').click()", "wait": 20000, "frames": 9, "each": "async i=>{const k=['clown','moray','ray'][i%3];document.querySelector('#places').click();document.querySelector(`[data-place=${k}]`).click()}", "gap": 14000}
+]
