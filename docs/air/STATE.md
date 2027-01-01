@@ -39,3 +39,12 @@ New only, 1 knot, 12 pictures 1/15 s apart, above and below:
 To see it: `node air/tools/boat.cjs out.png 1 0 6 12 .5` (new, from above, 6 knots, 12 pictures).
 
 Not known: pace of the boat with it on the phone; the law for the amount of air (recalled, not confirmed); no paper could be opened from here. The bench, round three, reads 60 fps on the phone (one number, view not said).
+
+## Second look at the boat, in progress
+
+On a phone the first version looked wrong: blue fog stuck to the hull, even white dots, streams like scratches. The bench looked right in the same conditions, so the fault was in what the boat made of it.
+
+- Each slot split its water over five weak streams. Now a wide slot lets go two, a narrow one one, and the plume starts where the drawn stream ends.
+- The widening hull pushed the air out of its jet, so it stayed in the top 20 cm. Now the jet bends along the hull: 95 % of the air lies within about 50 cm at 1 knot.
+- The bubbles carry the picture and the veil is faint. The streams are round, clear water with light in them.
+- Checked: repository tests, books, stills at 1 and 6 knots on the IXC/40. Not checked: speed on a phone, flicker in motion, the other three boats, splash where a stream lands (there is none yet).
