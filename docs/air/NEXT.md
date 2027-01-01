@@ -1,16 +1,32 @@
-# Next: the hull plunging, a humpback falling back
+# Next: the humpback (start here), then the hull
 
-Both use `air/src/air.js` as it is for everything after the air is in the water: parcels, rise, light, foam, books. What changes is who brings the air and which flow carries it. All numbers here are own estimates unless the study gives a source.
+In progress. The module takes a whale's air today; what follows is measured with `node air/tools/whale.mjs`, **by number only: no picture of a whale's air has been made yet.** Volumes are estimates, not measured on whales.
 
-**What the module needs first, for both**
-- *A flow per source.* Today the cone of a stream is written into `move()`. `Burst` (air brought along, no stream) is there and passes the whale's four cases by number, not yet by eye. A plate, a ring whirl and a screw still need their own flow (`flow(x, t)`: speed and size of the whirls).
-- *A moving body.* Parcels stay outside the hull or the whale: a distance and a normal per source (the hull from `uHullTex` read back once, the whale as some ten balls), pushed out and dragged along near the skin.
-- *The water going past.* `drift` exists; the axis of each parcel goes with it, as needed for a boat at 17 knots.
-- *Levels.* Parcels to 15 m, beyond that one soft body and only the foam record (study, part c). Foam goes into the map of `wake.js`: in `void main()`, as rows of place, area and age, in place of the terms "slots pouring" and "sheets falling back".
-- *Parcels on the graphics card*, if more than some 6000 are wanted: the state is already 4 numbers times 4.
+**The calls** (`air/src/air.js`; metres, m/s, m³ and m³/s; y counts from the surface, down is negative)
 
-**The side plunging in the swell.** Source: the 256 stations of the waterline (`hullside.js` LINE: climb rate, launch speed and amount, cross flow). Where the plating goes down into the water faster than 1 m/s, or a thrown sheet lands, that station is a short plate: water per metre = thickness of the sheet x speed, air by the same share law, plus the pocket shut in under a flared side (some 5 l per metre at 2 m/s). Flow: a sheet down along the plating, as deep as 1 to 2 m, turned aft by the stream. Stations next to each other join into at most 6 sources by weight. *Missing:* LINE is on the graphics card; it has to come back a frame late, as `drawn.js` already does for heights. *First test:* hold the boat at 4 knots in the moderate sea; the white under the waterline must appear within .2 s after the side goes down and come up 1 to 3 s later, aft of where it went in. *Nobody has measured this on a hull*; only the order of time and depth can be checked.
+| event | call | air | result today |
+|---|---|---|---|
+| landing on the back or side | `new Burst({ at: [x,-.4,z], line: [4,0,0], width: 2, speed: 7, hold: .35, air: 2, last: 1, sizes: [1e-3,1e-2,.2] })`, line along the body | 1.5 to 3 m³ in 1 s | 95 % within 2.9 m, half up after 2.9 s |
+| tail dive, flukes going under | `new Burst({ at: [x,-.3,z], line: [0,0,1.8], width: .8, dir: [.4,-.9,0], speed: 3, hold: .5, air: .12, last: 1, sizes: [5e-4,3e-3,3e-2] })`, line along the flukes | 50 to 200 l | within 1.6 m, half up after 3.5 s |
+| threads off fin tips | `Burst`, width .04, air 2e-3, last 3, sizes to 8e-3, `body`: speed of the tip; move `at` each frame | 1 to 3 l/s | half up after 7 s from 1.5 m |
+| skin and folds | `Burst`, `line` along the body, width 1, air 4e-3, last 4 | 10 to 20 l | half up after 9 s from 2 m |
+| breath under water | `Burst`, dir up, width .2, air .04, last .5, sizes 5e-3 to .1 | 10 to 30 l | half up after 1.3 s from 1.5 m |
+| **blow in the air** | none: it gives the water no air. Stays in `life/spout.js` `blow()`; where its heavy drops fall, `air.drop(x, z, d, v, s)` | 0 | |
+| run-off from a lifted fluke | `new Stream({ at: [x,z], fall: 1.5, flow: .02/12, ropes: 12, along: [0,1.8] })`, set `flow = 0` when it is dry | 20 l/s of water, 2 s | 26 l of air, within .4 m, foam up to 8 m² |
 
-**A humpback falling back.** 12 m long, some 25 t, it meets the sea flat at 5 to 8 m/s. `life/splash.js` already says where skin and water meet, how fast, and lets 3 in 10 landing pieces go on as bubbles. Those pieces, and the hollow over the back when it closes, become sources: some 3 to 10 m³ of air in half a second, ten thousand times our drain. Three things are new. (1) *Size:* air in lumps of 5 to 50 cm, which the break-up tears within a second; caps rise at .7 to 1.5 m/s and carry water with them, so a boil follows the splash after 2 to 6 s. The mushrooms and the seen-from-above boil are on `bubbles-in-progress` (`breathwater.js`, `seatop.js`). (2) *Share:* air up to a third or half of the water is not "bubbles in water" any more; the body must be drawn first and single bubbles only at its edge and near the eye. (3) *Flow:* a ring whirl as wide as the whale, going down 3 to 5 m. Two or three ring whirls by formula should do; if not, the small water simulation of the breath at 24 x 20 x 24 cells, some 4 ms, only while it lasts.
+`at`, `air`, `dir`, `body` may be changed every frame. `air.add()` hands back the source and uses the place of one that has ended. Air adds up within 1 % of what was ordered.
 
-**Order:** flow per source and levels (small) · the boat's slots · thrown sheets · the side · the whale. Before the whale: one look at the bench on the phone, because everything above is counted from a cost that has not been measured there.
+**Where the moments come from:** `life/splash.js` STEP knows where skin and sea meet and how fast, but on the graphics card, in cells. For a start take them from the whale's own pose on the processor (place, speed and axis of the body when its middle passes the surface) and leave the cells for later.
+
+**How to draw it:** take `src/airside.js`. From it: `SUM_V`, `SUM_F`, `VEIL_F` (all air summed, then drawn once: this is what ended the tufts), `LAY_V`, `LAY_F` (foam into the map of `wake.js`), `GV`, `GF` (single bubbles). Its sources are bound to the slots; split off the drawing (`veil(air)`) from the choosing of slots first. `REACH` is 16 m, a whale needs 40 or more. The foam map of the boat lies along her and ends 25 m out: a whale's foam goes into the track beside it, as `life/stir.js` `stamp()` does now.
+
+**Missing in the module, in this order**
+1. *Air carried down 4 to 6 m by the body.* Today a landing ends at 2.9 m, because after `hold` nothing holds the air down. Wanted: a flow per source, `flow(x, t)`; for a landing two or three ring whirls as wide as the whale, sinking at 1 to 2 m/s and dying in some 3 s. Put it in `move()` where `s.free` sets the stream's pull to nothing.
+2. *A moving body that air cannot enter.* `keep()` knows one upright plane per source. Wanted: some ten balls or capsules along the spine, parcels pushed out and dragged along near the skin.
+3. *Levels by distance.* To 15 m parcels and bubbles; to 60 m one summed veil from some 200 parcels; beyond, foam only. Nothing already in the water may vanish.
+4. *Lumps.* Over about a third of air the water is not "bubbles" any more: lumps of 5 to 50 cm that break within a second. Domes and the boil from above are on `bubbles-in-progress` (`breathwater.js`, `seatop.js`).
+5. *Who wins* when whales and boat ask at once: today each has its own pool of parcels.
+
+**First test:** one landing seen from 10 m below and from above, 12 pictures in 6 s, beside the old one. Right when the white goes down with the body, stays under for some 2 s, and the boil comes *after* the splash.
+
+**The hull in the swell**, later: each station of the waterline that goes into the sea faster than 1 m/s is a short plate, water = thickness of the sheet x speed, air by the same share law plus some 5 l per metre shut in under a flared side; the waterline is already read back (`Line` in `airside.js`). Nobody has measured this on a hull.

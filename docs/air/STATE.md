@@ -9,7 +9,7 @@ All in progress. The study, the bench (three rounds) and a first step in the boa
 **The call and the parcels** (`air/src/air.js`)
 - `air = new Air({ most })`, `air.add(new Burst({ at, dir, speed, air, last, sizes: [smallest, torn, largest], width, line, hold, body, no }))`, `air.step(dt)`; volumes in m³. `new Stream({ at, fall, flow, ropes, along, wall })` for falling water.
 - A parcel: `p` place and bubble size, `q` age, chance, how many bubbles, seconds as foam (-1 under water), `r` light, seen, spread, life; `vol` its air. `air.sum()` gives the account.
-- The four whale cases (`node air/tools/whale.mjs`): given within 1 % of what was asked, books closed to some 1e-8. Landing of 2 m³ along 8 m: 95 % within 2.9 m, half of it up after about 3 s. By number only, no picture yet.
+- The whale cases (`node air/tools/whale.mjs`; calls and volumes in NEXT.md): given within 1 % of what was asked, books closed to some 1e-8. Landing of 2 m³ along 8 m: 95 % within 2.9 m, half of it up after about 3 s. By number only, no picture yet.
 - Not there: the 4 to 6 m that a whale's body carries down, a moving body that air cannot enter, merging of neighbours, levels by distance.
 
 ## In the boat: `?air=new` (without it everything is meant to be as before)
@@ -32,7 +32,9 @@ New only, 1 knot, 12 pictures 1/15 s apart, above and below:
 - **Flicker**, measured as how far each picture departs from the middle of its two neighbours (mean over all points, of 255), 1/15 s apart: above old 10.8, new 11.3; below old 8.2, new 8.8; below at 6 knots old 9.4, new 8.5. So no more than the moving sea itself had before. No single picture stands out.
 - **Time** of this part: old 0 ms above, 1.1 to 1.3 ms below; new 3.0 to 3.5 ms, of it .7 to .9 for the air; most of the rest is a wait for the graphics card that only the strip tool does. Drawing not measured, phone neither.
 
-**Wrong still:** from above, through the water, the cloud is still made of single lumps, seen at 1 knot as small pale clumps half a metre off the hull; the torn pieces of the veil are large and a little blue; the foam band right at the feet is still close to solid white; the clear streams are thin lines at this size, never looked at from a metre away; the five nearest slots only (six on High); the XXI hardly pours.
+**Since these strips:** from above the cloud is drawn through the same summed veil, so the pale clumps are gone and what is left is a soft shade of blue-white beside the hull; less foam is laid at the feet (.27 instead of .40), the band is narrower and torn. Looked at from above and below at 1 knot, IXC/40 only; the flicker and the strips above are from before this change.
+
+**Wrong still:** the torn pieces of the veil are large and a little blue; where the sea lifts along the hull the foam is still close to solid white; the clear streams are thin lines at this size, never looked at from a metre away; the five nearest slots only (six on High); the XXI hardly pours.
 
 To see it: `node air/tools/boat.cjs out.png 1 0 6 12 .5` (new, from above, 6 knots, 12 pictures).
 
