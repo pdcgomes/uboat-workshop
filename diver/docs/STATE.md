@@ -219,3 +219,34 @@ Four parts, each with a check that fails for the state before. Parting and meeti
 **Kicks taken back:** the frog and flutter found last (0daca38) felt jerky and aggressive to the person, and the body answered differently. They had been tuned for rocking, depth and holding force; nothing asked how they feel. Measured since (`node diver/tools/feel.mjs`): joint jolts near 2000 degrees/s2, pushes of 120 to 160 N, rolling at 50 to 67 degrees a second. `strokes.js` and its check are the ones from before. From now on a stroke is changed only with `feel.mjs` beside it, and a new one goes beside the old one to be compared, not in its place.
 
 **The drawn blade is taken back too** (`gear.js`, `tests/fins.test.mjs`): drawn 25 degrees flatter than the sole, its own angle hid the bend on the way up, and the fin looked stiff in that direction. It is drawn 7 degrees flat again, as the person knew it. The sums keep their 25 degrees, so drawing and sums differ there; known and left.
+
+## The computer, second try: a natural gesture first (in progress)
+
+The first try met the judge's numbers level with the arm let down to the sand and the head bowed 47 degrees: no diver looks at a computer that way. It is replaced. The bars of `tests/computer.test.mjs` for level were set anew on the coordinator's word: gesture first, then readability, the distance last (23 to 32 cm; a real one is read at 25).
+
+**Built**
+- Level (`mind.js` `COMPUTER`, found again with the figure inside limits of the gesture): the head turns 24 degrees and bows 27 to 29, the body rolls 8 degrees to the left, the shoulder blade comes forward. The wrist is .78 to .81 m ahead along the body, the elbow 8 to 9 cm out and 18 cm lower than the shoulder, bent 51 to 58 degrees, the hand's line across the body (.83 to .86). The dial is 23 to 25 cm from the eye, its face 20 to 22 degrees off the line to the eye, its rows 16 to 20 degrees off the eyes' line. Upright as before, the dial a little higher in the glass.
+- Out of joined hands the fingers let go and fall to rest; they no longer leap into another shape in one picture (a jolt of the fingers of 318 600 degrees a second squared before, 6 077 now). The hand has no shape of its own at the computer.
+- The hand that waits turns to its place in 1 s while its fingers curl in .6 s (its turn jolted more than the hand before it did).
+- The check knows the rim that is drawn round the glass (a round bar of 3.2 mm on the outline): a line of sight must pass 3.5 mm inside the outline. Pictures from his own eye (from the pupil, mask and second stage drawn) showed what the first check missed: the dial stands just above the lower rim, and the rim hides its lowest part.
+
+**Largest jolt of the joints in the look, degrees a second squared, before (the look as it was at the start) and now**
+
+| from | arm before | arm now | fingers before | fingers now | head before | head now |
+|---|---|---|---|---|---|---|
+| waist, level | 1357 | 895 | 318600 | 6077 | 866 | 762 |
+| waist, upright | 1252 | 1023 | 318600 | 6077 | 615 | 475 |
+| open, level | 987 | 460 | 156 | 156 | 826 | 730 |
+| open, upright | 577 | 529 | 146 | 146 | 611 | 476 |
+
+**Does not hold** (12 of 81 lines of `tests/computer.test.mjs`, each says so)
+- Level: the lowest of the five points of the dial is hidden by the rim of the glass (two of five in the long look from the waist); with it the two lines "it can be read for", which ask for all five. From the left eye about the lower quarter of the dial is behind the rim; the right eye has the nose pocket before the dial's left half. With the dial higher in the glass (tried: 2 and 3 degrees) the elbow straightens under 50 degrees, the rows tilt to 22 and the face to 23.
+- Level, long look: rows 20.3 degrees (bar 20); from open hands the head bows 29 degrees (bar 28).
+- Upright, long look from the waist: the upper arm 40.4 degrees from the trunk (bar 40).
+- Every bar of the gesture is met at its edge: there is no room left in this arm between "wrist 27 cm ahead of the shoulder, elbow bent at least 50" and "face within 22 degrees". The look also differs a little from one time to the next (the head nods by itself, the body sways): numbers move by 2 to 4 degrees.
+
+**Seen**
+- From his own eye, level and upright, left and right eye. The long look from all round, level and upright. The glance as a strip from the waist, level: the arm comes out from under the chest and reaches ahead and down, nearly straight from the side; the head turns to it and comes back with the hand.
+
+**Not looked at**
+- The glance upright as a strip. Woman, heavy build, jacket. The phone.
