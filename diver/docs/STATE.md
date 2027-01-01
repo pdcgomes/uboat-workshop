@@ -12,22 +12,25 @@ All in progress. Steps 1 to 4 of the order of work are there: study, physics, be
   - `wear.js`: one shader for skin, suit, hood, gloves, boot shafts, hair: panels, seams, zip, knee pads, folds that grow as a joint bends, thickness and cut from the card.
   - `gear.js`, `shapes.js`: cylinder and valve, first and second stage, plate and harness or jacket straps, lead, fins, boots, mask, computer, console. Straps and shells are laid on the body's own surface by rays, so they fit any build.
   - `hoses.js`: five hoses as chains of constant length that lie against body and cylinder. `bcd.js`: wing and jacket swell cell by cell. `dials.js`: computer and two gauges, drawn four times a second. `face.js`: eyes that look about and blink, the glass of the mask.
-- Triangles, one diver: near 49 000 (body 19 600), middle 18 000, far 7 000. More than the study asked (45 000, 12 000, 2 500). Six textures at most in one shader.
+- Triangles, one diver, with all else in the picture: near 50 600 with the wing and about 51 000 with the jacket (body 19 600), middle 24 000, far 5 600. The study asked 45 000, 12 000, 2 500. 28 draw calls, 6 textures, 13 shader programs. The bench keeps the near level out to 6.5 m and the middle to 18 m (`new Figure(U, scene, info, { fine: [6.5, 18] })`; without the option 2.6 m and 8.5 m).
+- Straps, vest and pockets take the bones of the skin under them (`person.bindKit`), so they move with shoulder, chest and hip and never sink in.
+- Hoses: the octopus hose and the gauge hose are held along the ribs at three places; the thin inflator hose is bound to the corrugated one. No free point moves more than 2.2 cm in 1/60 s.
 
 **Wrong or missing**
 - Never run on the phone yet: pace unknown. The page shows its fps and makes the picture coarser when it falls under 45.
 - Knees and arms do little for the trim (about 1 Nm), because legs in neoprene with these fins weigh next to nothing in water; most of the holding is the force of fins and hands, which is not yet seen as a movement.
 - Without help a diver tips over far (60 to 80 degrees) with the lead anywhere: mass and lift are only 1 cm apart. The direction is right, how fast and how far is not checked against anything.
 - At the surface with a full wing the body lies over, with 30 to 45 Nm of wasted work. Not checked against a real one.
-- Changed in the sums for the shape's sake: the neck is 7 cm higher (`body.js`), the cylinder lies 2 to 3 cm nearer the back (`kit.js` `tankY`), hood and gloves count only when worn (`kit.js` `wears`). Estimated, not measured: mass of the 12 L aluminium cylinder, inflator and valve rates, drag, masses of second stage and gauge. Segment tables are from memory. See STUDY.md.
+- Changed in the sums for the shape's sake: the neck is 7 cm higher, the head is lifted 58 degrees in trim, upright the elbows are bent at the sides, bent arms bring the hands together (`body.js`), the cylinder lies 2 to 3 cm nearer the back (`kit.js` `tankY`), hood and gloves count only when worn (`kit.js` `wears`). Estimated, not measured: mass of the 12 L aluminium cylinder, inflator and valve rates, drag, masses of second stage and gauge. Segment tables are from memory. See STUDY.md.
 - The detailed diver was only seen with software drawing, in single pictures and strips. On the phone: pace unknown, shaders not yet seen.
 - Kit is built from memory of the products and their published sizes, with no photograph beside it. First stage, inflator, jacket and the mask's nose pocket are the plainest. No logos by intent.
-- Hoses do not feel each other, so two can cross. The octopus hose hangs in a loop under the chest. The primary hose sags more than a real one.
+- Hoses do not feel each other. The hoses' check uses round-ended sticks for body, arms and cylinder, not the skin itself.
 - The arms follow the physics' posture, in which shoulder and elbow are a few centimetres off the mesh's own; the shoulder gives way to hide it. The right hand never does anything. Fingers only curl.
-- Fins bend as one curve from the load, not as hinged plates; they are stiff, so it shows little. No kick yet (step 5).
+- Fins give at three places from the load; without a kick (step 5) the load is small and it shows little.
+- Upright, the forearms still point forward with the hands before the chest: the posture knows no arm across the body.
+- The level of detail changes in one step, hidden only by distance. D rings hold to the trunk, not to the strap, so they part a little when a shoulder moves.
 - Hair is a short coat on the scalp, not strands. Beard, lashes: none. The morph for a heavy build is weak at the belly.
 - The jacket's pockets and the pattern of the suit are drawn, not modelled. Straps do not move when the BCD swells.
-- Levels of detail change at 2.6 m and 8.5 m in one step, without a blend.
 - The computer has the place for decompression marked "not yet".
 - The sand is flat; landing stirs nothing up. Mixes change only the weight of the gas.
 
