@@ -14,7 +14,7 @@ In progress. The diver is handled like one more animal: a **card** (data), a **f
 
 ## The diver itself
 - `docs/STUDY.md` the numbers · `docs/STATE.md` where it stands · `index.html` the bench · `tests/physics.test.mjs` and `tests/hoses.test.mjs` the checks
-- `src/gas.js`, `body.js`, `kit.js`, `physics.js`: plain sums, no drawing · `look.js` water, sand, line · `figure.js` the diver as seen, with `person.js`, `wear.js`, `gear.js`, `shapes.js`, `hoses.js`, `bcd.js`, `dials.js`, `face.js` · `overlay.js` forces and graph · `bench.js` the page
+- `src/gas.js`, `body.js`, `kit.js`, `physics.js`: plain sums, no drawing · `look.js` water, sand, line · `figure.js` the diver as seen, with `person.js`, `wear.js`, `gear.js`, `shapes.js`, `hoses.js`, `bcd.js`, `dials.js`, `face.js`, `cloth.js` · `overlay.js` forces and graph · `bench.js` the page
 - `cards/body.bin` the body's mesh, `cards/SOURCES.md` where it comes from, `tools/bake_body.py` how it is made
 - `src/diverair.js`, `air/`: the air is the workshop's own. Breath: the reef's `plume.js`. Gas from the BCD: the shared module of branch `air-study`. No third kind of bubble.
 
