@@ -80,13 +80,14 @@ All in progress. Steps 1 to 4 of the order of work are there: study, physics, be
 
 **What the recorder says does not hold yet** (numbers in the maker's report of this round)
 - Frog kick: the trunk still pitches 6 to 7 degrees in a round (bar 5) and the pace is .09 to .32 m/s, mean .17 (asked .26): the glide loses more pace in these sums than the verdict assumes. Only 15 Nm hold the trim against the kick now.
-- What holds the attitude unseen is above 10 Nm in the kicks and in changes of attitude (15 and 30). The limbs move with a change of attitude now, but they do not make it.
-- Pace changes of the upper arm and the elbow are above the rule's 6 in reaches to the own chest and hip (8 to 16).
+- What holds the attitude unseen is above 10 Nm in the kicks (15), in changes of pitch (30 to 36) and for a beginner who kicks (36). The limbs move with a change of attitude now, but they do not make it.
+- The recorder's own count: 265 of 404 lines hold. Of the bar's lines these do not: pitch swing of the frog kick (6.5, bar 5), back kick gains .06 m/s in .15 s (bar .05), the face 19 degrees off level while looking far round (bar 15), the dial 25 cm from the mask (bar 28), three held signs a little too restless (up 8.5, look 11.7, stop 3.7 mm), too many sculling bouts at rest (7, bar 2 to 5), a beginner's legs not clearly alternate.
+- Pace changes of the upper arm and the elbow are above the rule's 6 in many movements (7 to 16), of the hand's attitude above 14 in ten (up to 31 in the stop sign, which is meant to be hard).
 - Overshoot at the end of a change of pitch is under 1 degree (asked 4 to 10).
 - Rule 6 (the trunk turned back by an arm) is at the lower edge: .2 to .6 degrees.
 
 **Not looked at**
-- The phone. Cost on this machine, no drawing: mind .01 ms, physics .16 ms, figure 1.3 ms a picture, of which the hoses take 1 ms as before.
+- The phone. Cost on this machine, no drawing: mind .01 ms, physics .17 ms (was .11), figure 1.26 ms a picture (was 1.13), of which the hoses take 1 ms as before; the arms take .03 ms.
 - Strips of every movement with the skin: only rest, frog kick, level to up, the signs at their hold and the inflator were looked at, small.
 - The heavy build, the woman, the shorty; the jacket only in the checks.
 - Fingers round the inflator and the console close up; the knob of the cord is a ball on a straight line.
