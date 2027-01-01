@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T22:30:10+00:00",
+ "updated": "2027-01-01T22:31:29+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -81,7 +81,7 @@
   {
    "id": "website-vercel",
    "title": "Put the website on Vercel",
-   "detail": "Import the repository, set the Root Directory to site and keep \"Include files outside the root directory\" on. To see it before it is on main, pick the branch website.",
+   "detail": "Import the repository, set the Root Directory to site and keep \"Include files outside the root directory\" on.",
    "blocking": false
   }
  ],
@@ -3999,6 +3999,10 @@
   {
    "at": "2027-01-01T22:28:17+00:00",
    "text": "Great white: a film of a bite measured step by step. The lower jaw drops first, the upper jaw slides out later, and the mouth never shuts quite. Ours moves both jaws at once; that changes when its round comes."
+  },
+  {
+   "at": "2027-01-01T22:31:29+00:00",
+   "text": "Website merged into main. A fresh copy of the repository builds the way Vercel does it."
   }
  ]
 }
