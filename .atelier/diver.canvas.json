@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
-  "updated": "2027-01-01T17:18:38+00:00",
+  "updated": "2027-01-01T17:54:42+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -12,6 +12,10 @@
     {
       "label": "The study",
       "path": "diver/docs/STUDY.md"
+    },
+    {
+      "label": "Muscle: the plan",
+      "path": "diver/docs/MUSCLE.md"
     }
   ],
   "stats": [
@@ -72,6 +76,27 @@
       "note": "Round 1: 6.2 of 10, four of 27 pass"
     },
     {
+      "id": "reach",
+      "step": "The whole body takes part in a reach",
+      "doneWhen": "Gauge and rear dump bring the hip to the hand, and the trim is back within 2 s",
+      "status": "not started",
+      "note": "Only if the new reaches still look like an arm on a still body"
+    },
+    {
+      "id": "tone",
+      "step": "Joints with muscle behaviour: strength, spring and tension",
+      "doneWhen": "A relaxed hand trails in a turn, no touch slips, and beginner and divemaster can be told apart in the skeleton alone",
+      "status": "not started",
+      "note": "After the reaches"
+    },
+    {
+      "id": "shape",
+      "step": "Muscle shape in skin and suit",
+      "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
+      "status": "not started",
+      "note": "After the joints"
+    },
+    {
       "id": "mind",
       "step": "Mind and behaviours",
       "status": "in progress"
@@ -111,6 +136,24 @@
       "decision": "A judge of anatomy and movement under water scores every movement; builders do not judge their own work",
       "why": "Movements felt jerky, stiff and robotic",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "Each diver has a favourite way to hold the hands: round the waist, hand on wrist, fingers interlocked ahead, and others",
+      "why": "Divers are not all the same",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "The gauge is placed back after a look, never dropped",
+      "why": "Nobody lets it fall",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "No simulated muscles that drive the body. Joints get strength, spring and tension, then the skin shows the work. Order: hands and reaches, whole body reach, joints, shape",
+      "why": "Most of what can be seen, light enough for a phone, and each movement can still be put right by hand",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -142,6 +185,11 @@
     {
       "at": "2027-01-01T17:18:38+00:00",
       "text": "Judge's round 1: 6.2 of 10 (was 2.3). Turn, look round, rear dump and flutter pass. Found that beginner and open-water diver vanished when left alone: put right, with a new check of 20 lives.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "text": "Plan for muscle behaviour and muscle shape written. Hands at rest and the way to inflator and cord are rebuilt and not judged yet; the other reaches, stances and the classic flutter kick are in progress.",
       "who": "Workshop"
     }
   ],
