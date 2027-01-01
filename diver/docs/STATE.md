@@ -92,3 +92,36 @@ All in progress. Steps 1 to 4 of the order of work are there: study, physics, be
 - The heavy build, the woman, the shorty; the jacket only in the checks.
 - Fingers round the inflator and the console close up; the knob of the cord is a ball on a straight line.
 - Long stretches with a mind of its own.
+
+## Hands, reaches, stances, the classic flutter (round 2, first part; in progress)
+
+What the person saw on the phone came first: claw hands, a long thumb, reaches that need work, stances of the hands, a classic kick, the gauge put back, a rod before the mouth. Sheets: `docs/HANDS.md`, `docs/REACH.md`. The rest of the ten corrections of `docs/MOVEMENT1.md` (frog glide, changes of attitude, back and side, signs further ahead, beginner, smaller points) is not begun.
+
+**Built**
+- Hands in true joint angles (`person.js` `fingers()`): the mesh's own bend is taken off, so every number is an angle as it is seen. Rest: knuckle, middle, end 20/24/8 (forefinger) to 31/34/12 (little finger), thumb beside the forefinger (40 out, 28 to the palm), left unlike right, palm half inward. A slow tone all fingers share; single fingers move with their neighbours, with pauses; now and then the thumb slides on the forefinger or the whole hand opens.
+- Size: hand x .92, fingers x 1.05, the thumb's two outer bones x .90. In signs the thumb's root stays in the hand (56 degrees out at most); the hand tips to the thumb's side in "up".
+- Reaches are led (`arm.js` `along()`, `figure.js` `REACH`): places the wrist passes with where the elbow is at each, a curve through them, most of the way early and the last part slow, back the same way; places not on the way from where the hand is are left out. The hand's attitude at contact is told as directions. Fingers open on the way, close at the touch one after the other. Inflator: the thumb presses; from wish to gas 1.5 s. Cord: 1.8 s. Pull on the hose: 1.7 s.
+- Gauge: it lives under a strap at the hip (a band is drawn). Usual look (nine in ten, a beginner six in ten): the hand goes to it, holds its free end, tips it about its hose end toward the eyes (38 degrees at most), tips it back, presses, and only then the fingers open; head, chest and a small roll go to it. Exception: brought up along the belly, read with the palm to the eyes, carried back the same way and put in its place. A valve waits until the gauge is put back. Nothing swings home by itself.
+- Stances as a habit (`figure.js` `STANCES`, `stance()`, `mind.js` `stanceStep()`): `waist`, `wrist`, `ahead`, `open`, `folded`; a favourite (70 %) and a second, by skill; buttons on the page Body; hands part for back kick, turn, lying on back or side. `waist` and `ahead` are interlocked: one pair frame both arms are solved to; `src/clasp.js` holds every finger's place and bend for bare hands, 3 mm and 5 mm; `tools/clasp.mjs` finds and checks them (finger bones as round sticks). The bench shows `waist` first.
+- Classic flutter: button "Flutter kick", `mind.ask('flutter')`, for every skill; open water uses it by itself, the others now and then. Page Do: three rows, nothing cut off at 390 px.
+- The neck takes no step when a wish changes in the middle of a turn (this was the cause of a failing hose check).
+- The rod before the mouth was the breathing hose's own loop seen end on: the hose is 62 cm (was 74) and lighter.
+
+**Checks changed on purpose**
+- `tests/mind.test.mjs`: the flutter is tried at the size the mind kicks it with now (1.12, was .9).
+- `tests/hoses.test.mjs`: the flutter is asked for by its own name.
+- Recorder: `rest_waist` (joined hands: through and gap), the gauge's putting back (pace and place when the hand opens, no movement after), flutter knee range 28 to 42.
+
+**Does not hold yet**
+- Led reaches jerk in the numbers: pace changes of upper arm and elbow 20 to 40 (rule 10), once 107 in the rear dump; hand's attitude 44 to 69 (rule 20); hand turn 370 to 400 degrees a second (bar 250); wrist 1.3 m/s to the cord and 1.6 to the gauge (bar 1.2).
+- Interlocked hands hold while joined (through .3 mm, gap 0, also in frog and flutter kick), but while they meet and part fingers pass through each other by up to 2 cm for about .4 s.
+- Classic flutter: .27 m/s in the sums (sheet: .40 to .50). With the sheet's keys (knee bent most in the middle of the down stroke, straight up stroke) the body noses down by 50 degrees; kept: the old order of the joints with a knee of 2 to 36 degrees (range 38).
+- Gauge, usual look: 3.6 s to the moment the hand opens (bar 2 to 3.5); the wrist bends 55 degrees while it tips; whether the face is within 25 degrees of the line to the eye is not measured.
+- Inflator: the wrist bends about 45 degrees at the grip; the elbow ends 19 cm further out than the shoulder (sheet: 17).
+- Not built from the sheets: the second way to let gas out (hose up), the three ways of reading the computer, searching for the cord, bursts, skill in the reaches, water's push on the fingers, fingers that differ when upright.
+
+**Not looked at**
+- Grips close up in level trim: the chest's under side is dark in the pictures; they were looked at as skeletons and from the side. `wrist`, `ahead`, `folded` only once from four sides, level. No stance with the jacket, the woman, the heavy build.
+- The phone.
+- The recorder's count now: 257 of 421 lines hold (was 265 of 404 before this part; 17 lines are new). New among the bar's lines that do not hold: held signs move 9 to 10 mm against the chest (bar 3 to 8), "stop" turns the hand at 335 degrees a second, the roll at the two dumps is 6 and 10 degrees when the valve opens (bar 8 and 12). "rest" counts no sculling, because the hands are now joined at the waist: that line is meant for open hands.
+- Cost on this machine, no drawing: mind .01 ms, physics .17 ms, figure 1.2 ms a picture (hoses about 1 ms, as before).
