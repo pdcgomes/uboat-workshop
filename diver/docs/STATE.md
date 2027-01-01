@@ -1,21 +1,34 @@
 # The diver: where it stands (1 January)
 
-All in progress. Steps 1 to 3 of the order of work are there: study, physics, bench with a simple figure.
+All in progress. Steps 1 to 4 of the order of work are there: study, physics, bench, and body, suit and kit in detail.
 
 **To see it:** serve `diver/` and open `index.html` (`?bare`: no buttons, moved by hand with `__go(seconds)`, `__shot({ a, e, d })`). Checks: `node diver/tests/physics.test.mjs`, 72 of 72 pass.
 
 **How it hangs together**
 - `src/physics.js` `Diver`: every 1/120 s the parts are added up (`build`), the gas finds its level in the BCD (`level`), and weight, lift, drag, sand and the small force of fins and hands move the body. `weigh()`, `rightLead()`, `place()` are questions to the same sum. Swapping a card: change `d.set`, call `d.kit()`.
 - `src/diverair.js`: the air is the workshop's own. A breath is one of the packed ones of `plume.js`, chosen by its litres and scaled to fit; gas from valves is the shared `Air` module. Both are drawn by the breath's skin. What the physics gives is what leaves; the packed breath is scaled by .78 to 1.22 at most, so very small or very large breaths look a little off in amount.
-- `src/figure.js`: plain volumes, set each picture from joints, chest, cells of the BCD, lead. 36 000 triangles.
+- `src/figure.js`: the diver in full. It only reads the physics (joints, lungs, cells of the BCD, hands, cards) and sets body, kit, hoses and dials from it.
+  - `person.js`: the body, one skin on 61 bones, from `cards/body.bin` (MakeHuman base mesh, CC0, see `cards/SOURCES.md`; made by `tools/bake_body.py`). Height, mass, man or woman change the shape. The left hand goes for the inflator or the pull cord while a button is held.
+  - `wear.js`: one shader for skin, suit, hood, gloves, boot shafts, hair: panels, seams, zip, knee pads, folds that grow as a joint bends, thickness and cut from the card.
+  - `gear.js`, `shapes.js`: cylinder and valve, first and second stage, plate and harness or jacket straps, lead, fins, boots, mask, computer, console. Straps and shells are laid on the body's own surface by rays, so they fit any build.
+  - `hoses.js`: five hoses as chains of constant length that lie against body and cylinder. `bcd.js`: wing and jacket swell cell by cell. `dials.js`: computer and two gauges, drawn four times a second. `face.js`: eyes that look about and blink, the glass of the mask.
+- Triangles, one diver: near 49 000 (body 19 600), middle 18 000, far 7 000. More than the study asked (45 000, 12 000, 2 500). Six textures at most in one shader.
 
 **Wrong or missing**
 - Never run on the phone yet: pace unknown. The page shows its fps and makes the picture coarser when it falls under 45.
 - Knees and arms do little for the trim (about 1 Nm), because legs in neoprene with these fins weigh next to nothing in water; most of the holding is the force of fins and hands, which is not yet seen as a movement.
 - Without help a diver tips over far (60 to 80 degrees) with the lead anywhere: mass and lift are only 1 cm apart. The direction is right, how fast and how far is not checked against anything.
 - At the surface with a full wing the body lies over, with 30 to 45 Nm of wasted work. Not checked against a real one.
-- Estimated, not measured: mass of the 12 L aluminium cylinder, inflator and valve rates, drag, masses of second stage and gauge. Segment tables are from memory. See STUDY.md.
-- The figure is simple: no face, no dials, straight arms of a doll, hoses pass through the arm in some postures, the jacket swells only a little to the eye.
+- Changed in the sums for the shape's sake: the neck is 7 cm higher (`body.js`), the cylinder lies 2 to 3 cm nearer the back (`kit.js` `tankY`), hood and gloves count only when worn (`kit.js` `wears`). Estimated, not measured: mass of the 12 L aluminium cylinder, inflator and valve rates, drag, masses of second stage and gauge. Segment tables are from memory. See STUDY.md.
+- The detailed diver was only seen with software drawing, in single pictures and strips. On the phone: pace unknown, shaders not yet seen.
+- Kit is built from memory of the products and their published sizes, with no photograph beside it. First stage, inflator, jacket and the mask's nose pocket are the plainest. No logos by intent.
+- Hoses do not feel each other, so two can cross. The octopus hose hangs in a loop under the chest. The primary hose sags more than a real one.
+- The arms follow the physics' posture, in which shoulder and elbow are a few centimetres off the mesh's own; the shoulder gives way to hide it. The right hand never does anything. Fingers only curl.
+- Fins bend as one curve from the load, not as hinged plates; they are stiff, so it shows little. No kick yet (step 5).
+- Hair is a short coat on the scalp, not strands. Beard, lashes: none. The morph for a heavy build is weak at the belly.
+- The jacket's pockets and the pattern of the suit are drawn, not modelled. Straps do not move when the BCD swells.
+- Levels of detail change at 2.6 m and 8.5 m in one step, without a blend.
+- The computer has the place for decompression marked "not yet".
 - The sand is flat; landing stirs nothing up. Mixes change only the weight of the gas.
 
-**Next:** step 4, body, suit and kit in full detail, from Saturday 2 January 09:00 UTC.
+**Next:** the phone: pace and looks. Then step 5, strokes.
