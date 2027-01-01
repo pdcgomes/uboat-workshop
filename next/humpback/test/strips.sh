@@ -1,0 +1,2 @@
+# strips.sh json out.jpg seed...   : rows of the leap as it stands with the numbers in json
+cd "$(dirname "$0")/.."; J=$1; O=$2; shift 2; A=""; for s in "$@"; do KX=$(python3 -c "import json,sys;j=json.load(open('$J'));print(json.dumps(j.get('kv',j)))") nice node test/dump.mjs $s ${T0:-0.35} ${DT:-0.28} ${N:-9} out/d/s$s.json; A="$A seed$s=out/d/s$s.json"; done; python3 test/strip.py $O $A --w:${W:-190}
