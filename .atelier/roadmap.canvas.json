@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T11:31:30+00:00",
+ "updated": "2027-01-01T11:46:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -634,6 +634,11 @@
        "title": "Real dive planning and equipment",
        "state": "todo",
        "note": "Idea, not chosen yet: gas, depth and time follow real dive physics, and each site asks for the right equipment and training (dry suit, nitrox, lamps for a cenote). New sites could be sold later; safety never is."
+      },
+      {
+       "title": "Gas, gauges and dive computer",
+       "state": "todo",
+       "note": "For the dive simulation. Real air consumption: cylinder size and pressure, depth, effort and stress decide how long the gas lasts. Mixtures to suit the dive: air, nitrox, trimix and decompression gases, each with its depth limit and oxygen exposure. Real gauges that are read on the instrument itself: pressure, depth, compass. A dive computer with the core values: depth, time, no-decompression limit, ascent and descent rate, safety stop, decompression stops and time to surface, oxygen load. The sums follow a published decompression model (Buhlmann ZH-L16C with gradient factors) and are checked against published tables. Always marked as a simulation, never for planning a real dive."
       },
       {
        "title": "A buddy and other divers",
@@ -1817,6 +1822,12 @@
    "decision": "The bench buttons trigger the morays' real behaviour, not fixed movements.",
    "why": "What is tried on the bench is then what the animal does in the reef.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-01T11:46:23+00:00",
+   "decision": "The dive simulation gets real gas consumption, gas mixtures, gauges and a dive computer.",
+   "why": "They are what a real dive is steered by.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -3851,6 +3862,10 @@
   {
    "at": "2027-01-01T11:31:30+00:00",
    "text": "Reef animals bench: both morays have the new neck and ten behaviour buttons (Calm, Yawn, Threaten, Watch me, Lie down, Half out, Hunt, Turn back, Draw back, Other door). Each button asks for something the animal's own mind already does. Tried on both species; all four animals open without faults. Still to do: softer skin, a quieter breath for the honeycomb moray, and its pale form stands too straight when half out."
+  },
+  {
+   "at": "2027-01-01T11:46:23+00:00",
+   "text": "Morays: when turning back they sometimes rolled on themselves. Cause: the way went over the top when the target lay behind, and the direction of the back was worked out anew in every frame. Now they turn to the side, keep their bearing, and come into the door in a bow they can swim. 27 turn-backs and 16 hunts: fastest roll about 370 degrees a second (was over 10,000), always home, never in the rock. Also mended: a crash of the honeycomb moray at the low ledge. New on the bench with it: the soft skin, measured against film. Next: a deeper throat and a blunter head for the honeycomb moray."
   }
  ]
 }
