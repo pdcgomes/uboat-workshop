@@ -14,20 +14,26 @@ All in progress. The study, the bench (three rounds) and a first step in the boa
 
 ## In the boat: `?air=new` (without it everything is meant to be as before)
 
-`src/airside.js`, called from `drains()` in `src/seascene.js`. Strips of 12 pictures, half a second apart, moderate sea, IXC/40, Light. In each: above old, above new, below old, below new.
+`src/airside.js`, called from `drains()` in `src/seascene.js`. IXC/40, moderate sea, Light.
 
-![1 knot](img/boat_1kn.jpg)
-![6 knots](img/boat_6kn.jpg)
+From above, left old, right new; upper half 1 knot, lower half 6 knots; pictures .5 s apart:
+![above](img/boat_above.jpg)
+From below, the same order:
+![below](img/boat_below.jpg)
+New only, 1 knot, 12 pictures 1/15 s apart, above and below:
+![fast](img/boat_fast.jpg)
 
-- **Feet:** the waterline on the plating and the level inside the casing come back from the graphics card (`Line`, without waiting, a frame or two late), and `foot()` works out for each real slot what `POUR_V` draws. Streams reach the sea; foam and cloud sit at their feet.
-- **Foam:** each parcel that comes up is laid once into the map of `wake.js`, as much as its air covers. There it ages, runs aft and is drawn by the sea's own pattern. The old rule paints none where a source stands. A few single bubbles stay for a moment.
-- **Cloud:** the three nearest slots one can see (four on High) with up to five ropes each; the others keep the old foam and have no cloud.
-- Drips only from slots whose level says so; nothing is laid over a slot that is not under the sea. In the strips nothing jumps or flickers from picture to picture; half a second apart that proves little.
-- **Time:** old rule 0 ms above, 1.3 ms below. New 2.0 to 2.5 ms, of it .4 to .65 for the air; most of the rest is a wait for the graphics card that only the strip tool does. Drawing not measured.
-- Runs without errors on all four boats in the page's own clock.
+- **Feet:** the waterline on the plating and the level inside the casing come back from the graphics card (`Line`, without waiting, a frame or two late); `foot()` works out for each real slot what `POUR_V` draws.
+- **Streams:** clear, with bright and dark lines that run down, white only where torn (`POUR_F`, lines finer than the picture give way to their mean).
+- **Foam:** each parcel that comes up is laid once into the map of `wake.js`, in tongues and holes; there it ages, runs aft and is drawn by the sea's own pattern.
+- **Below:** all air is added up in a small picture first and drawn once (`SUM_V`, `VEIL_F`), so there is a veil and no single balls. It is lit like something in the shade of the hull, never whiter than the lit underside of the sea, is drawn out along the way the water goes past, and ends in single bubbles. Water pushed down goes on down after the boat has moved on.
+- **The beads** were old bubbles on the surface seen edge on, and the finest ones just under it; neither is drawn singly from below any more.
+- **The white painted on the plating** is taken back by 85 % where a cloud hangs.
+- **Flicker**, measured as how far each picture departs from the middle of its two neighbours (mean over all points, of 255), 1/15 s apart: above old 10.8, new 11.3; below old 8.2, new 8.8; below at 6 knots old 9.4, new 8.5. So no more than the moving sea itself had before. No single picture stands out.
+- **Time** of this part: old 0 ms above, 1.1 to 1.3 ms below; new 3.0 to 3.5 ms, of it .7 to .9 for the air; most of the rest is a wait for the graphics card that only the strip tool does. Drawing not measured, phone neither.
 
-**Wrong still:** below, the clouds are bright tufts of half a metre, whiter than the water round them; at 6 knots a thin dotted line of bubbles is left at one distance from the hull; the painted white on the plating (the hull's own film) is still there and now tells the same thing twice; the drawn streams are the old ones, white strands, not the clear rope of the bench; on the XXI nearly nothing pours, seen only once.
+**Wrong still:** from above, through the water, the cloud is still made of single lumps, seen at 1 knot as small pale clumps half a metre off the hull; the torn pieces of the veil are large and a little blue; the foam band right at the feet is still close to solid white; the clear streams are thin lines at this size, never looked at from a metre away; the five nearest slots only (six on High); the XXI hardly pours.
 
 To see it: `node air/tools/boat.cjs out.png 1 0 6 12 .5` (new, from above, 6 knots, 12 pictures).
 
-Not known: pace on the phone; the law for the amount of air (recalled, not confirmed); no paper could be opened from here.
+Not known: pace of the boat with it on the phone; the law for the amount of air (recalled, not confirmed); no paper could be opened from here. The bench, round three, reads 60 fps on the phone (one number, view not said).

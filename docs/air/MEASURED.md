@@ -36,7 +36,7 @@ In progress. Bench: `air/index.html` (serve the repository's folder, `python3 -m
 | 4 l/s | 1.3 | 350 / 600 / 315 | 85 to 140 | 20 to 80 |
 | 10 l/s | 1.3 | 345 / 570 / 300 | 85 to 115 | 16 to 75 |
 
-Computing keeps the budget of 1.5 ms (2600 parcels, Medium). **The phone has not been measured.** Software drawing says nothing about its pace, only that the air takes a third to a half of this page's drawing, and that the waterline costs nearly twice, because both halves are drawn whole. If the phone falls under 33 fps the page lowers its resolution, down to half.
+Computing keeps the budget of 1.5 ms (2600 parcels, Medium). On the phone the bench (round three) reads 60 fps, one number, view not said. Software drawing says nothing about its pace, only that the air takes a third to a half of this page's drawing, and that the waterline costs nearly twice, because both halves are drawn whole. If the phone falls under 33 fps the page lowers its resolution, down to half.
 
 **Found wrong and mended** in two rounds: snowballs (each parcel drawn denser than its bubbles are; fine bubbles in one lump); a blurred white veil in place of foam; domes cut in half by the surface; the sea's underside missing; round bubbles; straight corners of the sheet at the lip; the stream not mirrored in the sea; foam too bright from below; air turned away when the parcels ran out.
 
@@ -58,3 +58,5 @@ Aimed at two photographs of our very case, looked at, not copied (Wikimedia Comm
 3. Large bubbles turn and bend, but never split or join.
 4. The thick stream has no holes or torn strings, as the photograph shows lower down.
 5. No drops on the glass at the waterline; no sound.
+
+**After round three:** the stream stays clear at the coarsest picture, and so does its mirror image, which stood as a flat white ribbon wherever a swell rose between the eye and the hull. The floating eye now follows the swell by time and not by picture; at a few fps it had hung behind.
