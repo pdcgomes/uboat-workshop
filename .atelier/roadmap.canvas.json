@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T10:23:11+00:00",
+ "updated": "2027-01-01T10:27:59+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1793,6 +1793,12 @@
    "decision": "The air study starts today, to use what is left of the allowance",
    "why": "It renews on Saturday at 09:00 UTC.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-01T10:27:59+00:00",
+   "decision": "Morays go into the new holes only once neck and stillness are right",
+   "why": "Found on the phone; single pictures had hidden it.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3779,6 +3785,10 @@
   {
    "at": "2027-01-01T10:23:11+00:00",
    "text": "Three moray holes carved into the new rock, 20 to 24 cm wide with 1.75 m of hidden tunnel; pictures before the long tests."
+  },
+  {
+   "at": "2027-01-01T10:27:59+00:00",
+   "text": "Morays on the bench: no teeth to be seen, neck bent in one place, stiff. Confirmed in strips over time. Before they move into the new holes: one long curve of the neck, never quite still, teeth visible."
   }
  ]
 }
