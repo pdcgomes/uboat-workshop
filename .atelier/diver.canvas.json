@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. Kicks are back to the version before. In work, as asked for: a natural look at the computer, and fingers that do not pass through each other when the hands part and meet.",
-  "updated": "2027-01-01T21:50:35+00:00",
+  "status": "On the bench and waiting for the owner's look: the new way he reads the computer. Nothing else is in work; what comes next is the owner's call.",
+  "updated": "2027-01-01T23:23:46+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -115,14 +115,14 @@
       "step": "Movement like a human's, judged round by round",
       "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
       "status": "in progress",
-      "note": "Round 2: 6.1 of 10 with a stricter look at the hands"
+      "note": "Waits for the owner's feedback"
     },
     {
       "id": "reach",
       "step": "The whole body takes part in a reach",
       "doneWhen": "Gauge and rear dump bring the hip to the hand, and the trim is back within 2 s",
       "status": "in progress",
-      "note": "Starts with the gauge: head, chest and roll bring eye and hip together"
+      "note": "Waits for the owner's feedback"
     },
     {
       "id": "tone",
@@ -308,6 +308,11 @@
     {
       "at": "2027-01-01T21:50:35+00:00",
       "text": "The last frog and flutter kicks are taken back.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T23:23:46+00:00",
+      "text": "New look at the computer on the bench. A slower parting of the joined hands was tried and not kept. Mended: in thick gloves Inflate did nothing in 6 of 14 presses.",
       "who": "Workshop"
     }
   ],
