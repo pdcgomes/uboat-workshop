@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T08:10:30+00:00",
+ "updated": "2027-01-01T08:12:34+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1733,6 +1733,18 @@
    "decision": "A spotted moray follows the giant one, on the same skeleton; suggested: the honeycomb moray",
    "why": "Beautiful, lives on the same reefs, and most of the work can be used again.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-01T08:12:34+00:00",
+   "decision": "The spotted moray is the honeycomb moray (Gymnothorax favagineus)",
+   "why": "Chosen from three photographs; lives on the Andaman reefs.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-01T08:12:34+00:00",
+   "decision": "Minds stay small state machines over a body with physics; for animals that react to each other, needs that compete (utility), tried first on the moray and its cleaner wrasse",
+   "why": "Hesitation and half-finished actions come out of it by themselves; a tree of fixed rules tends to look scripted.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3639,6 +3651,10 @@
   {
    "at": "2027-01-01T08:09:03+00:00",
    "text": "Speed check with three ways of drawing corals is ready for the phone."
+  },
+  {
+   "at": "2027-01-01T08:12:34+00:00",
+   "text": "Honeycomb moray: reference sheet in progress; building follows the giant moray."
   }
  ]
 }
