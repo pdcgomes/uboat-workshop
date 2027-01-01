@@ -185,3 +185,33 @@ Of the seven parts asked next, 1, 2 and 3 are done as far as told below; from 5 
 **What he thinks** (`src/thoughts.js`): subtitles in the first person, 250 lines, a voice for every skill. It only listens to the mind and the sums. A number is said when the eyes have read it, never before. Warnings of the bench come first. Page Mind has a button for it. `node diver/tests/thoughts.test.mjs [skill]` prints three minutes of a life.
 
 **Hide all:** everything but the subtitles goes; a tap on the water (or Escape) brings it back; the key h does both.
+
+## Frog and flutter found anew, the blade drawn as the sums have it, the computer by the eye, the hand that waits (in progress)
+
+Four parts, each with a check that fails for the state before. Parting and meeting of interlocked hands, attitudes, back and side, skill in the hands and the small points are not begun.
+
+**Built**
+- Frog kick (`src/strokes.js`, found with a search of its own over 7 rounds at two leans, then `tools/strokes.mjs`): on the flatter blade the old stroke let the water press the fins down all through the glide. The nose rose further with every round (16 degrees after 20 s, what holds the attitude unseen stood at its limit of 15 Nm) and he sank. Now, in the sums: the body's pitch swings 4.6 degrees in a round and does not creep (mean .1 degree off; it was 5.9 and rising), 5.3 Nm unseen as a mean (was 13.7), 12 cm of depth lost in seven rounds (was 49), fins side by side +25.7 to +30.0 cm. Recorder: pitch swing in the cruise 6.5 degrees (was 17.3).
+- Flutter (`src/strokes.js`, `tests/kicks.test.mjs`): the thigh swings about a middle 4 degrees behind the body's line (was 11), the line from hip to ankle lies 13 degrees above the body's (was 22): the legs no longer stand high behind him. Pace .46 m/s, 4.9 degrees head up, knee range 31, depth within 6 cm, 10.5 Nm unseen as a mean (was 12.9).
+- The drawn blade (`src/gear.js` `fin()`, `tests/fins.test.mjs`): it is set 25 degrees flatter than the sole, the number the sums use (`BLADE.set` of `physics.js`, one place for both). It turns down in a round bend past the toes, through the vents; rails, ribs and the toe of the foot pocket follow the same curve.
+- The computer is placed by the eye (`figure.js` `byEye()`, `mind.js` `COMPUTER`, `tests/computer.test.mjs`): the dial stands at a distance from the middle between the eyes, in a direction told against where the mask looks, its rows along the line through both eyes, its face to the eye; the hand goes where that puts the wrist, picture by picture. Head, place and elbow were found by a search with the figure itself. Level: the head turns 32 degrees left and bows 47, the left arm is let down under the left shoulder. Upright: the forearm lies before the chest, 8 cm off it, the head bowed and leaned. The usual look is a glance (readable .8 to .9 s, four looks in five; fewer with less practice), the other a long look (2.9 s). The hand is loose (it was a fist when it came from joined hands).
+- The hand that waits (`figure.js` `stance()`, `person.js`, `tests/wait.test.mjs`): when its partner leaves joined hands, a hand curls within .6 s into a loose resting hand (every finger 93 to 120 degrees in all), its fingers come together, the palm turns half inward, and it stays 2 to 5 cm before the belly on its own side and drifts there slowly. From hands joined ahead it stays ahead, palm down and inward. Before, its rest was nearly flat, palm up, 11 to 15 cm from the belly, and the drift that was written did nothing (it was never handed to the arm).
+
+**Checks changed on purpose**
+- `tests/kicks.test.mjs`: the flutter's unseen moment must be no worse than 11 Nm (was 13.5; the bar of 10 is still not held); new line: the thigh's middle at most 6 degrees behind the body's line.
+- `tests/fins.test.mjs`: new line, the drawn blade within 3 degrees of the sums' blade.
+- New: `tests/computer.test.mjs` (65 lines, 18 do not hold, see below), `tests/wait.test.mjs` (72 lines hold; the old state fails 33).
+
+**Does not hold**
+- Frog: pace .21 m/s (wanted .22 to .28): with a push of at most 98 N the search found no more; a shorter glide gave .22 with a push of 106 N and more pitch. Recorder: pitch swing at the start 8.3 degrees (bar 5, the judge's 7): most of it is the wanted change from the hover's lean of 5 degrees to flat, and the low back; pitch swing in the cruise 6.5 (bar 5); fins come to 11 cm (the recorder's old bar 3 to 10).
+- Flutter: 10.5 Nm unseen (bar 10).
+- Computer, by `tests/computer.test.mjs`, which says so in its lines:
+  - 27 to 30 degrees from the second stage (asked: 20 to 25). At 25 to 27 one of the five points of the dial lay under the lower rim of the mask's glass in part of the pictures; a dial that is seen whole through this glass is not nearer to this second stage.
+  - Level: the face is 18 degrees off the line to the eye (bar 15, my own; the judge called 9 to 12 good): the forearm is at the end of its turn.
+  - Upright: the upper arm 38 degrees from the trunk (asked: 30 at most). With the elbow further in (33 and under 30 were tried) the rows tilt 22 and 28 degrees. Rows 16 degrees in the long look (bar 15).
+  - Level, the pose itself: for a dial 30 to 34 cm from the eye with level rows the arm goes down under the shoulder, the wrist some 40 cm below the chest, and the head bows. With the forearm across before the face, as it was, the dial cannot be further than 23 cm. Which of the two a diver does is for the person to say.
+- The waiting hand: the check asks for the drift only from 1.4 s after the partner left (the hand is still on its way before). Not checked: the hand whose partner is at the gauge or the rear dump (the same code, not measured), the stance "hand holds wrist".
+
+**Not looked at**
+- Back kick and turn on the page after the blade was drawn anew (the fins' check runs them). The fins on a standing diver close up. The computer's look from his own eye as a picture (the check casts lines; no picture from the eye). The glance on the page (pictures were of the long look). Woman, heavy build, jacket. The phone.
+- The recorder was run for the two frog movements and the flutter only.
