@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T09:47:54+00:00",
+ "updated": "2027-01-01T10:03:57+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -3755,6 +3755,14 @@
   {
    "at": "2027-01-01T09:47:54+00:00",
    "text": "Air study, first part: a stream drags air under after a fall of 3 to 13 cm; its thickness counts more than its height. On the boat foam and bubbles run apart everywhere."
+  },
+  {
+   "at": "2027-01-01T10:03:57+00:00",
+   "text": "New anemone arms held back: on uneven ground two arms run through each other for good. Found by their maker; all our tests planted on flat ground. Repair and a test on the reef's real ground in progress."
+  },
+  {
+   "at": "2027-01-01T10:03:57+00:00",
+   "text": "Honeycomb moray: reviewer asks for one more round (throat, mouth, gill, tail, eye); net on head and neck 8 of 10."
   }
  ]
 }
