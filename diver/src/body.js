@@ -19,7 +19,7 @@ export function makeBody({ mass = 80, height = 1.8, fat = .17, sex = 'm', age = 
   return { mass, height, fat, rho, volume: mass / rho, seg, lungs: lungsOf({ height, age, sex }), skin: .007184 * mass ** .425 * (height * 100) ** .725 /* m2, Du Bois */, len: { thigh: .245 * height, shank: .246 * height, foot: .15 * height, upperarm: .172 * height, forearm: .157 * height, hand: .06 * height, trunk: .288 * height, shoulder: .115 * height, hip: .05 * height } };
 }
 /** Joint angles in degrees. Limits are a healthy adult's. */
-export const LIMITS = { hip: [-20, 120], knee: [0, 140], ankle: [-50, 20], shoulder: [-45, 180], elbow: [0, 145], neck: [-45, 68], spread: [0, 45], twist: [-20, 42] /* hip turned in: the lower leg goes outward when the knee is bent */, toe: [-10, 42] /* foot turned out, shin and ankle together */, roll: [-25, 25] /* sole turned in or out */ };
+export const LIMITS = { hip: [-20, 120], knee: [0, 140], ankle: [-50, 20], shoulder: [-45, 180], elbow: [0, 145], neck: [-45, 68], spread: [-8, 45] /* legs apart; a little the other way brings the fins together */, twist: [-20, 42] /* hip turned in: the lower leg goes outward when the knee is bent */, toe: [-10, 42] /* foot turned out, shin and ankle together */, roll: [-25, 25] /* sole turned in or out */ };
 export const POSTURES = { trim: { hip: 12, knee: 88, ankle: -18, shoulder: 106, elbow: 66, neck: 58, spread: 11 }, long: { hip: 4, knee: 14, ankle: -42, shoulder: 12, elbow: 16, neck: 30, spread: 6 }, stand: { hip: 21, knee: 41, ankle: -30, shoulder: 16, elbow: 86, neck: 6, spread: 9 } };
 /** Where the joints are. Turning is about z: 0 points to the feet (-x), plus turns toward the belly (-y). */
 export function pose(body, a) {
