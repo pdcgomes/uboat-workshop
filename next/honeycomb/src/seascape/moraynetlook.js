@@ -1,0 +1,19 @@
+// What the light on a moray with a net (card "net") does otherwise than on the giant one: words for the shader in morayskin.js. Lining of the mouth, teeth, gill slit, eyes, nose tubes, and the true mean colour of the net from afar. No picture is asked for that is not there already.
+import * as THREE from '../../vendor/three.module.min.js';
+import { Eel } from './morayform.js';
+const lin = h => new THREE.Color(h), fl = v => { const t = String(+v.toFixed(6)), u = /[.e]/.test(t) ? t : t + '.'; return v < 0 ? `(${u})` : u; }, rgb = h => { const q = lin(h); return `vec3(${fl(q.r)},${fl(q.g)},${fl(q.b)})`; };
+const none = { gap: '', maw: '', mawLight: '', slit: '', iris: '', tube: '' };
+export function netLook(card) { if (!card.net) return none; const c = card.colour, G = card.gill, M = card.mouth, a = lin(c.web[0]), b = lin(c.cell), lack = ['r', 'g', 'b'].map(k => fl(.8 * (Math.sqrt(a[k]) - Math.sqrt(b[k])) ** 2)), C = Math.cos(G.lean * Math.PI / 180), Z = Math.sin(G.lean * Math.PI / 180);
+  return {
+    /* two colours meet in the picture of a net, kept as roots: what lies half in both, at an edge or from afar, would come out too dark. This gives it back the light it lacks */
+    gap: ` a+=A.a*(1.-A.a)*vec3(${lack});`,
+    /* the net runs on inside, finer and blurred, over skin that turns to a grey violet: a stretch of its own belly and flank is laid in, drawn along the jaw. Down in the floor a fold on either side of the tongue */
+    maw: ` { float q=(vR.z<0.?-1.:1.)*(1.-vB.y)*vB.x, up=step(vK.y,.6), t=vB.y; vec2 at=vec2(.285+s*3.1+up*.075,.5+q*17.*(1.-2.*up)); float k=smoothstep(.02,.98,texture(uSkin,at,2.4).a); vec3 w=mix(${rgb(c.mouth)},${rgb(c.mouthDeep)},smoothstep(.08,.70,t+.5*u+.12*m)), x=mix(sqrt(w*(1.+.08*n+.10*m)),sqrt(${rgb(c.mouthCell)}),k*.90); a=x*x; float f=(t-.66+.05*m)/.055; a*=1.-(1.-up)*.55*exp(-f*f)*smoothstep(.004,.012,s); f=(t-1.02)/.05; a*=1.-up*.35*exp(-f*f); a=mix(a,cThroat,smoothstep(.55,1.,u+.05*m)*.9); n*=.35; m*=.6; }`,
+    /* light finds its way in from all sides and through the thin cheeks: no black hole */
+    mawLight: ' inside=max(inside,.0)*.35+13.*(1.-.89*smoothstep(.12,.90,u)); a*=vec3(1.30,1.,.78); /* the water outside is blue, what comes through flesh is not */',
+    /* a narrow slit in a fold, leaning back; it opens with the breath */
+    slit: ` { vec2 q=vec2(s-${fl(G.at)},y-${fl(G.y)}); q=vec2(q.x*${fl(C)}-q.y*${fl(Z)},q.x*${fl(Z)}+q.y*${fl(C)})/${fl(G.half[0])}; q.y+=.22*q.x*q.x-.08; float l=abs(q.x), w=(.09+.20*clamp(uLife.z,0.,1.2))*sqrt(max(0.,1.-l*l))+.015, d=q.y/w, e=smoothstep(1.35,.85,l); float dark=smoothstep(1.25,.55,abs(d))*e; a*=1.-.93*dark; ao*=1.-.7*dark; wet*=1.-.8*dark; float lid=q.y*3.2; if(l<1.5&&abs(lid)<2.2){ float h=exp(-lid*lid)*e*(1.-dark); a*=1.-.35*h*step(0.,-lid); sl.y+=sign(vR.z)*.55*h*(lid>0.?-1.:1.); } }`,
+    /* a wide dark pupil with a fine pale line, a streaked iris of metal, about it the blue grey socket, thicker above */
+    iris: ` { vec2 p=q-vec2(0.,-.07); float R=length(p*vec2(.98,1.05)), rp=length(p*vec2(1.,1.03)), st=vn3(vec3(an*9.,R*9.,sd+3.))*.6+.4*vn3(vec3(an*31.,R*16.,sd)), sp=vn3(vec3(p*9.,sd*2.)); vec3 I=cIris*(.95+.35*st+.25*sp); I=mix(I,vec3(dot(I,vec3(.4)))*vec3(1.25,1.18,1.12)+.03,.45*smoothstep(-.1,.7,sp+.6*st)); I*=mix(.72,1.18,smoothstep(.45,-.45,p.y)); vec3 S=mix(cIrisOut,cIrisOut*vec3(.35,.36,.42),smoothstep(.80,.90,r0)*smoothstep(1.06,.95,r0)); S*=.9+.2*sp; a=mix(I,S,smoothstep(.66,.78,R+.03*st)); a*=1.-.45*exp(-sq((R-.72)/.05)); a=mix(a,vec3(.52,.47,.42),.75*exp(-sq((rp-.475)/(.020+.5*w)))*smoothstep(.10,.02,w)); a=mix(a,vec3(.004,.005,.010),smoothstep(.45+w,.45-w,rp)); a*=deep; a*=vec3(.90,1.,1.20); }`,
+    /* soft and pale, light comes through */
+    tube: ' a=mix(vec3(.40,.37,.38)*(.85+.3*vB.x),vec3(.10,.08,.09),vB.y*.9); wet=.35; thin=1.; ao=max(ao,.5*open);' }; }
