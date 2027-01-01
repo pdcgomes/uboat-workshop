@@ -1,0 +1,48 @@
+# The bench, measured
+
+In progress. Bench: `air/index.html` (serve the repository's folder, `python3 -m http.server`). Books and cloud: `node air/tools/books.mjs 2600`. Drawing: `node air/tools/measure.cjs "1:1,2:4"`. Pictures: `node air/tools/shot.cjs out.png "fall=1&flow=1&view=line"`.
+
+![From above and at the waterline, 1.2 m, 1.5 l/s](img/drain.jpg)
+
+**Against the law of the study.** The law is not put in as a limit: the parcels are carried by its speeds and their own rise, and end where they end. Depth holds 95 % of the air, width 90 %; mean of 4 s in balance.
+
+| fall, flow | depth law / bench | width law / bench | foam | foam per l/s of air | cloud gone to 1/e | foam gone to 1/e |
+|---|---|---|---|---|---|---|
+| 1 m, .02 l/s | .09 / .15 m | .04 / .06 m | .01 m² | 1 | .6 s | 2.8 s |
+| 1 m, .2 | .20 / .19 | .09 / .11 | .20 | 1.2 | .7 | 3.1 |
+| .2 m, 1 | .33 / .25 | .17 / .14 | .14 | 1.2 | 1.1 | 3.4 |
+| 1 m, 1 | .38 / .32 | .18 / .19 | .64 | 1.2 | 1.3 | 3.9 |
+| 3 m, 1 | .45 / .39 | .21 / .21 | 1.2 | 1.2 | 1.4 | 3.9 |
+| 2 m, 4 | .68 / .50 | .33 / .30 | 3.0 | 1.2 | 1.5 | 4.1 |
+| 2 m, 10 | 1.0 / .87 | .49 / .40 | 5.2 | 1.1 | 1.8 | 4.9 |
+
+- Books: air in = under + lying + burst, to a few parts in a thousand million.
+- Foam to 1/e in 2.8 to 4.9 s; whitecaps at sea: 1.4 to 4.8 s as means. At the slow end, because the cloud goes on feeding it. The study's own estimate was .8 m² per l/s; the bench has 1.2.
+- In the picture (1.2 m, 1.5 l/s) the white reaches .48 m down; the law says .45 m.
+- Too shallow by 25 % at .2 m and at 4 l/s; too deep for the thinnest stream, where the whirls carry single bubbles beyond the cone.
+
+![The stream stops: pictures .7 s apart, from below](img/stop.jpg)
+![Close by, pictures 1/20 s apart: every bubble can be followed, nothing flickers](img/motion.jpg)
+
+**Against photographs** (looked at, not copied; Wikimedia Commons). *Bubbles forming while pouring* (CC BY 2.0): bubbles by the foot sit in touching rafts, each a dome with a dark outline, a bright inner edge and a clear middle. Taken over. *Dim tea Alanya* (CC BY-SA 4.0): thin streams of several metres, torn into strings, each with a bright oval patch at the foot and little else around. Agrees. *Close up to underwater bubbles*: sizes from tenths to some ten millimetres side by side, large ones dented and squeezed. **The bench's are too round and too much of one size.** No free film of a plunging stream under water was found, and the search there was soon refused, so the cloud as a whole has only been checked by its numbers.
+
+**Time per picture.**
+
+| flow | computing, this machine | drawing, software, 390 x 640: above / line / below | of it bubbles | of it white body |
+|---|---|---|---|---|
+| drips | .3 ms | 230 / 390 / 180 ms | 15 to 40 | 8 to 12 |
+| .1 l/s | 1.2 | 290 / 490 / 245 | 50 to 80 | 14 to 47 |
+| 1 l/s | 1.3 | 340 / 590 / 290 | 85 to 150 | 13 to 70 |
+| 4 l/s | 1.3 | 350 / 600 / 315 | 85 to 140 | 20 to 80 |
+| 10 l/s | 1.3 | 345 / 570 / 300 | 85 to 115 | 16 to 75 |
+
+Computing keeps the budget of 1.5 ms (2600 parcels, Medium). **The phone has not been measured.** Software drawing says nothing about its pace, only that the air takes a third to a half of this page's drawing, and that the waterline costs nearly twice, because both halves are drawn whole. If the phone falls under 33 fps the page lowers its resolution, down to half.
+
+**What looks wrong still**, worst first
+1. Large bubbles are clean balls; the real ones are dented, flattened and wobble.
+2. The stream: at the lip a sheet with straight corners and a glaring patch; its skin is noise, not braided ropes; it casts no shadow and is not mirrored in the sea.
+3. Thick streams (4 l/s and more): the far part of the cloud is smooth fog, since single bubbles are only a small share of what is there.
+4. The splash at the foot is thin: some 30 to 90 drops, no crown.
+5. Seen from below, foam is as bright as from above; against the sky it should be darker.
+6. The eye at the waterline: no drops on the glass, and a slope of water in front can hide the foot.
+7. From above the water by the hull is nearly black: true of a dark hull in clear water, but dull.
