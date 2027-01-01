@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T09:25:57+00:00",
+ "updated": "2027-01-01T09:30:41+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1763,6 +1763,12 @@
    "decision": "The setting is dramatic",
    "why": "Preferred for the first site.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-01T09:30:41+00:00",
+   "decision": "No coral version goes in yet",
+   "why": "On the phone they differ by less than the clock can show.",
+   "by": "you"
   }
  ],
  "log": [
@@ -3693,6 +3699,10 @@
   {
    "at": "2027-01-01T09:25:57+00:00",
    "text": "Landscape: second round of the shape in progress, as a led dive with six views."
+  },
+  {
+   "at": "2027-01-01T09:30:41+00:00",
+   "text": "Reef on the phone: 53 to 67 fps at every place tested, drawing 4 to 6 ms at 43 % sharpness. The three coral versions cannot be told apart at that sharpness; a run at full sharpness is being added."
   }
  ]
 }
