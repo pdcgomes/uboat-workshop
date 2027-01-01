@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. On the bench: hands that really hold inflator, knob and gauge, joined hands that live, fins side by side in the frog glide, a flutter kick at normal pace.",
-  "updated": "2027-01-01T21:12:38+00:00",
+  "status": "In progress. On the bench: new frog and flutter kicks, angled blades, hands that hold and rest, thoughts as subtitles. Next: a natural look at the computer, parting and meeting of the hands, changes of position, skill in the hands.",
+  "updated": "2027-01-01T21:44:28+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -292,6 +292,11 @@
     {
       "at": "2027-01-01T21:12:38+00:00",
       "text": "The dump's knob hangs free at a short cord. The diver thinks aloud: 250 lines, four voices. A button hides everything but the subtitles. The phone showed 59 fps.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:44:28+00:00",
+      "text": "Frog kick made anew: the body rocks 5 degrees instead of 10 and no longer sinks. Flutter with the legs in line. Blades drawn at the angle the sums use. The waiting hand rests by the belly. A new look at the computer was turned down when level: the numbers held, the gesture was not natural. It is being made again; the bench keeps the earlier one.",
       "who": "Workshop"
     }
   ],
