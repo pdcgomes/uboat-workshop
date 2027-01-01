@@ -26,9 +26,9 @@ In progress. Marks: **[R]** measured, read in a search extract of the paper (the
 
 **Sizes.** Number falls as d^-1.5 up to some 2 mm across, then as d^-3.3 [R, [Deane and Stokes 2002](https://www.nature.com/articles/nature00967)]. In sea water the eye mostly sees bubbles under .5 to 1 mm beneath a jet [R, Chanson 2002]; most of the *volume* is in those of 1.5 to 5 mm.
 
-**How long do they stay?** Rise in still water: .1 mm .5 cm/s, .3 mm 5 cm/s, 1 mm 18 cm/s, 2 to 8 mm 23 to 24 cm/s [M, usual laws, coded in `rise()`]. So from 40 cm the white is gone in 2 s after the stream stops, .3 mm stay 8 s, the haze of .1 mm more than a minute. Fine bubbles in ships' wakes were heard for 7.5 minutes [R, [Trevorrow and others 1994](https://apps.dtic.mil/sti/pdfs/ADA499067.pdf)].
+**How long do they stay?** Rise in still water: .1 mm .5 cm/s, .3 mm 5 cm/s, 1 mm 18 cm/s, 2 to 8 mm 23 to 24 cm/s [M, usual laws, coded in `rise()`]. So from 40 cm the white is gone in 2 s after the stream stops, .3 mm stay 8 s, the haze of .1 mm more than a minute. Fine bubbles in ships' wakes were heard for 7.5 minutes [R, [Trevorrow and others 1994](https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/36520485)].
 
-**Foam.** 552 whitecaps: gone to 1/e in .2 to 10.4 s, means of 1.4 to 4.8 s from day to day, longer for larger patches [R, [Callaghan and others 2012](https://data-ww3.ifremer.fr/BIB/Callaghan_etal_JGR2012.pdf)]. A bubble raft alone: about .7 s in clean water [R, a scaling only], twice as long with natural films [R]. We take a mean of 1 to 3 s by size [E]. Foam in balance = air per second × life: 1 l/s as one layer of 4 mm half-balls covers .37 m² per second, so about .8 m² in all [E].
+**Foam.** 552 whitecaps: gone to 1/e in .2 to 10.4 s, means of 1.4 to 4.8 s from day to day, longer for larger patches [R, [Callaghan and others 2012](https://data-ww3.ifremer.fr/BIB/Callaghan_etal_JGR2012.pdf)]. A bubble raft alone: about .7 s in clean water [R, a scaling only], twice as long with natural films [R]. We take a mean of 1 to 3 s by size [E]. Foam in balance = air per second × life: 1 l/s as one layer of 4 mm balls covers .37 m² per second, so about .8 m² in all [E].
 
 **The other places.** Little of this is measured.
 
