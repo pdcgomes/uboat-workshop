@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
-  "updated": "2027-01-01T14:46:55+00:00",
+  "updated": "2027-01-01T15:07:43+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -65,6 +65,13 @@
       "status": "in progress"
     },
     {
+      "id": "motion",
+      "step": "Movement like a human's, judged round by round",
+      "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
+      "status": "in progress",
+      "note": "Round 0: 2.3 of 10"
+    },
+    {
       "id": "mind",
       "step": "Mind and behaviours",
       "status": "in progress"
@@ -98,6 +105,12 @@
       "decision": "The suit is matt, porous neoprene with real texture; only metal and glass shine",
       "why": "It still looked like a 3D render with a slightly shiny material",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T15:07:43+00:00",
+      "decision": "A judge of anatomy and movement under water scores every movement; builders do not judge their own work",
+      "why": "Movements felt jerky, stiff and robotic",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -115,6 +128,23 @@
       "at": "2027-01-01T14:06:52+00:00",
       "text": "Kicks that push real water, four skills, eight signs, wishes of its own, small movements all the time. Arms can no longer bend the wrong way.",
       "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T15:07:43+00:00",
+      "text": "Judge's round 0: mean 2.3 of 10, none passes. Causes: no trunk, movement that starts and stops in one picture, one clock for all joints, exact copies, effect before cause.",
+      "who": "Workshop"
+    }
+  ],
+  "measurements": [
+    {
+      "label": "Movement, judge's mean",
+      "value": 2.3,
+      "unit": " of 10",
+      "budget": 7,
+      "better": "higher",
+      "history": [
+        2.3
+      ]
     }
   ]
 }
