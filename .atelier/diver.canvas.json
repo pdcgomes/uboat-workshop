@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. On the bench: new frog and flutter kicks, angled blades, hands that hold and rest, thoughts as subtitles. Next: a natural look at the computer, parting and meeting of the hands, changes of position, skill in the hands.",
-  "updated": "2027-01-01T21:44:28+00:00",
+  "status": "In progress. Kicks are back to the version before. In work, as asked for: a natural look at the computer, and fingers that do not pass through each other when the hands part and meet.",
+  "updated": "2027-01-01T21:50:35+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -226,6 +226,12 @@
       "decision": "All controls can be hidden; only the subtitles stay",
       "why": "To enjoy the dive",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:50:35+00:00",
+      "decision": "The kicks go back to the version before, and nothing is improved that was not asked for: the owner tests and says what to change",
+      "why": "The new kicks felt jerky and aggressive, and the body answered differently",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -297,6 +303,11 @@
     {
       "at": "2027-01-01T21:44:28+00:00",
       "text": "Frog kick made anew: the body rocks 5 degrees instead of 10 and no longer sinks. Flutter with the legs in line. Blades drawn at the angle the sums use. The waiting hand rests by the belly. A new look at the computer was turned down when level: the numbers held, the gesture was not natural. It is being made again; the bench keeps the earlier one.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:50:35+00:00",
+      "text": "The last frog and flutter kicks are taken back.",
       "who": "Workshop"
     }
   ],
