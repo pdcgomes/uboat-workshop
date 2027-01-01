@@ -12,19 +12,22 @@ All in progress. The study, the bench (three rounds) and a first step in the boa
 - The four whale cases (`node air/tools/whale.mjs`): given within 1 % of what was asked, books closed to some 1e-8. Landing of 2 m³ along 8 m: 95 % within 2.9 m, half of it up after about 3 s. By number only, no picture yet.
 - Not there: the 4 to 6 m that a whale's body carries down, a moving body that air cannot enter, merging of neighbours, levels by distance.
 
-## In the boat: `?air=new` (without it everything is as before)
+## In the boat: `?air=new` (without it everything is meant to be as before)
 
-![above: old, new; below: old, new](img/boat_old_new.jpg)
+`src/airside.js`, called from `drains()` in `src/seascene.js`. Strips of 12 pictures, half a second apart, moderate sea, IXC/40, Light. In each: above old, above new, below old, below new.
 
-`src/airside.js`, called from `drains()` in `src/seascene.js`. The six best of the slots one can see feed the air; their flow follows the level inside the casing by the same sums as the drawn stream (`hullside.js` LINE), no longer a rule of its own. The noise sheets and the bubbles of `jets()` are off. The streams reach further down towards the sea; the foam painted by the old rule is halved.
+![1 knot](img/boat_1kn.jpg)
+![6 knots](img/boat_6kn.jpg)
 
-**It runs, and the air adds up, but it is not better than the old picture yet:**
-1. The foam lies in a line half a metre off the hull instead of round the feet of the streams.
-2. The cloud below is hardly seen: some hundred parcels for six wide slots, in the first 20 to 30 cm.
-3. Some streams still end above the sea: their length comes from the drawn sea on the graphics card, mine from the stations.
-4. The foam patches are smooth; the pattern of the sea's own foam should draw them (study, part c: the foam record).
-5. Seen at one moment only, at 1 knot in a moderate sea, 390 points wide, on Light. Not at speed, not in other boats, not in a strip over time, not on a phone. Computing .3 to .9 ms here.
+- **Feet:** the waterline on the plating and the level inside the casing come back from the graphics card (`Line`, without waiting, a frame or two late), and `foot()` works out for each real slot what `POUR_V` draws. Streams reach the sea; foam and cloud sit at their feet.
+- **Foam:** each parcel that comes up is laid once into the map of `wake.js`, as much as its air covers. There it ages, runs aft and is drawn by the sea's own pattern. The old rule paints none where a source stands. A few single bubbles stay for a moment.
+- **Cloud:** the three nearest slots one can see (four on High) with up to five ropes each; the others keep the old foam and have no cloud.
+- Drips only from slots whose level says so; nothing is laid over a slot that is not under the sea. In the strips nothing jumps or flickers from picture to picture; half a second apart that proves little.
+- **Time:** old rule 0 ms above, 1.3 ms below. New 2.0 to 2.5 ms, of it .4 to .65 for the air; most of the rest is a wait for the graphics card that only the strip tool does. Drawing not measured.
+- Runs without errors on all four boats in the page's own clock.
 
-Next: the foot from the same place as the drawn stream; foam into the map of `wake.js` in place of patches; then look again at speed. To see it: `node air/tools/boat.cjs out.png 1 0`.
+**Wrong still:** below, the clouds are bright tufts of half a metre, whiter than the water round them; at 6 knots a thin dotted line of bubbles is left at one distance from the hull; the painted white on the plating (the hull's own film) is still there and now tells the same thing twice; the drawn streams are the old ones, white strands, not the clear rope of the bench; on the XXI nearly nothing pours, seen only once.
 
-Not known: pace on the phone with the third round; the law for the amount of air (recalled, not confirmed); no paper could be opened from here.
+To see it: `node air/tools/boat.cjs out.png 1 0 6 12 .5` (new, from above, 6 knots, 12 pictures).
+
+Not known: pace on the phone; the law for the amount of air (recalled, not confirmed); no paper could be opened from here.
