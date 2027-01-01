@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. The diver swims, turns, signs and is never still. Hands, reaches, arm stances and a classic flutter kick are being rebuilt; then the judge scores round 2.",
-  "updated": "2027-01-01T18:10:12+00:00",
+  "status": "In progress. Hands, arm stances, reaches and the classic flutter kick are on the bench. The judge scores round 2.",
+  "updated": "2027-01-01T18:50:05+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -25,8 +25,13 @@
       "tone": "success"
     },
     {
+      "label": "Checks of the mind",
+      "value": "44 of 44",
+      "tone": "success"
+    },
+    {
       "label": "Checks of the hoses",
-      "value": "48 of 48",
+      "value": "72 of 72",
       "tone": "success"
     }
   ],
@@ -57,6 +62,12 @@
       "detail": "Done: tucked under a strap. Mostly held and tipped where it is, not pulled out.",
       "unblocks": "Gauge placed back after a look",
       "done": true
+    },
+    {
+      "id": "try-hands",
+      "title": "Look at the hands on the phone",
+      "detail": "Zoom in on the interlocked hands, then press OK, Gauge and Inflate. Does any of it look wrong to you?",
+      "unblocks": "The next round on the hands"
     }
   ],
   "plan": [
@@ -95,7 +106,7 @@
       "step": "Movement like a human's, judged round by round",
       "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
       "status": "in progress",
-      "note": "Round 1: 6.2 of 10, four of 27 passed. Round 2 comes after the hands and reaches"
+      "note": "Round 1: 6.2 of 10. Round 2 is with the judge"
     },
     {
       "id": "reach",
@@ -230,6 +241,11 @@
     {
       "at": "2027-01-01T17:54:42+00:00",
       "text": "Plan for muscle behaviour and muscle shape written. Hands at rest and the way to inflator and cord are rebuilt and not judged yet; the other reaches, stances and the classic flutter kick are in progress.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T18:50:05+00:00",
+      "text": "On the bench: hands at rest without the claw, interlocked hands at the waist, four other stances, gauge read under its strap, thumb inflates, classic flutter kick. The first interlocked hold only touched at the fingertips; it was made anew and is now checked. Round 2 is with the judge.",
       "who": "Workshop"
     }
   ],
