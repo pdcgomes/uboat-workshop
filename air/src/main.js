@@ -5,7 +5,7 @@ import { Drops } from './fall.js';
 import { View } from './view.js';
 import { G } from './nature.js';
 const $ = i => document.getElementById(i), P = new URLSearchParams(location.search), num = (k, d) => P.has(k) ? +P.get(k) : d, most = { light: 1500, medium: 2600, high: 4000 }[P.get('q')] || 2600;
-const air = new Air({ most, grains: 56 }), s = air.add(new Stream({ flow: 0 })), drops = new Drops(), view = new View($('c'), air, s, drops, { fine: P.get('q') === 'high', light: P.get('light') || 'day' }), cam = view.cam, orb = new OrbitControls(cam, $('c')); orb.enableDamping = true; orb.enablePan = false; orb.minDistance = .25; orb.maxDistance = 6;
+const air = new Air({ most, grains: 56 }), s = air.add(new Stream({ flow: 0, wall: [0, 1, 0] })), drops = new Drops(), view = new View($('c'), air, s, drops, { fine: P.get('q') === 'high', light: P.get('light') || 'day' }), cam = view.cam, orb = new OrbitControls(cam, $('c')); orb.enableDamping = true; orb.enablePan = false; orb.minDistance = .25; orb.maxDistance = 6;
 let fall = num('fall', 1), flow = num('flow', 1), on = true, slow = num('slow', 1), which = P.get('view') || 'above', acc = 0;
 // litres a second on the slider: from single drips to a thick stream
 const Q = u => u < .12 ? .0001 * 10 ** (u / .12 * .7) : .006 * 10 ** ((u - .12) / .88 * 3.222), Qi = q => q < .003 ? Math.log10(q / .0001) / .7 * .12 : .12 + .88 * Math.log10(q / .006) / 3.222, say = q => q < .004 ? 'drips' : q < 1 ? q.toFixed(q < .1 ? 3 : 2) + ' l/s' : q.toFixed(1) + ' l/s';
