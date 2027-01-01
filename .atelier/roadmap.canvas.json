@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T18:44:39+00:00",
+ "updated": "2027-01-01T22:14:35+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1869,6 +1869,12 @@
    "at": "2027-01-01T18:44:39+00:00",
    "decision": "The most hidden moray hole may cost about 10 % more drawing time.",
    "why": "It is one dark corner with richer rock. The start and the hole in the light cost nothing extra.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T22:14:35+00:00",
+   "decision": "The dive torch is built early: as a light in the water, seen from inside and from outside.",
+   "why": "Wrecks, caves and the reef below 15 m all need it. At depth it is what brings the colours back.",
    "by": "you"
   }
  ],
@@ -3940,6 +3946,10 @@
   {
    "at": "2027-01-01T18:44:39+00:00",
    "text": "Live in the reef: new worn rocks, three moray holes, giant morays with raised heads, soft skin and breathing throat. Ground and old rock tests all met. The long first picture near animals is half as long."
+  },
+  {
+   "at": "2027-01-01T22:14:35+00:00",
+   "text": "Wreck look studied from eight short scenes: light, torch beams, silt, growth, and how trained divers hold themselves and kick. Written down for the wrecks and handed to the diver session."
   }
  ]
 }
