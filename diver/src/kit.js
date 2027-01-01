@@ -9,6 +9,8 @@ export const CYLINDERS = {
   al12: { name: 'Aluminium 12 L', V: 12.0, work: 200, m: 16.1, metal: 2.70, valve: .8, d: .203, l: .66, est: 'mass between S80 and S100', src: 2 },
   s80: { name: 'Aluminium S80, 11.1 L', V: 11.1, work: 207, m: 15.1, metal: 2.70, valve: .8, d: .184, l: .66, src: [1, 2] },
   st12: { name: 'Steel 12 L', V: 12.2, work: 232, m: 15.0, metal: 7.85, valve: .9, d: .171, l: .66, src: 2 } };
+/** Where the cylinder's axis is behind the back, metres: the back, the pack or plate and wing, then half the cylinder. The sum and the picture both take it from here. */
+export const tankY = (c, bcd) => .155 + c.d / 2 + (bcd === 'wing' ? .012 : 0);
 /** Outside volume in litres: water volume, metal, brass. m is with the valve. */
 export const shellVolume = c => c.V + (c.m - c.valve) / c.metal + c.valve / 8.5;
 // Bladders as cells: [x, y, z, share]. The gas goes to whichever are highest.
