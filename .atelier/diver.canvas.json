@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. The diver has a mind: it swims, turns, signs, stops at 5 m and is never still. Hoses and details of the body are being put right.",
-  "updated": "2027-01-01T14:06:52+00:00",
+  "updated": "2027-01-01T14:46:55+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -59,6 +59,12 @@
       "note": "Two rounds done; to be judged on the phone"
     },
     {
+      "id": "neoprene",
+      "step": "Real materials: neoprene, webbing, rubber, skin",
+      "doneWhen": "It could be a photograph at half a metre and at five, and nothing crawls",
+      "status": "in progress"
+    },
+    {
       "id": "mind",
       "step": "Mind and behaviours",
       "status": "in progress"
@@ -85,6 +91,12 @@
       "at": "2027-01-01T14:06:52+00:00",
       "decision": "A diver is never still: small corrections of hands, fingers, legs and fins at all times",
       "why": "It must feel alive and real",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T14:46:55+00:00",
+      "decision": "The suit is matt, porous neoprene with real texture; only metal and glass shine",
+      "why": "It still looked like a 3D render with a slightly shiny material",
       "by": "Owner"
     }
   ],
