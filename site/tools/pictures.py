@@ -13,7 +13,7 @@ def put(name,src,alt=None,w=1920,q=86,crop=None):
 PICKS=[*[('sea-'+k,'sea-'+k+'.png',a) for k,a in dict(calm='bow-wave.jpg',moderate='under-way.jpg',rough='bow-cutting.jpg',storm='storm-from-tower.jpg',dusk='dusk.jpg',night='dusk.jpg').items()],
 *[('room-'+k,k+'.png',None) for k in('control','diesel','bow')],
 ('side-whole','side-whole.png','under-way.jpg'),('side-cut','side-cut.png','cutaway.jpg'),
-('blue-shark','a-blue.jpg','blue-shark.jpg'),('humpback','a-hump-0.jpg','humpback-dive.jpg'),('ray','b-reefanimals.png','from-below.jpg'),('moray','r-a-1.png','from-below.jpg',dict(crop=(440,190,1440,940))),('pilot-whales','-','pilot-whales.jpg'),
+('blue-shark','a-blue.jpg','blue-shark.jpg'),('humpback','a-hump-0.jpg','humpback-dive.jpg'),('ray','r-a-2.png','from-below.jpg',dict(crop=(460,260,1420,980))),('moray','r-a-1.png','from-below.jpg',dict(crop=(440,190,1440,940))),('pilot-whales','-','pilot-whales.jpg'),
 ('reef','reef.png','from-below.jpg'),('clown','clown-0.png','from-below.jpg'),('diver','diver.png','from-below.jpg'),
 *[('b-'+k,'b-'+k+'.png','from-below.jpg',dict(w=900)) for k in('animals','reefanimals','air','coral','ground','sand')],('b-breath','b-breath.png',None,dict(w=900,crop=(240,0,1040,600))),('b-bubble','b-bubble.png',None,dict(w=900,crop=(340,255,940,705))),
 ('b-clown','clown-1.png','from-below.jpg',dict(w=1100)),('b-diver','diver.png','from-below.jpg',dict(w=1100))]

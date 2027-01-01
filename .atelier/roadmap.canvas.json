@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T20:16:14+00:00",
+ "updated": "2027-01-01T21:02:04+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -76,6 +76,12 @@
    "id": "full-screen",
    "title": "Does full screen come on by itself when you turn the phone?",
    "detail": "Press Done if it does.",
+   "blocking": false
+  },
+  {
+   "id": "website-vercel",
+   "title": "Put the website on Vercel",
+   "detail": "Import the repository, set the Root Directory to site and keep \"Include files outside the root directory\" on. To see it before it is on main, pick the branch website.",
    "blocking": false
   }
  ],
@@ -3960,6 +3966,10 @@
   {
    "at": "2027-01-01T20:16:14+00:00",
    "text": "Website started on its own branch. All its pictures are rendered anew from the simulation at 1920 x 1080."
+  },
+  {
+   "at": "2027-01-01T21:02:04+00:00",
+   "text": "Website redesigned: full-width pictures, half the length, plainer words. The new direction is liked. Its opening film and the storm pictures are rendering."
   }
  ]
 }
