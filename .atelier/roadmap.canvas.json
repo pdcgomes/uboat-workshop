@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T09:32:12+00:00",
+ "updated": "2027-01-01T09:36:50+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1775,6 +1775,12 @@
    "decision": "Moray's posture, holes and the new rock go into the reef together",
    "why": "In today's rock the body would still hang in the open.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-01T09:36:50+00:00",
+   "decision": "All sea mammals use our air bubble work: cloud after a landing or dive, threads from flippers and flukes, air from the blowholes, boiling patch above",
+   "why": "Air is a key part of what makes them convincing.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -3717,6 +3723,10 @@
   {
    "at": "2027-01-01T09:32:12+00:00",
    "text": "New rock now draws as fast as today's: start view +0.8 % (was +16), mean +0.7 %. Moray holes are being carved into it."
+  },
+  {
+   "at": "2027-01-01T09:36:50+00:00",
+   "text": "Air and bubbles are being written into the humpback's plan. New anemone arms: eight of nine main tests have run, all marks for the arms met; fish test, speed and strong sea in progress."
   }
  ]
 }
