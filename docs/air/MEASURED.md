@@ -2,7 +2,7 @@
 
 In progress. Bench: `air/index.html` (serve the repository's folder, `python3 -m http.server`). Books and cloud: `node air/tools/books.mjs 2600`. Drawing: `node air/tools/measure.cjs "1:1,2:4"`. Pictures: `node air/tools/shot.cjs out.png "fall=1&flow=1&view=line"`.
 
-![From above and at the waterline, 1.2 m, 1.5 l/s](img/drain.jpg)
+![From above and at the waterline, 1.2 m, 1.5 l/s; right: 30 cm from the cloud, 1 l/s](img/drain.jpg)
 
 **Against the law of the study.** The law is not put in as a limit: the parcels are carried by its speeds and their own rise, and end where they end. Depth holds 95 % of the air, width 90 %; mean of 4 s in balance.
 
@@ -24,7 +24,7 @@ In progress. Bench: `air/index.html` (serve the repository's folder, `python3 -m
 ![The stream stops: pictures .7 s apart, from below](img/stop.jpg)
 ![Close by, pictures 1/20 s apart: every bubble can be followed, nothing flickers](img/motion.jpg)
 
-**Against photographs** (looked at, not copied; Wikimedia Commons). *Bubbles forming while pouring* (CC BY 2.0): bubbles by the foot sit in touching rafts, each a dome with a dark outline, a bright inner edge and a clear middle. Taken over. *Dim tea Alanya* (CC BY-SA 4.0): thin streams of several metres, torn into strings, each with a bright oval patch at the foot and little else around. Agrees. *Close up to underwater bubbles*: sizes from tenths to some ten millimetres side by side, large ones dented and squeezed. **The bench's are too round and too much of one size.** No free film of a plunging stream under water was found, and the search there was soon refused, so the cloud as a whole has only been checked by its numbers.
+**Against photographs** (looked at, not copied; Wikimedia Commons). *Bubbles forming while pouring* (CC BY 2.0): bubbles by the foot sit in touching rafts, each a dome with a dark outline, a bright inner edge and a clear middle. Taken over. *Dim tea Alanya* (CC BY-SA 4.0): thin streams of several metres, torn into strings, each with a bright oval patch at the foot and little else around. Agrees. *Close up to underwater bubbles*: sizes from tenths to some ten millimetres side by side, large ones dented and squeezed. The first round's were clean balls of one size; since the second they flatten and bend with their size. Real ones are still wilder. No free film of a plunging stream under water was found, and the search there was soon refused, so the cloud as a whole has only been checked by its numbers.
 
 **Time per picture.**
 
@@ -38,11 +38,13 @@ In progress. Bench: `air/index.html` (serve the repository's folder, `python3 -m
 
 Computing keeps the budget of 1.5 ms (2600 parcels, Medium). **The phone has not been measured.** Software drawing says nothing about its pace, only that the air takes a third to a half of this page's drawing, and that the waterline costs nearly twice, because both halves are drawn whole. If the phone falls under 33 fps the page lowers its resolution, down to half.
 
+**Found wrong and mended** in two rounds: snowballs (each parcel drawn denser than its bubbles are; fine bubbles in one lump); a blurred white veil in place of foam; domes cut in half by the surface; the sea's underside missing; round bubbles; straight corners of the sheet at the lip; the stream not mirrored in the sea; foam too bright from below; air turned away when the parcels ran out.
+
 **What looks wrong still**, worst first
-1. Large bubbles are clean balls; the real ones are dented, flattened and wobble.
-2. The stream: at the lip a sheet with straight corners and a glaring patch; its skin is noise, not braided ropes; it casts no shadow and is not mirrored in the sea.
-3. Thick streams (4 l/s and more): the far part of the cloud is smooth fog, since single bubbles are only a small share of what is there.
-4. The splash at the foot is thin: some 30 to 90 drops, no crown.
-5. Seen from below, foam is as bright as from above; against the sky it should be darker.
-6. The eye at the waterline: no drops on the glass, and a slope of water in front can hide the foot.
-7. From above the water by the hull is nearly black: true of a dark hull in clear water, but dull.
+1. The stream's skin is noise, not braided ropes; a glaring patch remains below the lip; it casts no shadow.
+2. Thick streams (4 l/s and more): the far part of the cloud is smooth fog, since single bubbles are only a small share of what is there.
+3. The splash at the foot: some 50 to 100 single drops, no crown.
+4. Large bubbles turn and bend, but never split or join.
+5. The eye at the waterline: no drops on the glass, and a slope of water in front can hide the foot.
+6. From above the water by the hull is nearly black: true of a dark hull in clear water, but dull.
+7. No sound yet; the module counts what the sound would need (air per second, bursts).
