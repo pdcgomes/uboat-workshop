@@ -39,7 +39,8 @@ for lab,f in rows:
     P0=np.array(fs[len(fs)//3]['P']).reshape(20,4)[:,:3]; h=P0[0]-P0[19]; h[1]=0; 
     # the way it goes: from the first frame to the last
     c=lambda fr:np.array(fr['P']).reshape(20,4)[8,:3]
-    h=c(fs[-1])-c(fs[0]); h[1]=0; h/=np.linalg.norm(h); v=np.cross(h,[0,1,0])*side
+    h=c(fs[-1])-c(fs[0]); h[1]=0; h/=np.linalg.norm(h); v=-np.cross(h,[0,1,0])*side # as an eye sees it (before 1 Jan, second round, left and right were mirrored)
+    if lab.endswith('_front'): h,v=np.cross(-h,[0,1,0]),-h # it comes towards us
     if side<0: pass
     sc=W/1.15/L*.98
     for i,fr in enumerate(fs):

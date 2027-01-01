@@ -1,0 +1,2 @@
+# try.sh seeds '{"leap.x":1}' ...: each set of numbers in short: fore against trunk at the hit, headLast, jerk, cost and reds
+cd "$(dirname "$0")/.."; S=$1; shift; for v in "$@"; do echo "== $v"; KX=$v nice node test/goal.mjs $S > /tmp/claude-0/try.txt; grep "|\|sum" /tmp/claude-0/try.txt | sed 's/  */ /g'; grep -o "side [0-9.]*\|foreB [-0-9.]*\|jBack [0-9.]*\|whip [0-9.]*\|reb [0-9.]*" /tmp/claude-0/try.txt | grep -v "^|" | awk '{a[$1]=a[$1]" "$2} END{for(k in a) printf "%s:%s  ",k,a[k]; print ""}'; done
