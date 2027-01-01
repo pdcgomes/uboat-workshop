@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T01:32:35+00:00",
+ "updated": "2027-01-01T03:26:21+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1690,6 +1690,12 @@
    "at": "2027-01-01T01:32:35+00:00",
    "decision": "Worn rock only where today's rock is bad: long straight edges, flat cut faces, straight undersides. Everywhere else today's rock stays.",
    "why": "Worn all over, it lost against today's rock in seven of twelve views and won in four.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T03:26:21+00:00",
+   "decision": "Places where animals lie or live are searched beforehand and shipped with the reef, not on the phone.",
+   "why": "The search is the same every time and costs most at the moment a person starts to swim.",
    "by": "you"
   }
  ],
@@ -3541,6 +3547,18 @@
   {
    "at": "2027-01-01T01:32:35+00:00",
    "text": "Ray passed its sixth look; the soft edge of its shadow still shimmers a little and is being mended first. Rocks: second comparison not won, now only the bad places are changed. Anemone arms: softer bends, one more round."
+  },
+  {
+   "at": "2027-01-01T03:26:21+00:00",
+   "text": "Rocks, third way (worn only where today's rock is faulty): unlabelled comparison of 16 views won. All three clear differences go to the new rock; slight ones 3 to 5; five views show no difference. Next: turf back to today's amount, splinters, joining, tests."
+  },
+  {
+   "at": "2027-01-01T03:26:21+00:00",
+   "text": "Anemone: soft, evenly bent arms passed the eleventh outside look, narrowly. No folds, no arm through another. Still slightly off: some neighbours look combed, and the mouth has one hard fold. Last tests running."
+  },
+  {
+   "at": "2027-01-01T03:26:21+00:00",
+   "text": "Ray and speed step joined. Fish behave as in today's reef. Held back: the ray's one-off search for places to lie costs about 5 ms a frame just when one starts to swim, so the places will travel with the reef instead."
   }
  ]
 }
