@@ -175,3 +175,5 @@ Of the seven parts asked next, 1, 2 and 3 are done as far as told below; from 5 
 
 **Not looked at**
 - Strips of the page itself from `waist` for the valves and the gauge after these changes: the checks start from all stances, the pictures looked at were the gauge from the eye only.
+
+**The blades were drawn bent the wrong way** (seen by the person on the flutter kick): the sums had it right, the drawing took the bend with the wrong sign, so on the kick down the tip went down instead of staying up behind. Put right in `figure.js`; `tests/fins.test.mjs` measures it on the drawn fin for flutter, frog, back kick and turn. Still different: the sums set the blade 25 degrees flatter than the sole, the drawn blade only 7.

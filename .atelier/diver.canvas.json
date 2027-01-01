@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "In progress. On the bench: hands that really hold inflator, knob and gauge, joined hands that live, fins side by side in the frog glide, a flutter kick at normal pace.",
-  "updated": "2027-01-01T19:51:38+00:00",
+  "updated": "2027-01-01T20:29:40+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -40,8 +40,8 @@
     },
     {
       "label": "Checks of the hoses",
-      "value": "65 of 72",
-      "tone": "warning"
+      "value": "72 of 72",
+      "tone": "success"
     }
   ],
   "needsYou": [
@@ -265,6 +265,11 @@
     {
       "at": "2027-01-01T19:51:38+00:00",
       "text": "Grips worked out skin to skin: thumb on the button, fingers round the inflator, the knob between thumb and forefinger; no gas before the finger is there. The gauge is turned to the eyes and held by its edges. Joined hands live. The fin's blade is set as a real one: flutter .45 m/s (was .27). Frog glide with the fins side by side. Found and mended: from interlocked hands no valve opened. Seven checks of the hoses and one of the reaches do not pass yet.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T20:29:40+00:00",
+      "text": "The fins' blades were drawn bent the wrong way; put right and checked. All checks of the hoses pass again; the hand leaves the clasp more calmly and comes back from the gauge the way it went. Joined hands renew their grip now and then.",
       "who": "Workshop"
     }
   ],
