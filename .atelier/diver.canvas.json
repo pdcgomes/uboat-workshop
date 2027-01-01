@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "In progress. Hands, arm stances, reaches and the classic flutter kick are on the bench. The judge scores round 2.",
-  "updated": "2027-01-01T18:50:05+00:00",
+  "status": "In progress. Round 2 is judged: 6.1 of 10. Next: hands that really hold, joined hands that live, a gauge that can be read, and the flutter kick's pace.",
+  "updated": "2027-01-01T19:04:29+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -16,6 +16,10 @@
     {
       "label": "Muscle: the plan",
       "path": "diver/docs/MUSCLE.md"
+    },
+    {
+      "label": "The judge's round 2",
+      "path": "diver/docs/MOVEMENT2.md"
     }
   ],
   "stats": [
@@ -106,14 +110,14 @@
       "step": "Movement like a human's, judged round by round",
       "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
       "status": "in progress",
-      "note": "Round 1: 6.2 of 10. Round 2 is with the judge"
+      "note": "Round 2: 6.1 of 10 with a stricter look at the hands"
     },
     {
       "id": "reach",
       "step": "The whole body takes part in a reach",
       "doneWhen": "Gauge and rear dump bring the hip to the hand, and the trim is back within 2 s",
-      "status": "not started",
-      "note": "Only if the new reaches still look like an arm on a still body"
+      "status": "in progress",
+      "note": "Starts with the gauge: head, chest and roll bring eye and hip together"
     },
     {
       "id": "tone",
@@ -247,18 +251,24 @@
       "at": "2027-01-01T18:50:05+00:00",
       "text": "On the bench: hands at rest without the claw, interlocked hands at the waist, four other stances, gauge read under its strap, thumb inflates, classic flutter kick. The first interlocked hold only touched at the fingertips; it was made anew and is now checked. Round 2 is with the judge.",
       "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T19:04:29+00:00",
+      "text": "Judge's round 2: hands up from about 3.5 to 5.7, interlocked hands upright and bare 7, hand on wrist 7. Mean over the old columns 6.1. The hand gets to inflator, knob and gauge but does not hold them, joined hands do not live, and the gauge cannot be read from his own eye. Ten corrections are in work.",
+      "who": "Workshop"
     }
   ],
   "measurements": [
     {
       "label": "Movement, judge's mean",
-      "value": 6.2,
+      "value": 6.1,
       "unit": " of 10",
       "budget": 7,
       "better": "higher",
       "history": [
         2.3,
-        6.2
+        6.2,
+        6.1
       ]
     }
   ]
