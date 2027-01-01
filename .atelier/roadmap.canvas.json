@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "U-boat workshop roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-01T12:12:40+00:00",
+ "updated": "2027-01-01T13:14:55+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1839,6 +1839,12 @@
    "at": "2027-01-01T11:52:18+00:00",
    "decision": "Diver: physics before looks. Shapes follow real equipment, without logos.",
    "why": "Position and movement should follow from weight and lift; the repository is public.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-01T13:14:55+00:00",
+   "decision": "The anemone's new arms wait.",
+   "why": "They cut into one another far less in a strong swell, but an outside reviewer who did not know which was new found today's arms more natural: neighbours lean together, in the new ones they point different ways.",
    "by": "you"
   }
  ],
@@ -3894,6 +3900,10 @@
   {
    "at": "2027-01-01T12:12:40+00:00",
    "text": "Diver: study, physics with 72 checks and a first bench to play with buoyancy are ready. The figure is still simple. Next, from Saturday: full body, suit and kit."
+  },
+  {
+   "at": "2027-01-01T13:14:55+00:00",
+   "text": "Anemone arms: measured again without a hand passing through, to see whether the disorder is their own. Air beside the boat: reworked after a look on the phone, two clear streams a slot, waits for a verdict."
   }
  ]
 }
