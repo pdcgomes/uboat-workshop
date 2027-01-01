@@ -7,7 +7,7 @@ const title = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['500', '600']
 
 const site = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
-const description = 'A 3D ocean made to be explored, in your browser. Every wave, cloud and animal is computed while you watch.';
+const description = 'A 3D ocean you can explore in your browser. The waves, the clouds and the animals are all computed as you watch.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

@@ -61,9 +61,7 @@ figure > div { position: relative; overflow: hidden; aspect-ratio: 4 / 3; backgr
 figure img { object-fit: cover; }
 figcaption { padding-top: 12px; font-size: 17px; line-height: 1.45; color: var(--dim); max-width: 54ch; }
 figcaption b { color: var(--foam); font-weight: 600; }
-.pair, .trio, .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px); padding-block: clamp(40px, 5vw, 72px) clamp(64px, 9vw, 130px); }
-.trio { grid-template-columns: 1.62fr 1fr; }
-.trio .big { grid-row: span 2; display: flex; flex-direction: column; } .trio .big > div { flex: 1; aspect-ratio: auto; min-height: 320px; }
+.pair, .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px); padding-block: clamp(40px, 5vw, 72px) clamp(64px, 9vw, 130px); }
 .rooms figure > div { aspect-ratio: 3 / 2; }
 
 .full { position: relative; min-height: min(100vh, 62vw); display: flex; align-items: flex-end; overflow: hidden; }
@@ -131,11 +129,10 @@ footer h2 { font-size: 22px; color: var(--foam); margin-bottom: 8px; }
 @media (max-width: 1099px) { .tape { display: none; } .gauge { width: auto; } .gauge p { top: auto; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 15px; } }
 @media (max-width: 760px) {
   .top nav { display: none; } .top .go { margin-left: auto; }
-  .say, .pair, .trio, .rooms, footer, .sheet ul, .road > li { grid-template-columns: minmax(0, 1fr); }
+  .say, .pair, .rooms, footer, .sheet ul, .road > li { grid-template-columns: minmax(0, 1fr); }
   .places { grid-template-columns: minmax(0, 1fr); } .places a { aspect-ratio: 4 / 5; }
   .benches { grid-template-columns: 1fr 1fr; }
-  .pair, .rooms, .trio { padding-inline: 0; } .pair figcaption, .rooms figcaption, .trio figcaption { padding-inline: var(--gap); }
-  .trio .big > div { aspect-ratio: 1; flex: none; }
+  .pair, .rooms { padding-inline: 0; } .pair figcaption, .rooms figcaption { padding-inline: var(--gap); }
   dl { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .full { min-height: 86svh; } .same .stack { height: 62svh; }
   .plan { width: 190%; max-width: none; }

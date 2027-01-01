@@ -1,7 +1,8 @@
 {
   "repo": "pdcgomes/uboat-workshop",
   "sets": [
-    { "id": "reef", "branch": "reef-in-progress", "commit": "d3404061791464d6c9da56bd390bce398d84e89f", "parts": ["reef.html", "clown.html", "coral.html", "ground.html", "sandcloud.html", "src", "vendor", "assets"] },
+    { "id": "reef", "branch": "reef-in-progress", "commit": "d3404061791464d6c9da56bd390bce398d84e89f", "parts": ["reef.html", "clown.html", "coral.html", "sandcloud.html", "src", "vendor", "assets"] },
+    { "id": "ground", "branch": "reef-in-progress", "commit": "2be6f70330fef15f7a6a875963aa951859b13358", "why": "Later versions draw no ground: uFade is missing in the vertex shader of groundskin.js", "parts": ["ground.html", "src", "vendor", "assets"] },
     { "id": "diver", "branch": "diver", "commit": "23973b829a070d242b7b49b19c9c6bdcc5bbbbaa", "parts": ["diver/index.html", "diver/src", "diver/air", "diver/cards", "diver/template", "src", "vendor", "assets"] },
     { "id": "breath", "branch": "bubbles-in-progress", "commit": "1d1e61a90898080b27926cf27b6cd648352d4a71", "parts": ["bubbles", "src", "vendor", "assets"] },
     { "id": "air", "branch": "air-study", "commit": "121f067558af51db7c90e987e5761fbddb590fce", "parts": ["air", "src", "vendor", "assets"] }
