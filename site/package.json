@@ -1,0 +1,21 @@
+{
+  "name": "undersea-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sim": "node scripts/copy-sim.mjs",
+    "dev": "npm run sim && next dev",
+    "build": "npm run sim && next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
