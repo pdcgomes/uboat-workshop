@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
- "status": "New rule: water and air are one shared simulation, never made for one animal. First shared piece works in numbers; next it is drawn.",
- "updated": "2027-01-02T10:16:06+00:00",
+ "status": "The air under water is on the bench, worked out from the body's own movement. Next: the skirt and the second fountain as general rules.",
+ "updated": "2027-01-02T11:27:53+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -47,7 +47,7 @@
    "step": "Air under water from the shared physics, then the blow",
    "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
    "status": "in progress",
-   "note": "Amount and depth now follow from the body. Checked in numbers for a log, a length of bow and the leap; not drawn yet"
+   "note": "Cloud on the bench for every animal with a body. To come: foam where it rises, the boil, the blow, and the same in the main sea"
   },
   {
    "id": "shared",
@@ -62,7 +62,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "First version on the bench. Weak still: fountain too round on top, hard-edged white on the surface. Speed on a phone not measured yet"
+   "note": "Weak still: fountain too round, hard-edged white on the surface; a leaping dolphin drags a band of splash along under it. Speed on a phone not measured yet"
   },
   {
    "id": "half",
@@ -119,6 +119,10 @@
   {
    "at": "2027-01-02T10:16:06+00:00",
    "text": "Shared law for what a body does where it meets the sea, tested on a falling log, a length of bow in a swell and the whale's leap. The leap's air is no longer set by hand."
+  },
+  {
+   "at": "2027-01-02T11:27:53+00:00",
+   "text": "Air under water drawn: it goes in behind the body as the hollow closes, and is carried down with it. 3 m³ for the whale's leap, 11 litres for a dolphin's, neither set by hand."
   }
  ]
 }
