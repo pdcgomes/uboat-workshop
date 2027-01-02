@@ -3,6 +3,7 @@
 import * as THREE from '../../../vendor/three.module.min.js';
 import { clamp, lerp } from '../geo.js';
 import { damp, wrap } from '../swim.js';
+import { bladesOf } from '../blades.js';
 
 const DEEP = 70 /* how far down it means to go when it leaves, m */, LEAP = { run: 0, dash: 0, rise: 1, air: 2, fall: 2, sink: 3 };
 /** Seconds from now until it turns up for its next breath. rise: how long it takes from there to the blow; least: what it needs to come level again. Those that travel together come up in waves that run through the group from one side, each a little after its neighbour; a calf comes up between two as well. */
@@ -21,8 +22,10 @@ export function will(V, S, E, dt, y = null) {
   W.speed = clamp(B.wantV * K.beat.v / H.v, .7 * K.beat.v, 1.4 * K.beat.v); let turn = clamp(wrap(B.wantYaw - B.yaw) * .16, -most, most);
   W.free = true; /* what it does by itself between two wishes is its own (rig.js, habits) */
   if (B.warm > 0) { W.act = 'cruise'; W.depth = E.level - B.pos.y; W.turn = 0; return; }
-  if (y != null) { W.act = 'cruise'; W.depth = Math.max(.35 * L, E.level - y); W.turn = turn; return; }
-  if (S.br) { W.act = 'leap'; W.wait = 0; W.side = S.br.side; if (S.br.ph < 3) turn = m === '' || m === 'run' ? clamp(wrap(B.hold - B.yaw) * .16, -most, most) : 0; W.turn = turn; return; } /* on its run up and in the air it holds its course */
+  W.hold = false; W.mind = null; if (y != null && K.rest && (S.act === 'look' || S.act === 'hang' || S.show > 0 && R.v < 1.4)) { /* it slows with its flippers out, hangs there, rolls on its side and holds one eye on whoever is there (show: seconds of that left); then it loses interest */
+    const P = B.P, ex = E.cam.x - B.pos.x, ez = E.cam.z - B.pos.z, side = Math.sign(ex * Math.sin(B.yaw) + ez * Math.cos(B.yaw)) || 1, far = Math.hypot(ex, ez); W.act = 'rest'; W.hold = true; W.depth = Math.max(.35 * L, E.level - y); W.turn = 0; S.lean ??= 1 + .45 * V.r(); W.roll = S.show > 0 && far < 40 ? -side * (E.cam.y < B.pos.y - 1 ? -1 : 1) * S.lean : 0; const bl = bladesOf(R.BP, R.BQ, R.ang.length, K.flippers, L, B.at, B.c, B.s); W.mind = bl.map(b => clamp(1.6 - Math.hypot(b.tip[0] - E.cam.x, b.tip[1] - E.cam.y, b.tip[2] - E.cam.z) / 4, 0, 1)); return; }
+  S.lean = null; if (y != null) { W.act = 'cruise'; W.depth = Math.max(.35 * L, E.level - y); W.turn = turn; return; }
+  if (S.br) { W.act = 'leap'; W.zeal = S.br.zeal ?? 1; W.wait = 0; W.side = S.br.side; if (S.br.ph < 3) turn = m === '' || m === 'run' ? clamp(wrap(B.hold - B.yaw) * .16, -most, most) : 0; W.turn = turn; return; } /* on its run up and in the air it holds its course */
   if (W.act === 'leap' && m !== '') { W.act = 'cruise'; W.depth = Math.max(.35 * L, E.level - B.pos.y); W.turn = turn; return; } /* a leap that was given up: it levels out where it is, and breathes next */
   if (S.leaves) { W.act = 'cruise'; W.depth = DEEP; W.turn = turn; return; }
   if (E.level - B.pos.y > .5 * L && E.hull.dist(up.set(B.pos.x, 0, B.pos.z), n) < .8 * L) turn = clamp(wrap(Math.atan2(Math.sin(B.yaw) - 1.2 * n.z, Math.cos(B.yaw) + 1.2 * n.x) - B.yaw) * .16, -most, most); /* deep down and nearly under her it bears away from her side: what counts is where it will come up */

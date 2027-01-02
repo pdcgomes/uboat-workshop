@@ -3,11 +3,11 @@
 import { piecesOfLine } from '../contact.js';
 import { AirCloud } from '../aircloud.js';
 import { HOLES } from './blowholes.js';
+import { bladesOf } from './blades.js';
 
 /** Half the thickness at the share q of the length, in lengths, from the stations of a body. */
 export const girthOf = B => B ? q => { let i = 1; while (i < B.length - 1 && B[i][0] < q) i++; const a = B[i - 1], b = B[i], k = Math.min(1, Math.max(0, (q - a[0]) / (b[0] - a[0] || 1))), m = j => a[j] + (b[j] - a[j]) * k; return Math.sqrt(Math.max(0, (m(1) - m(2)) / 2 * m(3))); } : () => .05;
-/** The blades of a skeleton as [root, tip] from its bones, turned by a about the vertical and set at p. */
-export function bladesOf(BP, BQ, nb, K, L, p = null, c = 1, s = 0) { if (!K) return []; const o = []; for (let i = nb - 2; i < nb; i++) { const q = i * 4, x = BQ[q], y = BQ[q + 1], z = BQ[q + 2], w = BQ[q + 3], l = K.span * L, at = [BP[i * 3], BP[i * 3 + 1], BP[i * 3 + 2]], tip = [at[0] + l * (1 - 2 * (y * y + z * z)), at[1] + l * 2 * (x * y + z * w), at[2] + l * 2 * (x * z - y * w)]; if (p) for (const v of [at, tip]) { const a = v[0], b = v[2]; v[0] = a * c + b * s + p.x; v[1] += p.y; v[2] = -a * s + b * c + p.z; } o.push({ at, tip, chord: K.chord * L }); } return o; }
+export { bladesOf } from './blades.js';
 /** One body and its cloud. P: its 20 joints [x, y, z, .] with y from the sea's surface over them; Q their frames; blades as above; K: { body } its stations; name for its blowhole; rising: it is on its way up to breathe. */
 export class Aired {
   constructor(o) { this.cloud = new AirCloud(o); this.was = null; this.pc = []; }

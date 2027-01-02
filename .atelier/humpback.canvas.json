@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
- "status": "The blow is new, and the new air is in the main sea on this branch. Next: half leaps and chin slaps.",
- "updated": "2027-01-02T13:32:06+00:00",
+ "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
+ "updated": "2027-01-02T14:15:22+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -21,10 +21,10 @@
  "stats": [],
  "needsYou": [
   {
-   "id": "leap-look",
-   "title": "Look at the new leap",
-   "detail": "Side, Front and Slant, at full and at quarter speed. Say what still looks wrong, and whether it stutters at the splash, in the chat.",
-   "unblocks": "The last touches on the leap",
+   "id": "fps",
+   "title": "Read the speed during a leap",
+   "detail": "The bench shows it under the picture, as: 58 fps, slowest 41. Tell me both numbers just after the splash, in the chat.",
+   "unblocks": "How much water and air a phone can carry",
    "blocking": false
   }
  ],
@@ -63,19 +63,21 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Speed on a phone not measured yet. In the main sea the white left on the surface still has hard edges"
+   "note": "White on the surface torn at its edge in the main sea too. The bench now shows its own speed"
   },
   {
    "id": "half",
    "step": "Half leaps and chin slaps, and leaps in a series",
    "doneWhen": "They come out of the same movement by wanting less",
-   "status": "not started"
+   "status": "in progress",
+   "note": "On the bench: half leap and chin slap, out of the great leap by wanting less. In the main sea a series falls off from leap to leap"
   },
   {
    "id": "rest",
    "step": "Resting, and one good look instead of many",
    "doneWhen": "It hangs nearly still and rises without a beat; it looks once or twice in a meeting",
-   "status": "not started"
+   "status": "in progress",
+   "note": "On the bench: Rest and Look at you. In the main sea it now looks at the diver once or twice in a meeting; before, with its skeleton it never did"
   }
  ],
  "decisions": [
@@ -137,6 +139,10 @@
   {
    "at": "2027-01-02T13:32:06+00:00",
    "text": "The blow made taller and denser; a little air leaks from the blowhole before it is out. The shared air cloud joined to the main sea."
+  },
+  {
+   "at": "2027-01-02T14:15:22+00:00",
+   "text": "Half leap, chin slap, rest and the look made from the same body and water; white on the real sea torn at its edge; speed shown on the bench."
   }
  ]
 }
