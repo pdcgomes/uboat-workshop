@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T19:00:31+00:00",
+ "updated": "2027-01-02T19:31:28+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2029,6 +2029,12 @@
    "at": "2027-01-02T19:00:31+00:00",
    "decision": "Computer-made clips are not used to study how an animal looks or moves.",
    "why": "One of the clips found carried an AI label: nothing can be learnt from it about the real animal.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T19:31:28+00:00",
+   "decision": "With the mouth wide open the jaw drops only about 20 degrees; the rest of the gape comes from lifting the head.",
+   "why": "In the photographs and film chin and belly stay one line.",
    "by": "you"
   }
  ],
@@ -4272,6 +4278,10 @@
   {
    "at": "2027-01-02T19:00:31+00:00",
    "text": "Tiger shark: stripes redrawn and accepted as decent. It now opens its mouth (gill arches in the throat, notched teeth, skin folds above the lip), a white third eyelid covers the eye just before, and the eye keeps level, a little late, like a compass. New button on the Animal bench: Open the mouth. Next: the gill slits open with the mouth, then bite training."
+  },
+  {
+   "at": "2027-01-02T19:31:28+00:00",
+   "text": "Tiger shark: gill slits open after the mouth; front teeth no longer cross; a hair-thin gap over the lip closed. The biologist marked the open mouth 5, 5, 3, 3, 3 out of 10 with 14 faults, and it was rebuilt after that list: gill slits in the side walls only, a shut gullet, round lips, a web at the corner, teeth that grow out of the gum and a second row below, a matt lining, and the head lifts off the jaw. On the bench and on main. The biologist is looking again. Bite training: second round, now with holding on, swaying and rolling."
   }
  ]
 }
