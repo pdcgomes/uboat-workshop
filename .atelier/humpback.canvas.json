@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T18:46:34+00:00",
+ "updated": "2027-01-02T19:31:59+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -59,12 +59,18 @@
    "note": "The bench can show the boat's own open sea, run by the same code"
   },
   {
+   "status": "in progress",
+   "id": "seabench",
+   "step": "Sea bench: any sea, plain bodies to grab, drop and launch",
+   "note": "First version is there. Laws are tried on ball and cylinder before the whale"
+  },
+  {
    "id": "water",
    "step": "The water of the leap",
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Sea and splash are one body now: fresh water raises the sea itself, and the foot of the splash has the sea's own light. A closed skirt round the body. Left: splash with the sun behind you still flat; speed on a phone"
+   "note": "Thrown water is clear sheet, then strands, then drops. Next: the sea near a body shows only part of the water it pushes aside; speed on a phone"
   },
   {
    "id": "half",
@@ -131,6 +137,16 @@
    "at": "2027-01-02T18:46:34+00:00",
    "decision": "Water that has just left the sea still counts as sea",
    "why": "The splash stood on the sea as another thing of another material; now the sea rises into it, and it turns white only as air gets in"
+  },
+  {
+   "at": "2027-01-02T19:31:59+00:00",
+   "decision": "Water laws are made and tried on plain bodies in the sea bench, then checked on the whale",
+   "why": "They had been tuned by looking at one animal, and two of them turned out to go by its size"
+  },
+  {
+   "at": "2027-01-02T19:31:59+00:00",
+   "decision": "Thrown water stretches, and is clear until it takes in air",
+   "why": "Round puffs that only swell look like smoke or snow, whatever pattern lies on them"
   }
  ],
  "log": [
@@ -205,6 +221,14 @@
   {
    "at": "2027-01-02T18:46:34+00:00",
    "text": "Splash cut by the sea's own sharp foam pattern: whole where thick, then lace, threads and drops."
+  },
+  {
+   "at": "2027-01-02T19:31:59+00:00",
+   "text": "Sea bench made. Splash rebuilt on it: strands drawn out by the speed along them, drops as large as their share of the water, clear sheets. Foam round a small body no longer torn by the whale's measure. Under water nothing changed."
+  },
+  {
+   "at": "2027-01-02T19:31:59+00:00",
+   "text": "Measured: 0.3 s after a 4 m ball hits, 18.6 m3 of it is under, but the sea close by shows only 4.8 m3 raised and 0.8 m3 in the air. The rest is missing from the picture."
   }
  ]
 }
