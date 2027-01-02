@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On hold until the animals are done, except two things: the hoses, in progress, and a first try of the diver as a buddy on a copy of the reef, ready to be tried.",
-  "updated": "2027-01-02T10:52:14+00:00",
+  "status": "On hold until the animals are done. The hoses are finished and on the bench; the buddy on a copy of the reef is ready to be tried.",
+  "updated": "2027-01-02T11:30:28+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -103,6 +103,12 @@
       "title": "Swim with the buddy on the reef",
       "detail": "Swim, stop, look at him, press See him. Watch the fps with him in view and with Buddy switched off.",
       "unblocks": "What the buddy needs next"
+    },
+    {
+      "id": "see-hoses",
+      "title": "Look at the new hoses on the bench",
+      "detail": "From behind and from both sides, with wing and with jacket.",
+      "unblocks": "Closing the hoses"
     }
   ],
   "plan": [
@@ -416,6 +422,11 @@
     {
       "at": "2027-01-02T10:52:14+00:00",
       "text": "The buddy swims on a copy of the reef: he keeps to the visitor's side, goes round and over coral, waits, looks over and answers a look with a sign. The live reef is not changed.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T11:30:28+00:00",
+      "text": "Hoses finished: each starts at the first stage and lies outside wing and body, checked against skin, wing and kit as drawn. The thick hose has an elbow on the wing.",
       "who": "Workshop"
     }
   ],
