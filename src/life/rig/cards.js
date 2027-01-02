@@ -72,14 +72,14 @@ export const CARDS = {
       { name: 'stalk', at: .74, side: 12, up: 2, twist: 4, firm: .28, firmUp: 1.5 },
       { name: 'blade', at: .80, side: 28, up: 2, twist: 6, firm: .15, blade: true },
     ],
-    blade: { span: .213, area: .0140, thick: .05, at: .4, hold: .45, give: 24, curl: .042 /* how far the lobe's tip trails, lengths [est from three photographs: its last third is turned far out of the plane] */, up: .12 }, // span, area [form and sheet 4, +-15 %]; give, up [est]: the long upper lobe lifts more than in the great white
+    blade: { span: .213, area: .0140, thick: .05, at: .4, hold: .45, give: 28, curl: .042 /* how far the lobe's tip trails, lengths [est from three photographs: its last third is turned far out of the plane] */, up: .12 }, // span, area [form and sheet 4, +-15 %]; give, up [est]: the long upper lobe lifts more than in the great white
     fins: {
-      breast: { at: .236, out: .0622, low: -.0435, span: .145, area: .0080, down: 28, feather: 15, flap: 20, cd0: .012 }, // [form; area with the foot]
+      breast: { at: .236, out: .0622, low: -.0230, span: .145, area: .0080, down: 24, tip: -.05, feather: 15, flap: 20, cd0: .012 }, // [form; area with the foot; low: where it leaves the flank, photographs]; tip: straight to slightly drooping at cruise, eight photographs
       back: { at: .376, up: .106, span: .0867, area: .0061, cd0: .012 }, // [form]
       belly: { at: .554, out: .0412, low: -.038, span: .036, area: .0017, down: 46 }, // [form]
       keel: { at: .73, span: .036, area: .0012 }, // [est]: a low fold, a third of the great white's
     },
-    beat: { hz: .29, v: .7, law: [2.4, 0], hzMax: 2.4, k: .9, wave: [.003, .13] }, // pace [sheet 6: .5 to .9 m/s]; law: a stride of .6 of its length [est]; the rest [est], set so that the sweep comes out as on the sheet: .12 at the root of the tail, .19 at its tip (the snout swings wider than wanted, .08 against .04)
+    beat: { hz: .40, v: .7, law: [1.75, 0], hzMax: 2.4, k: .9, wave: [.003, .10], vary: .12 }, // pace and rhythm [motion tags on four sharks, raw data, and a film: .64 to .78 m/s at .32 to .48 beats a second, so about .45 of its length a beat]; vary: no two beats last quite the same [est]; the rest [est]: the sweep comes out at .04 to .05 of the length at the snout, .08 at the root of the tail, .13 at its tip
     muscle: { stress: 180e3, share: .46, lever: .5, tendon: true, keel: [.66, .80], steady: .08, rise: .08, tire: 30, rest: 400, strung: .7, reach: 1.25 }, // [est]; tendon: without it the thin stalk cannot turn the long tail and it cruises at half its pace
     skin: { cf: .0036, form: 3.0, cross: 1.0 }, // [law and est, as the great white]
     steer: { flex: 3.2, climb: 15, glideAt: 30, bank: 18, radius: 2, bend: .55, arch: 12, neck: 4 }, // climb [sheet 6: 5 to 14 degrees]; it glides far more rarely than the great white; the rest [est]
