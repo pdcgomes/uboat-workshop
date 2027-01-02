@@ -86,7 +86,7 @@ footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(2
 
 @media (max-width: 760px) {
   header nav { display: none; }
-  .hero .in { display: grid; } h1 { font-size: 19vw; }
+  .hero .in { display: grid; } h1 { font-size: 19vw; } .hero::after { height: 68%; background: linear-gradient(#04101c00, #04101cad 45%, #04101cd9); }
   .doors, .split, .list, .why, footer { grid-template-columns: minmax(0, 1fr); } .doors a { height: 82svh; }
   .weather { height: 86svh; } .wipe { aspect-ratio: 1; }
   .rooms { display: flex; flex-direction: column; aspect-ratio: auto; } .rooms figure { aspect-ratio: 4 / 3; }

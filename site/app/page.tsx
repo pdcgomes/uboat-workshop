@@ -20,7 +20,7 @@ export default function Page() {
 
       <main id="top">
         <section className="hero">
-          <Film name="waterline" eager alt="A submarine at the surface, seen half above and half below the water" />
+          <Film name="waterline" eager alt="A submarine at sea: half above and half below the water, then its bow breaking out of a wave, then water pouring off the hull" />
           <div className="in">
             <h1>Undersea</h1>
             <div>
