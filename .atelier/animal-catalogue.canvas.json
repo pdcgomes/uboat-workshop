@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "The parrotfish has a close-up version. The chromis shoal faces the current and hangs higher. Next: the same close-up for the other fish that let a diver near.",
- "updated": "2027-01-02T17:32:51+00:00",
+ "status": "The parrotfish has a close-up version in both colour forms, and the male stands in the menu by himself. Next: the same close-up for the other fish that let a diver near.",
+ "updated": "2027-01-02T17:41:22+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -17,7 +17,7 @@
  "stats": [
   {
    "label": "Animals on the bench",
-   "value": "50"
+   "value": "52"
   },
   {
    "label": "New on it",
@@ -115,6 +115,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T17:41:22+00:00",
+   "text": "The colourful male parrotfish has his own place in the menu, and new colours after descriptions of males of the Indian Ocean. Colours of his fins are still a guess.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T17:32:51+00:00",
    "text": "Parrotfish close-up in both colour forms, for the nearest three at most, from about one metre on. In a slow swim-up the picture changes no more during the swap than before it.",
