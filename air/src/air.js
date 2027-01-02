@@ -36,15 +36,15 @@ export class Burst {
   get over() { return this.t >= this.last; }
   give(A, dt) {
     const R = A.R; this.size_(); const lift = Math.min(1.6, .6 * Math.sqrt(G * (this.have || 0)) / this.wide); this.up += (lift - this.up) * (1 - Math.exp(-dt / (lift > this.up ? .5 : 1.2))); if (this.over) return;
-    const part = Math.min(dt, this.last - this.t), one = Math.PI / 6 * this.sizes[1] ** 3, slots = A.most * .7 / A.busy(), vp = Math.max(this.air * Math.min(this.last, 4) / slots, one * .7) * (1 + 20 * Math.max(0, A.n / A.most - .85)); this.t += dt; this.due += this.air * part; const end = this.over;
-    for (let g = 800; this.due > (end ? 1e-12 : 0) && g--;) { const d = size(R, this.sizes[1], this.sizes[0], this.sizes[2]), vol = end ? Math.min(this.due, Math.max(vp, Math.PI / 6 * d ** 3)) : Math.max(vp * (.7 + .6 * R()), Math.PI / 6 * d ** 3), l = R() * 2 - 1, a = R() * TAU, q = this.width / 2 * Math.sqrt(R()), v = this.speed * (.5 + .7 * R()), w = .25 * this.speed, at = this.at, D = this.dir, B = this.body, x = at[0] + l * this.line[0] + q * Math.cos(a), y = Math.min(-.01, at[1] + l * this.line[1] - R() * v * dt), z = at[2] + l * this.line[2] + q * Math.sin(a); if (!A.put(x, y, z, D[0] * v + B[0] + w * (R() - .5), D[1] * v + B[1] + w * (R() - .5), D[2] * v + B[2] + w * (R() - .5), Math.min(d, Math.cbrt(vol * 6 / Math.PI)), vol, this, x, z, this.hold * (.5 + R()))) break; this.due -= vol; }
+    const room = A.most * (this.rain ? 1 : 1 - A.spare) /* part of the cloud may be kept for water that falls in */, part = Math.min(dt, this.last - this.t), one = Math.PI / 6 * this.sizes[1] ** 3, slots = room * .7 / A.busy(), vp = Math.max(this.air * Math.min(this.last, 4) / slots, one * .7) * (1 + 20 * Math.max(0, A.n / room - .85)); this.t += dt; this.due += this.air * part; const end = this.over;
+    for (let g = 800; this.due > (end ? 1e-12 : 0) && g--;) { if (A.n >= room) break; const d = size(R, this.sizes[1], this.sizes[0], this.sizes[2]), vol = end ? Math.min(this.due, Math.max(vp, Math.PI / 6 * d ** 3)) : Math.max(vp * (.7 + .6 * R()), Math.PI / 6 * d ** 3), l = R() * 2 - 1, a = R() * TAU, q = this.width / 2 * Math.sqrt(R()), v = this.speed * (.5 + .7 * R()), w = .25 * this.speed, at = this.at, D = this.dir, B = this.body, x = at[0] + l * this.line[0] + q * Math.cos(a), y = Math.min(-.01, at[1] + l * this.line[1] - R() * v * dt), z = at[2] + l * this.line[2] + q * Math.sin(a); if (!A.put(x, y, z, D[0] * v + B[0] + w * (R() - .5), D[1] * v + B[1] + w * (R() - .5), D[2] * v + B[2] + w * (R() - .5), Math.min(d, Math.cbrt(vol * 6 / Math.PI)), vol, this, x, z, this.hold * (.5 + R()))) break; this.due -= vol; }
   }
 }
 
 export class Air {
   /** most: parcels at most; grains: bubbles drawn for a parcel at most. */
   constructor({ most = 4000, grains = 20, seed = 7 } = {}) {
-    Object.assign(this, { most, grains, R: dice(seed), t: 0, src: [], books: { in: 0, burst: 0 }, n: 0, drift: [0, 0], bodies: null, ms: 0 });
+    Object.assign(this, { most, grains, R: dice(seed), t: 0, src: [], spare: 0, books: { in: 0, burst: 0 }, n: 0, drift: [0, 0], bodies: null, ms: 0 });
     this.V = whirls(dice(3)); const f = k => new Float32Array(most * k);
     this.p = f(4); /* x, y, z, size of its bubbles */ this.q = f(4); /* age, seed, how many bubbles, -1 under or seconds lying as foam */ this.r = f(4); /* light that reaches it, how freely the eye sees it, how far it has spread, its life as foam */
     this.v = f(3); this.w = f(4); /* the axis it was born on, its rise, whether its source's flow still holds it */ this.vol = f(1); this.ofs = new Uint8Array(most); this.free = []; for (let i = most; i--;) { this.free.push(i); this.q[i * 4 + 2] = 0; }

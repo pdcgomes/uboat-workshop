@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T20:50:46+00:00",
+ "updated": "2027-01-02T21:00:22+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -70,7 +70,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Splash by the work of the blow: a 4 m ball throws 5 m3, was under 1. Foam is air that comes up, no stamps any more. Left: speed on a phone, other faults seen on the sea bench"
+   "note": "Thrown water completes its fall and takes air under. Left: speed on a phone, other faults seen on the sea bench"
   },
   {
    "id": "half",
@@ -261,6 +261,10 @@
   {
    "at": "2027-01-02T20:50:46+00:00",
    "text": "Thrown water completes its path; where it comes down it takes air under, which comes up again as bubbles and foam. New check: test/fall.mjs (every drop falls with 0.7 to 1.3 times gravity, drag included; before: up to 3.2)."
+  },
+  {
+   "at": "2027-01-02T21:00:22+00:00",
+   "text": "Water that falls back in now feeds the shared air under water (the water bench's bubbles); it never had. A third of the cloud is kept for it. The older, long hidden bubbles of the splash are gone."
   }
  ]
 }
