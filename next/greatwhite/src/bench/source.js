@@ -26,6 +26,7 @@ const ACTS = {
   dive: { label: 'Go down, come up', say: 'Down for fifteen seconds, then up again, under water.', fam: 'whale shark' },
   free: { label: 'By itself', say: 'It goes where it likes, as in the main scene.', fam: 'whale shark fish little' },
   company: { label: 'With company', say: 'Remoras hold on to its skin and now and then change their place; pilot fish keep station round it. It turns left, then right.', only: 'greatWhite blueShark scallopedHammerhead smoothHammerhead' },
+  learntfree: { label: 'Bite, learned, no fish', say: 'The learned bite by itself, to compare with Bite: it snaps at nothing, again and again, to the left and to the right in turn. Each one comes out a little different.', only: 'greatWhite' },
   bite: { label: 'Bite', say: 'On the spot, level, on one heading: every four seconds a bite, about one second long, to the left and to the right in turn. After each it comes back to its line.', only: 'greatWhite' },
   bitefree: { label: 'Bite, swimming on', say: 'The same bites without a line to keep to: every bite turns it aside, and it swims on from there.', only: 'greatWhite' },
   gape: { label: 'Open the mouth', say: 'Every eight seconds the mouth opens slowly to about a third and closes again, as it does now and then in passing.', only: 'greatWhite' },
@@ -50,7 +51,7 @@ export class Source {
   /** Whether this kind has a skeleton of its own, and what it can do with it. */
   static family(name) { return FAMILY[name]; }
   /** What only the new skeleton can do (true), or only the movement of the main scene (false); null: both. */
-  static needs(act) { return act === 'snap' || act === 'learnt' ? true : act === 'bite' || act === 'bitefree' || act === 'gape' ? false : null; }
+  static needs(act) { return act === 'snap' || act === 'learnt' || act === 'learntfree' ? true : act === 'bite' || act === 'bitefree' || act === 'gape' ? false : null; }
   static rigged(name) { return !!RIGS[name] || !!CARDS[name]; }
   static kinds(SPECIES) { return Object.keys(FAMILY).filter(k => SPECIES[k]).map(k => ({ key: k, label: ONE[k] || SPECIES[k].label, fam: FAMILY[k] })); }
   /** Takes away what is there and lets one animal in. o: seed, act, speed (m/s, where the kind allows it). */
@@ -62,7 +63,7 @@ export class Source {
     this.visit = this.life.summon(name, p); this.o = this.visit.o; this.S = this.visit.all[0]; this.B = this.S.body || null; this.v0 = this.S.v0 || this.B?.v || 0; this.fins = null; this.ropes = null; this.tk = 1; this.yw = this.ys = undefined;
     if (fam === 'fish') { const V = this.visit; this.len = V.L[0]; this.at0 = new THREE.Vector3(); this.last = [V.P[0], V.P[1], V.P[2]]; if (free) this.o.still = false; } else if (fam === 'jelly') { this.a = this.visit.jel[0]; this.len = this.a.R * 2; this.pos = this.a.pos.clone(); } else { this.len = this.B.len; this.mat = this.S.mesh.material; this.uF = this.S.F.length; }
     if (act === 'company') this.company = new Company(this.life, this.S, { seed });
-    this.rig = null; this.rigDeed = false; this.rigOn = !!o.rig && (!!RIGS[name] && fam === 'whale' || !!CARDS[name]); if (this.rigOn) { /* the animal of today only lends its skin; it is held still, and the skeleton moves in it. A kind with a card (cards.js) swims on the shared body engine */ this.rig = act === 'learnt' ? new Hunter(name, { seed, len: this.B.len, depth: this.depth }) : CARDS[name] ? new Swim(name, { seed, len: this.B.len, at: [0, -this.depth, 0] }) : new Rig(name, { seed, len: this.B.len, at: [0, top ? -.6 * this.B.len : -this.depth, 0] }); this.B.P.fill(0); this.v0 = this.rig.wish.speed; if (this.speed) this.rig.wish.speed = this.speed; for (let i = 0; i < (act === 'learnt' ? 2 : 8) * 60; i++) { this.t = i * STEP; this.drive(STEP); this.rig.step(STEP); } this.t = 0; }
+    this.rig = null; this.rigDeed = false; this.rigOn = !!o.rig && (!!RIGS[name] && fam === 'whale' || !!CARDS[name]); if (this.rigOn) { /* the animal of today only lends its skin; it is held still, and the skeleton moves in it. A kind with a card (cards.js) swims on the shared body engine */ this.rig = act === 'learnt' || act === 'learntfree' ? new Hunter(name, { seed, len: this.B.len, depth: this.depth, free: act === 'learntfree' }) : CARDS[name] ? new Swim(name, { seed, len: this.B.len, at: [0, -this.depth, 0] }) : new Rig(name, { seed, len: this.B.len, at: [0, top ? -.6 * this.B.len : -this.depth, 0] }); this.B.P.fill(0); this.v0 = this.rig.wish.speed; if (this.speed) this.rig.wish.speed = this.speed; for (let i = 0; i < (act === 'learnt' || act === 'learntfree' ? 2 : 8) * 60; i++) { this.t = i * STEP; this.drive(STEP); this.rig.step(STEP); } this.t = 0; }
     this.meta = { name, fam, act, rig: this.rigOn, len: this.len, vertical: fam === 'whale', limit: null, step: STEP, pack: PACK, company: this.company?.all.map(o => ({ name: o.name, len: o.len })) || null }; return this;
   }
   /** A bird over a level sea in a fresh wind. Whatever watches it is far above, for it turns away from an eye that is near. */
@@ -89,7 +90,7 @@ export class Source {
   /** The wishes that make it do what was asked, set before each step. */
   drive(dt) {
     if (this.fam === 'bird') { if (this.visit.age > 380) this.visit.age -= 200; return driveBird(this, dt); }
-    if (this.rig) { const W = this.rig.wish, L = this.len, t = this.t, a = this.act; W.act = a === 'arch' ? 'flukes' : a; W.speed = this.speed || this.v0; W.turn = 0; W.depth = this.top ? .6 * L : this.depth; if (a === 'turn') { const p = t % 32, side = p < 12 ? 1 : p > 16 && p < 28 ? -1 : 0; W.turn = side * W.speed / (3 * L); } if (a === 'dive') W.depth = this.depth + (t % 36 > 2 && t % 36 < 17 ? 1.2 * L + 9 : 0); if (a === 'snap') this.snap(t, W, L); if (a === 'learnt') W.act = 'cruise'; return; }
+    if (this.rig) { const W = this.rig.wish, L = this.len, t = this.t, a = this.act; W.act = a === 'arch' ? 'flukes' : a; W.speed = this.speed || this.v0; W.turn = 0; W.depth = this.top ? .6 * L : this.depth; if (a === 'turn') { const p = t % 32, side = p < 12 ? 1 : p > 16 && p < 28 ? -1 : 0; W.turn = side * W.speed / (3 * L); } if (a === 'dive') W.depth = this.depth + (t % 36 > 2 && t % 36 < 17 ? 1.2 * L + 9 : 0); if (a === 'snap') this.snap(t, W, L); if (a === 'learnt' || a === 'learntfree') W.act = 'cruise'; return; }
     if (!this.life.visits.includes(this.visit) || !this.visit.all.length) { /* it has gone its way: another of its kind comes, its time runs on */ const t = this.t, n = this.n; this.start(this.name, { seed: this.seed, act: this.act, speed: this.speed }); this.t = t; this.n = n; this.after = t + 2; this.fresh = true; }
     const V = this.visit, S = this.S, B = this.B, t = this.t, act = this.act, fam = this.fam; if (V.age > 380) { V.age -= 200; } // a visit ends by itself after seven minutes: not here
     if (fam === 'jelly') { this.a.idle = act === 'drift'; this.a.rest = 9; return; }
