@@ -1,0 +1,21 @@
+{
+ "id": "wall_site", "name": "East side with a wall, a roof and a sand gully", "seed": 1,
+ "note": "First trial. Lengths in metres. x = out to sea, z = along the shore. Depths count down from the surface. s = metres out to sea from the edge line.",
+ "size": [120, 80], "deep": 29, "north": -90, "northNote": "degrees on the map from 'out to sea' to north: out to sea is east here",
+ "edge": { "at": [[-40, -4], [-26, -7], [-14, -3], [-4, -6], [8, -1], [20, -4], [30, -8], [40, -6]], "note": "[z, x] of the reef edge: it swings in and out by some metres. Guess" },
+ "cuts": {
+  "slope": { "at": [[-80, 4.6], [-30, 5.0], [-12, 5.4], [-4, 7.0], [0, 9.4], [2.5, 11.0], [5, 12.6], [7.5, 14.2], [10, 15.8], [14, 18.4], [18, 21.2], [25, 25.6], [90, 42]], "src": "33 degrees: inside the usual 20 to 45 of reef slopes" },
+  "wall":  { "at": [[-80, 4.6], [-30, 5.0], [-14, 5.6], [-6, 7.4], [-0.8, 9.0], [0.5, 10.0], [1.1, 11.8], [0.9, 13.8], [0.9, 16.2], [1.6, 19.6], [6, 21.8], [14, 25.8], [90, 42]], "src": "order: wall of 8 to 12 m" },
+  "roof":  { "at": [[-80, 4.6], [-30, 5.0], [-14, 5.5], [-6, 7.2], [0.6, 8.9], [2.7, 10.6], [2.4, 13.1], [-1.1, 13.8], [-1.9, 16.5], [1.4, 19.6], [6, 21.8], [14, 25.8], [90, 42]], "src": "guess: roof about 4 m deep, 3 to 5 m high" }
+ },
+ "along": [[-40, "slope"], [-27, "slope"], [-18, "wall"], [3, "wall"], [7, "roof"], [14, "roof"], [19, "wall"], [27, "wall"], [38, "slope"], [40, "slope"]],
+ "sand": { "at": [[-80, 5.3], [-34, 5.7], [-16, 6.9], [-10, 13], [2, 24.2], [12, 24.3], [90, 30]], "roll": [0.18, 11], "src": "foot at about 25 m: order. Floor falls 4 degrees: guess" },
+ "gully": { "at": [[-21, -7], [-11, -10], [-3, -8.6], [4, -10], [9.5, -9.6]], "floor": [6.0, 24.2], "half": [1.3, 2.3], "open": 0.07, "fan": 7.5, "src": "guess; its sand lies at 32 degrees, the steepest at which sand rests" },
+ "rough": { "ribs": [1.9, 4.6, 16], "beds": [0.42, 1.7, 9], "lumps": [[0.95, 7.5], [0.5, 2.9], [0.24, 1.2]], "src": "guess; finer shapes come later, near the eye" },
+ "heads": { "top": 44, "slope": 16, "sand": 5, "wide": [0.5, 1.7], "src": "guess: large massive corals as blank bodies" },
+ "blocks": { "near": [8, 23], "spread": [5.5, 9.5], "size": [1.2, 3.3], "count": 10, "src": "guess: pieces broken out of the wall" },
+ "sights": [
+  { "name": "Sand gully", "s": 1, "z": -9.3, "depth": 17, "text": "swim down between two walls" },
+  { "name": "The roof", "s": 1.5, "z": 10.5, "depth": 15.5, "text": "shade, fans, soft corals" },
+  { "name": "Fallen blocks", "s": 11, "z": 21, "depth": 21, "text": "gaps to look into" } ]
+}
