@@ -4,7 +4,7 @@ import { shape, curve, paint, reachOf, picAt, h2, vn } from './fishform.js';
 const TAU = Math.PI * 2, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, sst = (a, b, x) => { const t = cl((x - a) / (b - a || 1e-9)); return t * t * (3 - 2 * t); }, bell = (x, w) => Math.exp(-x * x / (w * w)), unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub = (a, b) => a.map((v, i) => v - b[i]), add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
 /** Numbers for each point: the twelve of fishform.js, then what it is, two places of its own (eye: where on the ball), how dark it lies. */
 export const WIDE = 16, IS = { skin: 0, mouth: 1, beak: 2, eye: 3, fin: 4 };
-const FINE = { seg: 96, lip: 7, head: 50, fold: 4, body: 58, fins: { ring: 1, seg: 4, tail: [44, 14], back: [64, 10], low: [36, 9], arm: [34, 14], foot: [14, 8] } };
+const FINE = { seg: 76, lip: 6, head: 42, fold: 4, body: 38, fins: { ring: 1, seg: 4, tail: [36, 10], back: [48, 7], low: [26, 7], arm: [26, 11], foot: [10, 6] } };
 /** The hind edge of the gill cover at a height, and how much of a step there is. */
 const gillAt = (f, h) => [(f.gill ?? .235) + .014 - .34 * (h - .55) ** 2, sst(.05, .22, h) * sst(.97, .78, h)];
 const mouthAt = (c, s) => (c.mouth?.[0] ?? -.005) + (c.mouth?.[1] ?? 0) * s;

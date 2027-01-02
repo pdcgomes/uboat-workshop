@@ -3,7 +3,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { light } from './skin.js'; import { reachOf } from './fishform.js';
 const F = value => ({ value });
-export const MOST = 24, FLOATS = 20; // most forms in one table; numbers for each fish
+export const MOST = 28, FLOATS = 20; // most forms in one table; numbers for each fish
 
 /** Tables of all forms. shapes: [level][form] from fishform.js. */
 export function tables(forms, cards, shapes) { const V4 = f => F(Array.from({ length: MOST }, (_, i) => new THREE.Vector4(...(forms[i] ? f(forms[i], cards[i]) : [0, 0, 0, 0])))), W = 1020, base = []; let n = 0; for (const l of shapes) { base.push(n); n += l.reduce((a, s) => a + s.n * 3, 0); } const H = Math.ceil(n / W), A = new Float32Array(W * H * 4); let at = 0; for (const l of shapes) for (const s of l) { A.set(s.data, at); at += s.data.length; } const t = new THREE.DataTexture(A, W, H, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true;

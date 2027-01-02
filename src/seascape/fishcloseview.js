@@ -1,9 +1,9 @@
-// Draws the two or three fish nearest to the eye in their near version (fishclose.js). They move by the very same lines as the rest (SWIM in fishskin.js) and melt in and out of them, so a fish only gains detail as one comes close.
+// Draws the two fish nearest to the eye in their near version (fishclose.js). They move by the very same lines as the rest (SWIM in fishskin.js) and melt in and out of them, so a fish only gains detail as one comes close.
 // Shape and pictures of a form are worked out beside the page when the first fish of it comes into reach; until then the shoal's version stays.
 import * as THREE from '../../vendor/three.module.min.js';
 import { light } from './skin.js'; import { SWIM_HEAD, SWIM, FLOATS, MOST } from './fishskin.js'; import { WIDE } from './fishclose.js';
 const F = value => ({ value }), HELD = 2; // so many forms are kept ready at once; the one longest unused makes room
-export const NEAREST = 3, SWAP = .50, FETCH = 1.7; // fish at most; how near for a fish of 8 cm, larger ones sooner (as in fishview.js), and from where on the pictures are made
+export const NEAREST = 2, SWAP = .80, FETCH = 1.9; // fish at most; how near for a fish of 8 cm, larger ones sooner (as in fishview.js), and from where on the pictures are made
 const HEAD = `${SWIM_HEAD} in vec4 pA, pB, pC, pD; out vec3 vU; flat out int vW; out vec3 vX; void main(){ int f=int(iD.x+.5); vec4 a=pA, b=pB, c=pC; ${SWIM}vU=M[1]; vW=int(pD.x+.5); vX=pD.yzw; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
 const FRAG = (lit, fin) => `precision highp float; precision highp int; ${light(lit).replaceAll('texture2D', 'texture')} in vec3 vP, vN, vT, vU, vX; in vec4 vC, vS; in float vR; flat in vec4 vE; flat in ivec2 vK; flat in int vW; flat in vec3 vD; uniform sampler2D uA, uB; uniform vec4 uHinge[${MOST}], uEyeAt[${MOST}], uIris[${MOST}], uKind[${MOST}], uWave[${MOST}], uEdge[${MOST}]; uniform vec4 uRay4, uBeak; uniform vec3 uRay3; out vec4 col;
 float hh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n2(vec2 p){ vec2 i=floor(p), f=p-i; f*=f*(3.-2.*f); return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+1.),f.x),f.y); }

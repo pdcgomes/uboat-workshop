@@ -33,7 +33,7 @@ One card each, `cards/fish_*.json`; minds in `shoal.js`, bodies in `fishform.js`
 | Humbug damsel | 6 over one coral |
 | Lemon damsel, jewel damsel | neighbours, each with its own patch |
 | Redtail butterflyfish, powder-blue surgeonfish | pairs |
-| Bullethead parrotfish (its male also by himself), dusky parrotfish and greenbelly parrotfish (bench only, not in the reef yet), moon wrasse, coral goby, two-coloured blenny | several |
+| Bullethead parrotfish (its male also by himself), dusky parrotfish and greenbelly parrotfish, moon wrasse, coral goby, two-coloured blenny | several |
 | Cleaner wrasse | pair with a parrotfish as customer |
 | Coral grouper | among 240 glassfish |
 | Shrimp goby with pistol shrimp, sand goby (`sandlife.js`, `sentry.js`) | several |
