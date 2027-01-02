@@ -1,0 +1,3 @@
+2027-01-02T09:33:48Z start. base = copy of the bench. safe_start/ = untouched files.
+PLAN. A3 first (one truth for the flipper): sweep and droop of the rig's plate = those drawn (carried 52 swept, 36 down), plate works with cos^2 of sweep, swings out when it has to steer; A2 follows: laid back out of the water, swings out AND up in the air by muscle, hand lags (bow). Arms out slow the spin (moment of inertia of the flippers added).
+A1/A4: film lands on back+side with a C over the back; at roll ~95 a fluke lobe (.17 L) must stand out of the water when the body lies in the surface, and the C lies flat and is not seen. So: spin faster and later, 130-160 at the hit, tail low. New marks: flukes above water (s), C.

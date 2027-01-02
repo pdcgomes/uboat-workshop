@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const M={'.js':'text/javascript','.html':'text/html','.css':'text/css','.webp':'image/webp'};
+const miss=[],sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/bench.html';fs.readFile('.'+u,(e,d)=>{if(e)miss.push(u);r.writeHead(e?404:200,{'content-type':M[path.extname(u)]||'x/y'});r.end(d)})}).listen(0,async()=>{
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:760}}),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()==='error'&&err.push(m.text()));
+await p.goto(`http://localhost:${sv.address().port}/#humpback,leap,14,rig`);await p.waitForFunction(()=>window.bench&&bench.frames.length>5&&!bench.A.busy,null,{timeout:90000});await p.waitForTimeout(4000);
+console.log('errors',err,'missing',miss,await p.evaluate(()=>location.hash+' '+document.body.innerText.slice(0,500).replace(/\n+/g,' | ')));await p.screenshot({path:'strips/page.png'});await b.close();sv.close()});
