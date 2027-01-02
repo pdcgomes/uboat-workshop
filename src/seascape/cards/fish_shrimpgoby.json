@@ -242,7 +242,8 @@
    ],
    "silver": 0.03,
    "scale": 86,
-   "full": 0.92
+   "full": 0.92,
+    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
   },
   {
    "id": "spotted",
@@ -403,7 +404,8 @@
    ],
    "silver": 0.03,
    "scale": 86,
-   "full": 0.92
+   "full": 0.92,
+    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
   },
   {
    "id": "yellow",
@@ -599,7 +601,8 @@
    ],
    "silver": 0.03,
    "scale": 86,
-   "full": 0.93
+   "full": 0.93,
+    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
   }
  ],
  "swim": {

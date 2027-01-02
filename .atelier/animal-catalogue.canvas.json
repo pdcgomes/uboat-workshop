@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "Dusky and greenbelly parrotfish live in the reef now, and the reef has the close-ups and the calmer shoals too. Next: the same close-up for the other fish that let a diver near.",
- "updated": "2027-01-02T18:47:21+00:00",
+ "status": "Every reef fish has a close-up now, as a first pass. Next: a judge compares them with photographs, and they are refined one by one.",
+ "updated": "2027-01-02T19:10:09+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -85,13 +85,24 @@
    "status": "done"
   },
   {
+   "id": "closeall",
+   "step": "First close-up of every reef fish",
+   "doneWhen": "All 20 kinds have one, same colours as the shoal version, no errors on the reef",
+   "status": "done"
+  },
+  {
    "id": "improve",
-   "step": "Improve the animals",
+   "step": "Refine with a judge",
    "status": "in progress",
-   "note": "Parrotfish close-up and chromis movement are in. Waits for a look on the phone: does it run smoothly, and are the looks right?"
+   "note": "Not started. Known weak spots: mouths from the front, glassfish not glassy, blenny snout, glassfish a little darker at the swap, fright too slow in the chromis, sand goby stands a little above the sand"
   }
  ],
  "decisions": [
+  {
+   "at": "2027-01-02T19:10:09+00:00",
+   "decision": "Small fish get a lighter close-up than large ones, and it is prepared only when one comes near",
+   "why": "They keep more than a metre from a diver, so it is seldom seen. Phones keep their memory and battery"
+  },
   {
    "at": "2027-01-02T18:47:21+00:00",
    "decision": "The close-up starts earlier, from 1.6 m for a small and 2.8 m for a large parrotfish, and only the nearest two wear it",
@@ -129,6 +140,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T19:10:09+00:00",
+   "text": "First close-up for the 17 reef fish that had none: scales, lips, gill cover, eyes, jointed fin rays. Colours before and after the swap compared for each.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T18:47:21+00:00",
    "text": "Dusky and greenbelly parrotfish put into the Coral reef: 3 to 5 of each, grazing where the bullethead does. With them came the close-ups of all three parrotfish and the better movement of chromis, anthias and glassfish. No errors on the version that is online.",

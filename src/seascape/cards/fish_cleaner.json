@@ -127,7 +127,8 @@
    ],
    "silver": 0.12,
    "scale": 44,
-   "full": 0.93
+   "full": 0.93,
+    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [9, 11], "low": [3, 10], "tail": 14, "arm": 13, "foot": 6}, "lip": [0.0055, 0.006]}
   }
  ],
  "swim": {
