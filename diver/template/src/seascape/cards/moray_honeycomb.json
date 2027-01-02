@@ -1,0 +1,1071 @@
+{
+ "id": "moray_honeycomb",
+ "name": "Honeycomb moray",
+ "latin": "Gymnothorax favagineus",
+ "note": "Same form, skeleton and breath as moray_giant.json; only what differs was measured anew: fauna/sheet/honeycombmoray.md, outline of the head from photographs in shares of the jaw (snout to corner of the mouth). Lengths along s are shares of the whole length, snout 0, tail 1; heights and widths too.",
+ "long": 1.2,
+ "head": 0.125,
+ "top": [
+  [
+   0,
+   0.015
+  ],
+  [
+   0.003,
+   0.0142
+  ],
+  [
+   0.007,
+   0.0146
+  ],
+  [
+   0.012,
+   0.0156
+  ],
+  [
+   0.018,
+   0.017
+  ],
+  [
+   0.024,
+   0.0187
+  ],
+  [
+   0.036,
+   0.023
+  ],
+  [
+   0.048,
+   0.0274
+  ],
+  [
+   0.064,
+   0.0322
+  ],
+  [
+   0.08,
+   0.0358
+  ],
+  [
+   0.1,
+   0.039
+  ],
+  [
+   0.125,
+   0.0406
+  ],
+  [
+   0.15,
+   0.0406
+  ],
+  [
+   0.2,
+   0.039
+  ],
+  [
+   0.3,
+   0.036
+  ],
+  [
+   0.4,
+   0.0338
+  ],
+  [
+   0.5,
+   0.0333
+  ],
+  [
+   0.6,
+   0.0315
+  ],
+  [
+   0.7,
+   0.0261
+  ],
+  [
+   0.8,
+   0.019
+  ],
+  [
+   0.9,
+   0.01
+  ],
+  [
+   0.95,
+   0.0054
+  ],
+  [
+   0.98,
+   0.0025
+  ],
+  [
+   1,
+   0.0006
+  ]
+ ],
+ "low": [
+  [
+   0,
+   -0.012
+  ],
+  [
+   0.003,
+   -0.0112
+  ],
+  [
+   0.007,
+   -0.0114
+  ],
+  [
+   0.012,
+   -0.0123
+  ],
+  [
+   0.024,
+   -0.0155
+  ],
+  [
+   0.036,
+   -0.02
+  ],
+  [
+   0.048,
+   -0.024
+  ],
+  [
+   0.064,
+   -0.0266
+  ],
+  [
+   0.08,
+   -0.0286
+  ],
+  [
+   0.1,
+   -0.031
+  ],
+  [
+   0.125,
+   -0.0336
+  ],
+  [
+   0.16,
+   -0.0356
+  ],
+  [
+   0.2,
+   -0.0365
+  ],
+  [
+   0.3,
+   -0.035
+  ],
+  [
+   0.4,
+   -0.0338
+  ],
+  [
+   0.5,
+   -0.0338
+  ],
+  [
+   0.6,
+   -0.0306
+  ],
+  [
+   0.7,
+   -0.0252
+  ],
+  [
+   0.8,
+   -0.0182
+  ],
+  [
+   0.9,
+   -0.0095
+  ],
+  [
+   0.95,
+   -0.005
+  ],
+  [
+   0.98,
+   -0.0024
+  ],
+  [
+   1,
+   -0.0006
+  ]
+ ],
+ "half": [
+  [
+   0,
+   0.0115
+  ],
+  [
+   0.003,
+   0.0112
+  ],
+  [
+   0.007,
+   0.0118
+  ],
+  [
+   0.012,
+   0.0128
+  ],
+  [
+   0.018,
+   0.0138
+  ],
+  [
+   0.024,
+   0.0149
+  ],
+  [
+   0.036,
+   0.018
+  ],
+  [
+   0.048,
+   0.0216
+  ],
+  [
+   0.064,
+   0.025
+  ],
+  [
+   0.08,
+   0.0274
+  ],
+  [
+   0.1,
+   0.0292
+  ],
+  [
+   0.125,
+   0.0299
+  ],
+  [
+   0.16,
+   0.0299
+  ],
+  [
+   0.2,
+   0.0293
+  ],
+  [
+   0.25,
+   0.0281
+  ],
+  [
+   0.4,
+   0.0252
+  ],
+  [
+   0.5,
+   0.0248
+  ],
+  [
+   0.65,
+   0.0203
+  ],
+  [
+   0.8,
+   0.0131
+  ],
+  [
+   0.9,
+   0.0066
+  ],
+  [
+   0.95,
+   0.0034
+  ],
+  [
+   0.98,
+   0.0017
+  ],
+  [
+   1,
+   0.0005
+  ]
+ ],
+ "finTop": {
+  "from": 0.096,
+  "full": 0.132,
+  "high": [
+   [
+    0.096,
+    0
+   ],
+   [
+    0.102,
+    0.0036
+   ],
+   [
+    0.109,
+    0.0112
+   ],
+   [
+    0.118,
+    0.0188
+   ],
+   [
+    0.13,
+    0.0242
+   ],
+   [
+    0.15,
+    0.0274
+   ],
+   [
+    0.2,
+    0.0288
+   ],
+   [
+    0.3,
+    0.03
+   ],
+   [
+    0.4,
+    0.032
+   ],
+   [
+    0.5,
+    0.037
+   ],
+   [
+    0.6,
+    0.034
+   ],
+   [
+    0.7,
+    0.033
+   ],
+   [
+    0.8,
+    0.0315
+   ],
+   [
+    0.9,
+    0.0235
+   ],
+   [
+    0.95,
+    0.0122
+   ],
+   [
+    0.98,
+    0.0048
+   ],
+   [
+    1,
+    0.0005
+   ]
+  ],
+  "thick": [
+   [
+    0.1,
+    0.0044
+   ],
+   [
+    0.14,
+    0.0036
+   ],
+   [
+    0.3,
+    0.0038
+   ],
+   [
+    0.6,
+    0.0038
+   ],
+   [
+    0.9,
+    0.002
+   ],
+   [
+    1,
+    0.0011
+   ]
+  ]
+ },
+ "finLow": {
+  "from": 0.48,
+  "high": [
+   [
+    0.478,
+    0
+   ],
+   [
+    0.5,
+    0.0054
+   ],
+   [
+    0.54,
+    0.011
+   ],
+   [
+    0.6,
+    0.0142
+   ],
+   [
+    0.7,
+    0.015
+   ],
+   [
+    0.8,
+    0.0152
+   ],
+   [
+    0.9,
+    0.0112
+   ],
+   [
+    0.95,
+    0.0058
+   ],
+   [
+    0.98,
+    0.0022
+   ],
+   [
+    1,
+    0.0003
+   ]
+  ],
+  "thick": [
+   [
+    0.45,
+    0.0036
+   ],
+   [
+    0.6,
+    0.0031
+   ],
+   [
+    0.9,
+    0.0016
+   ],
+   [
+    1,
+    0.0009
+   ]
+  ]
+ },
+ "mouth": {
+  "corner": 0.048,
+  "line": [
+   [
+    0,
+    0.0005
+   ],
+   [
+    0.01,
+    0.0
+   ],
+   [
+    0.026,
+    -0.0034
+   ],
+   [
+    0.048,
+    -0.008
+   ],
+   [
+    0.08,
+    -0.006
+   ],
+   [
+    0.2,
+    0.001
+   ],
+   [
+    0.4,
+    0.0
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "lip": 0.0018,
+  "round": 0.1,
+  "back": 0.092,
+  "joint": {
+   "behind": 0.08,
+   "spread": 0.28,
+   "corner": 0.6,
+   "give": 0.07
+  }
+ },
+ "eye": {
+  "at": 0.0235,
+  "y": 0.0092,
+  "r": 0.0034,
+  "hill": 0.0012
+ },
+ "nose": {
+  "at": 0.0018,
+  "y": 0.0052,
+  "z": 0.0042,
+  "long": 0.0025,
+  "r": 0.00088,
+  "rear": [
+   0.0196,
+   0.0146
+  ],
+  "rise": 0.0006
+ },
+ "gill": {
+  "at": 0.125,
+  "y": 0.0015,
+  "half": [
+   0.0052,
+   0.002
+  ],
+  "lean": 32,
+  "blotch": 0.0042
+ },
+ "teeth": {
+  "fang": 0.0045,
+  "back": 0.0016,
+  "wide": 0.00092,
+  "rear": [
+   9,
+   8
+  ],
+  "roof": 3,
+  "lack": 0.15
+ },
+ "vent": 0.475,
+ "swim": {
+  "wave": [
+   0.46,
+   0.56
+  ],
+  "sway": [
+   [
+    0,
+    0.012
+   ],
+   [
+    0.15,
+    0.026
+   ],
+   [
+    0.45,
+    0.047
+   ],
+   [
+    1,
+    0.07
+   ]
+  ],
+  "head": 0.012,
+  "tail": 0.07,
+  "beats": [
+   0.35,
+   1.1
+  ],
+  "slip": 0.72,
+  "cruise": 0.22,
+  "fast": 0.45,
+  "roll": 28,
+  "ahead": 85,
+  "bow": 0.18,
+  "from": "mechanics from a film of a honeycomb moray (fauna/sheet/honeycombmoray.md), made slower and smaller for a heavier animal: estimate. sway: height of the wave to one side along the body, shares of the length; roll: degrees to either side, ahead of the sideways swing by so many degrees of a beat; bow: narrowest, in lengths"
+ },
+ "breath": {
+  "note": "Times, yawn and amounts as on the card of the giant moray (see \"from\" there). Own: how far the mouth stands open (fauna/sheet/honeycombmoray.md 3), near: throat and cheeks lie nearer the snout.",
+  "rest": [
+   16,
+   24
+  ],
+  "hard": 55,
+  "gape": [
+   1.5,
+   11.5
+  ],
+  "still": [
+   0.5,
+   4
+  ],
+  "open": [
+   7.5,
+   14
+  ],
+  "way": {
+   "open": 0.5,
+   "wide": 0.08,
+   "shut": 0.31
+  },
+  "warn": [
+   34,
+   48
+  ],
+  "yawn": {
+   "gape": 68,
+   "every": [
+    70,
+    170
+   ],
+   "long": 5.65,
+   "before": 0.9,
+   "after": 1.2,
+   "turn": 43,
+   "nose": 10,
+   "way": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.13
+    ],
+    [
+     0.55,
+     0.37
+    ],
+    [
+     0.85,
+     0.57
+    ],
+    [
+     1.15,
+     0.72
+    ],
+    [
+     1.45,
+     0.78
+    ],
+    [
+     1.75,
+     0.86
+    ],
+    [
+     2.05,
+     0.96
+    ],
+    [
+     2.35,
+     1
+    ],
+    [
+     2.95,
+     1
+    ],
+    [
+     3.25,
+     0.97
+    ],
+    [
+     3.55,
+     0.82
+    ],
+    [
+     3.85,
+     0.54
+    ],
+    [
+     4.15,
+     0.48
+    ],
+    [
+     4.45,
+     0.43
+    ],
+    [
+     4.75,
+     0.38
+    ],
+    [
+     5.05,
+     0.33
+    ],
+    [
+     5.35,
+     0.14
+    ],
+    [
+     5.65,
+     0
+    ]
+   ],
+   "rise": [
+    [
+     -0.9,
+     0
+    ],
+    [
+     -0.4,
+     0.1
+    ],
+    [
+     0.1,
+     0.22
+    ],
+    [
+     0.6,
+     0.33
+    ],
+    [
+     1.1,
+     0.35
+    ],
+    [
+     1.6,
+     0.3
+    ],
+    [
+     2.6,
+     0.3
+    ],
+    [
+     3.1,
+     0.26
+    ],
+    [
+     3.6,
+     0.19
+    ],
+    [
+     4.1,
+     0.2
+    ],
+    [
+     4.6,
+     0.22
+    ],
+    [
+     5.1,
+     0.11
+    ],
+    [
+     5.65,
+     -0.04
+    ],
+    [
+     6.1,
+     -0.17
+    ],
+    [
+     6.85,
+     -0.25
+    ]
+   ],
+   "side": [
+    [
+     2.9,
+     0
+    ],
+    [
+     3.55,
+     0.1
+    ],
+    [
+     4.15,
+     0.3
+    ],
+    [
+     4.75,
+     0.55
+    ],
+    [
+     5.05,
+     0.72
+    ],
+    [
+     5.65,
+     0.95
+    ],
+    [
+     6.1,
+     1
+    ]
+   ]
+  },
+  "lift": {
+   "breath": 0.35,
+   "yawn": 0.4,
+   "zone": [
+    0.07,
+    0.16
+   ],
+   "at": 0.118
+  },
+  "sac": 0.035,
+  "pouch": 0.22,
+  "cheek": 0.024,
+  "chamber": 0.03,
+  "over": 1.0,
+  "fold": 0.027,
+  "rolls": 10,
+  "crease": 0.009,
+  "groove": 0.016,
+  "fan": 0.005,
+  "slip": 0.0,
+  "dip": 0.004,
+  "delay": {
+   "throat": 0.07,
+   "cheek": 0.22,
+   "chamber": 0.4,
+   "skin": 0.55
+  },
+  "pump": {
+   "lead": [
+    0.6,
+    0.43,
+    0.24,
+    0.1
+   ],
+   "of": 3.2,
+   "per": 10,
+   "soft": 0.16
+  },
+  "near": 1.2
+ },
+ "home": {
+  "neck": {
+   "bow": 0.2,
+   "late": 1.2,
+   "pace": 0.7,
+   "give": 0.035,
+   "nod": 0.03,
+   "tip": 11,
+   "stir": [
+    3,
+    10
+   ],
+   "move": [
+    25,
+    60
+   ],
+   "lie": 0.1,
+   "from": "bow: narrowest curve of the neck at rest, lengths; late: seconds the neck follows the head; pace: how quickly it shifts its weight, 1/s; give: how far the swell turns the free part, rad; nod: with each breath, rad; tip: leaning over to a side, degrees; stir, move: seconds between small and larger changes of place; lie: share of them in which it lays its throat down. Film of another species (giantmoray_film/eel.mp4, 15 s) in this size: snout 70-80 cm a minute at rest, 150-200 after a yawn, still (under .2 cm/s) 0-4 % of the time; how it is shared out is an estimate"
+  },
+  "reach": [
+   0.105,
+   0.12,
+   0.14,
+   0.165,
+   0.19,
+   0.22,
+   0.25
+  ],
+  "seen": 0.5,
+  "out": [
+   0.14,
+   0.25
+  ],
+  "deep": 0.1,
+  "turn": 28,
+  "rise": [
+   10,
+   40
+  ],
+  "tilt": {
+   "rest": [
+    18,
+    45
+   ],
+   "risen": [
+    25,
+    50
+   ],
+   "down": [
+    0.1,
+    -9
+   ],
+   "follow": 0.7,
+   "low": -5,
+   "high": 60,
+   "from": "snout up 10 to 40 at rest (six photographs), mouth line 45 to 65 on film, which lies about 10 above the axis"
+  },
+  "near": 1.5,
+  "close": 0.8,
+  "back": 0.09,
+  "again": 0.045,
+  "flee": 0.95,
+  "sink": 0.085,
+  "press": 0.021
+ },
+ "net": {
+  "note": "size: cells on the head, finest and coarsest animal, in head lengths. along: against that, by place. slim: how much longer than high. line: width of the light lines against the cell, pale animal: face, throat and belly, back; thin: dark animal. rear: how much more the cells of the coarsest grow to the rear. share: dark part of the skin, pale and dark animal. round: how round the corners, pale and dark (small is rounder). join, open, dots, eye: (join: from the most even animal to the most lobed) shares of cells run together, with a line that ends in the open, small ones in the gaps, with a light dot.",
+  "size": [
+   0.022,
+   0.062
+  ],
+  "along": [
+   [
+    0,
+    0.72
+   ],
+   [
+    0.02,
+    0.85
+   ],
+   [
+    0.06,
+    1.0
+   ],
+   [
+    0.14,
+    1.1
+   ],
+   [
+    0.32,
+    1.42
+   ],
+   [
+    0.55,
+    1.5
+   ],
+   [
+    0.72,
+    1.48
+   ],
+   [
+    0.88,
+    1.35
+   ],
+   [
+    0.95,
+    0.95
+   ],
+   [
+    1,
+    0.55
+   ]
+  ],
+  "slim": [
+   [
+    0,
+    1.35
+   ],
+   [
+    0.025,
+    1.45
+   ],
+   [
+    0.06,
+    1.35
+   ],
+   [
+    0.14,
+    1.25
+   ],
+   [
+    0.34,
+    1.4
+   ],
+   [
+    0.7,
+    1.4
+   ],
+   [
+    0.9,
+    1.1
+   ],
+   [
+    1,
+    0.9
+   ]
+  ],
+  "crown": 0.22,
+  "belly": 0.25,
+  "fin": 1.05,
+  "line": [
+   0.27,
+   0.37,
+   0.21
+  ],
+  "thin": 0.072,
+  "rear": 1.05,
+  "share": [
+   0.55,
+   0.83
+  ],
+  "round": [
+   8,
+   20
+  ],
+  "ink": [
+   0.13,
+   0.04
+  ],
+  "join": [
+   0.06,
+   0.32
+  ],
+  "open": 0.34,
+  "dots": 0.05,
+  "eye": 0.05
+ },
+ "colour": {
+  "ground": [
+   "#2a1e18"
+  ],
+  "body": [
+   "#2a1e18"
+  ],
+  "belly": "#e6e4d6",
+  "spot": "#2a1e18",
+  "pale": "#e6e4d6",
+  "web": [
+   "#e6e4d6",
+   "#e8dfa8"
+  ],
+  "cell": "#2a1e18",
+  "rim": "#140d0b",
+  "ring": "#7c8490",
+  "gill": "#1a1210",
+  "lip": "#a79e99",
+  "iris": "#8a6650",
+  "irises": [
+   "#9a6444",
+   "#85705c",
+   "#8f7468",
+   "#7c6a4a",
+   "#93806f"
+  ],
+  "irisOut": "#5d6478",
+  "mouth": "#c9b6bd",
+  "mouthDeep": "#9c7f8e",
+  "mouthCell": "#4b3c42",
+  "throat": "#5a444b",
+  "tooth": "#efeee6",
+  "fin": "#e6e4d6"
+ },
+ "trips": {
+  "peek": {
+   "every": [
+    150,
+    360
+   ],
+   "out": 0.36,
+   "stay": [
+    10,
+    26
+   ],
+   "up": 2,
+   "rise": 0.3
+  },
+  "trip": {
+   "every": [
+    1200,
+    3000
+   ],
+   "dusk": 0.25,
+   "over": 0.07,
+   "leave": [
+    0.1,
+    0.22
+   ]
+  },
+  "near": 1.5,
+  "from": "seconds; out: lengths, but at least .08 further than at rest; rise: how much steeper the neck stands, rad; leave: lengths a second at first and once half is out (sheet: .1-.3); over: metres of water under the belly (film of the honeycomb: within half a body height); dusk: in the dark the waiting passes 1/dusk times as fast; near: metres of the diver within which it neither starts nor goes on. No counts of this were found for the species: day rest in the hole and hunting mostly at night, sometimes by day, are known (Bshary et al. 2006; sheet 5), the rates are estimates"
+ }
+}

@@ -1,0 +1,3 @@
+// frames of one leap (or another act) for strip.py: node test/dump.mjs seed t0 step n out.json   (time from the snout's coming out)
+import fs from 'fs'; import { leap, K } from './leaprun.mjs'; const [, , seed, t0, st, n, out] = process.argv; const R = leap(+seed, { frames: 1 }), i0 = R.findIndex(q => q.y[0] > 0), o = [];
+for (let i = 0; i < +n; i++) { const q = R[Math.max(0, i0 + Math.round((+t0 + i * st) / R.dt))]; if (q) o.push({ t: +t0 + i * st, P: [...q.P], Q: [...q.Q], F: [...q.F], m: q.m }); } fs.writeFileSync(out, JSON.stringify({ L: R.L, outline: K.outline, flip: { at: K.flippers.at, span: K.flippers.span, chord: K.flippers.chord }, fluke: K.flukes.span, frames: o }));

@@ -1,0 +1,92 @@
+{
+ "id": "plume",
+ "name": "Feathery hydroid",
+ "form": "plume",
+ "growth": {
+  "stems": 16,
+  "comb": 0.062
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.045,
+  0.12
+ ],
+ "colours": [
+  [
+   0.42,
+   0.3,
+   0.13
+  ],
+  [
+   0.5,
+   0.38,
+   0.2
+  ],
+  [
+   0.36,
+   0.26,
+   0.14
+  ]
+ ],
+ "pale": [
+  0.8,
+  0.72,
+  0.52
+ ],
+ "stem": [
+  0.24,
+  0.15,
+  0.07
+ ],
+ "skin": 10,
+ "wrap": 0.5,
+ "water": {
+  "limp": 0.82,
+  "hold": 0.24,
+  "lag": 0.36,
+  "shake": 0.05,
+  "trunk": 0,
+  "pulse": 0,
+  "curl": 0.55
+ },
+ "like": {
+  "open": [
+   0.22,
+   0.4,
+   0.95,
+   1.1
+  ],
+  "slope": [
+   12,
+   28,
+   110,
+   140
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0.26,
+ "patch": 1.4,
+ "apart": 0.42,
+ "lean": 0.75,
+ "src": {
+  "note": "Feathery hydroids stand on edges and walls that face the current; 5 to 14 cm. How it bends is a guess set by the travel of the tip, see plants_science.md"
+ },
+ "wide": 0.7,
+ "foot": 0.16,
+ "kin": 2.5
+}

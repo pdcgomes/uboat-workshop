@@ -1,0 +1,30 @@
+{
+ "id": "turf",
+ "name": "Turf with height",
+ "note": "Threads that grow out of the painted turf, only round the eye. tufts: on a square metre where they stand thickest; each tuft has seven threads.",
+ "tufts": 60000,
+ "high": [
+  0.004,
+  0.01
+ ],
+ "wide": 0.0005,
+ "full": 0.24,
+ "from": 1.6,
+ "to": 1.1,
+ "most": 2200,
+ "lean": 0.5,
+ "late": 0.35,
+ "patch": 0.08,
+ "least": 0.35,
+ "src": {
+  "high": "square/RESEARCH.md: short turf 1 to 5 mm, long turf over 5",
+  "tufts": "plan: 4 on a square centimetre; here up to 6",
+  "lean": "guess: tips go to and fro by up to half their height",
+  "wave": "guesses: how much lighter or darker, how far threads slide (m), how far they turn to the light"
+ },
+ "wave": {
+  "sheen": 2.4,
+  "shift": 0.012,
+  "tilt": 0.45
+ }
+}

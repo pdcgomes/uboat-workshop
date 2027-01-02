@@ -1,0 +1,4 @@
+// The simple way of thinning beside the full one: triangles and error. node tools/seascape/plaintest.mjs
+import { thinReady, nets, thin, offBy } from '../../src/seascape/mesh.js'; import { noise3 } from '../../src/seascape/rand.js';
+const f = { d: (x, y, z) => Math.hypot(x, y, z) - .3 - .03 * noise3(x * 9, y * 9, z * 9, 1), box: [-.4, -.4, -.4, .4, .4, .4], slack: 1.6 }; let bad = 0;
+for (const k of [false, true]) { console.log(await thinReady(k)); const m = nets(f, .008); for (const n of [6000, 2000, 600, 130]) { const t = performance.now(), r = thin(m, n), o = offBy(r, f); console.log(n, r.idx.length / 3, 'mm', (o.mid * 1e3).toFixed(2), (o.p95 * 1e3).toFixed(2), (performance.now() - t).toFixed(0) + ' ms'); if (r.idx.length / 3 > n * 1.05 || r.idx.length / 3 < n * .4) bad = 1; } } process.exit(bad);

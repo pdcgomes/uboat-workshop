@@ -1,0 +1,21 @@
+# Whales, round 7: skin, ONE high fault each. Work ONLY in S/whales7/n (b = live copy, untouched). S = this fauna folder
+Read S/COST.md, the last part of S/hand/whales_r6.md and S/judge22/review.md. Photographs S/ref/{pilot,humpback,fin,sperm} (index.txt says what each shows): for looking only. The skin is a formula in life/{sperm,pilot,fin,humpback}.js and skin.js.
+Lesson of six rounds: free repainting made the whales worse in the blind comparison, small joins won. So: one fault per whale, smallest change that removes it, everything else to the pixel as before.
+- fin whale: the pale shoulder band. Wanted: a tongue of the dark back, wide on top, a point at the flipper, not paler behind it; skin in front of it about 2.3 times brighter (surface_2).
+- pilot whale: foot of the back fin. No pale line in grey light; under water the change back to fin at most 2:1, spread over a third of the fin's height (dorsal_1, surface_4). Then the net of light on the melon as on the back (whole_side_1).
+- humpback: neck folds, corner of the mouth to flipper: broad flat rolls of unequal width with NARROW dark creases, forking and fading out round the flipper's root (breach_1, whole_side_1). No saw-tooth edge, no black specks.
+- sperm whale: skin of the head nearly blank: peeling patches of 5 to 40 cm, some scars, shallow dents, folds round the eye (head_side_1, head_side_2, whole_side_2). No long body folds on the head. Irregular, no even scatter.
+At most 16 samplers per fragment shader, only /* */ comments inside one-line shader code, no new textures, no names of persons, companies or models. Check near and at 10 and 25 m: no shimmer, no moire.
+Pictures: cd S/whales7; export NODE_PATH=/opt/node22/lib/node_modules; `node shot.cjs <b|n> jobs.json` -> shots/<tree>_<name>.png (job form: j_a1.json, S/sharks9/all9.json; light 'sea' variants there); one browser at a time, under 110 s a call, about 20 pictures a call. `node tools/test.mjs` in n: no failures.
+Hand over: jobs all7.json with 12 views per whale (sides, above, below, head left and right, ahead, sea near, sea far, the named place close up), pictures of ALL of them for b and n; overview j.jpg; append "Round 7" to S/hand/whales_r7.md (under 25 lines). Report under 120 words. At most 60 minutes. Touch nothing else.
+
+## Round 7: done (S/whales7/n; b untouched). Not live: needs the blind A/B first
+Changed: src/life/{fin,pilot,humpback,sperm}.js and one word in skin.js: `gWell` (0 for every other animal, then the picture is the same).
+- fin: shoulder band is now the front of the dark back: firm torn front edge, rear edge lost, broad on top, point at the flipper. `aft` in SKIN holds back all paler marks for .10 (low) to .26 (high) of the length behind it. Skin in front 2.1 to 2.2 times as bright at two heights by the flipper (was 1.7), 2.7 higher up; behind the edge 1.0 to 1.2 times the tongue (was 1.5).
+- pilot, fin foot: in air the line at the foot went from .113 to .051 beside skin of .034 to .041 (`fz`: the fin hides the sky from the back). Under water fin top .075, foot .14, back .18 (was .036 / .05 / .18): 2.4 to 1 from top to back, but no step above 1.3 to 1. The 2 to 1 asked for is just missed.
+- pilot, melon: net of light runs over it; side of the melon .13 to .17 against .15 to .19 on the back (was .035 to .085). Lip and mouth not changed.
+- humpback: `seam()` rewritten: flat rolls, narrow dark crease, depth differs along each seam. Seam lines as before. No saw edge, no specks seen.
+- sperm: `peel()` torn patches in uneven clusters, `scar()`, shallow dents, 4 short folds below and behind the eye. No long folds on the head.
+Checked: tests pass; no new textures or samplers; near, 10 and 25 m; camera moved by .02 degrees: difference as in b, so no added shimmer (stills only, not watched in motion); 3 more animals of each kind (seeds.json).
+Open: the pale streak before the sperm whale's eye is old and was left; its patches are weak under water; on the front wall of its head there are few; the fin whale's band is strongest on the right side, on the left weaker by design.
+Pictures: all7.json (12 views each; `spot` = the named place), shots/{b,n}_*.png, overview j.jpg (rows b, n per whale). Tools: sheet.py, lum.py (brightness along a line), ov.py.

@@ -1,0 +1,7 @@
+// where the jerks of a leap sit: for the centre, the body's turning and every joint the largest accelerations and their sudden changes, with time and mode
+import { leap, K, DG } from './leaprun.mjs';
+const names = K.spine.slice(1).map(s => s.name);
+for (const s of (process.argv[2] || '5,14,23,31').split(',')) { const R = leap(+s), d = R.dt, i0 = R.findIndex(q => q.y[0] > 0), t = i => (R[i].t - R[i0].t).toFixed(2), top = (f, n, lab, unit) => { const a = []; for (let i = 2; i < R.length - 2; i++) a.push([Math.abs(f(i)), i]); a.sort((x, y) => y[0] - x[0]); const o = []; for (const [v, i] of a) { if (o.length >= n) break; if (o.every(x => Math.abs(x[1] - i) > .25 / d)) o.push([v, i]); } console.log(lab.padEnd(22), o.map(([v, i]) => `${v.toFixed(v > 50 ? 0 : 1)}${unit} @${t(i)} ${R[i].m}`).join('   ')); };
+  console.log('seed', s, 'L', R.L); const D = (g, i) => (g(R[i + 1]) - g(R[i - 1])) / (2 * d), DD = (g, i) => (g(R[i + 1]) - 2 * g(R[i]) + g(R[i - 1])) / d / d;
+  top(i => Math.hypot(...[0, 1, 2].map(k => D(q => q.v[k], i))), 3, 'centre accel', ' m/s2'); top(i => Math.hypot(...[0, 1, 2].map(k => DD(q => q.v[k], i))), 4, 'centre jerk', ' m/s3');
+  ['pitch', 'yaw', 'roll'].forEach((n, k) => top(i => D(q => q.w[k], i), 4, 'chest ' + n + ' accel', ' °/s2')); names.forEach((n, k) => top(i => D(q => q.rate[k], i), 4, n + ' bend accel', ' °/s2')); names.forEach((n, k) => top(i => D(q => q.rateU[k], i), 2, n + ' side accel', ' °/s2')); }

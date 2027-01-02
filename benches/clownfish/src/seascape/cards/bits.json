@@ -1,0 +1,28 @@
+{
+ "id": "bits",
+ "name": "What floats in the water",
+ "note": "Boxes one inside the other, each twice as wide as the one before and with specks twice as large at least. By the size law each then holds as many: near and far look equally full, at a fixed cost. Sizes in metres.",
+ "boxes": 5,
+ "reach": 0.5,
+ "each": 16000,
+ "most": 1.7,
+ "bright": 200,
+ "wander": 0.01,
+ "sink": 0.0005,
+ "alive": 0.1,
+ "glints": 0.03,
+ "threads": 0.05,
+ "uneven": 0.35,
+ "widest": 26,
+ "src": {
+  "counts": "clarity.js: 33 specks over 0.1 mm in a litre at 25 m of visibility, from a size law measured in the open sea; right within about five times. No count from a reef was found",
+  "each": "budget. What does not fit is left out from the small end",
+  "most": "budget: how many more than on a clear day are drawn at most",
+  "bright": "set by eye beside the boat's marine snow: how soon a speck smaller than a point of the picture reaches its full light",
+  "sink": "0.3 to 0.5 mm a second, silt 1 to 3",
+  "alive": "a tenth swims by itself by day: copepods and the like. An estimate",
+  "look": "the boat's marine snow (motes.js): soft stretched crumbs that add light, torn when large, lit by the moving net",
+  "threads": "strings of slime from corals. An estimate",
+  "glints": "flat bits that flash as they turn. An estimate"
+ }
+}

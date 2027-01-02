@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T00:09:10+00:00",
+ "updated": "2027-01-02T16:08:43+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -256,6 +256,16 @@
        "title": "Swimming corrected: whales, dolphins, porpoise",
        "state": "doing",
        "note": "pilot whale, dolphin and porpoise passed on measurements; humpback nearly; sperm and fin whale to come"
+      },
+      {
+       "title": "One framework for all large animals: body, jaw, flesh, will, two bodies, water",
+       "state": "doing",
+       "note": "humpback and great white first; the blue shark then has to come from numbers alone"
+      },
+      {
+       "title": "Great white learns to snap, catch, hold and tear",
+       "state": "doing",
+       "note": "snap and bite are learned; checkpoint on 2 January. Next pass: moods, nose level after the bite, then the tear"
       }
      ]
     },
@@ -264,8 +274,13 @@
      "items": [
       {
        "title": "Great white: bite in two movements, slow pass, light and air",
+       "state": "todo",
+       "note": "resting at a checkpoint since 2 January, good for now; another pass in the next days or weeks with what the other animals teach us"
+      },
+      {
+       "title": "Tiger shark: first new animal on the shared framework",
        "state": "doing",
-       "note": "second after the humpback; then the pilot whale"
+       "note": "measure it from photographs and papers; then body and skin that swim on the new skeleton; then mouth and bite, learned on from the great white"
       },
       {
        "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves",
@@ -352,7 +367,7 @@
        "state": "todo"
       },
       {
-       "title": "More sharks: tiger shark, bull shark, whale shark, mako, oceanic whitetip, porbeagle, thresher",
+       "title": "More sharks: bull shark, whale shark, mako, oceanic whitetip, porbeagle, thresher",
        "state": "todo",
        "note": "on the skeleton of the blue shark; the whale shark comes with its escort of small fish"
       },
@@ -373,6 +388,11 @@
       {
        "title": "Whale calls and other sea sounds on the hydrophone",
        "state": "todo"
+      },
+      {
+       "title": "Even heavier storms: long proper swell, massive waves, waves that really break",
+       "state": "todo",
+       "note": "for later; goes beyond the storm seas of 7 to 9 m that are there"
       }
      ]
     }
@@ -677,6 +697,11 @@
        "note": "First on the reef, with one jack and a few hundred fish. Hunters choose, strike, often miss and come back."
       },
       {
+       "title": "Great white attacks a large fish, later a seal",
+       "state": "todo",
+       "note": "Both are living bodies with weight and a will of their own. Tuna first; it often gets away."
+      },
+      {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
        "state": "todo",
        "note": "the showpiece; needs no reef, and the hunters are here already"
@@ -823,9 +848,9 @@
        "state": "todo"
       },
       {
-       "title": "Other vessels beside the U-boats",
+       "title": "Other ships, from small fishing boats to cruise ships and tankers",
        "state": "todo",
-       "note": "Idea, not chosen yet: a dive boat, a research submersible, a cargo ship afloat and as a wreck, a sailing ship. Hull, water and wreck methods are shared with the U-boat."
+       "note": "Wanted, for later. Hull wave, wake and pushed-aside water then have to come from any hull’s shape and speed. Also in mind: a dive boat, a research submersible, a cargo ship afloat and as a wreck, a sailing ship."
       }
      ]
     },
@@ -1908,6 +1933,90 @@
    "at": "2027-01-01T22:30:10+00:00",
    "decision": "Of the big animals the great white comes second, after the humpback and before the pilot whale.",
    "why": "A film of a bite and a close pass has come; it shows most of what its round needs.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T08:12:59+00:00",
+   "decision": "The great white gets three ways to bite: one big bite with a swing to the side; bite and tear, where the whole front body shakes, not only the head; and short bites in series.",
+   "why": "Film of four different animals shows three different movements. They share one jaw and one set of muscles.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T08:24:45+00:00",
+   "decision": "The great white gets a real skeleton driven by muscles of limited strength, in water that pushes back: swimming first, then the bite, then the tear. Inverse kinematics only where the jaws hold on to bait. Visible muscle last, shaped by the real forces.",
+   "why": "A bite set by a clock looks right but carries no weight. Flesh simulated in full is too heavy for a phone and could bring the balloon back.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:02:45+00:00",
+   "decision": "One shared framework for all large animals. A new species is a card of numbers with sources, plus a small file for what only it can do.",
+   "why": "What is learned on one animal should reach all. Parts are shared once a second animal needs them, not before.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:16:05+00:00",
+   "decision": "Animals have no separate modes of movement. One body and one rhythm; the will only changes what it wants and how badly. A small steady muscle for cruising, a large fast one for the snap.",
+   "why": "A shark that cruises gently and snaps in an instant must not show a seam, and must not announce it. The same goes for whales between surface, glide and dive.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:27:29+00:00",
+   "decision": "The bite is not authored but learned: a small network asks the shark's muscles, trained in very many different tries in our own physics. First trial: snap to a point and take a drifting bait. It stays only if it is clearly better than a hand-made controller on the same body.",
+   "why": "A bite is the whole shark acting as one body. One perfected sequence will never feel right.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:31:00+00:00",
+   "decision": "Hunts show blood.",
+   "why": "It belongs to what really happens.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:31:00+00:00",
+   "decision": "Different kinds of animals can be in the water at the same time. Today only one kind visits at a time.",
+   "why": "Without it there can be no hunt.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "decision": "The great white is built from the footage and photographs we have; no bought model for now.",
+   "why": "Asked whether to look for a sculpted head.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T12:33:18+00:00",
+   "decision": "No more work on the bait fish or its button until the bite itself is trained.",
+   "why": "The fish is only there to train against.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T14:09:21+00:00",
+   "decision": "The shark got a sense of having just bitten, instead of more training.",
+   "why": "Training alone had brought nothing: for the shark, the moment after a bite felt the same as the moment before a strike.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T14:53:23+00:00",
+   "decision": "The lower jaw gets broader as it opens; the shut mouth stays as it is.",
+   "why": "The user liked the shut mouth. In a real shark the jaw is as broad when it is shut, so this is a makeshift: if it ever shows, the shut mouth is rebuilt broader.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T15:39:38+00:00",
+   "decision": "The great white rests here; a further refinement pass follows in the next days or weeks. Now new animals.",
+   "why": "We will learn more from the other animals, and that helps the shark as well.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T15:54:32+00:00",
+   "decision": "All work goes onto the main branch, not only the finished parts.",
+   "why": "One place that always holds everything; branches are only for work of the moment.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T16:08:15+00:00",
+   "decision": "Research goes into the public repository; no private second one.",
+   "why": "Nothing in it needs hiding, and one place is simpler.",
    "by": "The user"
   }
  ],
@@ -4015,6 +4124,126 @@
   {
    "at": "2027-01-02T00:09:10+00:00",
    "text": "Humpback's leap on the Animal bench: soft landing on its side, and one long flipper stands out in the air as in photographs; about one whale in three lays it back. Two new checks watch over it. Next: splash, run-off and air."
+  },
+  {
+   "at": "2027-01-02T07:35:21+00:00",
+   "text": "Great white's bite, next round in progress after a first look on the phone: the upper jaw has to swell out as one muzzle of pale flesh instead of sliding like dentures, the open mouth has to be round and framed by gum, the gum has to stay bare longer, and the bite needs weight."
+  },
+  {
+   "at": "2027-01-02T08:06:55+00:00",
+   "text": "New film studied: three slow-motion bites of a great white and a whole leap of a humpback. In progress from it: the shark's filling throat, mouth corners and gum; the humpback's water, first the white skirt on the way up, two leaning sheets at the hit and the second fountain. After the bite comes a second act, bite and tear."
+  },
+  {
+   "at": "2027-01-02T08:12:59+00:00",
+   "text": "Two more films of great whites studied and timed: about two bites a second in a series; shaking at about one swing a second, growing from swing to swing, driven by the body."
+  },
+  {
+   "at": "2027-01-02T08:17:55+00:00",
+   "text": "Great white's new bite on the Animal bench: the jaw swells out as one pale muzzle, the throat folds and fills, the body drives in and swings aside. All checks green. Muscle layer in progress: every swelling caused by the movement itself."
+  },
+  {
+   "at": "2027-01-02T08:24:45+00:00",
+   "text": "Great white's bite seen on the phone: more organic, but like a balloon or canvas. Cause measured: the throat fills and empties several times too fast, and nothing in it is hard. Solid jaw, slower water and a shark that stays on the spot in progress; muscle layer waits."
+  },
+  {
+   "at": "2027-01-02T08:26:00+00:00",
+   "text": "Great white's skeleton with muscles in progress. First step: swimming, measured and shown beside today's movement."
+  },
+  {
+   "at": "2027-01-02T09:02:45+00:00",
+   "text": "New week of work started. In progress: great white's skeleton, a more solid bite, the humpback's water."
+  },
+  {
+   "at": "2027-01-02T09:12:17+00:00",
+   "text": "Attacks of great whites on seals and large fish read up from abstracts and extracts. A long run-up from below, about half of them fail. No scientific account found of a free, healthy tuna being caught: that scene will be a reconstruction and says so."
+  },
+  {
+   "at": "2027-01-02T09:19:39+00:00",
+   "text": "Great white's bite with bones on the Animal bench: lower jaw, skull and trunk keep their shape, only the strip behind the jaw, lips and gills give. The throat fills by the water that really goes in. It bites on the spot; swimming on is a second button. An animal behaviour expert is drawing up the list of essential behaviours."
+  },
+  {
+   "at": "2027-01-02T09:27:29+00:00",
+   "text": "Second version of the bite seen on the phone: still mechanical, without real weight; dimples at the jaw corner and woven lines on the belly. No further bite by the clock will be shown. List of essential behaviours finished: 25 in order, and what is wrong today."
+  },
+  {
+   "at": "2027-01-02T09:33:18+00:00",
+   "text": "Humpback, in progress alongside the shark: the leap (tail stays in the water, flipper bends, softer stop by the water), everyday swimming without seams, resting, and one good look instead of many. Its water is close to done; the air under water follows."
+  },
+  {
+   "at": "2027-01-02T09:39:01+00:00",
+   "text": "The humpback has a work session, a branch and a page of its own; the shark stays here."
+  },
+  {
+   "at": "2027-01-02T09:51:26+00:00",
+   "text": "Great white on the Animal bench: dimple at the jaw corner gone, belly plain without woven lines, gum wraps the upper jaw. Movement of the bite still the old one. The new body has jaws that can hold something heavy; its turning, top pace and climbing are being corrected, and the trainer is being written."
+  },
+  {
+   "at": "2027-01-02T10:00:47+00:00",
+   "text": "Great white's new body on the Animal bench: bones, muscles and water forces. Snap: it coils, whips round and drives on, each time different. 54 degrees in the first second, top pace 6.2 m/s. Quick climbing at cruising pace is out of reach of its fins. Jaws that hold and cut exist but are not drawn yet. The trainer's first run is going. The water of the humpback's leap went over to its own session."
+  },
+  {
+   "at": "2027-01-02T10:13:12+00:00",
+   "text": "Great white, the mouth again: the gum is now a thin pink skin over the jaw, a band of fine uneven folds fans out under the nostrils, the throat is pale instead of black, and the hole in the palate is closed. On the Animal bench. Training to steer and bite is in progress; after eleven minutes it beats the hand-made rules at reaching a point, but still creeps and holds its mouth open too long."
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "text": "Great white measured from film: our shark driven through a real bite and set beside it, seen by the same camera. The movement matches well; the mouth did not. Corrected: in a bite both jaws now hang down from the skull, turn forward and spread at the corners, the teeth are a fifth smaller, the half-open mouth is dark and warm. On the Animal bench."
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "text": "The learned shark already rears and swings round after a bite about as the film shows, without having been told. New lessons from the film: glide after the bite, keep the upper jaw in while swimming, gain speed by beating faster and not wider. Training goes on with them."
+  },
+  {
+   "at": "2027-01-02T11:05:15+00:00",
+   "text": "Website: the opening film now has three shots, the waterline, the bow breaking out of a wave and water pouring off the hull, with an upright cut for phones."
+  },
+  {
+   "at": "2027-01-02T12:33:18+00:00",
+   "text": "Great white, lower jaw: the gum no longer hangs down outside like a lip. White skin runs up to the foot of the teeth and the gum is a low roll on top of the jaw. An old fault behind it is gone too: part of the lower jaw's inside moved with the upper one. On the Animal bench. Learned bite: speed now follows the mood and every meeting ends in a bite, but the head stays raised too long afterwards; a rule for that was added and training goes on."
+  },
+  {
+   "at": "2027-01-02T13:40:57+00:00",
+   "text": "Great white, on the Animal bench: the square shoulder behind the jaw, seen from below, is gone (the throat now follows when the jaws come out), and the lower jaw is a round, fleshy roll with the teeth standing in it instead of a thin strip. Another round of bite training brought no gain: the head still stays up too long after a bite, so the cause is being looked for instead of training on."
+  },
+  {
+   "at": "2027-01-02T14:09:21+00:00",
+   "text": "The learned bite of the great white is on the Animal bench, next to the old one. The head had stayed up after every bite because the shark could not feel that it had bitten; with that sense it comes back into line in about half a second. Waiting for a verdict: is it clearly better than the old bite?"
+  },
+  {
+   "at": "2027-01-02T14:53:23+00:00",
+   "text": "Great white, two faults in the mouth found by the user and mended on the bench: the front upper teeth stuck out forwards by up to 40 degrees and now point down with their gum; the open lower jaw was a V with a kink at each corner and is now a broad U, as in the photographs. A gap one could look out through at the corner of the mouth is closed. All three are now checked by permanent tests. The bench can also play the last bite in slow motion. The heavier, slower bite is still in training."
+  },
+  {
+   "at": "2027-01-02T14:59:15+00:00",
+   "text": "Great white: the heavier learned bite is on the bench. A whole bite now takes 1.05 s instead of 0.77, and afterwards the shark glides instead of swimming straight on. 24 of 24 attacks on a fish reach it. Known faults: a curious shark still comes in too fast and a furious one too slowly, and the nose dips by some 9 degrees after a bite without a fish. Waiting for a verdict on weight and speed."
+  },
+  {
+   "at": "2027-01-02T15:21:14+00:00",
+   "text": "Great white: the black line between lip and gum, seen by the user, is gone; the lip now goes over into the gum as in the photographs. Found on the way: tiny black dots on the skin, a known phone fault whose guard had never been run on the animals (119 places, now guarded on the bench; the app itself gets it at the next merge), and glitter on the floor of the mouth."
+  },
+  {
+   "at": "2027-01-02T15:39:38+00:00",
+   "text": "Great white: checkpoint. The user finds it quite good now. State, trainer, tools, tests and the list of what is still open are saved in the repository. Next: new animals."
+  },
+  {
+   "at": "2027-01-02T15:40:50+00:00",
+   "text": "Tiger shark begun, chosen by the user. A reference sheet is being measured from photographs and papers; meanwhile the shared body engine is tried on a second kind of shark."
+  },
+  {
+   "at": "2027-01-02T15:54:32+00:00",
+   "text": "Everything is on the main branch: great white with its learned bite and trainer, humpback with its water, the Thai reef, diver, boat air, bubble study and website. The great white now lives in the app's own source. All tests pass, every page starts, and the ground bench, which had drawn no ground since 31 December, works again. Pages on the web are unchanged."
+  },
+  {
+   "at": "2027-01-02T16:08:15+00:00",
+   "text": "Research is in the repository: 211 notes and sheets on animals, reef and water, with an index (research/INDEX.md). Photographs and films of others stay out; the lists of their sources are in."
+  },
+  {
+   "at": "2027-01-02T16:08:43+00:00",
+   "text": "Two wishes for later, given by the user in the humpback session: even heavier storms with swell and breaking waves, and other ships from fishing boats to tankers."
+  },
+  {
+   "at": "2027-01-02T16:05:11+00:00",
+   "text": "Website: the submarine and the animal page hung there after the big merge, because a folder they now use was not copied. Fixed, and the site's build stops from now on when a file is missing. The reef and the experiments come from main."
   }
  ]
 }

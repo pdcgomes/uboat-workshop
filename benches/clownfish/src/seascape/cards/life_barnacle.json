@@ -1,0 +1,23 @@
+{
+ "id": "barnacle",
+ "name": "Barnacles in groups",
+ "note": "Groups of small barnacles on bare rock. Each beats its comb of legs in its own rhythm; near danger they shut one after the other. Metres, seconds.",
+ "src": {
+  "beat": "a warm water barnacle beats 13.5 times in 10 s at 30 degrees, 9.3 at 25 (Southward 1955 and after, search text): 1.1 to 1.4 a second in 28 to 30 degrees",
+  "stroke": "between two beats the comb is almost wholly drawn in (same papers)",
+  "size, groups": "general knowledge of small reef barnacles, 3 to 7 mm wide",
+  "per": "guess",
+  "turns with the water": "guess: the comb faces the water, and swings round when it turns",
+  "notices, stay": "they are very quick to feel shade and shaking (same papers); distances and times are guesses"
+ },
+ "per": 15,
+ "awake": 0.95,
+ "group": [4, 11],
+ "wide": 0.030,
+ "size": [0.0032, 0.0068],
+ "high": 0.58,
+ "beat": [1.05, 1.45],
+ "rests": 0.12,
+ "notices": { "slow": [0.05, 0.10], "fast": [0.3, 0.32], "visit": 0.6, "used": { "visits": 3, "by": 0.667 }, "others": { "within": 0.045, "share": 0.9, "after": [0.04, 0.35] }, "shut": 0.07, "stay": [4, 16], "out": [0.5, 1.4], "tuft": 0.4, "apart": 0.12 },
+ "tones": [ { "name": "chalk", "a": [0.36, 0.33, 0.27], "b": [0.26, 0.23, 0.17], "comb": [0.62, 0.52, 0.40], "share": 3 }, { "name": "pink", "a": [0.38, 0.23, 0.24], "b": [0.27, 0.16, 0.17], "comb": [0.60, 0.46, 0.38], "share": 2 }, { "name": "overgrown", "a": [0.27, 0.25, 0.17], "b": [0.20, 0.19, 0.12], "comb": [0.52, 0.42, 0.30], "share": 2 } ]
+}

@@ -1,0 +1,48 @@
+2027-01-01T22:30Z copied uboat -> white2 (node_modules, vendor linked)
+22:34Z Source for time: Tricas & McCosker 1984 via elasmo-research.org bite.htm (search extract): whole bite .75-1.71 s, mean .99 s (3.5 m animal); jaw wide open within .14 s; snout up 30-40 deg. So the film (1.6 s) lies inside the range: maybe not slowed at all.
+Plan: new src/life/bite.js (pure: jaw, upper, lift, tracks of quintics), uniform uBite vec2(upper,lift) beside uJaw; gapeAt(p,k,e,g,b); folds/groove from uBite.x; cheek curtain rolled up smoothly; source.js/stage.js record bite; bench acts bite + gape.
+22:37Z code in: bite.js, shark.js, sharks.js, bench. strip.cjs takes strips (strips/new1_*)
+22:42Z test/bite.mjs works; COME=0, BARE=1.2 chosen by it. Next: judge strips/c2, sea light, slow opening, gills
+22:45Z strips/c4.jpg: gum, groove, folds good. Left: a tiny hole at the midline in front of the lip (old has it too), sea light, slow strip, gills
+22:50Z Slit in the middle line closed (whiteHull ring). test/result.txt = last run with OLD. Final strips: strips/{new,old}_air_{front,side}.jpg, {new,old}_{front,side}.jpg (sea), slow_half.jpg, slow_neck.jpg, c2_*.jpg and c4.jpg close up (c4 rightmost pane = old).
+Gills compared with pass.jpg: not changed (ours reach about 3/4 of the height of the neck).
+MERGE: copy src/life/bite.js (new), src/life/shark.js, src/life/sharks.js, src/bench/source.js, src/bench/stage.js, test/bite.mjs. Based on sharks.js eea0b95e, shark.js f6109a7d. rig/ untouched.
+22:52Z far mesh got one more row of gum; no pow() with a base below 0 in new lines; all tests green
+22:55 main: LIFT .60 -> .44 (photos: back almost straight when the head lifts); tests green; on the Animal bench
+2027-01-02 07:32Z round 2 (muzzle): saved sharks_before_muzzle.js.txt, test/bite_before_muzzle.mjs.txt
+07:34Z also saved shark_, bite_ and strip_before. Plan: morph targets (aU common, aL local, aV normal) computed in whiteHull for upper jaw out; gapeAt keeps only jaw, corner widening, head lift
+07:40Z morph works; strips/cmp_1.jpg = first comparison. Next: corners lower, flesh taller, ring, colours, folds band, inside
+07:41Z w3: taller flesh, light, folds band. To do: ribs upright and darker, patchy flesh, ragged frill and crease, thicker lower ring, checker pattern at throat
+07:44Z w4: lower ring has own second place, ribs upright, teeth of lower jaw lean in, corner lower. Next crease line, nine + sea
+07:46Z w7: form ok (copy sharks_form_ok.js.txt). Next: weight
+07:48Z weight in: push/turn/swing/shake in bite.js, used in Shark.step; live strip l1 good. Next: gill slits, tests, sea view
+07:51Z sea view good (strips/w9_*), gills open; rest compare vs ../white2_old
+07:56Z done: pow bases made safe in sharks.js; tests green but one narrow red in bench act bite; strips/cmp_last.jpg
+07:56Z round 2b: rounder hole, corner, side teeth, lower roll, warm inside, 70 degree swing
+08:05Z points 1-5 and swing in place; new: throat, variation of the upper jaw, references a/b/c
+
+NUMBERS THE SHADER ALREADY GETS (for the muscle layer, section 10g)
+ vertex attributes (8 of 16 places taken; aB aT carry 4 numbers each):
+  position, normal; aB = x s-type place, y part, z along, w across; aT = chart of the skin (part 0) or own use (mouth); aJ = belongs to (1 lower jaw, 3 throat, 4 lip and cheek above, 8 bag, 9 lower gum, 10 upper teeth);
+  aU, aL = way to the second place (upper jaw out), aV = normal there. Free: 8 places.
+ vertex uniforms:
+  uJaw         lower jaw 0..1 (1.45 rad)
+  uBite        x upper jaw out, y head thrown up (with shudder), z folds under the nose, w gill slits open
+  uGorge       x water in the throat in front, y at the gills (both 0..1). vec2: may become a vec4, two places free
+  uP[20],uQ[20] the joints of the spine, place and turn: the bend at each joint is in them (difference of two neighbours)
+  uF[4]        breast fins and the rest: x up/down, y pitch; uTip tail tip; uLen; uVar own look of each animal; uFlow
+ in JS, at the same step, not sent yet:
+  this.mouth   jaw, upper, lift, folds, gills, throat, collar; jawRate (speed of the jaw); push, turn, swing, keep, shake
+  this.body B  v, yawRate, pitchRate, rollRate, bendX, lag, tilt, tailSpeed(), amp, phase
+  this.F[i]    setting of the breast fins. NOT there: load on a fin, jerk of the body, rate of the bend. They have to be made from the above.
+ gapeAt(p,k,e,g,b2,gg) gives place AND normal (two more samples .001 away). A muscle layer belongs in the block "the throat works like a bellows": one factor m about the axis of the body, +out, -in; add to m and the normals follow.
+ For s>.30 gapeAt is not called: a layer for the flank needs its own call, after WHITE_MOVE's second place.
+08:16Z round done: tests good, strips live_front, live_side, cmp_last
+
+08:17Z ROUND 3 start. First form faults a-f, then muscle layer 10g
+2027-01-02 08:23 UTC round 3, NEW ORDER from the coordinator (user: feels like a balloon, distorts too much): bench bite on the spot, bones, water by integral, gills as flaps, then faults a-e. Muscle layer not begun.
+2027-01-02 09:02 UTC going on after the pause (weekly limit).
+2027-01-02 09:18 UTC round 3, new order done: bench bite on a line (S.spot), form moved to src/life/gape.js (one text for shader and test; numbers of this shark in HARD in sharks.js), jaw 1.20 rad as a solid bar, head lift in the spine (B.neckS), water by integral and five flaps in bite.js, faults a-e. strips: bones_before_after, bones_close, stretch_map, w1 (air), w3 (sea). Tools: strain.mjs + stmap.py, seq.sh, n.sh, page.cjs. Muscle layer not begun.
+2027-01-02 09:19 UTC round 4 (upper jaw: wedge not bar), state saved as *_r4_start*
+2027-01-02 09:24 UTC order changed after the user's verdict (10k): dimple at the corner, pit behind the fin, belly mottling, then upper jaw; pictures as on the phone; grid test. Holes at the corner (sky seen through) closed with a skirt under the gum
+2027-01-02 09:50 UTC round 4 done: web of skin behind the corner (WEB in gape.js, rest part built into the mesh), belly plain, pit behind the fin gone, upper jaw a wedge, JAW 1.27, holes at the corner closed, test/form.mjs (grid 6x3x3). States *_r4_end*. Blue shark has the same weave, hammerhead faintly: not changed

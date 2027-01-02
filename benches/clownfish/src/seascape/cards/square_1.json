@@ -1,0 +1,68 @@
+{
+ "id": "square_1",
+ "name": "The square metre",
+ "note": "One ledge of ground 1 with a cast of its own. It is kept whatever else grows on the reef. Places in metres. guests: groups that sit on a stand, by its name.",
+ "ground": 1,
+ "at": [
+  10.95,
+  1.55,
+  11.95
+ ],
+ "near": [
+  1.2,
+  4.0
+ ],
+ "keep": 50000,
+ "stands": [
+  {
+   "name": "square dome",
+   "vary": 0.3,
+   "id": "dome",
+   "size": 0.3,
+   "at": [
+    10.62,
+    1.64,
+    11.97
+   ],
+   "tint": [
+    1.12,
+    1.0,
+    0.8
+   ],
+   "guests": {
+    "worm": {
+     "sizes": [
+      3,
+      4
+     ],
+     "face": [0.62, 0.45, 0.64]
+    }
+   }
+  },
+  {
+   "name": "square bush",
+   "id": "bush",
+   "size": 0.17,
+   "at": [
+    11.09,
+    1.57,
+    11.66
+   ],
+   "tint": [
+    1.2,
+    1.05,
+    0.7
+   ]
+  }
+ ],
+ "sheets": {
+  "worm": {
+   "near": [
+    11.0,
+    1.55,
+    11.8
+   ],
+   "count": 2
+  }
+ }
+}

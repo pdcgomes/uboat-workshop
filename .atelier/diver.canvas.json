@@ -1,0 +1,447 @@
+{
+  "template": "workstream",
+  "title": "The diver",
+  "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
+  "status": "On hold until the animals are done. The hoses are finished and on the bench; the buddy on a copy of the reef is ready to be tried.",
+  "updated": "2027-01-02T11:30:28+00:00",
+  "links": [
+    {
+      "label": "Where it stands",
+      "path": "diver/docs/STATE.md"
+    },
+    {
+      "label": "The study",
+      "path": "diver/docs/STUDY.md"
+    },
+    {
+      "label": "Muscle: the plan",
+      "path": "diver/docs/MUSCLE.md"
+    },
+    {
+      "label": "The judge's round 2",
+      "path": "diver/docs/MOVEMENT2.md"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Checks of the physics",
+      "value": "73 of 73",
+      "tone": "success"
+    },
+    {
+      "label": "Checks of the mind",
+      "value": "44 of 44",
+      "tone": "success"
+    },
+    {
+      "label": "Checks of the grips",
+      "value": "108 of 108",
+      "tone": "success"
+    },
+    {
+      "label": "Checks of the hoses",
+      "value": "72 of 72",
+      "tone": "success"
+    }
+  ],
+  "needsYou": [
+    {
+      "id": "try-bench",
+      "title": "Try the bench on the phone",
+      "detail": "Done: tried on the phone. It ran at 60 fps, later at 28 with a soft picture; the rule that sets the pace was changed.",
+      "done": true
+    },
+    {
+      "id": "stance",
+      "title": "Pick the usual way the hands are held",
+      "detail": "Done: interlocked at the waist first, with special care to make it natural.",
+      "unblocks": "Arm stances",
+      "done": true
+    },
+    {
+      "id": "inflator-fingers",
+      "title": "Say how you hold the inflator",
+      "detail": "Done: thumb inflates, forefinger deflates.",
+      "unblocks": "Reach to the inflator",
+      "done": true
+    },
+    {
+      "id": "gauge-home",
+      "title": "Say where the gauge lives",
+      "detail": "Done: tucked under a strap. Mostly held and tipped where it is, not pulled out.",
+      "unblocks": "Gauge placed back after a look",
+      "done": true
+    },
+    {
+      "id": "try-hands",
+      "title": "Look at the hands on the phone",
+      "detail": "Zoom in on the interlocked hands, then press OK, Gauge and Inflate. Does any of it look wrong to you?",
+      "unblocks": "The next round on the hands"
+    },
+    {
+      "id": "try-fluid",
+      "title": "Compare the movement with and without Fluid",
+      "detail": "Page Move, button Fluid: turn, frog kick, Head up, with it and without.",
+      "unblocks": "The next step on fluid movement"
+    },
+    {
+      "id": "see-knee",
+      "title": "Look at the new bent knee",
+      "detail": "Done: seen as pictures, wanted on the bench for a try.",
+      "unblocks": "The new knee on the bench",
+      "done": true
+    },
+    {
+      "id": "try-knee",
+      "title": "Try the new knee on the phone",
+      "detail": "Done: tried on the phone. The knee stuck out too much; the first legs are back.",
+      "unblocks": "Keeping the new knee",
+      "done": true
+    },
+    {
+      "id": "try-buddy",
+      "title": "Swim with the buddy on the reef",
+      "detail": "Swim, stop, look at him, press See him. Watch the fps with him in view and with Buddy switched off.",
+      "unblocks": "What the buddy needs next"
+    },
+    {
+      "id": "see-hoses",
+      "title": "Look at the new hoses on the bench",
+      "detail": "From behind and from both sides, with wing and with jacket.",
+      "unblocks": "Closing the hoses"
+    }
+  ],
+  "plan": [
+    {
+      "id": "study",
+      "step": "Study of the numbers",
+      "status": "done"
+    },
+    {
+      "id": "physics",
+      "step": "Physics as plain sums",
+      "doneWhen": "Published figures are met, a right-weighted diver holds 5 m with an empty BCD",
+      "status": "done"
+    },
+    {
+      "id": "bench",
+      "step": "Bench with a simple figure",
+      "doneWhen": "It is a joy to play with on the phone",
+      "status": "in progress",
+      "note": "Runs on the phone; pace to be looked at again"
+    },
+    {
+      "id": "body",
+      "step": "Body, suit and kit in full detail",
+      "status": "in progress",
+      "note": "Two rounds done; to be judged on the phone"
+    },
+    {
+      "id": "neoprene",
+      "step": "Real materials: neoprene, webbing, rubber, skin",
+      "doneWhen": "It could be a photograph at half a metre and at five, and nothing crawls",
+      "status": "in progress"
+    },
+    {
+      "id": "motion",
+      "step": "Movement like a human's, judged round by round",
+      "doneWhen": "The judge gives at least 7 of 10 for every movement, and the diver on the phone is taken for a person",
+      "status": "in progress",
+      "note": "Waits for the owner's feedback"
+    },
+    {
+      "id": "reach",
+      "step": "The whole body takes part in a reach",
+      "doneWhen": "Gauge and rear dump bring the hip to the hand, and the trim is back within 2 s",
+      "status": "in progress",
+      "note": "Waits for the owner's feedback"
+    },
+    {
+      "id": "tone",
+      "step": "Joints with muscle behaviour: strength, spring and tension",
+      "doneWhen": "A relaxed hand trails in a turn, no touch slips, and beginner and divemaster can be told apart in the skeleton alone",
+      "status": "in progress",
+      "note": "First part on the bench with a switch to compare: page Move, Fluid"
+    },
+    {
+      "id": "shape",
+      "step": "Muscle shape in skin and suit",
+      "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
+      "status": "not started",
+      "note": "Two tries at the knee taken back; the first legs stay"
+    },
+    {
+      "id": "mind",
+      "step": "Mind and behaviours",
+      "status": "in progress"
+    },
+    {
+      "id": "hands",
+      "step": "Hands and signals",
+      "status": "in progress"
+    },
+    {
+      "id": "computer",
+      "step": "Dive computer with a published decompression model",
+      "status": "not started"
+    },
+    {
+      "id": "buddy",
+      "step": "A buddy on the reef",
+      "doneWhen": "The diver follows the visitor round the reef, keeps clear of coral and rock, and the phone stays smooth",
+      "status": "in progress",
+      "note": "First try is ready on a page of its own; speed on the phone not known yet"
+    }
+  ],
+  "decisions": [
+    {
+      "at": "2027-01-01T12:11:08+00:00",
+      "decision": "The air is the workshop's own: the reef's breath and the shared air module",
+      "why": "One kind of air everywhere, no third kind of bubble",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T14:06:52+00:00",
+      "decision": "A diver is never still: small corrections of hands, fingers, legs and fins at all times",
+      "why": "It must feel alive and real",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T14:46:55+00:00",
+      "decision": "The suit is matt, porous neoprene with real texture; only metal and glass shine",
+      "why": "It still looked like a 3D render with a slightly shiny material",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T15:07:43+00:00",
+      "decision": "A judge of anatomy and movement under water scores every movement; builders do not judge their own work",
+      "why": "Movements felt jerky, stiff and robotic",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "Each diver has a favourite way to hold the hands: round the waist, hand on wrist, fingers interlocked ahead, and others",
+      "why": "Divers are not all the same",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "The gauge is placed back after a look, never dropped",
+      "why": "Nobody lets it fall",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "decision": "No simulated muscles that drive the body. Joints get strength, spring and tension, then the skin shows the work. Order: hands and reaches, whole body reach, joints, shape",
+      "why": "Most of what can be seen, light enough for a phone, and each movement can still be put right by hand",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T18:10:12+00:00",
+      "decision": "Thumb inflates, forefinger deflates",
+      "why": "How divers hold it",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T18:10:12+00:00",
+      "decision": "The gauge stays under its strap: held, tipped to the eyes, read, tipped back. Bringing it up is the exception",
+      "why": "Most divers read it that way",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T18:10:12+00:00",
+      "decision": "Hands interlocked at the waist is the first stance and gets the most care",
+      "why": "Hard to make natural",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "decision": "The subtitles tell what the diver thinks, in the first person, with a voice for every skill",
+      "why": "It gives him character",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "decision": "All controls can be hidden; only the subtitles stay",
+      "why": "To enjoy the dive",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-01T21:50:35+00:00",
+      "decision": "The kicks go back to the version before, and nothing is improved that was not asked for: the owner tests and says what to change",
+      "why": "The new kicks felt jerky and aggressive, and the body answered differently",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T09:21:38+00:00",
+      "decision": "Body movements are to be more fluid",
+      "why": "Asked for after the kicks were liked",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:16:23+00:00",
+      "decision": "The new knee goes on the bench for a try",
+      "why": "Seen as pictures beside the old one",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:17:58+00:00",
+      "decision": "The legs stay as they were before the new knees",
+      "why": "They worked well; the new knee stuck out too much",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:20:51+00:00",
+      "decision": "The diver waits until the animals are done; only the hoses are finished now",
+      "why": "The diver needs close attention to detail, and there is no time for that now",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:52:14+00:00",
+      "decision": "The diver is tried as a buddy on a copy of the reef",
+      "why": "He is mostly at one's side and out of view, so he costs little",
+      "by": "Owner"
+    }
+  ],
+  "log": [
+    {
+      "at": "2027-01-01T12:11:08+00:00",
+      "text": "First bench: inflate, dump, breathe, change kit and water, see forces and the last minute as lines.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T13:46:47+00:00",
+      "text": "Skinned body, suit, head, kit, hoses and live dials in place of the simple figure. Second round: hoses no longer jump, sharper edges, face, hands, fins and jacket.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T14:06:52+00:00",
+      "text": "Kicks that push real water, four skills, eight signs, wishes of its own, small movements all the time. Arms can no longer bend the wrong way.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T15:07:43+00:00",
+      "text": "Judge's round 0: mean 2.3 of 10, none passes. Causes: no trunk, movement that starts and stops in one picture, one clock for all joints, exact copies, effect before cause.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T17:07:50+00:00",
+      "text": "Movement layer built: planned strokes, spine and shoulder blades, joints one after another, hand before effect, new kicks, life in bouts. Round 1 is with the judge.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T17:18:38+00:00",
+      "text": "Judge's round 1: 6.2 of 10 (was 2.3). Turn, look round, rear dump and flutter pass. Found that beginner and open-water diver vanished when left alone: put right, with a new check of 20 lives.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T17:54:42+00:00",
+      "text": "Plan for muscle behaviour and muscle shape written. Hands at rest and the way to inflator and cord are rebuilt and not judged yet; the other reaches, stances and the classic flutter kick are in progress.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T18:50:05+00:00",
+      "text": "On the bench: hands at rest without the claw, interlocked hands at the waist, four other stances, gauge read under its strap, thumb inflates, classic flutter kick. The first interlocked hold only touched at the fingertips; it was made anew and is now checked. Round 2 is with the judge.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T19:04:29+00:00",
+      "text": "Judge's round 2: hands up from about 3.5 to 5.7, interlocked hands upright and bare 7, hand on wrist 7. Mean over the old columns 6.1. The hand gets to inflator, knob and gauge but does not hold them, joined hands do not live, and the gauge cannot be read from his own eye. Ten corrections are in work.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T19:51:38+00:00",
+      "text": "Grips worked out skin to skin: thumb on the button, fingers round the inflator, the knob between thumb and forefinger; no gas before the finger is there. The gauge is turned to the eyes and held by its edges. Joined hands live. The fin's blade is set as a real one: flutter .45 m/s (was .27). Frog glide with the fins side by side. Found and mended: from interlocked hands no valve opened. Seven checks of the hoses and one of the reaches do not pass yet.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T20:29:40+00:00",
+      "text": "The fins' blades were drawn bent the wrong way; put right and checked. All checks of the hoses pass again; the hand leaves the clasp more calmly and comes back from the gauge the way it went. Joined hands renew their grip now and then.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T20:53:28+00:00",
+      "text": "The cord of the dump at the back is a limp line from a valve on the bladder to its knob; it was drawn as a stick up to the cylinder. The phone shows 31 fps again: to be looked at.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:12:38+00:00",
+      "text": "The dump's knob hangs free at a short cord. The diver thinks aloud: 250 lines, four voices. A button hides everything but the subtitles. The phone showed 59 fps.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:44:28+00:00",
+      "text": "Frog kick made anew: the body rocks 5 degrees instead of 10 and no longer sinks. Flutter with the legs in line. Blades drawn at the angle the sums use. The waiting hand rests by the belly. A new look at the computer was turned down when level: the numbers held, the gesture was not natural. It is being made again; the bench keeps the earlier one.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T21:50:35+00:00",
+      "text": "The last frog and flutter kicks are taken back.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-01T23:23:46+00:00",
+      "text": "New look at the computer on the bench. A slower parting of the joined hands was tried and not kept. Mended: in thick gloves Inflate did nothing in 6 of 14 presses.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T09:21:38+00:00",
+      "text": "Joints of legs and low back give like muscles, low back and legs follow a turn. Jolts about half or less, much less rolling in the kicks. A switch shows the movement as before.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T09:42:53+00:00",
+      "text": "Knees and calves made anew: round kneecap, full calf, soft fold behind the knee. The hoses are being laid outside wing and body.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:04:04+00:00",
+      "text": "The new knees and calves are taken back: the owner found them much worse and nothing like a real calf.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:14:44+00:00",
+      "text": "Second try at the bent knee, off the bench: calf and back of the thigh stay full down to one crease, the kneecap is flatter, the calf's shade no longer has a jagged edge. Shown as pictures first.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:16:23+00:00",
+      "text": "The second try at the bent knee is on the bench.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:17:58+00:00",
+      "text": "The second try at the knee is taken back: it stuck out too much. The first legs are on the bench again.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:20:51+00:00",
+      "text": "Work on the diver is on hold, except the hoses. Idea noted: the diver as a buddy on the reef, following the visitor.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:52:14+00:00",
+      "text": "The buddy swims on a copy of the reef: he keeps to the visitor's side, goes round and over coral, waits, looks over and answers a look with a sign. The live reef is not changed.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T11:30:28+00:00",
+      "text": "Hoses finished: each starts at the first stage and lies outside wing and body, checked against skin, wing and kit as drawn. The thick hose has an elbow on the wing.",
+      "who": "Workshop"
+    }
+  ],
+  "measurements": [
+    {
+      "label": "Movement, judge's mean",
+      "value": 6.1,
+      "unit": " of 10",
+      "budget": 7,
+      "better": "higher",
+      "history": [
+        2.3,
+        6.2,
+        6.1
+      ]
+    }
+  ]
+}

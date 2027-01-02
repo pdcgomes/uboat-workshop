@@ -1,0 +1,117 @@
+{
+ "id": "xenia",
+ "name": "Pulsing soft coral",
+ "form": "hands",
+ "growth": {
+  "polyps": 100,
+  "arm": 0.092,
+  "wide": 0.56,
+  "high": 0.44
+ },
+ "seeds": [
+  1,
+  2
+ ],
+ "size": [
+  0.08,
+  0.17
+ ],
+ "colours": [
+  [
+   0.15,
+   0.104,
+   0.064
+  ],
+  [
+   0.172,
+   0.126,
+   0.078
+  ],
+  [
+   0.138,
+   0.096,
+   0.072
+  ],
+  [
+   0.19,
+   0.146,
+   0.092
+  ],
+  [
+   0.164,
+   0.106,
+   0.098
+  ],
+  [
+   0.136,
+   0.118,
+   0.07
+  ]
+ ],
+ "pale": [
+  0.27,
+  0.215,
+  0.148
+ ],
+ "stem": [
+  0.14,
+  0.11,
+  0.078
+ ],
+ "skin": 6,
+ "wrap": 0.5,
+ "water": {
+  "limp": 0.24,
+  "hold": 0.165,
+  "lag": 0.25,
+  "shake": 0.042,
+  "trunk": 0,
+  "pulse": 1,
+  "curl": 0.35
+ },
+ "like": {
+  "open": [
+   0.24,
+   0.4,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   80,
+   110
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 1.0,
+ "patch": 1.7,
+ "apart": 0.42,
+ "lean": 0.6,
+ "src": {
+  "beat": "science.md 5: one beat every 1.9 s",
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md",
+  "size": "Xenia umbellata: tentacles 3.5 to 6 mm, colony 2 to 5 cm high (redescription, Zootaxa 4652, 2019, and an older survey); so a hand is 1 to 1.5 cm wide, in tanks up to 2.5. Here 1.4 to 2.8 cm. In a film (footage: xenia_tank) hands stand one hand's width apart and overlap; stalks are seen only at gaps"
+ },
+ "wide": 0.62,
+ "foot": 0.2,
+ "kin": 7,
+ "vary": 0.08,
+ "rings": 1,
+ "root": [
+  0.05,
+  0.05
+ ],
+ "late": true
+}

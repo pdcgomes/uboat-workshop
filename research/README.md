@@ -1,5 +1,7 @@
 # U-boat research repository
 
+Notes on animals, reef and water: see [`INDEX.md`](INDEX.md).
+
 Structured data for a future U-boat encyclopaedia. Data and notes only. Compiled 2026-12-23.
 
 | File | Records | Contents |

@@ -1,0 +1,23 @@
+p='/tmp/s/069541952061/scratchpad/fauna/hump2/src/life/rig/'
+def sub(f,pairs):
+    t=open(p+f).read()
+    for a,b in pairs:
+        assert t.count(a)==1,(f,t.count(a),a[:70]); t=t.replace(a,b)
+    open(p+f,'w').write(t)
+sub('rig.js',[
+("Q.restIn = (Sh.restIn ?? 0) * RAD;","Q.restIn = (Sh.restIn ?? 0) * RAD; if (Sh.air) { /* air: how the flippers are carried out of the water, in degrees off the body as they are SEEN: the skin draws the blade swept back already (drawn) and adds .1 (pose), so the plate reckoned here stands 90 - drawn - .1 rad - that angle swept back. Each animal has its own way: most swing the upper one out, some lay it back */ const a = Sh.air, h = k => { const x = Math.sin((this.seed + 1) * 12.9898 * k + 4.1 * k) * 43758.5453; return x - Math.floor(x); }, as = d => (90 - (Sh.drawn ?? 0) - d) * RAD - .1; Q.stands = h(1) < (a.share ?? 2 / 3); const off = (Q.stands ? a.out : a.laid) + (a.vary ?? 0) * (2 * h(2) - 1); Q.airUp = as(off); Q.airIn = a.low == null ? null : as(a.low); Q.airAt = a.at ?? .3; Q.airBy = a.by ?? 5; Q.airGo = a.go ?? 8; } Q.aw = 0;"),
+("for (let sd = 0; sd < 2; sd++) { const sg = sd ? -1 : 1, tw = this.t * F.rate","if (F.airUp != null) { /* its own muscle swings them out as the fore body comes free, and lets go of them at the hit */ const on = this.mode === 'air' || this.mode === 'fall' ? sstep(F.airAt, F.airAt + .2, this.dry) : 0; F.aw += (on - F.aw) * Math.min(1, h * (on > F.aw ? F.airBy : F.airGo)); if (F.aw < 1e-9) F.aw = 0; }\n      for (let sd = 0; sd < 2; sd++) { const sg = sd ? -1 : 1, tw = this.t * F.rate"),
+("const sig = F.sw[sd], phi = F.fp[sd], sT = Math.max(s0,","const sig = F.sw[sd], phi = F.fp[sd], sA = F.aw ? sstep(-.15, .35, sg * sy) : 0, aT = F.aw ? F.airIn == null ? F.airUp : lerp(F.airIn, F.airUp, sA) : 0, sT = lerp(Math.max(s0,"),
+("it stood up again as soon as there was water enough over it, and was folded a second time */, cs = Math.cos(sig)","it stood up again as soon as there was water enough over it, and was folded a second time */, aT, F.aw * (F.airIn == null ? sA : 1)), cs = Math.cos(sig)"),
+])
+sub('measure.js',[
+("export function leapMarks(F, rig, dt) {","""/** How far flipper sd (0 or 1) stands off the body in a frame, degrees, as the skin draws it: from the shoulder to the tip against the line to the tail; below 0 it is pressed into the body. drawn: degrees the blade is swept back at rest (SWEEP in the body's file). */
+export const offBody = (f, sd, drawn) => { const q = f.F, o = sd * 4, a = q[o] + .5 * q[o + 3], s = drawn * Math.PI / 180 + q[o + 2]; return Math.atan2(Math.sign(Math.cos(s)) * Math.hypot(Math.cos(a) * Math.cos(s), Math.sin(a)), Math.cos(a) * Math.sin(s)) * 180 / Math.PI; };
+export function leapMarks(F, rig, dt) {"""),
+("    out.push(mk('archBack', 'Arched toward its back in the air, most'","""    { /* the flipper that stands up, and the roll when half out */ const Sh = K.flippers.shoulder || {}, drawn = Sh.drawn; if (drawn != null && iH > 0) { const sd = Math.sin(F[iHit].roll) > 0 ? 1 : 0, e = iHit - Math.round(.1 / dt); let n = 0, sum = 0, big = -99; for (let i = iH; i <= e; i++) { const x = offBody(F[i], sd, drawn); sum += x; n++; big = Math.max(big, x); } const st = rig.fl.stands, src = 'Read from stills as the line from the shoulder to the tip against the body (+-8; seen from the side, so at least that): 40, 55, 60 and 87 in breach_2, 5, 1 and 3; laid back 5, 20 and 25 in breach_4, 6 and 7 (S/fauna/ref/humpback). Four of seven stand out: taken as two thirds of the animals.';
+      out.push(mk('flipOut', st === false ? 'Upper flipper off the body in the air, mean (an animal that lays it back)' : 'Upper flipper off the body in the air, mean', n ? sum / n : NaN, '°', st === false ? [5, 30] : [40, 87], src, 0), mk('flipMost', st === false ? 'Upper flipper off the body, most (an animal that lays it back)' : 'Upper flipper off the body, most', n ? big : NaN, '°', st === false ? [5, 45] : [50, 100], src + ' The most: that and what a swing adds, a guess.', 0)); }
+      if (drawn != null && iH > 0) out.push(mk('rollHalf', 'Roll when half out', Math.abs(F[iH].roll) * deg, '°', [62, 176], 'Tags: 119, give or take 57, as it leaves the water (Segre and others 2020, table 2): the range is that one spread, so one whale in three may stand outside. Stills with half to nine tenths out: 95, 100, 140, 150, 150, 150, 165.', 0)); }
+    out.push(mk('archBack', 'Arched toward its back in the air, most'"""),
+])
+t=open(p+'kinds.js').read(); a="flippers: { shoulder: { rest: 44.5696, restIn: 23.393,"; assert t.count(a)==1
+t=t.replace(a,"flippers: { shoulder: { drawn: 45.84, rest: 44.5696, restIn: 23.393,"); open(p+'kinds.js','w').write(t)

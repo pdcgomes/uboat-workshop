@@ -1,0 +1,7 @@
+// Grows the later forms (bush, leafy plates, leather, barrel, fan) away from the picture, and the sand they stand on. Only the newest wish counts.
+import { growForm, formNumbers } from './forms.js'; import { netPicture } from './fan.js'; import { ground } from './colony.js';
+let last = 0; const send = (o, t) => postMessage(o, [...new Set(t)]);
+onmessage = async e => { const q = e.data; last = q.id; await new Promise(r => setTimeout(r)); if (q.id !== last) return; /* a newer wish has come in */
+  if (q.do === 'sand') { const g = ground(null, 3, 150, q.seed || 1, 60), t = []; for (const k in g) if (ArrayBuffer.isView(g[k])) t.push(g[k].buffer); return send({ did: 'sand', id: q.id, ground: g }, t); }
+  const t0 = performance.now(), f = await growForm(q.card, q.seed, q.age), m = f.levels[0], mesh = { pos: m.pos, nor: m.nor, idx: m.idx, mat: m.mat, ao: m.ao }, n = formNumbers(q.card, f, q.age), net = f.net ? { pic: netPicture(f.net, 1024), at: f.net.at, size: f.net.size } : null, b = [9, 0, 9, -9, 0, -9]; for (let i = 0; i < m.pos.length; i += 3) { b[0] = Math.min(b[0], m.pos[i]); b[3] = Math.max(b[3], m.pos[i]); b[4] = Math.max(b[4], m.pos[i + 1]); b[2] = Math.min(b[2], m.pos[i + 2]); b[5] = Math.max(b[5], m.pos[i + 2]); }
+  const t = []; for (const k in mesh) if (ArrayBuffer.isView(mesh[k])) t.push(mesh[k].buffer); if (net) t.push(net.pic.buffer); send({ did: 'form', id: q.id, mesh, net, n, box: b, tris: f.levels.map(l => l.idx.length / 3), ms: Math.round(performance.now() - t0) }, t); };

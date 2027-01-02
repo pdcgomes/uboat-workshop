@@ -22,7 +22,7 @@ import { LittleVisit, Company } from './remora.js';
 
 // The sea's own colour behind everything below the horizon. Edges of a body are smoothed against what lies behind it in the main picture, and the bright haze there drew a dotted white rim round whatever stood before dark water.
 const BACK_V = 'varying vec3 vD; uniform mat4 uInvP; void main(){ vec4 q=uInvP*vec4(position.xy,1.,1.); vD=(vec4(q.xyz/q.w,0.)*viewMatrix).xyz; gl_Position=vec4(position.xy,.999999,1.); }', BACK_F = `precision highp float; precision highp sampler2D; ${SKY_GLSL} ${WATER_GLSL} uniform float uUp; varying vec3 vD;
-void main(){ vec3 d=normalize(vD); if(uUp<0.){ gl_FragColor=vec4(waterFog(vec3(0.),400.,d,-uUp),1.); return; } if(d.y>-.0005) discard; float far=uUp/-d.y; vec3 c=mix(waterFog(vec3(0.),400.,vec3(0.,-.55,0.),1.5),uHor*.35+uZen*.5,.02+.5*pow(1.+d.y*.92,5.)); gl_FragColor=vec4(mix(c,skyColor(normalize(vec3(d.x,.012,d.z)),3.),1.-exp(-pow(far/2600.,1.6))),1.); }`;
+void main(){ vec3 d=normalize(vD); if(uUp<0.){ gl_FragColor=vec4(waterFog(vec3(0.),400.,d,-uUp),1.); return; } if(d.y>-.0005) discard; float far=uUp/-d.y; vec3 c=mix(waterFog(vec3(0.),400.,vec3(0.,-.55,0.),1.5),uHor*.35+uZen*.5,.02+.5*pow(max(1.+d.y*.92,0.),5.)); gl_FragColor=vec4(mix(c,skyColor(normalize(vec3(d.x,.012,d.z)),3.),1.-exp(-pow(max(far/2600.,0.),1.6))),1.); }`;
 const ball = new THREE.Sphere(), cam0 = new THREE.PerspectiveCamera();
 export const SPECIES = {
   blueShark: { label: 'Blue shark', make: (l, n, o) => new SharkVisit(l, n, o) },

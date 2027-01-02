@@ -1,0 +1,2 @@
+# hitstrips.sh seeds...: the two seconds round the hit, side and front, old (/home/user/uboat) over new -> pics/hit_<seed>.jpg
+cd "$(dirname "$0")/.."; for s in "$@"; do ROOT=${OLD:-/home/user/uboat} nice node test/dumphit.mjs $s out/d/ho$s.json; nice node test/dumphit.mjs $s out/d/hn$s.json; nice python3 test/strip.py pics/hit_$s.jpg old_$s=out/d/ho$s.json new_$s=out/d/hn$s.json old_${s}_front=out/d/ho$s.json new_${s}_front=out/d/hn$s.json --w:165; done

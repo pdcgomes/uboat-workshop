@@ -1,0 +1,5 @@
+# Dolphin and porpoise, round 6: the few faults still HIGH (S/judge28/review.md: A = live; S/judge27/review.md: porpoise B = live)
+Live = S/dolphin5/n (dolphin: form of round 3, colours of round 4; porpoise: round 4). E = beak tip to eye.
+Dolphin: 1 HIGH forehead: bulge .045 E (now .023), rise behind the crease 41-45 degrees (now 33), a shallow dip at the blowhole, back not raised. 2 flipper root: no light ridge, uneven dark blotch at the front of the root, pale field mottled. 3 soft grey band .13-.20 E below eye level from eye to flipper, 20-30 % darker than its sides.
+Porpoise: 1 HIGH head contrast s 0-.15: forehead .05-.07 linear, throat .5 or more (photographs 7:1 to 10:1, now 2:1), soft passage on the cheek. 2 HIGH eye s .10: almond, lid closed by a third, rings broken, hollow darker. 3 lip band weaker; flipper tip rounded, edges a little curved. JOIN from round 3 (S/dolphin3/n): size and darkness of the chin spot from the side, a quarter of its fullness under the lip.
+Everything under "must stay" in both reviews stays.

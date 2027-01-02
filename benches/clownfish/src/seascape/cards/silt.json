@@ -1,0 +1,32 @@
+{
+ "id": "silt",
+ "name": "Sand and silt that move with the swell",
+ "note": "What the water does to the loose floor round the eye. Lengths in metres, times in seconds, speeds in metres a second.",
+ "grain": 0.0004, "fine": 0.00004, "heavy": 2.65, "salty": 1.024, "thick": 8.6e-7,
+ "steep": [0.07, 0.13], "lift": [2.4, 6], "mixed": [1.4, 5], "seen": 0.25, "power": 1.2, "most": 0.75,
+ "body": 2.2, "near": 0.33, "street": [4, 7, 6],
+ "diver": { "jet": 0.5, "bow": 0.3, "starts": 0.32, "apart": 0.22, "last": 48, "speed": 1.6 },
+ "count": { "puffs": 420, "veils": 80, "feet": 132, "whirls": 10, "stones": 8, "diver": 14, "events": 12, "grains": 760 },
+ "box": 3.4, "close": 1.1, "far": [3.0, 1.9],
+ "seas": { "weak": [0.2, 6, 0.05], "normal": [0.55, 7, 0.093], "strong": [1.3, 9, 0.35] },
+ "src": {
+  "grain": "science.md 5: medium sand is the largest part at Ko Miang (PMC3509138 and part 2 of science.md); the order's range is .2 to .8 mm",
+  "fine": "order: silt of .02 to .06 mm. How much of the floor is silt: guess",
+  "heavy": "lime, usual value 2.65 to 2.8 times water's weight; coral grains have pores, so the low end",
+  "thick": "sea water at 28 degrees, usual tables",
+  "threshold": "Shields number by the formula of Soulsby: .30/(1+1.2 D*)+.055(1-exp(-.020 D*)), from memory; checked against the speeds in science.md 5, which come from a lecture sheet of the same formula",
+  "friction": "waves over grains: exp(5.213 (2.5 d/A)^.194-5.977), Swart, from memory; the rule is confirmed in PMC7290030 after science.md 5",
+  "fall": "Ferguson and Church, w=R g d2/(C1 v+(.75 C2 R g d3)^.5), with C1 24 and C2 1.2 for angular grains, from memory; within 10 % of the lime sand values of science.md 5 (2.6, 6.1 and 11 cm/s for .25, .5 and 1 mm)",
+  "steep": "whirls begin to leave a crest at a height of .10 of the length and are full at .12 to .13: Davies and Villaret 1997 after Davies and Thorne 2005 (search extract, paper itself not opened). Below that some of the ripples here are sharper than the mean, so it starts softly",
+  "ripples": "patch_reef.json: .65 of the travel apart, .17 steep (Wiberg and Harris 1994, search extract), worn to .6 (guess)",
+  "moment": "whirls leave at the turn of the flow, twice a wave: Davies and Thorne 2005, Malarkey and Davies 2004 (search extracts)",
+  "lift": "in ripple heights: sand is carried to several (Thorne, Davies and Bell 2009, search extract), the stirred layer is about two thick (Davies and Thorne 2005). First number sand, second fine silt",
+  "mixed": "over how many ripple heights the sand and the silt thin out upward; 1.4 for sand is Nielsen's, from memory",
+  "seen": "how solid a cloud looks at a Shields number of .15 on the crest. Guess, by eye",
+  "power": "the amount in real water grows with the third power (Nielsen 1986, from memory); a picture would go from nothing to a wall. Softened by hand",
+  "body": "how much faster the water runs round a stone: guess, near 2 for a post",
+  "street": "travel against width (Keulegan and Carpenter): under 4 no loose whirls, from 7 a street of them, one more for each 6 beyond. Regimes 0 to 7, 7 to 15, 15 to 24, over 24 from cylinder studies (search extracts)",
+  "diver": "jet: speed of the water at the floor = jet * speed / height, from the drag of a diver (.12 square metres) and a round jet that spreads. bow: reach of the water pushed ahead. starts: steady flow that moves this grain (science.md 5: .33 to .39 a metre up). All rough",
+  "seas": "height, period, current. normal is the reef's own card; weak and strong are guesses for calm days and the end of the season"
+ }
+}

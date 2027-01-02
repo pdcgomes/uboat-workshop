@@ -1,0 +1,27 @@
+{
+ "id": "crab",
+ "name": "Small hermit crabs",
+ "note": "Hermit crabs in shells of a centimetre or so, on rock among the weed. They walk a little, stop and pick, and draw in when the diver comes fast. Metres, seconds.",
+ "src": {
+  "size": "8 to 15 mm asked for; divers' books give 1 to 3 cm for the shells of the common reef kinds (square/RESEARCH.md)",
+  "per": "about 1 on a square metre in the one count found (square/RESEARCH.md); here up to 9: a choice, on the very generous side, so that life is in sight everywhere",
+  "gait": "walks on the second and third pair of legs, diagonal pairs in turn; the fourth and fifth hold the shell (Chapple 2012, Pagurus, abstract)",
+  "speed, stride, swing": "guess: no figure found for small reef kinds; a stride of half a shell and one to two steps a second",
+  "picks": "small claw scrapes and carries to the mouth: Orton 1927, Schembri 1982 (search text); how often is a guess",
+  "stay": "back out after 6 s (one Pagurus) to twice that (another), 16 s on average in a third test (search text, square/RESEARCH.md)",
+  "still in surge": "in strong flow hermit crabs stop, hold on and let the shell swing into line (search text); here they stop when the water runs fastest"
+ },
+ "per": 9,
+ "awake": 1.35,
+ "size": [0.010, 0.016],
+ "speed": [0.006, 0.013],
+ "range": 0.12,
+ "walks": [2, 7],
+ "stops": [2, 9],
+ "stride": 0.55,
+ "swing": 0.36,
+ "pick": [0.8, 1.5],
+ "notices": { "slow": [0.05, 0.13], "fast": [0.3, 0.36], "visit": 0.6, "used": { "visits": 3, "by": 0.667 }, "others": { "within": 0.02, "share": 0, "after": [0.05, 0.3] }, "shut": 0.13, "stay": [6, 22], "out": [2, 4.5], "tuft": 0.25, "apart": 0.8 },
+ "shells": [ { "name": "worn grey", "a": [0.34, 0.31, 0.27], "b": [0.22, 0.20, 0.15], "share": 3 }, { "name": "pink crust", "a": [0.38, 0.20, 0.23], "b": [0.26, 0.17, 0.16], "share": 2 }, { "name": "brown bands", "a": [0.46, 0.38, 0.27], "b": [0.17, 0.09, 0.05], "bands": 1.5, "share": 2 }, { "name": "weed", "a": [0.16, 0.17, 0.08], "b": [0.28, 0.24, 0.14], "share": 2 } ],
+ "tones": [ { "name": "olive, pale toes", "a": [0.17, 0.13, 0.07], "b": [0.26, 0.21, 0.12], "tip": [0.62, 0.55, 0.40], "claw": [0.22, 0.17, 0.10], "eye": [0.42, 0.36, 0.24], "share": 3 }, { "name": "red, pale claws", "a": [0.40, 0.10, 0.05], "b": [0.50, 0.20, 0.10], "tip": [0.66, 0.58, 0.48], "claw": [0.60, 0.48, 0.38], "eye": [0.50, 0.22, 0.08], "share": 2 }, { "name": "dark, blue bands", "a": [0.05, 0.045, 0.04], "b": [0.08, 0.17, 0.33], "tip": [0.55, 0.36, 0.14], "claw": [0.10, 0.09, 0.06], "eye": [0.45, 0.25, 0.08], "bands": 1.4, "share": 2 }, { "name": "cream", "a": [0.52, 0.44, 0.33], "b": [0.40, 0.25, 0.16], "tip": [0.60, 0.52, 0.42], "claw": [0.58, 0.50, 0.40], "eye": [0.30, 0.30, 0.34], "share": 2 } ]
+}

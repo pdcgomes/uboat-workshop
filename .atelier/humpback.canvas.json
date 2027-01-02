@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T16:08:01+00:00",
+ "updated": "2027-01-02T16:46:31+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -179,6 +179,10 @@
   {
    "at": "2027-01-02T16:08:01+00:00",
    "text": "For later, handed to the main roadmap: heavier storms with long swell, massive and breaking waves; other ships, from small fishing boats to cruise ships and tankers."
+  },
+  {
+   "at": "2027-01-02T16:46:31+00:00",
+   "text": "Main brought into the humpback's branch and checked: tests, marks, bench and app. Seen once and not again: an icy curtain of water where the tail goes in; to be looked at."
   }
  ]
 }

@@ -1,0 +1,112 @@
+{
+ "id": "young",
+ "name": "Young stony corals",
+ "form": "young",
+ "growth": {},
+ "seeds": [
+  1,
+  2,
+  4,
+  5,
+  7,
+  3
+ ],
+ "size": [
+  0.03,
+  0.08
+ ],
+ "colours": [
+  [
+   0.4,
+   0.31,
+   0.13
+  ],
+  [
+   0.38,
+   0.25,
+   0.24
+  ],
+  [
+   0.46,
+   0.35,
+   0.17
+  ],
+  [
+   0.42,
+   0.26,
+   0.16
+  ],
+  [
+   0.29,
+   0.3,
+   0.17
+  ],
+  [
+   0.44,
+   0.36,
+   0.24
+  ]
+ ],
+ "pale": [
+  0.95,
+  0.92,
+  0.82
+ ],
+ "stem": [
+  0.5,
+  0.4,
+  0.3
+ ],
+ "skin": 8,
+ "wrap": 0.12,
+ "water": {
+  "limp": 0,
+  "hold": 1,
+  "lag": 0,
+  "shake": 0.0,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.2,
+   0.4,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   90,
+   120
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0,
+ "patch": 1.1,
+ "apart": 0.9,
+ "lean": 0.9,
+ "src": {
+  "number": "square/PLAN.md: 7 young corals of 1 to 5 cm on a square metre, read",
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "filler": 1,
+ "wide": 0.75,
+ "kin": 0.6,
+ "join": [
+  0.16,
+  0.07,
+  0.05
+ ]
+}
