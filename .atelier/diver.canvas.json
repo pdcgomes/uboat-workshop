@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench: joints that give, knees and calves as they were. A new bent knee is ready as pictures and waits for the owner's word. Hoses in progress.",
-  "updated": "2027-01-02T10:14:44+00:00",
+  "status": "On the bench: joints that give, and the second try at the bent knee, to be tried on the phone. Hoses in progress.",
+  "updated": "2027-01-02T10:16:23+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -87,8 +87,15 @@
     {
       "id": "see-knee",
       "title": "Look at the new bent knee",
-      "detail": "Five pairs of pictures, now and new: at rest, from behind, turning, flutter kick, bare leg.",
-      "unblocks": "The new knee on the bench"
+      "detail": "Done: seen as pictures, wanted on the bench for a try.",
+      "unblocks": "The new knee on the bench",
+      "done": true
+    },
+    {
+      "id": "try-knee",
+      "title": "Try the new knee on the phone",
+      "detail": "At rest, turn and flutter kick, from the side and from behind. Watch the fps too.",
+      "unblocks": "Keeping the new knee"
     }
   ],
   "plan": [
@@ -148,7 +155,7 @@
       "step": "Muscle shape in skin and suit",
       "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
       "status": "in progress",
-      "note": "First try at the knee taken back; the second waits for the owner's word"
+      "note": "Second try at the knee is on the bench for a try"
     },
     {
       "id": "mind",
@@ -249,6 +256,12 @@
       "at": "2027-01-02T09:21:38+00:00",
       "decision": "Body movements are to be more fluid",
       "why": "Asked for after the kicks were liked",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:16:23+00:00",
+      "decision": "The new knee goes on the bench for a try",
+      "why": "Seen as pictures beside the old one",
       "by": "Owner"
     }
   ],
@@ -351,6 +364,11 @@
     {
       "at": "2027-01-02T10:14:44+00:00",
       "text": "Second try at the bent knee, off the bench: calf and back of the thigh stay full down to one crease, the kneecap is flatter, the calf's shade no longer has a jagged edge. Shown as pictures first.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:16:23+00:00",
+      "text": "The second try at the bent knee is on the bench.",
       "who": "Workshop"
     }
   ],
