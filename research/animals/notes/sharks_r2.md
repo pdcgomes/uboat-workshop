@@ -1,0 +1,7 @@
+# Sharks: great white, scalloped, smooth: brief from the lead (27 Dec)
+Lists by independent reviewers, worst first. sharks.js is one agent's. Colour and fin height of the scalloped one: the "bronze" photo was a fake, take them from whole_side_1, school_4, below_2, head_side_1.
+## Great white (judge7/review.md): 6.5
+1. at rest hide the upper teeth to their tips; slim irregular LOWER teeth stand up from a greyer gum band, dark gap above. 2. tail root 80 to 86 %: crisp grey/white border on to the lower lobe, no blur. 3. snout about 20 % deeper at the nostril, blunter. 4. bite: broader even upper triangles. 5. no dotted fin edges, no ring lines on the breast fin; the spot below as a soft smudge in the fin's angle.
+## Hammerheads (judge9/review.md): scalloped 6.5, smooth 6
+1. mouth: slot half as high, thin lip, chin straight back into the throat, no teeth to be seen on the smooth one. 2. neck under the lobe: soft hollow running out over .04 to .05 L, no bright rounded edge. 3. eye: one glossy black ball, small highlight, soft dark rim, .035 W. 4. scalloped front edge: middle notch .025 to .03 W, second dents .02 W, rounded lobes between. 5. pelvic fins .035 L under the belly (now .016), second dorsal .03 L high (now .018), no pasted dark triangles. 6. gills thin slits, not ribs; nostril a clean slit. 7. smooth: upper tail lobe .33 L (now .29), tail root s .70 (now .73). 8. a layman must tell them apart: notch and lobes against a plain bow; olive-brown against grey.
+All: skin close up needs folds, wet shine, shade under fins and lobe.

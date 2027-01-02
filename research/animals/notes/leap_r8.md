@@ -1,0 +1,9 @@
+# Leap, round 8: brief from the lead (27 Dec, 05:35)
+Round 7 brought the speed of the last 5 s onto the measured line (rig/r7_speed.jpg). Good, keep it. Left from the brief of round 7, now first:
+A. CAUSES (measured, not taste): mass 14 % above Lockyer at every length (45.6 t at 14.04 m; wanted 39.9), skin friction .0075 against .0056 (paper, equation 8). Put both right in the MODEL's own sections (the visible body in humpback.js stays as it is; it was judged right). Then search breath, tail-up dive and cruise again with rig2/opt.mjs so that they are no worse than round 6 (breath 2 red, tail-up dive 1, all others 0). Expect: 5 to 6 strokes, .5 to .6 Hz, run 8 to 10 s from 25 to 30 m, gain .5 or more. Say in one line what the passive rear half of the blade does if you touch it.
+B. AFTER THE HIT (judge11 gave 5.5: "a floating log at 8 to 11 s"): from about 3 s after the hit 2 to 3 slow FULL strokes (.25 to .3 Hz, sweep .2 L), up at 1 to 1.5 m/s, pitch changing all the time; surface broken 6 to 7 s after the hit, blow at once, back shown, rolls under with the usual course of a breath. No hump at 2.5 to 4.5 s.
+C. THE FALL ("tips like a plank", nose -6 to -7 at the hit): tail stock in first, body bowed toward the back or side at the top (15 to 40 deg), head 5 to 10 deg UP at the hit and slapped down last (.2 to .4 s after the belly), then the tail lower than the head. Roll at the hit anywhere from 80 to 150 is right (tags 119 +- 57).
+D. Body jerk under 3 (now up to 5.3: first hard strokes with the back arched for the turn: spread the turn over the first two strokes or begin it before them).
+E. The nose lifts for 3 to 4 s at a standing speed of 3 m/s: with A it should shrink; the speed must not stand still for more than 1.5 s.
+Order of weight for the client: B and C are seen at first glance, D as a snap, A makes them possible.
+You have time: 2 hours. Do ALL of A to D; stop and write what you know if one of them eats more than 40 minutes.

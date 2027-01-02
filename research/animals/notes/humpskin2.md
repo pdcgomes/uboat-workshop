@@ -1,0 +1,21 @@
+# Humpback skin, second round (S = scratchpad, F = S/fauna, D = F/humpskin2)
+The skin with marks taken from free photographs won its blind comparison 14 to 0 (7 out of 10, old 5) and is installed. This round cures the reviewer's four worst faults. Read F/judge83/review.md, then the part from "In the skin" to the end in F/hand/humpskin.md (how it is made, traps). D/b = installed now, never touch; work only in D/n: src/life/humpback.js, tools/skins/humpback.py, assets/skins/humpback.webp. Not hump.js. Source photographs: F/skinsrc/img (free ones, the only ones whose pixels may be used; whose and where: F/skinsrc/sources.md); F/ref/humpback for looking only.
+1 White flecks on back and flank look like splashes of paint, about 55 bright filled marks evenly spread: thin grey rings and short scars in 2 to 4 loose groups on the lower flank, few above, about half as many, half as strong. Uneven and quiet.
+2 Back fin bare and smooth with a hard tone edge at its foot: the body's mottling runs up it, no edge at the foot, tip and rear edge worn paler with a few nicks in tone.
+3 Ochre film is one flat patch with a hard edge on one fluke: soft streaks along the flow, thin, a like one on the other fluke, in some animals none; off the tip of the flipper.
+4 White fields look cut out of paper: a speckled border 5 to 10 % of the span wide, 10 to 20 thin dark scratches a fluke, light shading in the white; same border on the flipper.
+Judge near (the part fills the picture) and at the size of a phone. The green-blue light under water is wanted. Not louder: strong versions have lost before.
+How to look, checks and limits: as in F/hand/humpskin.md (test.mjs exit 0, no browser errors, bench lines of `node tools/bench.mjs humpback all 5,14` same as b, at most 16 textures, only /* */ comments in long shader lines, fine pattern fades by pixel size, no AI, model or personal names except photographers in SOURCES.md). export NODE_PATH=/opt/node22/lib/node_modules; one browser, foreground commands under 115 s.
+Hand over: D/pairs/hump_<view>.b.png and .n.png in the same 14 views, D/j.jpg (left before, right after), "State" at the end of this file (under 15 lines, honest own marks). Report under 120 words. At most 50 minutes. No sub-agents.
+
+# State
+Done (n: humpback.js, humpback.py, humpback.webp 134 KB; e2.py in D makes the two code files from b):
+1 Rings: in the picture each photographed ring is closed and cleaned, set in three loose groups; in the skin mostly low on the flank, about a sixth of that above, thinner and greyer; dots and short scars at half strength. Back mottling a little quieter in front of the fin.
+2 Back fin: the back's mottling is counted on past the spine, no edge at the foot; rear edge, tip and part of the front edge worn paler, up to three short pale nicks, differing by animal.
+3 Ochre: soft field (new strip at the bottom of the picture), streaked along the flow, on both flukes, moved out with the black; none in about a quarter of the animals by the formula (seeds 2 and 5 have none, 14 and 23 have it). Off the flipper's tip; the crumbs on the throat greyer.
+4 Border of the white (flukes, flipper, both sides) torn into flecks with the real back's mottling, denser towards the edge; short thin dark scratches along the flow, light shading in the white; grey upper flipper mottled.
+Checked: test.mjs exit 0; bench 5,14 same lines; bench.html and index.html with a humpback: no errors, only driver warnings that b has too; 11 textures as before; poses of all 14 pairs equal.
+Cost, software drawing, one run each: b 770/495, n 706/609 ms: scatter as large as the difference; near flukes and flippers read the picture more often. Not measured on a real card.
+Shimmer at 25 m, two views a tenth of a degree apart: rest after moving .72 > .84 and 1.73 > 1.92, fine contrast up 3 %: slightly more than before. No film watched.
+Open: scratches were not counted, many are short and faint; the upper flipper is still very bright in air; in the sea hardly a gain; calves, a pod and the skin without its picture not looked at this round.
+Own marks (before > after): back and flank 7 > 8, back fin 4 > 7.5, flukes 7 > 8, with ochre 6 > 7.5, flipper 7 > 7.5, throat 7 > 7.5, head and sea unchanged.

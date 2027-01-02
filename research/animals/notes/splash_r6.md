@@ -1,0 +1,9 @@
+# Splash, round 6: brief from the lead (27 Dec, 05:20)
+Round 5 is on the bench and clearly better: crown, drops, white that stays. Look at S/../lu16.jpg (bench, phone size, every .4 s from .6 s before the hit) and water/s5_scene.jpg.
+Wanted, in this order:
+1. MAIN SCENE: the white is gone at 10 s, and pale lace at 3 s. A 30 t animal leaves a solid white patch of about one body length by a third for 5 to 8 s, broken lace to 20 s, a smooth slick after it. 19 stamps were laid and nothing is seen: find out why (stir.js, wake.js, water.js, how the stamp's strength, decay and the foam map's box round the BOAT meet; the place may lie outside the boat's map). You may now change stir.js and the few lines needed in wake.js and water.js. The hull's own foam and wake must stay as they are: same pictures before and after with no animal near.
+2. SHAPE NEAR: at the peak the pieces look like white feathers or petals standing side by side. Real: a connected sheet of water with a torn upper edge, holes, strings, drops flung off it, denser and whiter at the foot, thin and grey-clear at the top. Compare with S/ref/humpback/breach_* (list first) at the same scale, side by side.
+3. SIZE: wall 2.0 to 2.3 m, less than before. For 30 t falling flat at 4 to 5 m/s the photographs show a wall of a quarter to a third of the body length and drops above it: measure on three photographs, then set it.
+4. RUN-OFF on the rising body: white teeth along the back. Wanted: a thin sheet and strings down the flank from the waterline mark, hanging from flippers and chin.
+5. Not only the humpback: look once at dolphin leap, pilot whale breath, flukes of humpback and sperm whale; nothing worse than round 4.
+Limits: no more passes than now, phone first (High), same frames twice = same pictures, at most 16 samplers. Bench and main scene from one code.
