@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T15:39:38+00:00",
+ "updated": "2027-01-02T15:40:50+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -278,6 +278,11 @@
        "note": "resting at a checkpoint since 2 January, good for now; another pass in the next days or weeks with what the other animals teach us"
       },
       {
+       "title": "Tiger shark: first new animal on the shared framework",
+       "state": "doing",
+       "note": "measure it from photographs and papers; then body and skin that swim on the new skeleton; then mouth and bite, learned on from the great white"
+      },
+      {
        "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves",
        "state": "doing",
        "note": "passed for pilot whale, dolphin, blue shark and humpback; other kinds to follow"
@@ -362,7 +367,7 @@
        "state": "todo"
       },
       {
-       "title": "More sharks: tiger shark, bull shark, whale shark, mako, oceanic whitetip, porbeagle, thresher",
+       "title": "More sharks: bull shark, whale shark, mako, oceanic whitetip, porbeagle, thresher",
        "state": "todo",
        "note": "on the skeleton of the blue shark; the whale shark comes with its escort of small fish"
       },
@@ -4198,6 +4203,10 @@
   {
    "at": "2027-01-02T15:39:38+00:00",
    "text": "Great white: checkpoint. The user finds it quite good now. State, trainer, tools, tests and the list of what is still open are saved in the repository. Next: new animals."
+  },
+  {
+   "at": "2027-01-02T15:40:50+00:00",
+   "text": "Tiger shark begun, chosen by the user. A reference sheet is being measured from photographs and papers; meanwhile the shared body engine is tried on a second kind of shark."
   }
  ]
 }
