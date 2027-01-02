@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T19:31:28+00:00",
+ "updated": "2027-01-02T20:12:11+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2035,6 +2035,12 @@
    "at": "2027-01-02T19:31:28+00:00",
    "decision": "With the mouth wide open the jaw drops only about 20 degrees; the rest of the gape comes from lifting the head.",
    "why": "In the photographs and film chin and belly stay one line.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T20:12:11+00:00",
+   "decision": "The prey for holding on is a broad slab of whale, taken by its edge, with the water it drags along.",
+   "why": "A thin bar of the same weight twirled in the mouth like a baton. Real weight and breadth make the whole body work.",
    "by": "you"
   }
  ],
@@ -4282,6 +4288,14 @@
   {
    "at": "2027-01-02T19:31:28+00:00",
    "text": "Tiger shark: gill slits open after the mouth; front teeth no longer cross; a hair-thin gap over the lip closed. The biologist marked the open mouth 5, 5, 3, 3, 3 out of 10 with 14 faults, and it was rebuilt after that list: gill slits in the side walls only, a shut gullet, round lips, a web at the corner, teeth that grow out of the gum and a second row below, a matt lining, and the head lifts off the jaw. On the bench and on main. The biologist is looking again. Bite training: second round, now with holding on, swaying and rolling."
+  },
+  {
+   "at": "2027-01-02T20:12:11+00:00",
+   "text": "Tiger shark's mouth, second round: the biologist marked the rebuilt mouth 7, 6, 5, 7 and 6 out of ten (before: 5, 5, 3, 3, 3) and listed ten more points. Worked on all ten: the teeth have their notch and solid shoulder, the lips end in the skin, a soft line where the mouth shuts, the crack behind the lower lip is closed, light inside comes only from in front. On the bench; not judged again yet."
+  },
+  {
+   "at": "2027-01-02T20:12:11+00:00",
+   "text": "Tiger shark's learned bite: it takes a drifting fish in 93 of 100 unseen tries. Three faults in the model of the bite were found and mended: a light bait was shot out of the mouth, the rows of teeth were lines instead of arches, and a 100 kg slab was as thin as a bar and twirled. It now practises holding on to a broad, heavy slab."
   }
  ]
 }
