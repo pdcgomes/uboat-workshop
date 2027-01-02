@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench and waiting for the owner's look: the new way he reads the computer. Nothing else is in work; what comes next is the owner's call.",
-  "updated": "2027-01-01T23:23:46+00:00",
+  "status": "On the bench: joints that give, with a switch to compare with before. The owner looks at it.",
+  "updated": "2027-01-02T09:21:38+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -77,6 +77,12 @@
       "title": "Look at the hands on the phone",
       "detail": "Zoom in on the interlocked hands, then press OK, Gauge and Inflate. Does any of it look wrong to you?",
       "unblocks": "The next round on the hands"
+    },
+    {
+      "id": "try-fluid",
+      "title": "Compare the movement with and without Fluid",
+      "detail": "Page Move, button Fluid: turn, frog kick, Head up, with it and without.",
+      "unblocks": "The next step on fluid movement"
     }
   ],
   "plan": [
@@ -128,8 +134,8 @@
       "id": "tone",
       "step": "Joints with muscle behaviour: strength, spring and tension",
       "doneWhen": "A relaxed hand trails in a turn, no touch slips, and beginner and divemaster can be told apart in the skeleton alone",
-      "status": "not started",
-      "note": "After the reaches"
+      "status": "in progress",
+      "note": "First part on the bench with a switch to compare: page Move, Fluid"
     },
     {
       "id": "shape",
@@ -232,6 +238,12 @@
       "decision": "The kicks go back to the version before, and nothing is improved that was not asked for: the owner tests and says what to change",
       "why": "The new kicks felt jerky and aggressive, and the body answered differently",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T09:21:38+00:00",
+      "decision": "Body movements are to be more fluid",
+      "why": "Asked for after the kicks were liked",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -313,6 +325,11 @@
     {
       "at": "2027-01-01T23:23:46+00:00",
       "text": "New look at the computer on the bench. A slower parting of the joined hands was tried and not kept. Mended: in thick gloves Inflate did nothing in 6 of 14 presses.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T09:21:38+00:00",
+      "text": "Joints of legs and low back give like muscles, low back and legs follow a turn. Jolts about half or less, much less rolling in the kicks. A switch shows the movement as before.",
       "who": "Workshop"
     }
   ],
