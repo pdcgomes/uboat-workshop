@@ -1,0 +1,6 @@
+# Sharks, round 6: join, then the faults still HIGH (S/judge25/review.md: g A = round 5, c B = round 5, m A = round 5; other = before = S/sharks5/b)
+Live = round 5 + a new shared light term for upright fins (gPlate in skin.js, set in sharks.js): the reviewer's HIGH "fins and tail dark under water" is answered by it; check it, do not rebuild it.
+White: JOIN from before: only the clean lower edge of the gum with its lumps (keep the two ranks of teeth, root, net). HIGH: disc at the tail root s .78-.82 vanishes (the stalk widens into both lobes without a line). MEDIUM: border on the stalk s .70-.78: 3-5 unequal lobes, no zip of dots.
+Scalloped: JOIN from before: the whole mouth (dark slot, small points of teeth, pale lip; no pink rim) and half of its gill relief (thin dark lines, each with a paler flap edge, unequal). MEDIUM: middle dent .025 W, second dents .010-.015 W; oval plate at the tail root s .70-.72 becomes a smooth passage; notch behind the fin root seen from behind.
+Smooth: JOIN from before: dark mouth slot at two thirds of its height (no pink), a third of its gill relief, its paler belly strip behind the breast fin. HIGH: lower flank s .22-.45 under water: border up .015 L, dark patch over the fin half as dark. Tail root and notch as in the scalloped one.
+Everything under "must stay" stays.

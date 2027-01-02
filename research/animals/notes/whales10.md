@@ -1,0 +1,22 @@
+# Skins of three whales, round 10: humpback, fin whale, sperm whale (S = scratchpad, F = S/fauna)
+Last marks (F/judge58/skins.md, read it first): fin 7.5, humpback 7.5, sperm 7.5; 8 passes. One fault each, the smallest change that cures it. In the round before last stronger versions lost to the old ones in 3 of 4 cases: do not overdo, compare with photographs at the size of a phone.
+Work only in F/whales10/n (b = before, never touch), only src/life/humpback.js, hump.js, fin.js, sperm.js (skin only: not shape, not movement).
+1 Humpback: white flecks all one size, in a chain, as if stuck on. Should be: a few larger fields that thin out into fine specks and scratches, partly grey, carried down to the root of the flipper; the soft old white on the left jaw and chin made the same kind as the rest. (ref/humpback whole_side_1, skin_1, head_side_1)
+2 Fin whale: the dark shoulder is one round lobe with a single border. Should be: broken by one or two thin pale and dark swirls that run back over the flipper; crisp low on the shoulder for a short stretch, soft above. (ref/fin above_1, above_2, surface_2)
+3 Sperm whale: few long wavy folds along the whole flank, a hint of wood grain. Should be: many short folds close together, joining and parting, turning to dimples on the hind back; never fainter at a distance than now. (ref/sperm above_4, whole_side_2)
+LOOK at the photographs first (F/ref/<animal>). Never copy a photograph into the project. At most 16 textures in a shader, no new texture; only /* */ comments inside long one-line shader code; fine pattern fades by pixel size, nothing shimmers. No AI, model or personal names in files.
+How to look: `node shot.cjs n jobs.json` in F/whales10 (views in all7.json, q.json; pictures in shots/). export NODE_PATH=/opt/node22/lib/node_modules. One browser at a time, foreground commands under 115 s, few pictures a run.
+Before you hand over: node tools/test.mjs in n (exit 0), no errors in the browser.
+Hand over: F/whales10/pairs/<animal>_<view>.b.png and .n.png (no text in the pictures; per animal: side left, side right, head left, head right, close spot, from above, sea near, sea far), F/whales10/j.jpg (left before, right after), and "State after round 10" at the end of this file (under 20 lines: done, open, traps, honest marks of your own). If a new skin is not better than the old one, say so and leave the old one. Report under 120 words. At most 60 minutes. No sub-agents.
+
+## State after round 10 (whales10/n; b untouched; needs the blind comparison before it goes live)
+Changed: src/life/{humpback,fin,sperm}.js, skin only; hump.js as before. `ed.py` writes the three afresh from b: change values there and run it.
+- Humpback: chin, jaw, cheek, shoulder and the root of the flipper now share ONE white (block "skin without its black"): larger fields, grey and white in turn, thinning into fine specks and scratches; it runs down the shoulder on to the flipper. The old soft white of chin and jaw is gone.
+- Fin whale: two thin pale swirls run back and down through the dark shoulder, a dark one reaches into the pale; the border is firmer for a short stretch low on the shoulder, soft above; a faint pale swirl behind it.
+- Sperm whale: `fold()` rewritten: two sets of short ridges a few degrees apart that join and part, closer together, dimples from about .6 of the length back. Head the same.
+Checked: tests exit 0, no browser errors, no new texture. Animals of seed 2 looked at for all three; seed 9 only shot in part, not compared.
+Contrast of the sperm whale's folds b/n: side 11.8/12.0, left 12.3/12.3, far in the sea 3.8/3.9, above 9.6/9.8.
+Shimmer (camera turned .2 degrees, mean change b/n) at 10 m: humpback 1.14/1.30, fin .47/.48, sperm .79/.75; at 25 m .56/.58, .29/.29, .25/.24. Stills only, not watched in motion.
+Open: the humpback moves 14 % more at 10 m (more fine pattern); its left shoulder field is a fairly even slanting band; its white on the right is weak far off in the sea. The fin whale's swirls hardly show from above, on the left and in the sea.
+Traps: the fin whale's pose depends on the load: `at` in shots/*.json must agree (323 in all pairs). A new seed or kind takes about 15 to 20 s to load: at most 5 a run. In pairs/ the sperm whale's "spot" is the flank (s_flank, in t1.json), because the usual s_spot shows only the unchanged head.
+Own marks: humpback 7.8, fin whale 7.7, sperm whale 8. All three better than b in my eyes; the fin whale by little.

@@ -1,0 +1,5 @@
+# Dolphin and porpoise, round 3 (small): the eye, then the named joins
+Blind review S/judge21/review.md; round 2 is better in both and is live: dolphin 7/6/7, porpoise 7.5/7/7.5. Same giveaway in both: the EYE.
+Dolphin: 1 eye s ~.12: from a flat black tadpole to a soft-edged dark grey-brown drop with a visible wet eyeball and lid (whole_side_4, head_side_3; eyeball and lid of the round before = S/dolphin2/o are liked, without its ring). 2 foot of the forehead 20-25 degrees off the beak, not 30. 3 darker upper beak and lips with a small pale tip, as in o. 4 fuller ochre patch with a clearer lower edge, as in o, without o's yellow.
+Porpoise: 1 eye: .09-.10 of the mouth's length (now .14), nearly round (now 1.4 times wider than high), small soft reflection, one lid fold above, one below (head_front_1). 2 stripe from mouth to flipper stands free with a paler strip above it, half of o's contrast. 3 grey to white border s .45-.80 blended over .03-.05 L. 4 forehead not near black under water.
+Must stay: everything under "must stay" in the review.

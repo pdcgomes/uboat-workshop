@@ -1,0 +1,7 @@
+# What gives it away? Heads close up, beside photographs
+The user called one of our animals "blocky and inorganic" after reviewers had passed it with 7.5. So this look has another question: not "is it correct", but "what makes me see at once that this is a model and not a living animal?"
+fauna/alive/pic/<animal>.png: heads close up in plain grey light. Photographs: fauna/ref (folders and files by animal's name; look at two to four good ones of each head). For looking only.
+You photograph wildlife under water and model creatures for film. Be strict; politeness has cost us days.
+For each of the eleven: a mark out of 10 for how alive it looks (10 = photograph, 5 = good toy); then the THREE things that give it away, most telling first: now / in the photograph, with numbers (share of the head's length, contrast, sharpness) / whether it is form, surface, light, eye or edge / the smallest cure in a parametric model with shader skin. Name what the photograph shows and the model leaves out (bones, muscle, folds, moisture, wear, see-through edges, unevenness between left and right).
+Then across all: which faults come back in most animals and could be cured once in the shared code (eye, sheen, lines drawn for mouth and gills, evenness), in order of gain; and an order in which to redo the heads.
+Do not guess what cannot be seen. No browser, no web, no code beyond cropping. At most 20 minutes, no sub-agents. Write fauna/alive/review.md; report under 300 words.

@@ -1,0 +1,23 @@
+# Sand and silt as real flow (sandcloud.js), 30 Dec
+A box 2.6 m wide, 64 x 16 x 64 cells (4 cm), goes with the eye. In it water really flows, 30 steps a second: carried by itself (MacCormack), kept at its amount by 14 rounds of pressure, whirls kept alive, rolls in the lee of each ripple, stones and floor in the way, the weight of the sand.
+In the flow go 65,536 specks: 60 % grains (fall 4.5 cm/s), 40 % silt (2 mm/s). Lifted where the water drags hard enough, in gusts; dug up by hands, fins, fish (`poke`). Each grain is drawn; silt as soft spots that spread and thin; what tears them is one field of lumps that moves with the water, so nothing repeats (a first try with 16 ready shapes was seen at once by the user). Light through the cloud from the sum of what lies towards the sun.
+Reef: silt.js gives it floor, ripples, stones, light; `lift()` -> pokes. The old soft pictures are kept for comparing only: `?cloud=0`. Quality setting: `part` = share of specks.
+A cloud that was stirred up stays where it is for up to 26 s while one swims off and looks back.
+Cost, software renderer 390 x 844 over sand: without 414 ms, resting 471, thick cloud before the eye 679.
+Test: tools/seascape/sandcloudtest.mjs. Bench: sandcloud.html.
+Not done: measured on a phone; compared with footage of a real cloud (none at hand); clouds farther than 1.3 m from the box's middle; ripples do not change under the flow; bright light lines of the floor show through a cloud a little too well.
+
+# Second version: sand with weight (30 Dec, work_cs; made by mud.py from sandcloud.m48.js)
+Why: the user saw that the cloud neither moved nor settled like sand. Measured in the first version: the top of the silt ROSE from 13 to 21 cm in still water (endless stirring), and there were only two kinds of grain.
+What: grams per litre of four sizes (25, 80, 180, 360 micrometres) on a grid of 2 cm, carried by the flow; each size sinks at its own speed (Ferguson and Church 2004: .06, .5, 2.0, 4.9 cm/s); the load makes the water heavy, so a dense cloud sinks as a whole, faster than its grains; what touches the floor stays unless the whirls there are stronger than its fall; light is dimmed by the amount of sand between eye and sun, fine sand hides far more than coarse.
+Checked with dropcloud.mjs against Bush, Thurber and Blanchette 2003 (particle clouds): 20 g ball after 2.6 s 1.9 cm/s, sum says 2.0; 40 g of .18 mm 5.2 against 5.6. Weight kept: 20.00 -> 19.98 g.
+Checked with cloudseq.mjs (one stroke, still water): .36 mm gone in 6 s, .18 mm in ~12 s, silt stays; no size grows after the stroke; top does not rise after 3 s.
+Traps: (1) carrying by looking back makes or loses sand where the flow is not free of divergence; the noise braked at the floor did that (x20 in 12 s). Cure: all sand weighed before and after carrying (mHeap, mSum), scaled per size. (2) mLight needs the real eye in this.cam. (3) an even screen pattern for the jitter shows as dots; hash noise reads as grain.
+Read: Bush et al. 2003 (whole), a 2024 study of falling coral grains (whole), Ferguson and Church (law only), Munro et al. 2009 and Eames and Dalziel 2000 (summaries only). Springer and CORE refused.
+Live 30 Dec as m49. Made cheaper: sums only where sand hangs (uBox), 8 rounds of pressure (16 gave the same fall), 30 sheets. A frame with a thick cloud before the eye (software renderer, 390 x 760): old 653, first try 948 to 1067, now 803; at rest about 5 % over the old.
+Trap: too few sheets give bands and salt and pepper; light must be read at the sheet, only the amount of sand at the jittered place.
+Judge54: new 6, equal 1, old 2. Left to do: burst rises too high for heavy grains in weak sea, single falling grains hardly seen, body milky at 1.6 s, no scar in the sand. Others: flat flakes on the sand like terrazzo, worm casts of straight pieces, light bands near by too broad, white specks too even, far barrel sponge loses its ribs (coarse level), dot pattern when things fade.
+# Lines across a settling cloud (30 Dec, evening, work_ds; live as m49b)
+The user saw level lines on the phone while sand settled. The cloud is drawn as 14 to 30 upright layers. Each was cut at half strength where it met the floor, and at full strength where it met the top of the box the sand hangs in. Few, wide layers on Low made it plain.
+Cure: a layer counts only the piece of the ray between its front and the floor (or a stone), its picture stands a little forward of its place so the depth buffer does not cut it, and the box is .1 m wider with a soft end. Test: bandtest.mjs <copy> <out> (an even low layer put in by hand), in the reef kick5.js and kick6.js with rs.mjs.
+Trap: uniform names are shared with the reef (uTop, uEnd are taken): use uLid, uBrim.
