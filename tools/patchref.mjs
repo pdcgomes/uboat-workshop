@@ -16,12 +16,12 @@ export function layerCoef(D) { const a = D[0] ** -2, b = D[1] ** -2, A = [[-b / 
 export function shares(z, D, o = [0, 0, 0, 0], K = D.K ||= layerCoef(D)) {
   o[0] = o[1] = o[2] = o[3] = 0; if (!(z > 0)) return o; o[0] = Math.min(z, D[0]); if (z <= D[0]) return o;
   for (let s = 0; s < 2; s++) { const a = D[s], x = Math.min(z, D[s ? 3 : 1]); if (x <= a) break; for (let j = 0; j < 4; j++) { const c = K[s][j]; o[j] += c[0] * (x - a) + c[1] * Math.log(x / a) - c[2] * (1 / x - 1 / a) - .5 * c[3] * (1 / (x * x) - 1 / (a * a)); } }
-  if (z > D[3]) { const y = Math.min(z, 2 * D[3]) - D[3]; o[3] += y - y * y / (2 * D[3]); } return o;
+  if (z > D[3]) o[3] += D[3] * (1 - D[3] / z); return o;
 }
 /** The layers' weights for the skin of a body at depth z: below the second depth the slope of shares(); above it an even S from the first layer to the second. The two faces of a thin
  *  plate cancel but for the change of the weights between them, so a bend in the weights showed as a jump: a plate 1.5 to 2.5 cells deep came out 46 % low to 34 % high, now within 21 %. */
 export function weights(z, D, o = [0, 0, 0, 0], K = D.K ||= layerCoef(D)) {
-  o[0] = o[1] = o[2] = o[3] = 0; { const a = .563 * D[0], t = Math.max(0, (z - a) / (D[1] - a)); if (t < 1) { o[1] = t * t * (3 - 2 * t); o[0] = 1 - o[1]; return o; } } if (z > D[3]) { o[3] = Math.max(0, 2 - z / D[3]); return o; } const u = 1 / z, c = K[1]; for (let j = 0; j < 4; j++) o[j] = c[j][0] + c[j][1] * u + c[j][2] * u * u + c[j][3] * u * u * u; return o;
+  o[0] = o[1] = o[2] = o[3] = 0; { const a = .563 * D[0], t = Math.max(0, (z - a) / (D[1] - a)); if (t < 1) { o[1] = t * t * (3 - 2 * t); o[0] = 1 - o[1]; return o; } } if (z > D[3]) { o[3] = (D[3] / z) ** 2; return o; } const u = 1 / z, c = K[1]; for (let j = 0; j < 4; j++) o[j] = c[j][0] + c[j][1] * u + c[j][2] * u * u + c[j][3] * u * u * u; return o;
 }
 /** Water that a piece of skin pushes besides its own volume (see carriedBy in src/life/patch.js): q cubic metres at (x, y, z), y up from the still level, shared among the
  *  four cells round it and the layers of its depth. size: the piece's width, over which it counts as it goes through the surface. out: four arrays of metres per cell. */

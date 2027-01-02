@@ -1,0 +1,3 @@
+// Where the blades of a skeleton are.
+/** The blades of a skeleton as [root, tip] from its bones, turned by a about the vertical and set at p. */
+export function bladesOf(BP, BQ, nb, K, L, p = null, c = 1, s = 0) { if (!K) return []; const o = []; for (let i = nb - 2; i < nb; i++) { const q = i * 4, x = BQ[q], y = BQ[q + 1], z = BQ[q + 2], w = BQ[q + 3], l = K.span * L, at = [BP[i * 3], BP[i * 3 + 1], BP[i * 3 + 2]], tip = [at[0] + l * (1 - 2 * (y * y + z * z)), at[1] + l * 2 * (x * y + z * w), at[2] + l * 2 * (x * z - y * w)]; if (p) for (const v of [at, tip]) { const a = v[0], b = v[2]; v[0] = a * c + b * s + p.x; v[1] += p.y; v[2] = -a * s + b * c + p.z; } o.push({ at, tip, chord: K.chord * L }); } return o; }

@@ -1,0 +1,171 @@
+{
+ "template": "workstream",
+ "title": "Humpback",
+ "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
+ "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
+ "updated": "2027-01-02T15:37:49+00:00",
+ "links": [
+  {
+   "label": "Humpback bench",
+   "href": "https://claude.ai/artifact/7onQ5SogYNvLJELqfL7Def"
+  },
+  {
+   "label": "What the film shows",
+   "path": "work/humpback/FILM.md"
+  },
+  {
+   "label": "Behaviours",
+   "path": "work/humpback/BEHAVIOURS.md"
+  }
+ ],
+ "stats": [],
+ "needsYou": [
+  {
+   "id": "fps",
+   "title": "Read the speed during a leap",
+   "detail": "The bench shows it under the picture, as: 58 fps, slowest 41. Tell me both numbers just after the splash, in the chat.",
+   "unblocks": "How much water and air a phone can carry",
+   "blocking": false
+  }
+ ],
+ "plan": [
+  {
+   "id": "leap",
+   "step": "The great leap: tail, flippers, back, landing",
+   "doneWhen": "The tail stays in the water, the flipper comes out laid along the body and swings out with the roll, the back is a full C, and nothing jolts at the hit",
+   "status": "in progress",
+   "note": "On the bench. Left: a few marks a little outside their range, listed there in red"
+  },
+  {
+   "id": "cruise",
+   "step": "Everyday swimming without a seam",
+   "doneWhen": "Five minutes watched and nothing in it can be foretold; real stillness in the glide",
+   "status": "in progress",
+   "note": "On the bench under Breathe: it glides, changes pace and depth, and moves its flippers by itself. Before, it blew like a clock and held them still"
+  },
+  {
+   "id": "air",
+   "step": "Air under water from the shared physics, then the blow",
+   "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
+   "status": "in progress",
+   "note": "Blow on the bench: two jets that join into one bush, 4 m high, hanging 2 to 4 s. The air cloud is in the main sea too: good from below, weak from above. To come: the boil"
+  },
+  {
+   "id": "shared",
+   "step": "One water for whale, shark and boat",
+   "detail": "Swell felt along the whole body, displaced water, splash, run-off, air and foam from the same laws. What is special to one animal today is taken out piece by piece.",
+   "doneWhen": "No animal is named in the water's own files, and a new animal needs no water work",
+   "status": "in progress",
+   "note": "The bench can show the boat's own open sea, run by the same code"
+  },
+  {
+   "id": "water",
+   "step": "The water of the leap",
+   "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
+   "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
+   "status": "in progress",
+   "note": "The swell before the breach now comes in time, lies over the head until it tears, and stays clear until then. White on the surface torn at its edge"
+  },
+  {
+   "id": "half",
+   "step": "Half leaps and chin slaps, and leaps in a series",
+   "doneWhen": "They come out of the same movement by wanting less",
+   "status": "in progress",
+   "note": "On the bench: half leap and chin slap, out of the great leap by wanting less. In the main sea a series falls off from leap to leap"
+  },
+  {
+   "id": "rest",
+   "step": "Resting, and one good look instead of many",
+   "doneWhen": "It hangs nearly still and rises without a beat; it looks once or twice in a meeting",
+   "status": "in progress",
+   "note": "On the bench: Rest and Look at you. In the main sea it now looks at the diver once or twice in a meeting; before, with its skeleton it never did"
+  }
+ ],
+ "decisions": [
+  {
+   "at": "2027-01-02T09:52:49+00:00",
+   "decision": "The flipper that is seen and the flipper that carries the forces are one",
+   "why": "They stood 50 degrees apart, so the blade could not bend where the water pushed it"
+  },
+  {
+   "at": "2027-01-02T09:52:49+00:00",
+   "decision": "The tail stays under from first to last in a great leap",
+   "why": "So it is in the film of a whole leap; before, a fluke stood out of the water for over a second"
+  },
+  {
+   "at": "2027-01-02T10:10:21+00:00",
+   "decision": "The head, not the tail, makes the curve of the leap",
+   "why": "The back was bent only in the tail, under water, where nobody sees it"
+  },
+  {
+   "at": "2027-01-02T10:16:06+00:00",
+   "decision": "Water and air respond to a body's real shape and movement; nothing is made for one animal or one movement",
+   "why": "Crafting every detail per animal does not scale. What is unique to an animal is how it is built and how it moves"
+  },
+  {
+   "at": "2027-01-02T11:48:29+00:00",
+   "decision": "Finish the whale first",
+   "why": "Asked for. The shared laws stay shared; dolphin and boat are looked at afterwards"
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "decision": "Water lets go of a rising body when its film is stretched too thin, not at the mean sea level",
+   "why": "Measured on the leap: the swell came a quarter of a metre late and was white before anything had broken through. The rule goes by speed and roundness, for any body"
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "decision": "The bench shows the boat's own sea, not a copy of it",
+   "why": "A fair benchmark, and every gain in one is a gain in both"
+  }
+ ],
+ "log": [
+  {
+   "at": "2027-01-02T09:38:51+00:00",
+   "text": "The humpback has its own branch and its own session."
+  },
+  {
+   "at": "2027-01-02T09:40:29+00:00",
+   "text": "Bench page created with the state before this work, to compare with."
+  },
+  {
+   "at": "2027-01-02T10:10:21+00:00",
+   "text": "New leap: tail stays under, flipper comes out laid along the body and stands out bowed at the top, full C of the back, falls on back and side."
+  },
+  {
+   "at": "2027-01-02T10:11:41+00:00",
+   "text": "First version of the leap's water joined to the new leap: white skirt on the way up, sheets at the hit, second fountain."
+  },
+  {
+   "at": "2027-01-02T10:16:06+00:00",
+   "text": "Shared law for what a body does where it meets the sea, tested on a falling log, a length of bow in a swell and the whale's leap. The leap's air is no longer set by hand."
+  },
+  {
+   "at": "2027-01-02T11:27:53+00:00",
+   "text": "Air under water drawn: it goes in behind the body as the hollow closes, and is carried down with it. 3 m³ for the whale's leap, 11 litres for a dolphin's, neither set by hand."
+  },
+  {
+   "at": "2027-01-02T11:48:29+00:00",
+   "text": "Everyday swimming: glides of 3 to 10 seconds, uneven breaths, flippers that trim and now and then make one large slow movement."
+  },
+  {
+   "at": "2027-01-02T13:32:06+00:00",
+   "text": "The blow made taller and denser; a little air leaks from the blowhole before it is out. The shared air cloud joined to the main sea."
+  },
+  {
+   "at": "2027-01-02T14:15:22+00:00",
+   "text": "Half leap, chin slap, rest and the look made from the same body and water; white on the real sea torn at its edge; speed shown on the bench."
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "text": "Swell before the breach put right as a shared rule; checked on a breathing whale and a dolphin."
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "text": "Open sea on the bench, with a view from the deck. One press turns it off."
+  },
+  {
+   "at": "2027-01-02T15:37:49+00:00",
+   "text": "Open sea on the bench set to the highest quality and moderate sea, as round the boat; its settings compared one by one with the boat's. Medium and light can be chosen."
+  }
+ ]
+}
