@@ -23,8 +23,8 @@ export const gapeText = ({ SC, JY, ZC, SF, gills, b0 = .50, b1 = 1.50, w0 = .12,
  else if(k>6.&&s>.115&&s<.14){ ${webText(web, SC)} z+=sd*wn*.85*${f(web.rest)}*smoothstep(.0,.05,g)*smoothstep(.55,.90,az/${f(ZC)})*exp(-(dx*dx+dy*dy)/.00012); } /* only out at the corner: in the middle it would tear the roof of the mouth apart */ /* gum and lining go along with it, or the corner would gape */
  z+=sd*${f(web.corner)}*smoothstep(.0,.55,g)*exp(-(dx*dx+dy*dy)/.00120)*smoothstep(.15,.85,az/${f(ZC)}); /* and the corner itself is carried outwards by it */
  float q=min(abs(z)/${f(ZC)},1.), dl=y-(s<${f(SC)}?lipY(max(s,${f(SF)})):${f(JY)}-.35*(s-${f(SC)}));
- z+=sd*(1.-bar*smoothstep(.0,.014,${f(JY)}-y))*.30*(.0036*q+.0098*sin(3.1416*pow(q+1e-5,1.5)))*am*(1.-smoothstep(.006,.062,dl))*(1.-smoothstep(.035,.075,-dl))*smoothstep(.030,.082,s)*(1.-smoothstep(${f(SC - .02)},${f(SC + .05)},s));
- if(bar>0.){ z*=1.+${f(bow.broad)}*bar*smoothstep(${f(bow.at[0])},${f(bow.at[1])},g)*pow(1.-mix(clamp((s-${f(bow.from)})/${f(bow.len)},0.,1.),min(az/${f(ZC)},1.),${f(bow.across)})+1e-5,${f(bow.pow)})*(1.-smoothstep(${f(bow.deep[0])},${f(bow.deep[1])},${f(JY)}-y));
+ z+=sd*(1.-bar*smoothstep(.0,.014,${f(JY)}-y))*.30*(.0036*q+.0098*sin(3.1416*pow(max(q+1e-5,0.),1.5)))*am*(1.-smoothstep(.006,.062,dl))*(1.-smoothstep(.035,.075,-dl))*smoothstep(.030,.082,s)*(1.-smoothstep(${f(SC - .02)},${f(SC + .05)},s));
+ if(bar>0.){ z*=1.+${f(bow.broad)}*bar*smoothstep(${f(bow.at[0])},${f(bow.at[1])},g)*pow(max(1.-mix(clamp((s-${f(bow.from)})/${f(bow.len)},0.,1.),min(az/${f(ZC)},1.),${f(bow.across)})+1e-5,0.),${f(bow.pow)})*(1.-smoothstep(${f(bow.deep[0])},${f(bow.deep[1])},${f(JY)}-y));
   float d=${f(JY)}-y, an=atan2(max(d,0.),dx+1e-6), A=-g*${f(turn)}, c=cos(A), n=sin(A), rx=x+${f(SC)}, ry=y-(${f(JY)}), ax=c*rx-n*ry-rx, ay=n*rx+c*ry-ry, nr=1.-smoothstep(.016,.050,sqrt(rx*rx+ry*ry));
   if(k>7.){ x+=ex*ax; y+=ex*(ay-dw*(1.-ce)); }
   else { /* the bar: everything up to a line from the corner to the back of the chin turns as one. Below and behind it the skin of the throat is not turned: it hangs between the chin and the breast, is pushed together lengthwise and slides under the bar */

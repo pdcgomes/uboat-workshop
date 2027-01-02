@@ -39,7 +39,7 @@ export const f5 = f;
 export const CHART = (K, body) => `precision highp float; precision highp sampler2D; varying vec2 vUv; uniform sampler2D uLoft, uNoise; uniform vec2 uPx; uniform float uPass;
 const float END=${f(body.end)}, POW=${f(POW)};
 vec4 row(float u, int r){ float x=clamp(u,0.,1.)*255.; int i=int(min(floor(x),254.)); float t=x-float(i); vec4 a=texelFetch(uLoft,ivec2(max(i-1,0),r),0), b=texelFetch(uLoft,ivec2(i,r),0), c=texelFetch(uLoft,ivec2(i+1,r),0), d=texelFetch(uLoft,ivec2(min(i+2,255),r),0); return .5*(2.*b+(c-a)*t+(2.*a-5.*b+4.*c-d)*t*t+(3.*b-a-3.*c+d)*t*t*t); }
-vec3 at(vec2 c){ vec4 a=row(c.x,0), b=row(c.x,1); float g=(c.y-.5)*3.14159265, q=sin(g), w=max(cos(g),0.), e=q>0.?b.x:b.y, k=pow(pow(abs(q),e)+pow(w,e),-1./e); float yc=mix(a.y,a.x,b.z); return vec3(END*pow(max(c.x,1e-5),POW),yc+(q>0.?a.x-yc:yc-a.y)*q*k,a.z*w*k); }
+vec3 at(vec2 c){ vec4 a=row(c.x,0), b=row(c.x,1); float g=(c.y-.5)*3.14159265, q=sin(g), w=max(cos(g),0.), e=q>0.?b.x:b.y, k=pow(max(pow(abs(q),e)+pow(max(w,0.),e),0.),-1./e); float yc=mix(a.y,a.x,b.z); return vec3(END*pow(max(c.x,1e-5),POW),yc+(q>0.?a.x-yc:yc-a.y)*q*k,a.z*w*k); }
 float G(float x, float w){ x/=w; return exp(-x*x); }
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 vec4 noi(vec2 p){ return texture2D(uNoise,p); }
