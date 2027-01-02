@@ -14,7 +14,7 @@ export const gapeText = ({ SC, JY, ZC, SF, gills, b0 = .50, b1 = 1.50, w0 = .12,
  float ro=(sqrt(r*r+.0003*Sj*Sj)-r)*smoothstep(.040,.0,r), ha=-g*${f(turn / 2)}, dw=.0040*smoothstep(.50,1.,g), dc=(.0015*am+dw)*ce;
  if(k>7.&&k<8.5){ y-=ew*g; z*=1.-.19*am*clamp(ex,0.,1.)*smoothstep(.060,.090,s); }
  if(k<7.&&s>.115&&s<.2){ ${webText(web, SC)} z+=sd*wn*smoothstep(.0,.24,g)*(1.-.9*exp(-(dx*dx+dy*dy)/.00006)); } /* stretched tight as soon as the jaws part */
- else if(k>6.&&s>.115&&s<.14){ ${webText(web, SC)} z+=sd*wn*.85*${f(web.rest)}*smoothstep(.0,.05,g)*exp(-(dx*dx+dy*dy)/.00012); } /* gum and lining go along with it, or the corner would gape */
+ else if(k>6.&&s>.115&&s<.14){ ${webText(web, SC)} z+=sd*wn*.85*${f(web.rest)}*smoothstep(.0,.05,g)*smoothstep(.55,.90,az/${f(ZC)})*exp(-(dx*dx+dy*dy)/.00012); } /* only out at the corner: in the middle it would tear the roof of the mouth apart */ /* gum and lining go along with it, or the corner would gape */
  z+=sd*${f(web.corner)}*smoothstep(.0,.55,g)*exp(-(dx*dx+dy*dy)/.00120)*smoothstep(.15,.85,az/${f(ZC)}); /* and the corner itself is carried outwards by it */
  float q=min(abs(z)/${f(ZC)},1.), dl=y-(s<${f(SC)}?lipY(max(s,${f(SF)})):${f(JY)}-.35*(s-${f(SC)}));
  z+=sd*(1.-bar*smoothstep(.0,.014,${f(JY)}-y))*.30*(.0036*q+.0098*sin(3.1416*pow(q+1e-5,1.5)))*am*(1.-smoothstep(.006,.062,dl))*(1.-smoothstep(.035,.075,-dl))*smoothstep(.030,.082,s)*(1.-smoothstep(${f(SC - .02)},${f(SC + .05)},s));
