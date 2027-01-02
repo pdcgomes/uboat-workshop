@@ -7,8 +7,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { Patch } from '../life/patch.js';
 import { noiseTexture } from '../noise.js';
-import { AirCloud } from '../aircloud.js';
-import { piecesOfLine } from '../contact.js';
+import { Aired, bladesOf, girthOf } from '../life/aired.js';
 
 const F = v => ({ value: v }), WARM = 90, WARM_LEAP = 240; // frames run again before the frame shown after a leap of time
 // the sheet: a grid over the patch's window with a wide level rim. Height, slopes and white water come from the patch's picture.
@@ -39,12 +38,9 @@ export class Moving {
   /** Another animal, or the time line begins again. */
   reset(leap = null) { this.t0 = null; this.leap = !!leap; if (this.ok) this.patch.splash.mFoam.uniforms.uTop.value = leap && /leap|hop/.test(this.src.act) ? 7 : 3; /* solid white is for a body that falls into the sea; what a breath or a dive leaves is lace from the start */ if (this.ok) this.patch.clear(); this.still(); }
   /** No air in the water and no step before this one. */
-  still() { this.cloud?.clear(); this.was = null; }
-  /** The animal of frame f as pieces for the shared law of contact: its line of joints with its own girth, and its flippers where the skeleton has them. */
-  pieces(f, dt) { const s = this.src, B = s.S.K?.body, L = s.len, w = this.was, n = 20, girth = B ? q => { let i = 1; while (i < B.length - 1 && B[i][0] < q) i++; const a = B[i - 1], b = B[i], k = Math.min(1, Math.max(0, (q - a[0]) / (b[0] - a[0] || 1))), m = j => a[j] + (b[j] - a[j]) * k; return Math.sqrt(Math.max(0, (m(1) - m(2)) / 2 * m(3))); } : () => .05, fins = [], R = f.rig, K = s.rig?.K?.flippers; if (R && K) for (let i = R.ang.length - 2, j = 0; i < R.ang.length; i++, j++) { const q = i * 4, x = R.BQ[q], y = R.BQ[q + 1], z = R.BQ[q + 2], v = R.BQ[q + 3], l = K.span * L, at = [R.BP[i * 3], R.BP[i * 3 + 1], R.BP[i * 3 + 2]], tip = [at[0] + l * (1 - 2 * (y * y + z * z)), at[1] + l * 2 * (x * y + z * v), at[2] + l * 2 * (x * z - y * v)], o = w?.fins[j]; fins.push({ at, tip, was_at: o?.at, was_tip: o?.tip, chord: K.chord * L }); }
-    const o = piecesOfLine(f.P, w?.P, n, dt, L, girth, fins, this.pc ||= []); (this.was ||= { P: new Float32Array(n * 4), fins: [] }).P.set(f.P.subarray(0, n * 4)); this.was.fins = fins; return o; }
+  still() { this.air?.clear(); }
   /** One step of the water with the animal laid out as in frame f, dt seconds after the last. */
-  one(f, dt) { const s = this.src, P = this.patch, o = this.who.all[0]; this.stage.lay(f); this.body.pos.set(f.x, f.y, f.z); this.body.len = s.len; this.body.v = f.v || 0; o.mesh = s.S.mesh; o.geo = s.S.geo; P.owed = 0; P.step(dt, this.E, [this.who]); P.run({ posed: true }); { this.cloud ||= new AirCloud(); const had = this.was; const q = this.pieces(f, dt); if (had) for (let n = Math.max(1, Math.round(dt * 60)), k = 0; k < n; k++) this.cloud.step(q, dt / n); } this.t0 = f.t; }
+  one(f, dt) { const s = this.src, P = this.patch, o = this.who.all[0]; this.stage.lay(f); this.body.pos.set(f.x, f.y, f.z); this.body.len = s.len; this.body.v = f.v || 0; o.mesh = s.S.mesh; o.geo = s.S.geo; P.owed = 0; P.step(dt, this.E, [this.who]); P.run({ posed: true }); { const A = this.air ||= new Aired(), R = f.rig, Kf = s.rig?.K?.flippers; this.cloud = A.cloud; if (this.gK !== s.S.K) { this.gK = s.S.K; this.girth = girthOf(s.S.K?.body); } A.step(f.P, f.Q, R && Kf ? bladesOf(R.BP, R.BQ, R.ang.length, Kf, s.len) : [], this.girth, s.name, s.len, f.mode === 'rise', dt); } this.t0 = f.t; }
   /** Brings the water to the frame that is about to be drawn. f: the frame (it may lie between two); i: its number on the time line. */
   follow(f, i) {
     if (!this.can) return; const s = this.src, P = this.patch, t = f.t; if (this.kind !== s.S) { this.kind = s.S; this.t0 = null; P.clear(); this.still(); }

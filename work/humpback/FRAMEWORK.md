@@ -33,9 +33,10 @@ The test of it: after the great white, the BLUE SHARK is put on the framework fr
 | Swell | boat and animals ride the same waves | the animals are shifted as one piece (life.js, sway); the skeleton can now feel it piece by piece (rig.js, flow), to be joined |
 | Displaced water | every animal, from its real skin (patch.js) | the boat has a wave pattern of its own (wake.js, hullside.js) |
 | Thrown water | every animal (splash.js) | skirt only for one body over 6 m; the fountain is a rule of its own round the largest animal; the hull has its own sheets |
-| Air under water | one module for boat and animals (air/) | on the bench every animal's air is reckoned by contact.js and drawn by aircloud.js; the main sea still has the old bubbles |
+| Air under water | one module for boat and animals (air/) | on the bench every animal's air is reckoned by contact.js and drawn by aircloud.js; in the main sea by life/aired.js for the largest animal at the surface; weak from above, boil missing |
 | Run-off, glow | | written in the humpback's skin only |
-| Breath, slick | | by kind and by size (spout.js, stir.js) |
+| Breath | one way of flying, hanging and drifting for all (spout.js); nostrils as numbers (blowholes.js) | |
+| Slick | | by size (stir.js) |
 
 Order: the two limits in splash.js · swell piece by piece · run-off and glow into the common skin · the boat's hull given to contact.js.
 
