@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T14:09:21+00:00",
+ "updated": "2027-01-02T14:53:23+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1983,6 +1983,12 @@
    "at": "2027-01-02T14:09:21+00:00",
    "decision": "The shark got a sense of having just bitten, instead of more training.",
    "why": "Training alone had brought nothing: for the shark, the moment after a bite felt the same as the moment before a strike.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T14:53:23+00:00",
+   "decision": "The lower jaw gets broader as it opens; the shut mouth stays as it is.",
+   "why": "The user liked the shut mouth. In a real shark the jaw is as broad when it is shut, so this is a makeshift: if it ever shows, the shut mouth is rebuilt broader.",
    "by": "you"
   }
  ],
@@ -4170,6 +4176,10 @@
   {
    "at": "2027-01-02T14:09:21+00:00",
    "text": "The learned bite of the great white is on the Animal bench, next to the old one. The head had stayed up after every bite because the shark could not feel that it had bitten; with that sense it comes back into line in about half a second. Waiting for a verdict: is it clearly better than the old bite?"
+  },
+  {
+   "at": "2027-01-02T14:53:23+00:00",
+   "text": "Great white, two faults in the mouth found by the user and mended on the bench: the front upper teeth stuck out forwards by up to 40 degrees and now point down with their gum; the open lower jaw was a V with a kink at each corner and is now a broad U, as in the photographs. A gap one could look out through at the corner of the mouth is closed. All three are now checked by permanent tests. The bench can also play the last bite in slow motion. The heavier, slower bite is still in training."
   }
  ]
 }
