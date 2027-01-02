@@ -59,7 +59,7 @@ const KINDS = {
 };
 const g4 = v => v.toFixed(4);
 const FINSHADE = `/* the shade a folded breast fin throws on the flank it lies on */
-float finShade(float s, float y){ float t=clamp((s-.264)/.188,0.,1.), w=.0225*pow(1.-t,.6)*(.66+.34*smoothstep(0.,.2,t)), d=abs(y+.10*(s-.264)+.0045); return smoothstep(w+.0075,w-.0040,d)*smoothstep(.262,.284,s)*smoothstep(.468,.436,s); }`;
+float finShade(float s, float y){ float t=clamp((s-.264)/.188,0.,1.), w=.0225*pow(max(1.-t,0.),.6)*(.66+.34*smoothstep(0.,.2,t)), d=abs(y+.10*(s-.264)+.0045); return smoothstep(w+.0075,w-.0040,d)*smoothstep(.262,.284,s)*smoothstep(.468,.436,s); }`;
 const VERT = (K, close, turning) => `precision highp float; attribute vec4 aB, iP, iD, iR; varying vec3 vP, vW, vN, vR; varying vec4 vB, vI;${close ? ' attribute vec4 aT; varying vec4 vT;' : ''}${close || turning ? ' attribute float iG; varying float vG;' : ''}
 float slope(float s,float ph){ float a=${g4(K.k)}*s-ph; return (${g4(K.wave[1])}+2.*s*${g4(K.wave[2])})*iR.w*sin(a)+(${g4(K.wave[0])}+s*(${g4(K.wave[1])})+s*s*${g4(K.wave[2])})*iR.w*${g4(K.k)}*cos(a)+iR.y*2.*abs(s-.35); }
 void main(){ ${close ? 'vT=aT; ' : ''}${close || turning ? 'vG=iG; ' : ''}vP=position; vB=aB; vI=vec4(iR.xyz,iD.w); float s=-position.x, ph=iP.w, A=(${g4(K.wave[0])}+s*(${g4(K.wave[1])})+s*s*${g4(K.wave[2])})*iR.w, a=${g4(K.k)}*s-ph, q=s-.35, z=A*sin(a)+iR.y*q*abs(q), m=(${g4(K.wave[1])}+2.*s*${g4(K.wave[2])})*iR.w*sin(a)+A*${g4(K.k)}*cos(a)+iR.y*2.*abs(q);
@@ -70,7 +70,7 @@ const LIGHT = big => ` float d=seaAt(vW)-vW.y, wet=smoothstep(-.12,.18,d); vec3 
  vec3 c=lifeLight(vW,normalize(mix(N,M,sil*(1.-wet)*.35)),V,alb*mix(vec3(1.),mt*1.1,sil*(1.-wet)),rough,sil*(1.-wet),thin,occ);
  if(sil*wet>.001){ float e=max(d,0.); vec3 R=reflect(-V,M); R.y=mix(R.y,max(R.y,-.22-.25*own),plate); R=normalize(R); /* light comes up from below as well: a fish that leans over goes dim, not black */ vec3 L=normalize(vec3(uCaus.x,1.,uCaus.y)); float day=min(1.,(uHor.g+uZen.g)*1.15), g=max(dot(R,L),0.);
   vec3 sun=uSunCol*uSunPow*.318*uShade*exp(-e*vec3(.15,.025,.018)), env=lifeDeep(R,e)*1.05+vec3(.19,.36,.385)*day*exp(-e*.013)*(.14*smoothstep(-.5,.5,R.y)+.62*smoothstep(.30,.98,R.y)); /* water at the side, the bright ceiling when it looks up */
-  vec3 mr=mt*(env+sun*(fl*pow(g,mix(44.,9.,rough))+.06*g*g))*exp(-min(e,7.)*vec3(.08,.03,.025));${big ? '' : ' { float l=max(mr.g,mr.b), k=max(l-.42,0.); mr*=(min(l,.42)+k/(1.+3.9*k))/max(l,1e-4)*(1.-smoothstep(.42,1.6,l)*(.40*smoothstep(.38,.05,h)+.24*smoothstep(.40,.62,h)+.34*smoothstep(.62,.36,n1.g))); } /* a flash stays under white and keeps its round shade */'}
+  vec3 mr=mt*(env+sun*(fl*pow(max(g,0.),mix(44.,9.,rough))+.06*g*g))*exp(-min(e,7.)*vec3(.08,.03,.025));${big ? '' : ' { float l=max(mr.g,mr.b), k=max(l-.42,0.); mr*=(min(l,.42)+k/(1.+3.9*k))/max(l,1e-4)*(1.-smoothstep(.42,1.6,l)*(.40*smoothstep(.38,.05,h)+.24*smoothstep(.40,.62,h)+.34*smoothstep(.62,.36,n1.g))); } /* a flash stays under white and keeps its round shade */'}
   c=mix(c,mr,sil*wet); }`;
 const FRAG = K => LIFE_HEAD + ` varying vec3 vP, vW, vN, vR; varying vec4 vB, vI; ${K.near > 10 ? FINSHADE : ''}
 float ln(float d, float w){ float f=fwidth(d)+1e-6; return smoothstep(w+f,max(w-f,0.),abs(d))*min(1.,1.6*w/f); } /* a drawn line that fades when it gets thinner than a pixel */

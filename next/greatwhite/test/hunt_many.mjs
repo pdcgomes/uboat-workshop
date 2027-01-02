@@ -1,7 +1,0 @@
-// The plain rules against many meetings: how often it gets hold, how much it bites off. node test/hunt_many.mjs [n] [mass] [strength] [flee]
-import { Hunt, rules } from '../src/life/rig/border.js';
-const [n = '12', mass = '120', strength = '3000', flee = '0', rad = '.16'] = process.argv.slice(2), a = new Float32Array(8); let got = 0, ate = 0, t0 = Date.now(), steps = 0; const E = new Hunt({});
-for (let k = 0; k < +n; k++) { const r0 = (k * 7 % 5 - 2) * .5, u0 = (k * 3 % 3 - 1) * .2, mem = {}; let f = E.reset({ seed: k + 1, prey: { mass: +mass, len: 1.4, r: +rad, strength: +strength, flee: +flee, at: [6 + k % 4, -.2 + u0, r0] } }), first = -1, peakN = 0, peakP = 0, near = 9, r;
-  for (let i = 0; i < 16 * 30; i++) { rules(f, a, E.n, mem); E.ask(a); r = E.step(4); f = E.feel(); steps++; near = Math.min(near, r.dist); peakN = Math.max(peakN, r.squeeze); peakP = Math.max(peakP, r.pull); if (r.held && first < 0) first = r.t; }
-  if (first >= 0) got++; ate += r.bitten; console.log(`seed ${k + 1} prey ${(6 + k % 4)} m ahead, ${r0} right, ${u0.toFixed(1)} up: nearest ${near.toFixed(2)} m, hold ${first < 0 ? 'never' : 'at ' + first.toFixed(2) + ' s'}, squeeze ${peakN.toFixed(0)} N, pull ${peakP.toFixed(0)} N, bitten off ${r.bitten.toFixed(1)} kg, tired ${r.tired.toFixed(2)}`); }
-console.log(`${got} of ${n} got hold; ${ate.toFixed(1)} kg bitten off; ${(steps / 30 / ((Date.now() - t0) / 1000)).toFixed(0)} simulated seconds a second`);
