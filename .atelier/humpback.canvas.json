@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T14:15:22+00:00",
+ "updated": "2027-01-02T15:11:38+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -55,7 +55,8 @@
    "step": "One water for whale, shark and boat",
    "detail": "Swell felt along the whole body, displaced water, splash, run-off, air and foam from the same laws. What is special to one animal today is taken out piece by piece.",
    "doneWhen": "No animal is named in the water's own files, and a new animal needs no water work",
-   "status": "in progress"
+   "status": "in progress",
+   "note": "The bench can show the boat's own open sea, run by the same code"
   },
   {
    "id": "water",
@@ -63,7 +64,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "White on the surface torn at its edge in the main sea too. The bench now shows its own speed"
+   "note": "The swell before the breach now comes in time, lies over the head until it tears, and stays clear until then. White on the surface torn at its edge"
   },
   {
    "id": "half",
@@ -105,6 +106,16 @@
    "at": "2027-01-02T11:48:29+00:00",
    "decision": "Finish the whale first",
    "why": "Asked for. The shared laws stay shared; dolphin and boat are looked at afterwards"
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "decision": "Water lets go of a rising body when its film is stretched too thin, not at the mean sea level",
+   "why": "Measured on the leap: the swell came a quarter of a metre late and was white before anything had broken through. The rule goes by speed and roundness, for any body"
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "decision": "The bench shows the boat's own sea, not a copy of it",
+   "why": "A fair benchmark, and every gain in one is a gain in both"
   }
  ],
  "log": [
@@ -143,6 +154,14 @@
   {
    "at": "2027-01-02T14:15:22+00:00",
    "text": "Half leap, chin slap, rest and the look made from the same body and water; white on the real sea torn at its edge; speed shown on the bench."
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "text": "Swell before the breach put right as a shared rule; checked on a breathing whale and a dolphin."
+  },
+  {
+   "at": "2027-01-02T15:11:38+00:00",
+   "text": "Open sea on the bench, with a view from the deck. One press turns it off."
   }
  ]
 }

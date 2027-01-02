@@ -62,7 +62,9 @@ const nice = len => { const x = len * 100 * .02, s = [1, 2, 3, 5, 10, 15, 20, 30
 export const surface = {
   mode: 'sheet', sim: null, colour: false, tall: 1, scale: .1, whole: .1, fine: 1,
   height: () => 0, /* the measures run over the whole time line at once and take the level; the moving water's own height at the frame shown: sim.height(x, z) */
-  use(sim) { this.sim = sim; }, get modes() { return [['off', 'Off'], ['sheet', 'Level'], ...(this.sim?.ok ? [['moving', 'Moving water']] : [])]; },
+  use(sim) { this.sim = sim; }, get modes() { return [['off', 'Off'], ['sheet', 'Level'], ...(this.sim?.ok ? [['moving', 'Moving water'], ['sea', 'Open sea', 'the sea of the main scene, with its waves, sky, foam and light']] : [])]; },
+  open: null, /* the open sea (sea.js), made when it is first asked for */
+  make: null, get real() { if (this.mode === 'sea' && !this.open) this.open = this.make?.() || null; return this.mode === 'sea' ? this.open : null; },
   /** The end of the colour scale for the animal now on the bench, cm. */
   fit(len) { this.whole = nice(len) / 100; this.scale = this.whole / this.fine; this.say?.(); },
   /** The page's controls for the moving water, put after `host`: colour by height with its scale in centimetres, and how much taller the height is drawn. */
@@ -72,5 +74,5 @@ export const surface = {
     this.press = [seg('wcol', [['', 'Water'], ['1', 'Height in colour']], () => this.colour ? '1' : '', v => { this.colour = !!v; this.say(); }), seg('wfine', [[1, 'Whole body'], [3, 'Finer'], [10, 'Fins']], () => this.fine, v => { this.fine = +v; this.scale = this.whole / this.fine; this.say(); }), seg('wtall', [[1, '1×', 'as it is'], [2, '2×'], [3, '3×'], [5, '5×', 'five times as tall']], () => this.tall, v => { this.tall = +v; this.say(); })]; this.box = box; this.say();
   },
   /** Shows the controls only while the moving water is chosen. */
-  shown() { if (this.box) { this.box.hidden = this.mode !== 'moving'; this.press.forEach(p => p()); this.say(); } },
+  shown() { this.real; this.seaBox?.(); if (this.box) { this.box.hidden = this.mode !== 'moving'; this.press.forEach(p => p()); this.say(); } },
 };
