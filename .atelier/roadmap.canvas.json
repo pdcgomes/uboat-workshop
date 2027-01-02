@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T16:08:15+00:00",
+ "updated": "2027-01-02T16:08:43+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -388,6 +388,11 @@
       {
        "title": "Whale calls and other sea sounds on the hydrophone",
        "state": "todo"
+      },
+      {
+       "title": "Even heavier storms: long proper swell, massive waves, waves that really break",
+       "state": "todo",
+       "note": "for later; goes beyond the storm seas of 7 to 9 m that are there"
       }
      ]
     }
@@ -843,9 +848,9 @@
        "state": "todo"
       },
       {
-       "title": "Other vessels beside the U-boats",
+       "title": "Other ships, from small fishing boats to cruise ships and tankers",
        "state": "todo",
-       "note": "Idea, not chosen yet: a dive boat, a research submersible, a cargo ship afloat and as a wreck, a sailing ship. Hull, water and wreck methods are shared with the U-boat."
+       "note": "Wanted, for later. Hull wave, wake and pushed-aside water then have to come from any hull’s shape and speed. Also in mind: a dive boat, a research submersible, a cargo ship afloat and as a wreck, a sailing ship."
       }
      ]
     },
@@ -4231,6 +4236,10 @@
   {
    "at": "2027-01-02T16:08:15+00:00",
    "text": "Research is in the repository: 211 notes and sheets on animals, reef and water, with an index (research/INDEX.md). Photographs and films of others stay out; the lists of their sources are in."
+  },
+  {
+   "at": "2027-01-02T16:08:43+00:00",
+   "text": "Two wishes for later, given by the user in the humpback session: even heavier storms with swell and breaking waves, and other ships from fishing boats to tankers."
   }
  ]
 }
