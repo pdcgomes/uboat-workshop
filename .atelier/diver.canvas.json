@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench: joints that give, with a switch to compare with before. The owner looks at it.",
-  "updated": "2027-01-02T09:21:38+00:00",
+  "status": "On the bench: joints that give, and round knees and calves. In work: hoses that leave the first stage and lie on wing and suit.",
+  "updated": "2027-01-02T09:42:53+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -141,8 +141,8 @@
       "id": "shape",
       "step": "Muscle shape in skin and suit",
       "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
-      "status": "not started",
-      "note": "After the joints"
+      "status": "in progress",
+      "note": "Knee and calf done"
     },
     {
       "id": "mind",
@@ -330,6 +330,11 @@
     {
       "at": "2027-01-02T09:21:38+00:00",
       "text": "Joints of legs and low back give like muscles, low back and legs follow a turn. Jolts about half or less, much less rolling in the kicks. A switch shows the movement as before.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T09:42:53+00:00",
+      "text": "Knees and calves made anew: round kneecap, full calf, soft fold behind the knee. The hoses are being laid outside wing and body.",
       "who": "Workshop"
     }
   ],
