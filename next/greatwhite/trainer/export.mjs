@@ -1,0 +1,2 @@
+// node export.mjs best.json ../mix/src/life/rig/learnt.js : the weights as the page reads them
+import fs from 'fs'; const D = JSON.parse(fs.readFileSync(process.argv[2])); fs.writeFileSync(process.argv[3], `// What the shark has learned: the weights of learner.js. Made by the trainer, not by hand. Body ${D.body}, round ${D.round}.\nexport default [${D.theta.map(x => +x.toFixed(4)).join(',')}];\n`);

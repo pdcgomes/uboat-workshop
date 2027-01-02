@@ -1,0 +1,3 @@
+// what the body can do: pace after a run-up of d lengths, all out, from 1.1 m/s
+import { Swim } from './rig/drive.js';
+for (const len of [3.5, 5.2]) { const S = new Swim('greatWhite', { seed: 3, len, at: [0, -15, 0] }); S.wish.speed = 1.1; for (let i = 0; i < 1200; i++) S.step(1 / 120); S.wish.speed = 7; S.wish.urge = 1; S.wish.act = 'dash'; const x0 = [...S.com]; let d = 0, o = [], k = 0; for (let i = 0; i < 1200; i++) { S.step(1 / 120); d = Math.hypot(S.com[0] - x0[0], S.com[2] - x0[2]) / len; if (d > [.5, 1, 1.5, 2, 3][k]) { o.push(`${[.5, 1, 1.5, 2, 3][k]} L: ${S.v.toFixed(1)} m/s at ${(i / 120).toFixed(1)} s`); k++; } } console.log(len, 'm', o.join(', ')); }

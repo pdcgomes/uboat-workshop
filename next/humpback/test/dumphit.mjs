@@ -1,0 +1,3 @@
+// 12 frames over the two seconds round the hit: node test/dumphit.mjs seed out.json [from -.8] [to 1.2] [n 12]   ROOT=dir: another copy
+import fs from 'fs'; import { leap, K } from './leaprun.mjs'; import { facts } from './sum.mjs'; const [, , seed, out, a = -.8, b = 1.2, n = 12] = process.argv, R = leap(+seed), { iB } = facts(R), o = [];
+for (let i = 0; i < +n; i++) { const t = +a + (b - a) * i / (n - 1), q = R[iB + Math.round(t / R.dt)]; if (q) o.push({ t, P: [...q.P], Q: [...q.Q], F: [...q.F], m: q.m }); } fs.writeFileSync(out, JSON.stringify({ L: R.L, outline: K.outline, flip: { at: K.flippers.at, span: K.flippers.span, chord: K.flippers.chord }, fluke: K.flukes.span, frames: o }));
