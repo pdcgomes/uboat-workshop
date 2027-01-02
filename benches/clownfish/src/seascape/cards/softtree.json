@@ -1,0 +1,6 @@
+{ "id": "softtree", "name": "Soft tree", "species": "Dendronephthya", "engine": "tree", "skin": "tree",
+  "age": { "min": 1, "start": 2.2, "max": 4, "unit": "years" },
+  "growth": { "speed": 0.13 },
+  "colour": { "far": [1.14, 1.45], "main": [0.62, 0.115, 0.165], "second": [0.60, 0.20, 0.09], "pale": [0.80, 0.42, 0.40], "deep": [0.20, 0.03, 0.05], "stem": [0.62, 0.50, 0.47], "tints": [[1, 1, 1], [1.05, 1.9, 0.6], [0.72, 0.62, 1.7], [1.1, 2.6, 2.3]] },
+  "check": { "height": { "range": [10, null, 67], "unit": "cm", "say": "Height", "src": "forms.json dendro_australis: largest 32 to 67; w_hemprichi: to 70; least: guess" } },
+  "guesses": ["all of the shape: no open picture was found", "speed of growth", "colours after forms.json (pink, orange, clear trunk)"] }

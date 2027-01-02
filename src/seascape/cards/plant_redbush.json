@@ -1,0 +1,97 @@
+{
+ "id": "redbush",
+ "name": "Short red bush weed",
+ "form": "twigs",
+ "growth": {
+  "stems": 16,
+  "thin": 0.022,
+  "twig": 0.28,
+  "spread": 0.85
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.05,
+  0.15
+ ],
+ "colours": [
+  [
+   0.56,
+   0.15,
+   0.05
+  ],
+  [
+   0.5,
+   0.13,
+   0.07
+  ],
+  [
+   0.62,
+   0.3,
+   0.08
+  ],
+  [
+   0.58,
+   0.2,
+   0.16
+  ]
+ ],
+ "pale": [
+  0.95,
+  0.5,
+  0.46
+ ],
+ "stem": [
+  0.3,
+  0.1,
+  0.1
+ ],
+ "skin": 1,
+ "wrap": 0.5,
+ "water": {
+  "limp": 0.725,
+  "hold": 0.242,
+  "lag": 0.24,
+  "shake": 0.042,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.15,
+   0.3,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   95,
+   130
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 1.8,
+ "patch": 1.3,
+ "apart": 0.4,
+ "lean": 0.6,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.55,
+ "foot": 0.2
+}

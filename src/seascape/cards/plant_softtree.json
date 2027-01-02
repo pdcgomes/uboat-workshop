@@ -1,0 +1,116 @@
+{
+  "id": "softtree",
+  "name": "Soft coral tree",
+  "form": "tree",
+  "growth": {
+    "branches": 7
+  },
+  "seeds": [
+    1,
+    2,
+    4
+  ],
+  "size": [
+    0.12,
+    0.38
+  ],
+  "colours": [
+    [
+      0.7,
+      0.2,
+      0.44
+    ],
+    [
+      0.78,
+      0.17,
+      0.26
+    ],
+    [
+      0.84,
+      0.26,
+      0.08
+    ],
+    [
+      0.72,
+      0.22,
+      0.4
+    ],
+    [
+      0.8,
+      0.24,
+      0.36
+    ],
+    [
+      0.6,
+      0.24,
+      0.48
+    ]
+  ],
+  "pale": [
+    0.98,
+    0.76,
+    0.7
+  ],
+  "stem": [
+    0.66,
+    0.4,
+    0.42
+  ],
+  "skin": 5,
+  "wrap": 0.7,
+  "water": {
+    "limp": 0.40,
+    "hold": 0.352,
+    "lag": 0.35,
+    "shake": 0.035,
+    "trunk": 0.30,
+    "pulse": 0,
+    "curl": 0.25
+  },
+  "like": {
+    "open": [
+      0.02,
+      0.08,
+      0.5,
+      0.85
+    ],
+    "slope": [
+      14,
+      34,
+      150,
+      178
+    ],
+    "high": [
+      -9,
+      -8,
+      8,
+      9
+    ],
+    "deep": [
+      0,
+      1,
+      30,
+      40
+    ]
+  },
+  "share": 0.6,
+  "patch": 2.8,
+  "apart": 0.55,
+  "lean": 0.85,
+  "src": {
+    "size": "science.md 5; plants_science.md",
+    "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+  },
+  "wide": 0.45,
+  "foot": 0.12,
+  "kin": 4,
+  "sag": 0.5,
+  "root": [
+    0.225,
+    0.112,
+    0
+  ],
+  "few": 0.72,
+  "join": [0.118, 0.10],
+  "spread": [0.082, 2.9]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "mysid",
+ "name": "Mysids",
+ "note": "Glassy shrimplets of less than a centimetre that hang in a loose cloud before a hole or under a ledge, heads into the current, and part for the diver. Metres, seconds.",
+ "src": {
+  "size": "reef species of Mysidium: grown 3 to 9 mm; one species 3.2 to 6.3 mm (species description, search text)",
+  "home": "by day over, round and between blocks of rock and coral and at the mouths of caves, 0 to 35 m deep; back at the very same place each morning, 77 of 100 marked ones (two papers, search text)",
+  "a_litre": "13 to 571 on a litre in swarms of another genus (search text); here the loose end of that",
+  "speed": "fast swimming 2 to 12 body lengths a second, and hovering and slow swimming beside it (film of Americamysis, search text)",
+  "flip": "for krill 57 cm a second (search text); here less, a guess",
+  "facing, darts, reach, beat": "guesses; divers' pictures show them all facing one way",
+  "share": "guess: how many of the holes and ledges have a cloud",
+  "tones": "guess: field pictures show them pale to reddish with black eyes; drawn a little more solid than life so that the cloud can be seen"
+ },
+ "share": {
+  "hole": 0.42,
+  "roof": 0.34
+ },
+ "size": [
+  0.0055,
+  0.009
+ ],
+ "a_litre": 75,
+ "many": [
+  28,
+  150
+ ],
+ "apart": 0.011,
+ "ball": 0.11,
+ "awake": 3.6,
+ "clouds": 4,
+ "speed": 0.045,
+ "flip": 0.26,
+ "keeps": [
+  0.2,
+  0.42
+ ],
+ "darts": [
+  0.7,
+  3.2
+ ],
+ "dart": 0.012,
+ "beat": 6,
+ "tones": [
+  {
+   "name": "glass, reddish",
+   "a": [
+    0.62,
+    0.36,
+    0.22
+   ],
+   "b": [
+    0.46,
+    0.2,
+    0.12
+   ],
+   "solid": 0.72,
+   "share": 3
+  },
+  {
+   "name": "glass, brown",
+   "a": [
+    0.34,
+    0.22,
+    0.13
+   ],
+   "b": [
+    0.24,
+    0.15,
+    0.09
+   ],
+   "solid": 0.8,
+   "share": 1.5
+  },
+  {
+   "name": "glass, pale",
+   "a": [
+    0.75,
+    0.68,
+    0.58
+   ],
+   "b": [
+    0.62,
+    0.48,
+    0.36
+   ],
+   "solid": 0.6,
+   "share": 1.5
+  }
+ ]
+}

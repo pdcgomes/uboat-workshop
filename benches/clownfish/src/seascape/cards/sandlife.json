@@ -1,0 +1,28 @@
+{
+ "id": "sandlife",
+ "name": "Animals of the open sand",
+ "note": "Shrimp gobies with their pistol shrimps, small sand gobies, worms in tubes, hoppers and hermit crabs on loose sand. Metres, seconds.",
+ "src": {
+  "pair": "Alpheus shrimps and Amblyeleotris gobies share a burrow: the shrimp digs and carries, nearly blind, one feeler on the fish; the fish stands at the mouth and warns with flicks of its tail felt through the feeler (reviews of the partnership, search extracts). Amblyeleotris diagonalis, A. aurora and A. latifasciata are listed for the Andaman Sea, from 5 or 6 m to 40 m (FishBase, search extract)",
+  "order": "a flick of the tail, then the shrimp goes in, then the fish, head first; the fish looks out first, the shrimp follows (search extracts; one source has it the other way round for one kind)",
+  "out": "the shrimp was outside for about half of the time its fish was (54 % for Alpheus rapax, search extract)",
+  "stay": "fish stay down for up to 7 and 20 minutes in two studies. Here 14 to 40 s: a choice, nobody waits so long before a picture",
+  "reach": "how near they let a diver come: guess, no figure found. The order asks for shy before fast and near",
+  "sandgoby": "Istigobius decoratus: sand and rubble between corals, 1 to 25 m, more often 5 to 12 m, mostly alone, 9 cm on average, eats small animals of the bottom (search extracts). A record for the Andaman Sea itself was not confirmed. Garden eels were left out: usually below 15 m on open slopes with a current of 10 to 20 cm/s; this place is 5 to 8 m deep, sheltered, with 9 cm/s",
+  "tubes": "worms with two long feelers in sand tubes, worms with many threads laid out over the sand: general knowledge; how many, how large: guess",
+  "hopper": "small crustaceans on sand: general knowledge; how many: guess",
+  "hermit": "hermit crabs as on the rock (life_crab.json); how many on sand: guess"
+ },
+ "pair": { "share": 0.84, "awake": 7.5, "clear": 0.17,
+  "shrimp": [0.032, 0.042], "tones": [ { "name": "cream, red-brown bands", "a": [0.66, 0.58, 0.44], "b": [0.31, 0.17, 0.11], "claw": [0.50, 0.34, 0.24], "leg": [0.60, 0.50, 0.36], "share": 3 }, { "name": "white, yellow and red", "a": [0.74, 0.68, 0.56], "b": [0.42, 0.13, 0.08], "claw": [0.58, 0.45, 0.22], "leg": [0.74, 0.62, 0.30], "share": 2 } ],
+  "slow": [0.05, 0.33], "fast": [0.40, 1.15], "warn": 1.45, "warns": 0.35,
+  "bolt": 0.42, "dive": 0.24, "stay": [14, 40], "head": [2.5, 7], "half": [2, 6], "follow": [4, 12],
+  "inside": [2.5, 8], "carry": 0.030, "back": 0.046, "out": [0.055, 0.095], "dump": 0.7, "rests": [0.6, 4] },
+ "sitter": { "cell": 0.95, "share": 0.55, "awake": 6.5, "most": 26, "range": [0.14, 0.42], "far": [0.5, 0.9], "sits": [2.5, 9], "hop": 0.28, "dart": 1.5, "slow": [0.05, 0.24], "fast": [0.40, 0.85], "nibble": 0.4 },
+ "cast": { "awake": 1.5, "string": 0.0021 },
+ "tube": { "awake": 0.85, "slow": [0.04, 0.06], "fast": [0.30, 0.30], "stay": [5, 16] },
+ "threads": { "awake": 1.2, "share": 0.5, "each": [5, 9], "long": [0.02, 0.05] },
+ "hopper": { "cell": 0.15, "share": 0.72, "awake": 0.95, "size": [0.0022, 0.0040], "tones": [ { "a": [0.30, 0.24, 0.15], "b": [0.52, 0.46, 0.34], "share": 3 }, { "a": [0.50, 0.30, 0.18], "b": [0.62, 0.55, 0.44], "share": 1 } ] },
+ "hermit": { "cell": 0.42, "share": 0.42, "awake": 1.6 },
+ "guesses": ["how many of each", "how near they let a diver come", "size and colour of the shrimp", "all speeds of small animals"]
+}

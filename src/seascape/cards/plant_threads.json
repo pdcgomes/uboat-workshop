@@ -1,0 +1,102 @@
+{
+ "id": "threads",
+ "name": "Long turf",
+ "form": "threads",
+ "growth": {
+  "patch": 0.8,
+  "thin": 0.05
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.05,
+  0.13
+ ],
+ "colours": [
+  [
+   0.42,
+   0.31,
+   0.08
+  ],
+  [
+   0.27,
+   0.29,
+   0.07
+  ],
+  [
+   0.48,
+   0.27,
+   0.09
+  ],
+  [
+   0.52,
+   0.18,
+   0.15
+  ],
+  [
+   0.36,
+   0.33,
+   0.12
+  ]
+ ],
+ "pale": [
+  0.62,
+  0.54,
+  0.26
+ ],
+ "stem": [
+  0.2,
+  0.2,
+  0.1
+ ],
+ "skin": 1,
+ "wrap": 0.5,
+ "water": {
+  "limp": 0.746,
+  "hold": 0.176,
+  "lag": 0.24,
+  "shake": 0.049,
+  "trunk": 0,
+  "pulse": 0
+ },
+ "like": {
+  "open": [
+   0.2,
+   0.4,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   80,
+   110
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 2.6,
+ "patch": 1.2,
+ "apart": 0.72,
+ "lean": 0.8,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "filler": 1.0,
+ "wide": 0.95,
+ "foot": 0.6,
+ "kin": 2
+}

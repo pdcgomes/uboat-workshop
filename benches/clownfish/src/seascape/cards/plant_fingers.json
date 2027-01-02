@@ -1,0 +1,113 @@
+{
+ "id": "fingers",
+ "name": "Finger leather coral",
+ "form": "fingers",
+ "growth": {
+  "fingers": 17,
+  "thick": 0.048
+ },
+ "seeds": [
+  1,
+  2,
+  5
+ ],
+ "size": [
+  0.07,
+  0.24
+ ],
+ "colours": [
+  [
+   0.54,
+   0.41,
+   0.18
+  ],
+  [
+   0.43,
+   0.45,
+   0.16
+  ],
+  [
+   0.56,
+   0.39,
+   0.27
+  ],
+  [
+   0.41,
+   0.31,
+   0.35
+  ],
+  [
+   0.36,
+   0.28,
+   0.11
+  ],
+  [
+   0.6,
+   0.48,
+   0.27
+  ]
+ ],
+ "pale": [
+  0.86,
+  0.77,
+  0.5
+ ],
+ "stem": [
+  0.62,
+  0.54,
+  0.42
+ ],
+ "skin": 4,
+ "wrap": 0.35,
+ "water": {
+  "limp": 1.0,
+  "hold": 0.28,
+  "lag": 0.3,
+  "shake": 0.017,
+  "trunk": 0.06,
+  "pulse": 0,
+  "curl": 0.12
+ },
+ "like": {
+  "open": [
+   0.22,
+   0.38,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   84,
+   112
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 2.0,
+ "patch": 2.6,
+ "apart": 0.3,
+ "lean": 0.5,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.6,
+ "foot": 0.36,
+ "kin": 11,
+ "vary": 0.08,
+ "rings": 1,
+ "root": [
+  0.08,
+  0.11
+ ]
+}

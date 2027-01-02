@@ -1,0 +1,167 @@
+{
+ "id": "specks",
+ "name": "Amphipods and copepods",
+ "note": "The smallest that can still be seen: amphipods that cling to the weed, crawl a little and dart to the next place; copepods that hop and sink a finger's breadth above. All lengths in metres, times in seconds.",
+ "sites": 380,
+ "src": {
+  "sites": "places with a few animals each, on a square metre of rock. A vacuum count on an inshore reef of the Great Barrier Reef gives 2025 harpacticoid copepods on 100 square centimetres of weed (Kramer, Bellwood and Bellwood, read in a search text): some 200,000 on a square metre, mostly too small to see. The few hundred here are the largest of them",
+  "amphipod.size": "2.4 to 6 mm: the larger half of the small reef kinds, general knowledge; mean of all crustaceans in the weed 0.79 mm (Kramer, thesis, search text)",
+  "amphipod.speed": "a beach hopper swims 5 to 6 cm a second (Vogel, search text), some ten body lengths; taken over for a body of 3 mm. That a flip of the tail starts it and the legs carry on: same paper",
+  "amphipod.sits, crawls, reach": "guesses",
+  "copepod.size": "the largest of them; 0.9 to 1.8 mm, general knowledge",
+  "copepod.hop": "one stroke 17 ms, up to 27 mm a second (cyclopoid copepod, high speed film, search text): 0.3 to 0.5 mm. Several strokes in a row make the hop one sees; the length of the row is a guess",
+  "copepod.flee": "20 to 100 cm a second for a moment (search text); here 20",
+  "copepod.sink": "guess",
+  "tones": "general knowledge of reef amphipods: straw, red brown, olive and glassy ones. Paler ones were easier to see and looked like crumbs of chalk"
+ },
+ "awake": 0.7,
+ "ball": 0.026,
+ "high": [
+  0.01,
+  0.022
+ ],
+ "amphipod": {
+  "each": [
+   1,
+   5
+  ],
+  "size": [
+   0.0024,
+   0.0062
+  ],
+  "speed": [
+   0.028,
+   0.055
+  ],
+  "sits": [
+   0.5,
+   4.5
+  ],
+  "crawls": 0.0025,
+  "perch": 0.0022,
+  "wide": 0.026,
+  "reach": [
+   0.1,
+   0.25
+  ],
+  "legs": 7,
+  "tones": [
+   {
+    "name": "straw",
+    "a": [
+     0.46,
+     0.37,
+     0.19
+    ],
+    "b": [
+     0.58,
+     0.49,
+     0.31
+    ],
+    "solid": 0.75,
+    "share": 3
+   },
+   {
+    "name": "red brown",
+    "a": [
+     0.55,
+     0.14,
+     0.05
+    ],
+    "b": [
+     0.74,
+     0.42,
+     0.24
+    ],
+    "solid": 0.9,
+    "share": 3.5
+   },
+   {
+    "name": "pale, glassy",
+    "a": [
+     0.42,
+     0.38,
+     0.29
+    ],
+    "b": [
+     0.5,
+     0.46,
+     0.36
+    ],
+    "solid": 0.55,
+    "share": 2
+   },
+   {
+    "name": "olive",
+    "a": [
+     0.07,
+     0.07,
+     0.03
+    ],
+    "b": [
+     0.3,
+     0.26,
+     0.1
+    ],
+    "solid": 0.95,
+    "share": 2.2
+   }
+  ]
+ },
+ "copepod": {
+  "each": [
+   2,
+   7
+  ],
+  "size": [
+   0.0009,
+   0.0018
+  ],
+  "strokes": [
+   2,
+   7
+  ],
+  "beat": 0.055,
+  "stroke": 0.0005,
+  "waits": [
+   0.15,
+   1.3
+  ],
+  "sink": 0.0012,
+  "flee": 0.2,
+  "reach": [
+   0.09,
+   0.22
+  ],
+  "tones": [
+   {
+    "a": [
+     0.52,
+     0.45,
+     0.36
+    ],
+    "b": [
+     0.55,
+     0.38,
+     0.23
+    ],
+    "solid": 0.7,
+    "share": 3
+   },
+   {
+    "a": [
+     0.7,
+     0.28,
+     0.1
+    ],
+    "b": [
+     0.7,
+     0.45,
+     0.28
+    ],
+    "solid": 0.9,
+    "share": 1.5
+   }
+  ]
+ }
+}

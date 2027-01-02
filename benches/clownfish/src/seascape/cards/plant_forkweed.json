@@ -1,0 +1,93 @@
+{
+ "id": "forkweed",
+ "name": "Low forked weed",
+ "form": "bands",
+ "growth": {
+  "stems": 11,
+  "wide": 0.05,
+  "open": 0.55
+ },
+ "seeds": [
+  1,
+  2,
+  4
+ ],
+ "size": [
+  0.022,
+  0.045
+ ],
+ "colours": [
+  [
+   0.22,
+   0.16,
+   0.06
+  ],
+  [
+   0.2,
+   0.18,
+   0.06
+  ],
+  [
+   0.17,
+   0.19,
+   0.1
+  ]
+ ],
+ "pale": [
+  0.34,
+  0.28,
+  0.13
+ ],
+ "stem": [
+  0.3,
+  0.25,
+  0.1
+ ],
+ "skin": 1,
+ "wrap": 0.45,
+ "water": {
+  "limp": 0.72,
+  "hold": 0.198,
+  "lag": 0.46,
+  "shake": 0.056,
+  "trunk": 0,
+  "pulse": 0,
+  "curl": 0.7
+ },
+ "like": {
+  "open": [
+   0.35,
+   0.5,
+   1,
+   1.1
+  ],
+  "slope": [
+   -1,
+   0,
+   70,
+   100
+  ],
+  "high": [
+   -9,
+   -8,
+   8,
+   9
+  ],
+  "deep": [
+   0,
+   1,
+   30,
+   40
+  ]
+ },
+ "share": 0.12,
+ "patch": 1.4,
+ "apart": 0.5,
+ "lean": 0.5,
+ "src": {
+  "note": "How it bends (limp, hold, lag, shake) is a guess set so that the tip travels as far as the water allows; see plants_science.md"
+ },
+ "wide": 0.6,
+ "foot": 0.16,
+ "kin": 3
+}
