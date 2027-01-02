@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench: joints that give, and the legs as they were at first. Hoses in progress.",
-  "updated": "2027-01-02T10:17:58+00:00",
+  "status": "On hold until the animals are done. Only the hoses are being finished. The bench stays as it is.",
+  "updated": "2027-01-02T10:20:51+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -172,6 +172,13 @@
       "id": "computer",
       "step": "Dive computer with a published decompression model",
       "status": "not started"
+    },
+    {
+      "id": "buddy",
+      "step": "A buddy on the reef",
+      "doneWhen": "The diver follows the visitor round the reef, keeps clear of coral and rock, and the phone stays smooth",
+      "status": "not started",
+      "note": "The owner's idea; waits for a go-ahead"
     }
   ],
   "decisions": [
@@ -269,6 +276,12 @@
       "at": "2027-01-02T10:17:58+00:00",
       "decision": "The legs stay as they were before the new knees",
       "why": "They worked well; the new knee stuck out too much",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:20:51+00:00",
+      "decision": "The diver waits until the animals are done; only the hoses are finished now",
+      "why": "The diver needs close attention to detail, and there is no time for that now",
       "by": "Owner"
     }
   ],
@@ -381,6 +394,11 @@
     {
       "at": "2027-01-02T10:17:58+00:00",
       "text": "The second try at the knee is taken back: it stuck out too much. The first legs are on the bench again.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:20:51+00:00",
+      "text": "Work on the diver is on hold, except the hoses. Idea noted: the diver as a buddy on the reef, following the visitor.",
       "who": "Workshop"
     }
   ],
