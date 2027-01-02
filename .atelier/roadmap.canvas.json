@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T14:59:15+00:00",
+ "updated": "2027-01-02T15:21:14+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4184,6 +4184,10 @@
   {
    "at": "2027-01-02T14:59:15+00:00",
    "text": "Great white: the heavier learned bite is on the bench. A whole bite now takes 1.05 s instead of 0.77, and afterwards the shark glides instead of swimming straight on. 24 of 24 attacks on a fish reach it. Known faults: a curious shark still comes in too fast and a furious one too slowly, and the nose dips by some 9 degrees after a bite without a fish. Waiting for a verdict on weight and speed."
+  },
+  {
+   "at": "2027-01-02T15:21:14+00:00",
+   "text": "Great white: the black line between lip and gum, seen by the user, is gone; the lip now goes over into the gum as in the photographs. Found on the way: tiny black dots on the skin, a known phone fault whose guard had never been run on the animals (119 places, now guarded on the bench; the app itself gets it at the next merge), and glitter on the floor of the mouth."
   }
  ]
 }
