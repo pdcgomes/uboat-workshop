@@ -58,11 +58,13 @@ export const CARDS = {
     density: 1031, // kg/m3 [est, found with this body]: it sinks slowly when it stops (Nakamura 2011, from an extract); at 1040 the fins cannot carry it at its measured pace: it sinks, nose up
     keel: .005, // [est]: a deep belly and a large liver high up
     late: true, // the braking of fins and body is taken at the end of each step (tree.js)
+    jaw: { hinge: [.094, -.0295], len: .048, wide: .088, thick: .032, mass: .2, gape: 55, close: 800, open: .17, rise: .18, quick: 110, calm: 95, teeth: .85, grip: 3 }, // [photographs and film: 40 to 60 degrees, held; opens in about .6 s, shuts in .5; close: est]
+    eye: { level: .8, most: 26, beat: 1.5, damp: .42, sway: .20, lid: { shut: .13, open: .42 } }, // [film]: the ball keeps level while the head tips (level: how much of the tilt it takes back, most: degrees), late and with a little swing, like a compass in its bowl (beat: swings a second, damp: 1 would be none), and looks back against the sway of the head; lid: seconds the third eyelid takes
     outline: [[0, .001, .0035, 0], [.012, .0168, .0418, .0028], [.027, .0227, .0502, .0045], [.058, .0412, .0563, -.0012], [.1, .0582, .0622, -.0042], [.16, .07, .067, -.001], [.2, .0755, .069, .001], [.27, .0807, .0703, .0032], [.3, .0827, .0704, .0042], [.38, .0825, .0669, .0042], [.46, .0725, .0576, .0019], [.54, .0554, .044, -.0002], [.62, .0384, .0301, -.0019], [.7, .0262, .0196, -.0022], [.77, .0187, .0151, .0002], [.83, .0178, .012, .010]], // [form, fromform.js]: 457 kg at 3.8 m; the mean of catches is 370, full females weigh up to half as much again
     // all [est]: stiff in front, more supple than the great white from the back fin on
     spine: [
       { name: 'skull', at: 0 },
-      { name: 'gills', at: .14, side: 7, up: 4, twist: 3, firm: 4, lift: 25 },
+      { name: 'gills', at: .14, side: 7, up: 4, twist: 3, firm: 4, lift: 25, liftBy: 3 }, // lift: 15 to 25 degrees with the mouth wide open [film, photographs]
       { name: 'chest', at: .24, side: 4.5, up: 3, twist: 3, firm: 2 },
       { name: 'fore', at: .34, side: 5, up: 3, twist: 3, firm: 1 },
       { name: 'mid', at: .44, side: 6, up: 3, twist: 3, firm: .9 },
