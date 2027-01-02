@@ -14,6 +14,7 @@ import { circles } from './mirror.js';
 import { Director } from './director.js';
 import { SharkVisit } from './shark.js';
 import './sharks.js';
+import './tiger.js';
 import { JellyVisit } from './jelly.js';
 import { BirdVisit } from './birds.js';
 import { DolphinVisit, WhaleVisit } from './pod.js';
@@ -27,6 +28,7 @@ const ball = new THREE.Sphere(), cam0 = new THREE.PerspectiveCamera();
 export const SPECIES = {
   blueShark: { label: 'Blue shark', make: (l, n, o) => new SharkVisit(l, n, o) },
   greatWhite: { label: 'Great white shark', make: (l, n, o) => new SharkVisit(l, n, o) },
+  tigerShark: { label: 'Tiger shark', make: (l, n, o) => new SharkVisit(l, n, o) },
   scallopedHammerhead: { label: 'Scalloped hammerheads', make: (l, n, o) => new SharkVisit(l, n, o) },
   smoothHammerhead: { label: 'Smooth hammerhead', make: (l, n, o) => new SharkVisit(l, n, o) },
   pelagia: { label: 'Mauve stinger', make: (l, n, o) => new JellyVisit(l, n, o) },
@@ -45,7 +47,7 @@ export const SPECIES = {
   remora: { label: 'Remora', make: (l, n, o) => new LittleVisit(l, n, o) }, pilotFish: { label: 'Pilot fish', make: (l, n, o) => new LittleVisit(l, n, o) },
 };
 /** Animals that remoras and pilot fish go with, so far: the sharks. */
-const HOSTS = new Set(['blueShark', 'greatWhite', 'scallopedHammerhead', 'smoothHammerhead']);
+const HOSTS = new Set(['blueShark', 'greatWhite', 'tigerShark', 'scallopedHammerhead', 'smoothHammerhead']);
 /** Turns a place or direction about the vertical the way a heading counts: by a, the bow (1, 0, 0) goes to (cos a, 0, -sin a). */
 export function rotY(v, a) { const c = Math.cos(a), s = Math.sin(a), x = v.x; v.x = x * c + v.z * s; v.z = -x * s + v.z * c; return v; }
 export class Life {

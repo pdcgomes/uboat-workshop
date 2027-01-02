@@ -12,7 +12,7 @@ export const STEP = 1 / 60, KEEP = 36 * 60, N = 20; // seconds a step; frames ke
 const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, lerp = (a, b, t) => a + (b - a) * t;
 
 /** fam: how it is built. whale: spine bends up and down, two flippers; shark: spine bends sideways, four fins; fish: a spine worked out from the shoal's own formula; jelly: bell and threads; little: a small fish with a spine; bird: a stiff body, two wings and two legs (bird.js). */
-export const FAMILY = { blueShark: 'shark', greatWhite: 'shark', scallopedHammerhead: 'shark', smoothHammerhead: 'shark', dolphin: 'whale', porpoise: 'whale', pilotWhale: 'whale', spermWhale: 'whale', humpback: 'whale', finWhale: 'whale', mackerel: 'fish', bluefin: 'fish', remora: 'little', pilotFish: 'little', pelagia: 'jelly', compass: 'jelly', fulmar: 'bird', shearwater: 'bird', petrel: 'bird' };
+export const FAMILY = { blueShark: 'shark', greatWhite: 'shark', tigerShark: 'shark', scallopedHammerhead: 'shark', smoothHammerhead: 'shark', dolphin: 'whale', porpoise: 'whale', pilotWhale: 'whale', spermWhale: 'whale', humpback: 'whale', finWhale: 'whale', mackerel: 'fish', bluefin: 'fish', remora: 'little', pilotFish: 'little', pelagia: 'jelly', compass: 'jelly', fulmar: 'bird', shearwater: 'bird', petrel: 'bird' };
 const ONE = { scallopedHammerhead: 'Scalloped hammerhead', mackerel: 'Mackerel' }; // one of them here, not the group
 
 /** What it can be made to do. free: it goes its own way as in the main scene; still: it keeps its course and only does this. */
@@ -25,7 +25,7 @@ const ACTS = {
   learnt: { label: 'Bite, learned', say: 'Nobody wrote this bite. It swims along, notices a tuna somewhere ahead and takes it its own way, as it has learned to with its own weight and muscles. Its mood differs each time, from curious to furious.', only: 'greatWhite' },
   dive: { label: 'Go down, come up', say: 'Down for fifteen seconds, then up again, under water.', fam: 'whale shark' },
   free: { label: 'By itself', say: 'It goes where it likes, as in the main scene.', fam: 'whale shark fish little' },
-  company: { label: 'With company', say: 'Remoras hold on to its skin and now and then change their place; pilot fish keep station round it. It turns left, then right.', only: 'greatWhite blueShark scallopedHammerhead smoothHammerhead' },
+  company: { label: 'With company', say: 'Remoras hold on to its skin and now and then change their place; pilot fish keep station round it. It turns left, then right.', only: 'greatWhite tigerShark blueShark scallopedHammerhead smoothHammerhead' },
   learntfree: { label: 'Bite, learned, no fish', say: 'The learned bite by itself, to compare with Bite: it snaps at nothing, again and again, to the left and to the right in turn. Each one comes out a little different.', only: 'greatWhite' },
   bite: { label: 'Bite', say: 'On the spot, level, on one heading: every four seconds a bite, about one second long, to the left and to the right in turn. After each it comes back to its line.', only: 'greatWhite' },
   bitefree: { label: 'Bite, swimming on', say: 'The same bites without a line to keep to: every bite turns it aside, and it swims on from there.', only: 'greatWhite' },
