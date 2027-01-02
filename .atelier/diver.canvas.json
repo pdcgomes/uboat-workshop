@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench: joints that give. Knees and calves are back as they were: the new ones looked worse. They are made again, against real legs. Hoses in work.",
-  "updated": "2027-01-02T10:04:04+00:00",
+  "status": "On the bench: joints that give, knees and calves as they were. A new bent knee is ready as pictures and waits for the owner's word. Hoses in progress.",
+  "updated": "2027-01-02T10:14:44+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -83,6 +83,12 @@
       "title": "Compare the movement with and without Fluid",
       "detail": "Page Move, button Fluid: turn, frog kick, Head up, with it and without.",
       "unblocks": "The next step on fluid movement"
+    },
+    {
+      "id": "see-knee",
+      "title": "Look at the new bent knee",
+      "detail": "Five pairs of pictures, now and new: at rest, from behind, turning, flutter kick, bare leg.",
+      "unblocks": "The new knee on the bench"
     }
   ],
   "plan": [
@@ -142,7 +148,7 @@
       "step": "Muscle shape in skin and suit",
       "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
       "status": "in progress",
-      "note": "First try at knee and calf taken back"
+      "note": "First try at the knee taken back; the second waits for the owner's word"
     },
     {
       "id": "mind",
@@ -340,6 +346,11 @@
     {
       "at": "2027-01-02T10:04:04+00:00",
       "text": "The new knees and calves are taken back: the owner found them much worse and nothing like a real calf.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:14:44+00:00",
+      "text": "Second try at the bent knee, off the bench: calf and back of the thigh stay full down to one crease, the kneecap is flatter, the calf's shade no longer has a jagged edge. Shown as pictures first.",
       "who": "Workshop"
     }
   ],
