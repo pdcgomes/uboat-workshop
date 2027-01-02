@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T17:49:53+00:00",
+ "updated": "2027-01-02T19:00:31+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2024,6 +2024,12 @@
    "decision": "The eye becomes a body of its own in the head: kept level by a soft damped pull, with a little lag and sway; fine tuning after the core is built",
    "why": "Seen in film: the eye seems to stay level like a compass card in liquid. Not proven by the clips, so it stays subtle",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-02T19:00:31+00:00",
+   "decision": "Computer-made clips are not used to study how an animal looks or moves.",
+   "why": "One of the clips found carried an AI label: nothing can be learnt from it about the real animal.",
+   "by": "you"
   }
  ],
  "log": [
@@ -4262,6 +4268,10 @@
   {
    "at": "2027-01-02T17:49:53+00:00",
    "text": "Tiger shark behaviour researched (research/animals/sheets/tiger_hunt.md): patient, creeps close, misses often and returns, small bursts; the third eyelid shuts from below in .13 s, about .1 s before the jaws part."
+  },
+  {
+   "at": "2027-01-02T19:00:31+00:00",
+   "text": "Tiger shark: stripes redrawn and accepted as decent. It now opens its mouth (gill arches in the throat, notched teeth, skin folds above the lip), a white third eyelid covers the eye just before, and the eye keeps level, a little late, like a compass. New button on the Animal bench: Open the mouth. Next: the gill slits open with the mouth, then bite training."
   }
  ]
 }
