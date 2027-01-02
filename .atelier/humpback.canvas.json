@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
- "status": "The air under water is on the bench, worked out from the body's own movement. Next: the skirt and the second fountain as general rules.",
- "updated": "2027-01-02T11:27:53+00:00",
+ "status": "The whale first. Leap, its water and its air, and everyday swimming are on the bench. Next: half leaps, resting and the look.",
+ "updated": "2027-01-02T11:48:29+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -40,14 +40,15 @@
    "id": "cruise",
    "step": "Everyday swimming without a seam",
    "doneWhen": "Five minutes watched and nothing in it can be foretold; real stillness in the glide",
-   "status": "in progress"
+   "status": "in progress",
+   "note": "On the bench under Breathe: it glides, changes pace and depth, and moves its flippers by itself. Before, it blew like a clock and held them still"
   },
   {
    "id": "air",
    "step": "Air under water from the shared physics, then the blow",
    "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
    "status": "in progress",
-   "note": "Cloud on the bench for every animal with a body. To come: foam where it rises, the boil, the blow, and the same in the main sea"
+   "note": "Cloud, and the foam it makes where it comes up, on the bench. To come: the blow, and the same in the main sea"
   },
   {
    "id": "shared",
@@ -62,7 +63,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Weak still: fountain too round, hard-edged white on the surface; a leaping dolphin drags a band of splash along under it. Speed on a phone not measured yet"
+   "note": "Torn crest, lace instead of hard-edged white, wisps instead of round puffs. Speed on a phone not measured yet"
   },
   {
    "id": "half",
@@ -97,6 +98,11 @@
    "at": "2027-01-02T10:16:06+00:00",
    "decision": "Water and air respond to a body's real shape and movement; nothing is made for one animal or one movement",
    "why": "Crafting every detail per animal does not scale. What is unique to an animal is how it is built and how it moves"
+  },
+  {
+   "at": "2027-01-02T11:48:29+00:00",
+   "decision": "Finish the whale first",
+   "why": "Asked for. The shared laws stay shared; dolphin and boat are looked at afterwards"
   }
  ],
  "log": [
@@ -123,6 +129,10 @@
   {
    "at": "2027-01-02T11:27:53+00:00",
    "text": "Air under water drawn: it goes in behind the body as the hollow closes, and is carried down with it. 3 m³ for the whale's leap, 11 litres for a dolphin's, neither set by hand."
+  },
+  {
+   "at": "2027-01-02T11:48:29+00:00",
+   "text": "Everyday swimming: glides of 3 to 10 seconds, uneven breaths, flippers that trim and now and then make one large slow movement."
   }
  ]
 }

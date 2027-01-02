@@ -19,6 +19,7 @@ function near(E, B) { const H = E.hull, p = B.pos, v = B.vel, d = H.dist(p, n) -
 export function will(V, S, E, dt, y = null) {
   const B = S.body, R = B.rig, K = B.K, W = R.wish, L = B.len, H = V.H, m = R.mode, most = Math.max(R.v, .5 * K.beat.v) / (K.turn.radius * L); S.vs = damp(S.vs ?? H.v, clamp(E.flow * .62, H.v, H.top || H.v), .15, dt);
   W.speed = clamp(B.wantV * K.beat.v / H.v, .7 * K.beat.v, 1.4 * K.beat.v); let turn = clamp(wrap(B.wantYaw - B.yaw) * .16, -most, most);
+  W.free = true; /* what it does by itself between two wishes is its own (rig.js, habits) */
   if (B.warm > 0) { W.act = 'cruise'; W.depth = E.level - B.pos.y; W.turn = 0; return; }
   if (y != null) { W.act = 'cruise'; W.depth = Math.max(.35 * L, E.level - y); W.turn = turn; return; }
   if (S.br) { W.act = 'leap'; W.wait = 0; W.side = S.br.side; if (S.br.ph < 3) turn = m === '' || m === 'run' ? clamp(wrap(B.hold - B.yaw) * .16, -most, most) : 0; W.turn = turn; return; } /* on its run up and in the air it holds its course */
