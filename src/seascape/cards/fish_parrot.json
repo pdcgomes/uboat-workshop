@@ -484,7 +484,14 @@
    ],
    "silver": 0.06,
    "scale": 21,
-   "full": 0.95
+   "full": 0.95,
+   "close": {
+    "note": "For the version seen from near. Rays IX,10 / III,9 / 14-16: the family (FAO species guide). Beak pale, teeth of each jaw grown together: the family. All sizes guessed from photographs.",
+    "beak": { "lip": 0.012, "long": 0.034, "gap": 0.0016, "out": 0.011, "wide": 0.022, "full": 0.76, "c": [0.74, 0.69, 0.56] },
+    "mouth": [-0.006, -0.12],
+    "rays": { "tail": 15, "back": [9, 10], "low": [3, 9], "arm": 15, "foot": 6 },
+    "cheekScales": 0.55
+   }
   },
   {
    "id": "green",
@@ -996,7 +1003,14 @@
    ],
    "silver": 0.06,
    "scale": 21,
-   "full": 0.95
+   "full": 0.95,
+   "close": {
+    "note": "For the version seen from near. Rays IX,10 / III,9 / 14-16: the family (FAO species guide). Beak pale, teeth of each jaw grown together: the family. All sizes guessed from photographs.",
+    "beak": { "lip": 0.012, "long": 0.034, "gap": 0.0016, "out": 0.011, "wide": 0.022, "full": 0.76, "c": [0.60, 0.70, 0.58] },
+    "mouth": [-0.006, -0.12],
+    "rays": { "tail": 15, "back": [9, 10], "low": [3, 9], "arm": 15, "foot": 6 },
+    "cheekScales": 0.55
+   }
   }
  ],
  "swim": {
