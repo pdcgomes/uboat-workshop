@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T09:19:39+00:00",
+ "updated": "2027-01-02T09:27:29+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -261,6 +261,11 @@
        "title": "One framework for all large animals: body, jaw, flesh, will, two bodies, water",
        "state": "doing",
        "note": "humpback and great white first; the blue shark then has to come from numbers alone"
+      },
+      {
+       "title": "Great white learns to snap, catch, hold and tear",
+       "state": "doing",
+       "note": "body and a clean border for the learner first; then training in very many tries, each one different"
       }
      ]
     },
@@ -1942,6 +1947,12 @@
    "at": "2027-01-02T09:16:05+00:00",
    "decision": "Animals have no separate modes of movement. One body and one rhythm; the will only changes what it wants and how badly. A small steady muscle for cruising, a large fast one for the snap.",
    "why": "A shark that cruises gently and snaps in an instant must not show a seam, and must not announce it. The same goes for whales between surface, glide and dive.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:27:29+00:00",
+   "decision": "The bite is not authored but learned: a small network asks the shark's muscles, trained in very many different tries in our own physics. First trial: snap to a point and take a drifting bait. It stays only if it is clearly better than a hand-made controller on the same body.",
+   "why": "A bite is the whole shark acting as one body. One perfected sequence will never feel right.",
    "by": "The user"
   }
  ],
@@ -4085,6 +4096,10 @@
   {
    "at": "2027-01-02T09:19:39+00:00",
    "text": "Great white's bite with bones on the Animal bench: lower jaw, skull and trunk keep their shape, only the strip behind the jaw, lips and gills give. The throat fills by the water that really goes in. It bites on the spot; swimming on is a second button. An animal behaviour expert is drawing up the list of essential behaviours."
+  },
+  {
+   "at": "2027-01-02T09:27:29+00:00",
+   "text": "Second version of the bite seen on the phone: still mechanical, without real weight; dimples at the jaw corner and woven lines on the belly. No further bite by the clock will be shown. List of essential behaviours finished: 25 in order, and what is wrong today."
   }
  ]
 }
