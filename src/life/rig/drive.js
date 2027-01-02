@@ -87,7 +87,7 @@ export class Swim {
     const E = this.K.eye, q = this.body.q, R = E.most * RAD, S = this.eye ||= { a: [0, 0, 0], v: [0, 0, 0], yaw: null, way: 0 }, [x, y, z, w] = q, pitch = Math.asin(clamp(2 * (x * y + z * w), -1, 1)), roll = Math.asin(clamp(2 * (y * z - x * w), -1, 1)), yaw = Math.atan2(2 * (x * z - y * w), 1 - 2 * (y * y + z * z)), soft = a => R * Math.tanh(a * E.level / R);
     if (S.yaw === null) { S.yaw = yaw; S.a[0] = soft(-pitch); S.a[1] = soft(-roll); } S.way = (S.way + wrap(yaw - S.yaw)) * Math.exp(-h / .9); S.yaw = yaw; // sway: how far the head has just swung to the side; a lasting turn is forgotten
     const to = [soft(-pitch), soft(-roll), clamp(-S.way * 2.2, -1, 1) * E.sway]; for (let i = 0; i < 3; i++) { const o = TAU * E.beat * (i > 1 ? 2.2 : 1); S.v[i] += (o * o * (to[i] - S.a[i]) - 2 * (i > 1 ? .8 : E.damp) * o * S.v[i]) * h; S.a[i] += S.v[i] * h; }
-    const As = this.asks, go = As ? As.jaw : this.wish.jaw ?? .06, want = go < -.05 || this.jaw > .22 || As?.lid || this.wish.lid ? 1 : 0; this.lid = clamp((this.lid || 0) + (want ? h / E.lid.shut : -h / E.lid.open), 0, 1);
+    const As = this.asks, go = As ? As.jaw : this.wish.jaw ?? .06, want = go < -.05 || this.jaw > .22 || As?.lid || this.wish.lid ? 1 : 0; this.gills = (this.gills || 0) + (clamp(1.15 * this.jaw * (.45 + .55 * clamp(this.v / this.K.beat.v, 0, 1.3)), 0, 1) - (this.gills || 0)) * Math.min(1, h * (this.jaw > (this.gills || 0) ? 5 : 3)); /* the slits open as the water arrives, a little after the mouth, and fall shut slower */ this.lid = clamp((this.lid || 0) + (want ? h / E.lid.shut : -h / E.lid.open), 0, 1);
   }
 
   /** Any step of time; inside always the same small steps. What is shown lies between the last two of them, so that any frame rate looks even. */
@@ -116,7 +116,7 @@ export class Swim {
   }
   /** Fills a frame of the bench with the same fields as the other animals give, and the skeleton's own under f.rig. */
   frame(f) { f.P.set(this.P); f.Q.set(this.Qj); f.F.set(this.F); f.T.set(this.T); f.x = this.com[0]; f.y = this.com[1]; f.z = this.com[2]; f.yaw = this.yaw; f.pitch = this.pitch; f.roll = this.roll; f.v = this.v; f.phase = this.psi; f.amp = this.R; f.air = 0; f.breath = 0; f.mode = this.mode; f.cut = 0; f.dry = 0; f.com = this.com.slice(); f.vcom = this.vcom.slice();
-    f.raw ||= {}; if (this.ij >= 0) { f.raw.jaw = this.jaw; f.raw.bite = [this.upper, Math.max(0, this.lift)]; f.raw.gorge = this.gorge; } if (this.eye) { const a = this.eye.a, l = this.lid; f.raw.eye = [l * l * (3 - 2 * l), a[0], a[1] * .8, a[2]]; }
+    f.raw ||= {}; if (this.ij >= 0) { f.raw.jaw = this.jaw; f.raw.bite = [this.upper, Math.max(0, this.lift)]; f.raw.gorge = this.gorge; } if (this.eye) { if (f.raw.bite) f.raw.bite.push(0, this.gills || 0); const a = this.eye.a, l = this.lid; f.raw.eye = [l * l * (3 - 2 * l), a[0], a[1] * .8, a[2]]; }
     f.rig = { jaw: this.jaw, jawPull: this.body.pull[this.ij * 3 + 2] || 0, BP: this.BP.slice(), BQ: this.BQ.slice(), ang: this.ang.slice(), side: this.angL.slice(), twist: this.angT.slice(), rate: this.rate.slice(), torque: this.torque.slice(), load: this.load.slice(), wet: this.wetB.slice(), force: this.body.finF.slice(), feather: this.body.feather.slice(), power: { ...this.power }, thrust: this.thrust, drag: this.dragF, glide: this.glide, hz: this.hz, urge: this.wish.urge || 0, call: this.call, tired: this.tired, fin: this.body.finN.slice() }; return f; }
   /** Its own marks for the bench (marks.js). */
   marks(F, dt, act) { return swimMarks(F, this, dt, act); }
