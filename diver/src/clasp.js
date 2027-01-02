@@ -1,0 +1,8 @@
+// Interlocked hands: how the two hands lie in each other, in a frame of their own (x ahead, away from the wrists; y to the thumbs; z from the left hand to the right), for bare hands and for gloves of 3 and 5 mm.
+// p: the wrist, metres. q: [yaw from ahead toward the other hand, roll about the fingers, tilt to the thumbs' side], degrees. hold: every joint as it is seen (thumb first; knuckle, middle joint, end joint), how far each finger stands from the middle finger, and the thumb's root [out, to the palm].
+// Found by tools/clasp.mjs, which also checks that no finger passes through another and that every finger lies on the other hand.
+export const CLASP = {
+  bare: {glove:0,L:{p:[-0.0129,0.0002,-0.0864],q:[36.2,4.8,-4.2],hold:{ang:[[0,20,11],[35,34,6],[50,58,5],[48,61,6],[52,34,6]],az:[0,-4.7,-7.8,-9.3,-12.8],thumb:[35,29]}},R:{p:[0.0129,-0.0002,0.0864],q:[39,14.5,-1.8],hold:{ang:[[0,3,11],[45,34,27],[45,46,21],[42,41,20],[38,34,21]],az:[0,0.9,-5.3,-10,-18.5],thumb:[49,55]}}},
+  mm3: {glove:0.003,L:{p:[-0.011,-0.0008,-0.083],q:[34.5,7,-2.8],hold:{ang:[[0,28,-7],[37,35,6],[58,58,5],[63,52,5],[58,40,6]],az:[0,0.7,-8.1,-10.5,-14.1],thumb:[32,27]}},R:{p:[0.011,0.0008,0.083],q:[32.6,14.6,-4.7],hold:{ang:[[0,5,5],[44,34,21],[40,51,19],[44,34,30],[36,34,14]],az:[0,4.8,1.1,-2.8,-14],thumb:[50,58]}}},
+  mm5: {glove:0.005,L:{p:[-0.0137,0.0021,-0.0837],q:[33.5,4.9,-4.6],hold:{ang:[[0,30,26],[35,34,5],[53,65,5],[49,69,6],[50,50,7]],az:[0,3.1,-8.8,-11.1,-14.7],thumb:[29,29]}},R:{p:[0.0137,-0.0021,0.0837],q:[33.5,12.1,0.1],hold:{ang:[[0,10,-4],[45,34,6],[48,34,25],[44,34,19],[43,34,6]],az:[0,1.8,-3.6,-7.7,-26.6],thumb:[50,52]}}},
+};

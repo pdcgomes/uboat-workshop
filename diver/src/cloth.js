@@ -1,0 +1,23 @@
+// What cloth, foam and rubber are made of, as two small pictures built once in code and laid over everything without a visible repeat. They have smaller copies of themselves (mipmaps), so what is too fine for the distance turns into its own average: nothing crawls, nothing shimmers.
+// Sheet 1: red the knit of the lining (ribs of loops, small pits of the foam under it), green the foam's uneven skin (dents, pulled places), blue broad faded and darker zones, alpha sparse specks (lint when laid large, beads of air when laid small).
+// Sheet 2: the slopes of the knit (red, green) and of the foam's skin (blue, alpha), for the light.
+import * as THREE from '../template/vendor/three.module.min.js';
+const N = 512, { sin, cos, PI, floor, min, max, abs, hypot } = Math;
+/** Noise that joins at its own edges: cells across, seed. */
+function field(cells, seed) { const g = new Float32Array(cells * cells); let s = seed * 9301 + 49297; for (let i = 0; i < g.length; i++) { s = (s * 16807) % 2147483647; g[i] = s / 2147483647; } return (u, v) => { const x = u * cells, y = v * cells, i = floor(x), j = floor(y), fx = x - i, fy = y - j, a = fx * fx * (3 - 2 * fx), b = fy * fy * (3 - 2 * fy), at = (p, q) => g[((q % cells + cells) % cells) * cells + ((p % cells + cells) % cells)]; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; }; }
+let made = null;
+/** The two sheets, as textures with mipmaps. Made once. */
+export function cloth() { if (made) return made; const A = new Uint8Array(N * N * 4), B = new Uint8Array(N * N * 4), K = new Float32Array(N * N), M = new Float32Array(N * N), f1 = field(6, 1), f2 = field(13, 2), f3 = field(29, 3), f4 = field(3, 4), f5 = field(7, 5), pit = field(64, 6), wav = field(9, 7), ribs = 80;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N, v = j / N, k = j * N + i, w = (wav(u, v) - .5) * .35, col = u * ribs + w, c = col - floor(col), odd = floor(col) & 1, loop = .5 + .5 * sin(2 * PI * (v * ribs * .75 + odd * .5 + w)), rib = Math.pow(sin(PI * c), .6), p = pit(u, v); /* loops in columns, every second column half a loop on; here and there a pit of the foam shows through */ K[k] = max(0, rib * (.62 + .38 * loop) - max(0, p - .72) * 2.2);
+    const dent = .5 * f1(u, v) + .3 * f2(u, v) + .2 * f3(u, v), pull = abs(sin(2 * PI * (u * 2 + 1.7 * f4(u, v)))); M[k] = dent * .93 + .07 * Math.pow(pull, 6); A[k * 4] = K[k] * 255; A[k * 4 + 1] = min(255, M[k] * 255 * 1.25); A[k * 4 + 2] = min(255, (.6 * f4(u, v) + .4 * f5(u, v)) * 255); }
+  /* specks: a few hundred soft dots, joined at the edges */ let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let d = 0; d < 260; d++) { const cx = rnd() * N, cy = rnd() * N, r = 1.6 + 2.2 * rnd() * rnd(), top = 120 + 135 * rnd(); for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) { const q = hypot(x, y) / r; if (q > 1) continue; const k = (((floor(cy) + y) % N + N) % N) * N + ((floor(cx) + x) % N + N) % N; A[k * 4 + 3] = max(A[k * 4 + 3], top * (1 - q * q)); } }
+  const at = (H, i, j) => H[((j % N + N) % N) * N + ((i % N + N) % N)]; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = (j * N + i) * 4, put = (c, v) => B[k + c] = max(0, min(255, 127.5 + v * 127.5)); put(0, (at(K, i + 1, j) - at(K, i - 1, j)) * 1.6); put(1, (at(K, i, j + 1) - at(K, i, j - 1)) * 1.6); put(2, (at(M, i + 2, j) - at(M, i - 2, j)) * 9); put(3, (at(M, i, j + 2) - at(M, i, j - 2)) * 9); }
+  const tex = a => { const t = new THREE.DataTexture(a, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.needsUpdate = true; return t; }; return made = { a: tex(A), b: tex(B) }; }
+/** Shader text: lays the sheets from three sides by the surface's own way at rest, so that nothing joins where arm meets trunk. tw must be set first (weights of the three sides). */
+export const CLOTH = `uniform sampler2D uCloth, uClothG; vec3 tw;
+void sides(vec3 n){ vec3 a=abs(n); a*=a; a*=a; tw=a/(a.x+a.y+a.z+1e-5); }
+/* broad things need one look only: no join can be seen in them */ vec4 lay1(vec3 p){ return texture(uCloth,p.xz+p.y*vec2(.31,.17)); }
+vec4 lay(vec3 p){ return texture(uCloth,p.yz)*tw.x+texture(uCloth,p.zx)*tw.y+texture(uCloth,p.xy)*tw.z; }
+/* the slopes of the foam's skin, as a push in the frame the place was given in */
+vec3 slope(vec3 p){ vec2 ga=texture(uClothG,p.yz).ba-.5, gb=texture(uClothG,p.zx).ba-.5, gc=texture(uClothG,p.xy).ba-.5; return vec3(0.,ga.x,ga.y)*tw.x+vec3(gb.y,0.,gb.x)*tw.y+vec3(gc.x,gc.y,0.)*tw.z; }
+`;
