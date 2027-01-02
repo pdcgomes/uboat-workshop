@@ -196,7 +196,7 @@ function picture(r) {
 }
 const KINDOF = { K: { eye: EYE }, G: { form: FORM, paint: PAINT }, body: LOFT, baked: null };
 /** Marks on the skin, in each cell at most one; q: metres along the skin. scrape: rubbed grey, a finger wide, an arm long, worn away in places. hair: a single long fine scratch, mostly along the body, slightly bent, here strong, there gone. whiteRing: where a large barnacle sat, some healed over as a white disc. */
-const HEAD = `uniform sampler2D uSkA, uSkB, uPic; uniform float uFresh, uPicOn;
+const HEAD = `uniform sampler2D uSkA, uSkB, uPic; uniform float uShed, uFresh, uPicOn;
 /* a field of the picture: at, size: its corner and size there; uv 0..1 */ vec3 pic(vec2 at, vec2 size, vec2 uv){ return texture2D(uPic,(at+clamp(uv*size,vec2(1.5),size-1.5))/1024.).rgb; }
 /* the piece of back without seam, laid 2.5 m wide */ vec3 picBack(vec2 q){ q*=.4; return textureGrad(uPic,(fract(q)*480.+vec2(16.,464.))/1024.,dFdx(q)*.46875,dFdy(q)*.46875).rgb; }
 ${glslCurve('halfRound', [0, .02, .05, .1, .15, .2, .3, .4, .5, .6, .65, .7, .75, .8, .85, .9, .95, 1].map(s => { const u = LOFT.u(clamp(s, .002, .96)); let o = 0, p = LOFT.at(u, 0); for (let i = 1; i <= 60; i++) { const q = LOFT.at(u, i / 60); o += Math.hypot(q[1] - p[1], q[2] - p[2]); p = q; } return [s, o]; }))}
@@ -275,7 +275,11 @@ const SKIN = `
   N=lifeFine(N,vW,P,px,uLen,.10,900.);
   float up=smoothstep(.25,.6,N.y); rough=mix(rough,.54,.6*up*mix(smoothstep(.42,.60,gl*.55+n2.b*.45),.35,.5*uPicOn))+(lw-.5)*mix(.5,.06,uPicOn)*w /* little of it: streaks of gloss crossed by the grain of the skin looked like cloth */; /* satin: where it looks at the sky a broad, uneven sheen, broken lengthwise so that no single lamp stands on the flank */
   /* fr: the shared number is spent within a second; this large body streams for about three: the whole flank until it falls back */ float wetS=sk>.01?lifeSheet(N,vW,s,c.y,sd,px,uLen,uFresh,uVar.x)*sk:0.; rough=mix(rough,.13,wetS); alb*=1.-.28*max(wetS,fr*.85)*step(sub,0.); /* darker and shining only while the sheet of water still runs off */
-  if(sub<0.) { float r0=rough; lifeFilm(N,vW,P,px,uLen,-sub,vec4(.8,.35+9.*fr*fr,rough,.2),alb,rough); if(part<.5) rough=mix(rough,max(rough,r0-.035),uPicOn*(1.-smoothstep(.1,.4,fr))); /* the windows of the water film lay on the dark flank as pale squares: once it has run off they are only just seen */
+   { float gm=dot(alb,vec3(.3333)); gGlow=.95*smoothstep(.04,.30,gm)/(gm+.12)*smoothstep(0.,.35,sub); } /* white skin glows no more than twice as strongly as grey */
+ if(sub<0.&&uShed>.02){ /* a leap: the water it took up runs down in bright threads, in the grooves of the throat and by itself on the smooth flank; close together just over the sea, higher up and later only single ones. They lie along the body and run toward the tail as fast as it rises out of them */
+   float k=uShed*exp(sub*.17)*(part<.5?smoothstep(-.02,.16,s):1.), ac=part<.5?(1.-c.y)*max(length(P.yz),.02)*3.1*uLen*sd:(P.x-P.y*.6)*uLen, al=part<.5?s*uLen:(abs(P.z)-P.y)*uLen; vec3 b=texture2D(uNoise,vec2(ac*.19,al*.10-uTime*.33)).rgb; float t=texture2D(uNoise,vec2(ac*.43+n1.r*.05,al*.050-uTime*.17)).a, t2=texture2D(uNoise,vec2(ac*1.25+n1.g*.06+.37,al*.11-uTime*.37)).a, far=clamp(px*uLen*90.-.4,0.,1.), th=mix(.80,.45,k), l=smoothstep(th-.05*far,th+.07+.10*far,t*.42+t2*.33+b.g*.25);
+   alb=mix(alb,vec3(.66,.68,.68),l*.9*smoothstep(0.,.12,k)); rough=mix(rough,.42,l); bump+=l*.0004; }
+ if(sub<0.) { float r0=rough; lifeFilm(N,vW,P,px,uLen,-sub,vec4(.8,.35+9.*fr*fr,rough,.2),alb,rough); if(part<.5) rough=mix(rough,max(rough,r0-.035),uPicOn*(1.-smoothstep(.1,.4,fr))); /* the windows of the water film lay on the dark flank as pale squares: once it has run off they are only just seen */
    if(fr>.12){ vec2 q=vec2(P.x*uLen*.9+n1.r*.5+n2.r*.07,(P.y+abs(P.z)*.3)*uLen*.5+n1.g*.4+uTime*.22); float t=texture2D(uNoise,q).a, br=smoothstep(.42,.60,n1.b*.4+n2.g*.6); rough=mix(rough,.32,smoothstep(.42,.60,t*.6+n2.r*.4)*fr*.75); alb=mix(alb,max(alb,vec3(.15,.16,.165)),smoothstep(.64,.86,t)*br*smoothstep(.44,.62,n3.g)*fr*fr*.6); } /* it streams down in torn sheets, here and there white with air */
  } }
  `;
@@ -293,7 +297,7 @@ export const HUMPBACK = {
   wave: (W => s => W(s)[0])(curve([[0, .025], [.21, .015], [.3, .01], [.4, .011], [.5, .019], [.65, .04], [.75, .06], [.85, .081], [.93, .098], [1, .11]])),
   body: BODY, dorsal: [DORSAL.le, DORSAL.te, DORSAL.thick], pec: { at: PEC.at, hinge: PEC.hinge }, eye: EYE, wet: .3, flukes: flukes(),
   build: geometry,
-  material: (shared, life) => bodyMaterial(shared, { fins: [hinge], finMove: FIN, skin: SKIN, head: HEAD, vary: VARY + ' attribute vec4 aK, aN; varying vec4 vK; uniform vec4 uG[2], uVar;', move: MOVE, after: 'vQ=gQ;', extra: { ...picture(life?.r), ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, KINDOF), uG: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uFresh: { value: 0 } } }),
+  material: (shared, life) => bodyMaterial(shared, { fins: [hinge], finMove: FIN, skin: SKIN, head: HEAD, vary: VARY + ' attribute vec4 aK, aN; varying vec4 vK; uniform vec4 uG[2], uVar;', move: MOVE, after: 'vQ=gQ;', extra: { ...picture(life?.r), ...bake(life?.r, shared.uNoise, life?.level === 'light' ? 1024 : 2048, KINDOF), uG: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uFresh: { value: 0 }, uShed: { value: 0 } } }),
 };
 export { PEC, SWEEP, SPAN };
 
