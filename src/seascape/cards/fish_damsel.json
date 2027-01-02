@@ -1,34 +1,207 @@
-{ "id": "damsel", "name": "Humbug damsel", "short": "damsel", "species": "Dascyllus aruanus", "way": "hover",
+{
+ "id": "damsel",
+ "name": "Humbug damsel",
+ "short": "damsel",
+ "species": "Dascyllus aruanus",
+ "way": "hover",
  "note": "Lengths of the body are shares of the whole length. Colours as in white light. Every number has a source or the word guess.",
- "count": [3, 5], "groups": 10, "home": "head", "bench": 6, "view": [[0, 0.6, 0], 0.5, 0.12, 1.5],
- "forms": [{ "id": "all", "share": 1, "length": [0.035, 0.065],
-  "rows": [[0, 0.0088, -0.0176, 0.003], [0.015, 0.0495, -0.055, 0.022], [0.06, 0.11, -0.1045, 0.044], [0.14, 0.176, -0.165, 0.06], [0.26, 0.2244, -0.2145, 0.067], [0.39, 0.2288, -0.22, 0.063], [0.51, 0.1958, -0.187, 0.051], [0.63, 0.1298, -0.1243, 0.035], [0.71, 0.077, -0.0748, 0.02], [0.755, 0.0616, -0.0616, 0.01], [0.785, 0.0616, -0.0616, 0.004]],
-  "tail": { "foot": [[0.76, 0.056], [0.765, 0], [0.76, -0.056]], "edge": [[1, 0.13], [0.965, 0.07], [0.945, 0], [0.965, -0.07], [1, -0.13]] },
-  "back": { "foot": [[0.23, 0.209], [0.38, 0.22], [0.53, 0.1815], [0.68, 0.0935]], "edge": [[0.24, 0.253], [0.34, 0.297], [0.48, 0.2838], [0.6, 0.2618], [0.7, 0.2442], [0.76, 0.198], [0.72, 0.11]] },
-  "low": { "foot": [[0.47, -0.198], [0.57, -0.1562], [0.68, -0.0902]], "edge": [[0.49, -0.2365], [0.57, -0.2695], [0.67, -0.2475], [0.75, -0.187], [0.72, -0.1045]] },
-  "arm": { "at": [0.29, -0.05], "wide": 0.065, "edge": [[0.12, 0.06], [0.165, 0.025], [0.16, -0.03], [0.1, -0.07]] },
-  "foot": { "foot": [[0.29, -0.186], [0.36, -0.194]], "edge": [[0.47, -0.3], [0.44, -0.265]], "out": 0.035 },
-  "eye": [0.128, 0.022, 0.04, 0.62], "iris": [0.047, 0.04, 0.04], "far": { "at": 0.38, "high": 1.15 },
-  "paint": [
-   { "c": [0.76, 0.77, 0.75] },
-   { "c": [0.62, 0.62, 0.6], "h": [0.7, 1.0], "k": 0.6, "on": ["body"] },
-   { "c": [0.022, 0.022, 0.026], "band": [[0.22, 1.1], [0.15, 0.62], [0.12, 0.3], [0.13, -0.1]], "w": 0.056, "soft": 0.16, "on": ["body", "back"] },
-   { "c": [0.7, 0.7, 0.68], "spot": [0.075, 0.86, 0.03, 0.045], "soft": 0.4, "k": 0.8, "on": ["body"] },
-   { "c": [0.022, 0.022, 0.026], "band": [[0.4, 1.4], [0.385, 0.6], [0.37, -0.3]], "w": 0.056, "soft": 0.14, "on": ["body", "low"] },
-   { "c": [0.022, 0.022, 0.026], "band": [[0.72, 1.6], [0.62, 0.7], [0.61, 0.3], [0.68, -0.5]], "w": 0.06, "soft": 0.14, "on": ["body", "low"] },
-   { "c": [0.025, 0.025, 0.03], "on": ["back"], "y": [0.2, 0.216], "solid": 1 },
-   { "c": [0.7, 0.72, 0.72], "on": ["tail"], "solid": 0.5 },
-   { "c": [0.025, 0.025, 0.03], "on": ["foot"], "solid": 1 }, { "c": [0.6, 0.62, 0.62], "on": ["arm"], "solid": 0.35 } ],
-  "silver": 0.04, "scale": 27, "full": 0.9,
-    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [12, 12], "low": [2, 12], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.9} }],
- "swim": { "arms": [2.8, 1.1], "row": 1, "flap": 0.25, "stride": 0.65, "gait": [1.6, 3.0], "wave": [0.012, -0.05, 0.13], "k": 5, "bend": 0.55,
-  "burst": 4, "hold": 0.5, "dart": 2.8, "flee": 16, "turn": [320, 1800], "quick": 7, "grow": 6, "steep": 25, "slip": 0.7 },
- "live": { "range": 0.9, "room": 1.7, "line": 0, "low": 1, "cloud": [0.24, 0.09, 0.24], "per": 5, "over": [0.16, 0.29], "flow": 0.4, "close": 0.01, "bites": 0.5, "dash": [0.03, 0.13], "face": 0.5, "hide": "in", "stay": [2, 10] },
- "fear": { "shy": 1.1, "flee": 0.55, "spread": 5, "reach": 8, "false": 80 },
+ "count": [3, 5],
+ "groups": 10,
+ "home": "head",
+ "bench": 6,
+ "view": [
+  [0, 0.6, 0],
+  0.5,
+  0.12,
+  1.5
+ ],
+ "forms": [
+  {
+   "id": "all",
+   "share": 1,
+   "length": [0.035, 0.065],
+   "rows": [[0, 0.0088, -0.0176, 0.003], [0.015, 0.0495, -0.0484, 0.022], [0.06, 0.11, -0.092, 0.044], [0.14, 0.176, -0.1492, 0.06], [0.26, 0.2244, -0.2094, 0.067], [0.39, 0.2288, -0.22, 0.063], [0.51, 0.1958, -0.187, 0.051], [0.63, 0.1298, -0.1243, 0.035], [0.71, 0.077, -0.0748, 0.02], [0.755, 0.0616, -0.0616, 0.01], [0.785, 0.0616, -0.0616, 0.004]],
+   "tail": {
+    "foot": [[0.76, 0.056], [0.765, 0], [0.76, -0.056]],
+    "edge": [[1, 0.13], [0.965, 0.07], [0.945, 0], [0.965, -0.07], [1, -0.13]]
+   },
+   "back": {
+    "foot": [[0.23, 0.209], [0.38, 0.22], [0.53, 0.1815], [0.68, 0.0935]],
+    "edge": [[0.24, 0.253], [0.34, 0.297], [0.48, 0.2838], [0.6, 0.2618], [0.7, 0.2442], [0.76, 0.198], [0.72, 0.11]]
+   },
+   "low": {
+    "foot": [[0.47, -0.198], [0.57, -0.1562], [0.68, -0.0902]],
+    "edge": [[0.49, -0.2365], [0.57, -0.2695], [0.67, -0.2475], [0.75, -0.187], [0.72, -0.1045]]
+   },
+   "arm": {
+    "at": [0.29, -0.0491],
+    "wide": 0.065,
+    "edge": [[0.12, 0.06], [0.165, 0.025], [0.16, -0.03], [0.1, -0.07]]
+   },
+   "foot": {
+    "foot": [[0.29, -0.182], [0.36, -0.1928]],
+    "edge": [[0.47, -0.3], [0.44, -0.265]],
+    "out": 0.035
+   },
+   "eye": [0.128, 0.022, 0.04, 0.62],
+   "iris": [0.047, 0.04, 0.04],
+   "far": {
+    "at": 0.38,
+    "high": 1.15
+   },
+   "paint": [
+    {
+     "c": [0.76, 0.77, 0.75]
+    },
+    {
+     "c": [0.62, 0.62, 0.6],
+     "h": [0.7, 1.0],
+     "k": 0.6,
+     "on": ["body"]
+    },
+    {
+     "c": [0.022, 0.022, 0.026],
+     "band": [[0.22, 1.1], [0.15, 0.62], [0.12, 0.3], [0.13, -0.1]],
+     "w": 0.056,
+     "soft": 0.16,
+     "on": ["body", "back"]
+    },
+    {
+     "c": [0.03, 0.028, 0.03],
+     "s": [0.062, 0.048],
+     "h": [0.68, 0.58],
+     "on": ["body"]
+    },
+    {
+     "c": [0.7, 0.7, 0.68],
+     "spot": [0.075, 0.86, 0.03, 0.045],
+     "soft": 0.4,
+     "k": 0.8,
+     "on": ["body"]
+    },
+    {
+     "c": [0.022, 0.022, 0.026],
+     "band": [[0.4, 1.4], [0.385, 0.6], [0.37, -0.3]],
+     "w": 0.056,
+     "soft": 0.14,
+     "on": ["body", "low"]
+    },
+    {
+     "c": [0.022, 0.022, 0.026],
+     "band": [[0.72, 1.6], [0.62, 0.7], [0.61, 0.3], [0.68, -0.5]],
+     "w": 0.06,
+     "soft": 0.14,
+     "on": ["body", "low"]
+    },
+    {
+     "c": [0.025, 0.025, 0.03],
+     "on": ["back"],
+     "y": [0.2, 0.216],
+     "solid": 1
+    },
+    {
+     "c": [0.7, 0.72, 0.72],
+     "on": ["tail"],
+     "solid": 0.5
+    },
+    {
+     "c": [0.025, 0.025, 0.03],
+     "on": ["foot"],
+     "solid": 1
+    },
+    {
+     "c": [0.6, 0.62, 0.62],
+     "on": ["arm"],
+     "solid": 0.35
+    }
+   ],
+   "silver": 0.04,
+   "scale": 27,
+   "full": 0.9,
+   "close": {
+    "note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.",
+    "rays": {
+     "back": [12, 12],
+     "low": [2, 12],
+     "tail": 15,
+     "arm": 18,
+     "foot": 6
+    },
+    "cheekScales": 0.9
+   }
+  }
+ ],
+ "swim": {
+  "arms": [2.8, 1.1],
+  "row": 1,
+  "flap": 0.25,
+  "stride": 0.65,
+  "gait": [1.6, 3.0],
+  "wave": [0.012, -0.05, 0.13],
+  "k": 5,
+  "bend": 0.55,
+  "burst": 4,
+  "hold": 0.5,
+  "dart": 2.8,
+  "flee": 16,
+  "turn": [320, 1800],
+  "quick": 7,
+  "grow": 6,
+  "steep": 25,
+  "slip": 0.7
+ },
+ "live": {
+  "range": 0.9,
+  "room": 1.7,
+  "line": 0,
+  "low": 1,
+  "cloud": [0.24, 0.09, 0.24],
+  "per": 5,
+  "over": [0.16, 0.29],
+  "flow": 0.4,
+  "close": 0.01,
+  "bites": 0.5,
+  "dash": [0.03, 0.13],
+  "face": 0.5,
+  "hide": "in",
+  "stay": [2, 10]
+ },
+ "fear": {
+  "shy": 1.1,
+  "flee": 0.55,
+  "spread": 5,
+  "reach": 8,
+  "false": 80
+ },
  "check": {
-  "over": { "say": "Height over its coral, m", "range": [-0.1, 0.5], "src": "FishBase: in groups tied to one coral head; the number is a guess" },
-  "far": { "say": "Farthest from home, m", "range": [0.03, 1], "src": "science.md 6: at most 1 m for the smallest; here a guess" },
-  "turn": { "say": "Fastest turn, degrees a second", "range": [100, 2600], "src": "guess" },
-  "beat": { "say": "Lengths a tail beat", "range": [0.5, 0.85], "src": "Bainbridge 1958: .6 to .8" } },
- "src": { "length": "FishBase: to 10 cm, usually 6", "high": "photograph: .5 of the whole length with fins", "count": "order: a few at one head", "speed": "Fulton and others 2005: damselfishes 10 to 36 cm/s in the field", "fear": "guess: hides at half a metre", "colour": "photograph, by eye" },
- "guesses": ["all colours", "beats of the breast fins", "how often it picks", "how near a diver may come"] }
+  "over": {
+   "say": "Height over its coral, m",
+   "range": [-0.1, 0.5],
+   "src": "FishBase: in groups tied to one coral head; the number is a guess"
+  },
+  "far": {
+   "say": "Farthest from home, m",
+   "range": [0.03, 1],
+   "src": "science.md 6: at most 1 m for the smallest; here a guess"
+  },
+  "turn": {
+   "say": "Fastest turn, degrees a second",
+   "range": [100, 2600],
+   "src": "guess"
+  },
+  "beat": {
+   "say": "Lengths a tail beat",
+   "range": [0.5, 0.85],
+   "src": "Bainbridge 1958: .6 to .8"
+  }
+ },
+ "src": {
+  "length": "FishBase: to 10 cm, usually 6",
+  "high": "photograph: .5 of the whole length with fins",
+  "count": "order: a few at one head",
+  "speed": "Fulton and others 2005: damselfishes 10 to 36 cm/s in the field",
+  "fear": "guess: hides at half a metre",
+  "colour": "photograph, by eye"
+ },
+ "guesses": ["all colours", "beats of the breast fins", "how often it picks", "how near a diver may come"]
+}

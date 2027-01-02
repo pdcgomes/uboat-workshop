@@ -47,7 +47,7 @@
     "edge": [[0.226, -0.128], [0.262, -0.121]],
     "out": 0.02
    },
-   "eye": [0.082, 0.046, 0.027, 0.5],
+   "eye": [0.082, 0.036, 0.027, 0.5],
    "iris": [0.5, 0.38, 0.2],
    "gill": 0.24,
    "paint": [
@@ -61,18 +61,18 @@
      "on": ["body"]
     },
     {
-     "c": [0.3, 0.24, 0.16],
+     "c": [0.1, 0.065, 0.045],
      "dots": [0.03, 0.024, 0.5, 0.5],
      "h": [0.35, 0.65],
-     "k": 0.55,
+     "k": 0.75,
      "on": ["body"]
     },
     {
-     "c": [0.23, 0.17, 0.12],
+     "c": [0.06, 0.04, 0.035],
      "dots": [0.115, 0.5, 0.17, 0.1],
      "h": [0.3, 0.38],
      "h2": [0.62, 0.54],
-     "k": 0.85,
+     "k": 0.9,
      "on": ["body"]
     },
     {
@@ -109,10 +109,10 @@
      "solid": 0.48
     },
     {
-     "c": [0.33, 0.22, 0.14],
+     "c": [0.14, 0.08, 0.05],
      "on": ["back", "tail"],
      "dots": [0.032, 0.024, 0.5],
-     "k": 0.8,
+     "k": 0.9,
      "solid": 0.55
     },
     {
@@ -140,8 +140,20 @@
    "silver": 0.04,
    "scale": 80,
    "full": 0.92,
-    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 9], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3},
-   "bulge": 1
+   "close": {
+    "note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.",
+    "rays": {
+     "back": [6, 10],
+     "low": [1, 9],
+     "tail": 15,
+     "arm": 18,
+     "foot": 6
+    },
+    "cheekScales": 0.0,
+    "lip": [0.004, 0.007],
+    "bulge": 0.3
+   },
+   "bulge": 0.75
   }
  ],
  "swim": {
@@ -184,9 +196,5 @@
   "colour": "sand coloured with rows of dark and pale spots (search extracts), painted by eye",
   "way": "sandlife.json"
  },
- "guesses": [
-  "colours",
-  "outline",
-  "how often it hops"
- ]
+ "guesses": ["colours", "outline", "how often it hops"]
 }

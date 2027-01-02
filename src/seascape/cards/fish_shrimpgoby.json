@@ -47,8 +47,8 @@
     "edge": [[0.226, -0.128], [0.262, -0.121]],
     "out": 0.02
    },
-   "eye": [0.088, 0.044, 0.029, 0.5],
-   "bulge": 1,
+   "eye": [0.088, 0.036, 0.029, 0.5],
+   "bulge": 0.75,
    "iris": [0.5, 0.36, 0.16],
    "gill": 0.235,
    "paint": [
@@ -69,11 +69,7 @@
     },
     {
      "c": [0.42, 0.25, 0.16],
-     "rep": [
-      "s",
-      34,
-      0.3
-     ],
+     "rep": ["s", 34, 0.3],
      "h": [0.3, 0.55],
      "k": 0.22,
      "grain": [70, 0.8],
@@ -243,7 +239,19 @@
    "silver": 0.03,
    "scale": 86,
    "full": 0.92,
-    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
+   "close": {
+    "note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.",
+    "rays": {
+     "back": [6, 10],
+     "low": [1, 10],
+     "tail": 15,
+     "arm": 18,
+     "foot": 6
+    },
+    "cheekScales": 0.0,
+    "lip": [0.004, 0.007],
+    "bulge": 0.3
+   }
   },
   {
    "id": "spotted",
@@ -276,8 +284,8 @@
     "edge": [[0.226, -0.128], [0.262, -0.121]],
     "out": 0.02
    },
-   "eye": [0.088, 0.044, 0.029, 0.5],
-   "bulge": 1,
+   "eye": [0.088, 0.036, 0.029, 0.5],
+   "bulge": 0.75,
    "iris": [0.46, 0.34, 0.18],
    "gill": 0.235,
    "paint": [
@@ -405,7 +413,19 @@
    "silver": 0.03,
    "scale": 86,
    "full": 0.92,
-    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
+   "close": {
+    "note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.",
+    "rays": {
+     "back": [6, 10],
+     "low": [1, 10],
+     "tail": 15,
+     "arm": 18,
+     "foot": 6
+    },
+    "cheekScales": 0.0,
+    "lip": [0.004, 0.007],
+    "bulge": 0.3
+   }
   },
   {
    "id": "yellow",
@@ -438,8 +458,8 @@
     "edge": [[0.226, -0.128], [0.262, -0.121]],
     "out": 0.02
    },
-   "eye": [0.088, 0.044, 0.029, 0.5],
-   "bulge": 1,
+   "eye": [0.088, 0.036, 0.029, 0.5],
+   "bulge": 0.75,
    "iris": [0.44, 0.26, 0.08],
    "gill": 0.24,
    "paint": [
@@ -602,7 +622,19 @@
    "silver": 0.03,
    "scale": 86,
    "full": 0.93,
-    "close": {"note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.", "rays": {"back": [6, 10], "low": [1, 10], "tail": 15, "arm": 18, "foot": 6}, "cheekScales": 0.0, "lip": [0.004, 0.007], "bulge": 0.3}
+   "close": {
+    "note": "Rays of back and belly fin: first hard, then soft, from the description of the species or its family, written from memory and still to be checked. All else a guess for the first pass.",
+    "rays": {
+     "back": [6, 10],
+     "low": [1, 10],
+     "tail": 15,
+     "arm": 18,
+     "foot": 6
+    },
+    "cheekScales": 0.0,
+    "lip": [0.004, 0.007],
+    "bulge": 0.3
+   }
   }
  ],
  "swim": {
@@ -646,11 +678,5 @@
   "way": "sandlife.json",
   "form": "eyes high on the head that stand out of it, two fins on the back, belly fins joined to a prop, rounded tail: general knowledge of gobies; all measures are guesses"
  },
- "guesses": [
-  "colours",
-  "outline",
-  "how often it hops",
-  "how far the eyes stand out",
-  "share of the three looks"
- ]
+ "guesses": ["colours", "outline", "how often it hops", "how far the eyes stand out", "share of the three looks"]
 }
