@@ -9,11 +9,11 @@ export const GRIPS = {
     mm3: {glove:0.003,p:[0.0949,-0.0599,0.0107],e:[336,303.3,94.8],hold:{ang:[[0,37,10],[53,36,5],[41,65,16],[49,56,31],[75,80,40]],az:[0,15.2,1,-0.6,-1.6],thumb:[27,45]}},
     mm5: {glove:0.005,p:[0.0937,-0.0622,0.0109],e:[332.9,298.6,92.8],hold:{ang:[[0,32,17],[57,28,5],[40,69,9],[49,53,28],[74,80,40]],az:[0,15.2,1,-0.6,-4.6],thumb:[27,46]}},
   },
-  /* the console, held like a phone: the palm behind its back, fingers toward its free end, the thumb's pad on one edge, the forefinger's on the other, both faces free */
+  /* the console, taken as one takes a plate from a table: the hand comes down over its upper edge, fore and middle finger behind it, the thumb on the rim of its face between the two dials; both faces stay free, and nothing of the hand needs room between gauge and hip but the fingertips (tools/pinch.mjs) */
   con: {
-    bare: {glove:0,p:[0.0639,-0.0451,-0.0028],e:[-14.8,-43.6,165.2],hold:{ang:[[0,18,5],[29,28,40],[28,70,34],[45,49,25],[45,50,25]],az:[0,-1.6,-4.8,-6.8,-8],thumb:[61,36]}},
-    mm3: {glove:0.003,p:[0.0611,-0.0449,-0.0029],e:[-15.8,-42.8,164.5],hold:{ang:[[0,10,17],[28,27,38],[28,70,34],[45,49,25],[45,50,25]],az:[0,-2.4,-4.8,-6.8,-8],thumb:[62,36]}},
-    mm5: {glove:0.005,p:[0.0629,-0.0477,-0.0016],e:[-17.1,-44.5,166.2],hold:{ang:[[0,12,13],[26,25,39],[28,70,30],[45,49,25],[45,50,25]],az:[0,-0.3,-4.8,-6.8,-8],thumb:[65,34]}},
+    bare: {glove:0,p: [0.1164, -0.0821, 0.0511], e: [-135, -12.9, 121],hold:{ang:[[0,12,10],[38,35,27],[61,30,18],[78,51,15],[75,62,15]],az:[0,4.9,5.2,4.9,3.7],thumb:[40,49]}},
+    mm3: {glove:0.003,p: [0.122, -0.0731, 0.052], e: [-134, -12.3, 119.9],hold:{ang:[[0,12,2],[17,50,28],[47,39,29],[77,65,17],[72,73,15]],az:[0,5.5,5.7,5.4,3.9],thumb:[38,43]}},
+    mm5: {glove:0.005,p: [0.1263, -0.0801, 0.0519], e: [-132.6, -13, 119.7],hold:{ang:[[0,12,3],[25,32,19],[51,26,20],[77,45,20],[74,51,18]],az:[0,4.5,5.4,5,1.2],thumb:[35,42]}},
   },
   knob: {
     bare: {glove:0,p:[0.1103,-0.0417,0.0382],e:[255.2,305.9,118.2],hold:{ang:[[0,31,-4],[50,52,23],[35,45,20],[30,35,12],[30,35,12]],az:[0,-3.5,-4.9,-7,-10],thumb:[34,52]}},

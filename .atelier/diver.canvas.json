@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "On hold until the animals are done. The hoses are finished and on the bench; the buddy on a copy of the reef is ready to be tried.",
-  "updated": "2027-01-02T16:20:41+00:00",
+  "updated": "2027-01-02T19:16:53+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -114,8 +114,15 @@
     {
       "id": "see-gauge",
       "title": "Look at the gauge and its hose again",
-      "detail": "Left side, close: hover, turn and Gauge.",
-      "unblocks": "Closing the hoses"
+      "detail": "Left side, close: hover, turn and Gauge. Seen: the hose is fine, the hand clipped the gauge. Followed by the next item.",
+      "unblocks": "Closing the hoses",
+      "done": true
+    },
+    {
+      "id": "see-grab",
+      "title": "Look at how he takes the gauge and puts it back",
+      "detail": "Bench, Gauge button, from the left side: level and upright.",
+      "unblocks": "Closing the gauge"
     }
   ],
   "plan": [
@@ -308,6 +315,12 @@
       "decision": "The diver is tried as a buddy on a copy of the reef",
       "why": "He is mostly at one's side and out of view, so he costs little",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T19:16:53+00:00",
+      "decision": "The gauge stays under its strap and is only tipped to be read, never drawn out",
+      "why": "There is no need to pick it up; holding and angling it is enough",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -439,6 +452,11 @@
     {
       "at": "2027-01-02T16:20:41+00:00",
       "text": "The gauge's hose runs in one line under shoulder strap and belt. The gauge rests on the thigh and is lifted by it instead of going into it.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T19:16:53+00:00",
+      "text": "The gauge is taken and put back in a new way: the hand comes over its upper edge, tips it, lays it back and slides out. Fingers no longer go through the gauge or the hip.",
       "who": "Workshop"
     }
   ],
