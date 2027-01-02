@@ -15,6 +15,7 @@ Alone on the bench's own stage (`src/bench/main.js`: skeleton, graphs, marks). A
 | Humpback whale | yes | 2 | alone | branch `humpback`, page "Humpback bench" |
 | Fin whale | yes | 2 | alone | `cetacean.js`, `pod.js` |
 | Blue shark, great white, smooth hammerhead | yes | no | yes | `shark.js`, `sharks.js` |
+| Tiger shark (first version: mouth stays shut) | yes | no | new | `tiger.js`, `rig/cards.js` |
 | Scalloped hammerhead | yes | school of 8 | alone | same |
 | Mackerel | yes | shoal of about 390 | alone | `fish.js`, `fishnear.js` |
 | Bluefin tuna | yes | school | alone | same |
