@@ -1,8 +1,8 @@
 # Great white: where it stands (2 January 2027) and what is left
 
-**State.** One body with a skeleton, limited muscles and water forces; it cruises, turns and snaps without separate movement modes. The bite is learned by the whole body (`next/trainer/`, weights in `next/trainer/great_white_bite.json`, used through `src/life/rig/learnt.js`). A whole bite takes about 1.05 s, then the shark glides. The upper jaw slides out with its gum, teeth pointing down; the open lower jaw is a broad U. Judged good enough to rest here for now; another pass follows once other animals have taught us more.
+**State.** One body with a skeleton, limited muscles and water forces; it cruises, turns and snaps without separate movement modes. The bite is learned by the whole body (`tools/trainer/`, weights in `tools/trainer/great_white_bite.json`, used through `src/life/rig/learnt.js`). A whole bite takes about 1.05 s, then the shark glides. The upper jaw slides out with its gum, teeth pointing down; the open lower jaw is a broad U. Judged good enough to rest here for now; another pass follows once other animals have taught us more.
 
-**To go on.** `bench.html#greatWhite,learntfree,5` (bite alone) or `learnt` (with a fish). Tests: `test/bite.mjs`, `test/form.mjs` in the main folder. Train: from `next/trainer/`, `SHARK=greatWhite node train.mjs --run NAME --steps 1,2,3 --minutes 24 --workers 2 --from great_white_bite.json`; judge: `node judge.mjs FILE 2 30 -v`; hand over: `node export.mjs FILE ../../src/life/rig/learnt.js`.
+**To go on.** `bench.html#greatWhite,learntfree,5` (bite alone) or `learnt` (with a fish). Tests: `test/bite.mjs`, `test/form.mjs` in the main folder. Train: from `tools/trainer/`, `SHARK=greatWhite node train.mjs --run NAME --steps 1,2,3 --minutes 24 --workers 2 --from great_white_bite.json`; judge: `node judge.mjs FILE 2 30 -v`; hand over: `node export.mjs FILE ../../src/life/rig/learnt.js`.
 
 **Movement, still open**
 1. Moods too alike: a curious shark comes in at 2.4 m/s (wanted 1.7), a furious one at 2.9 (wanted 3.4).

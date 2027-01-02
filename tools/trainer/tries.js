@@ -1,5 +1,5 @@
 // Makes the situations and plays them. No two are alike; the same step and seed give the same one to the last digit.
-import { Hunt, rules } from './rig/border.js'; import { G } from './goals.js';
+import { Hunt, rules } from '../../src/life/rig/border.js'; import { G } from './goals.js';
 export const DT = 1 / 30, STEPS = { 1: 'hold a course and depth calmly', 2: 'turn and snap to a point', 3: 'take a drifting bait', 4: 'hold, tear a piece off', 5: 'missed: glide on, come round or give up' };
 const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const RAD = Math.PI / 180;
@@ -41,7 +41,7 @@ export function play(E, q, who, judge, each) {
   for (let i = 0; i < q.T * 30; i++) { who(f, E.n, q.will, a, mem, q); E.ask(a); if (q.dodge && dodge === 0 && c.d < q.dodge.near) { dodge = Math.round(q.dodge.t * 30); c.dodged = c.t; } if (dodge > 0) { dodge--; if (!dodge) dodge = -1; else if (!T.held) { const s = Math.sin(q.dodge.a), R = b.R; p.v0[3] = R[2] * Math.cos(q.dodge.a) * q.dodge.v; p.v0[4] = s * q.dodge.v * .6; p.v0[5] = R[8] * Math.cos(q.dodge.a) * q.dodge.v; } }
     const r = E.step(4); if (carry) carry(); else if (q.ghost) { p.v0.fill(0); for (let k = 0; k < 3; k++) p.v0[3 + k] = v[k]; } f = E.feel(); c.t += DT; c.f = f; const t = 16 + E.n - 1 + 6; c.d = Math.atanh(clampT(f[t + 3])); c.ax = f[t] * c.d; c.ay = f[t + 1] * c.d; c.az = f[t + 2] * c.d; /* target from the mouth, lengths, skull's axes */ judge?.tick(E, q, c, a, r); each?.(E, c, a, r); if (c.over || !Number.isFinite(c.d)) break; }
   return judge ? judge.end(E, q, c) : c; }
-import { Link } from './rig/tree.js';
+import { Link } from '../../src/life/rig/tree.js';
 const ropeTo = (E, p, L) => new Link(p, 0, [0, 0, 0], null, 0, [p.pos[0], p.pos[1] + .4 * L, p.pos[2]], { k: 2e4, c: 400, slack: .4 * L });
 
 /** The hand-made one to beat: the border's rules. Two things it is given so that the comparison is fair: a calm way to follow a line, and shutting its mouth on a mere point, which cannot touch it. */
