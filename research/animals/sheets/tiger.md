@@ -194,3 +194,15 @@ With this outline it weighs about 470 kg at 3.8 m (volume .00825 L³ with fins; 
 - Beats, sweep, bursts, jaw angle, upper jaw, eyelid timing: estimates. Number of teeth: from memory, backed by a count on two jaws; their size against body length: geometry only.
 - Five clips exist on Commons (list in SOURCES.md) but could not be downloaded: the beat is therefore NOT measured. First thing to do next: count beats and sweep in the Bahamas clip.
 - Papers known only from search extracts are marked [x]; nothing marked [mem] should be quoted as checked.
+
+## Corrections, 2 January 2027 (after a comparison with eight photographs through the same camera, and with raw tag data)
+- **Bars:** .015 to .021 apart, not .012 to .014. In the old they end at half the height of the trunk, as melted spots; in the young lower.
+- **Border on the head:** was taken from one animal without tongue and bay. Six of seven have a dark tongue behind the mouth (at s .12 down to a quarter of the height) and a pale bay before the breast fin (at s .165).
+- **Mouth:** front at .039, corner at .094, .044 to .048 out from the middle; one even arch from below. Teeth may show as points in a dark slit.
+- **Lip furrow:** .004 to .005 above the lip, nearly parallel; two or three fine folds behind the corner.
+- **Breast fin:** leaves the flank at y -.030, at the border; straight, 15 to 25 degrees down.
+- **Gill slits:** .030 to .035 high, middle at y +.0095.
+- **Snout tip:** .0155 deep at s .006, .023 at .012.
+- **Nostril:** upright, on the side of the snout (y -.003).
+- **Lower tail lobe:** slate, not pale.
+- **Rhythm:** .32 to .48 beats a second at .64 to .78 m/s (four tagged sharks, raw data), so a stride of about .45 L. Head swings 4 to 5 degrees to each side.

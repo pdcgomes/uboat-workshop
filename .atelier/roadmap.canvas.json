@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T17:06:49+00:00",
+ "updated": "2027-01-02T17:49:53+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2017,6 +2017,12 @@
    "at": "2027-01-02T16:08:15+00:00",
    "decision": "Research goes into the public repository; no private second one.",
    "why": "Nothing in it needs hiding, and one place is simpler.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T17:49:53+00:00",
+   "decision": "The eye becomes a body of its own in the head: kept level by a soft damped pull, with a little lag and sway; fine tuning after the core is built",
+   "why": "Seen in film: the eye seems to stay level like a compass card in liquid. Not proven by the clips, so it stays subtle",
    "by": "The user"
   }
  ],
@@ -4248,6 +4254,14 @@
   {
    "at": "2027-01-02T17:06:49+00:00",
    "text": "Tiger shark, first version, on the Animal bench and on main: body, skin and swimming on its own muscles; remoras and pilot fish now keep to a muscle-driven shark. Its mouth stays shut for now. The full list of animals made in its own session is on main too. Waits for the user's look."
+  },
+  {
+   "at": "2027-01-02T17:49:53+00:00",
+   "text": "Tiger shark, second pass, on main and on the Animal bench. A biologist's eye compared it with eight photographs through the same camera and named 15 faults. Changed: thin flat snout, mouth as one even arch, breast fins on the flank and straight, dark border with tongue and bay, bars that end half way down, nostrils on the side, shorter gill slits, flat crown, slate tail lobe. Tail beat from raw tag data: about .4 a second at .7 m/s instead of .29. Open: eyelid, opening mouth, tighter turns. Waits for a look."
+  },
+  {
+   "at": "2027-01-02T17:49:53+00:00",
+   "text": "Tiger shark behaviour researched (research/animals/sheets/tiger_hunt.md): patient, creeps close, misses often and returns, small bursts; the third eyelid shuts from below in .13 s, about .1 s before the jaws part."
   }
  ]
 }
