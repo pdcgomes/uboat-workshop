@@ -11,3 +11,9 @@ The sea answers to what a body really is and really does. It is never scripted f
 
 Where it lives: `src/motion.js` how the water itself moves · `src/contact.js` what a body does where it meets the sea · `src/life/patch.js` displaced water and waves · `src/life/splash.js` water in the air · `air/src/air.js` air under water and its foam · `src/life/rig/` the body.
 `node test/shared.mjs` watches rule 3: its list of old exceptions may only get shorter.
+
+## One straight line of history
+`main` has no merge commits and nothing is squashed: every commit of a branch lands.
+- To land a branch that is ready: rebase it on the latest `main`, run its checks, then fast-forward `main` to it (`git push origin HEAD:main`). If `main` has moved on meanwhile, rebase again.
+- A branch is brought up to date by a rebase on `main`, never by merging `main` into it.
+- After a rebase a branch is updated with `--force-with-lease`. `main` is never force-pushed, nor a branch somebody else works on.
