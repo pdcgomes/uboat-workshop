@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T20:44:52+00:00",
+ "updated": "2027-01-02T20:56:01+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2068,6 +2068,12 @@
    "decision": "Every file stands in the repository once. Work happens on a branch, not in a copied folder.",
    "why": "612 of 1,777 files were copies, and the same name led to up to six files.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-02T20:56:01+00:00",
+   "decision": "The way the sharks learned their bite (a body with real weight and muscles, aims taken from film, photographs and papers, then training) is to be tried on other large animals",
+   "why": "It gave the tiger shark and the great white movement nobody wrote, different each time; and what one shark learned partly carries over to new prey",
+   "by": "The user"
   }
  ],
  "log": [
@@ -4330,6 +4336,10 @@
   {
    "at": "2027-01-02T20:44:52+00:00",
    "text": "Tiger shark's learned bite is on the Animal bench: it takes a drifting fish, and it holds on to a 60 to 140 kg slab of whale for about 13 seconds as a rule, swinging its whole body about it, then lets go. What made the difference: teeth that stay in the flesh like hooks until the jaw opens."
+  },
+  {
+   "at": "2027-01-02T20:56:01+00:00",
+   "text": "The great white has the slab of whale on the bench too. Without having practised it, it took hold in 19 of 25 tries and held for about 10 seconds as a rule, but it does not shake or tear yet. Next: teach it that."
   }
  ]
 }
