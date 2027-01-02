@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T21:00:22+00:00",
+ "updated": "2027-01-02T21:15:52+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -70,7 +70,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Thrown water completes its fall and takes air under. Left: speed on a phone, other faults seen on the sea bench"
+   "note": "Good enough to pause (owner). Tried on the whale: leap and tail dive hold up. Left: the blow is still painted puffs; speed on a phone"
   },
   {
    "id": "half",
@@ -265,6 +265,10 @@
   {
    "at": "2027-01-02T21:00:22+00:00",
    "text": "Water that falls back in now feeds the shared air under water (the water bench's bubbles); it never had. A third of the cloud is kept for it. The older, long hidden bubbles of the splash are gone."
+  },
+  {
+   "at": "2027-01-02T21:15:52+00:00",
+   "text": "Whale tried with the new water. Good: the green dome before the nose, sheets off the body, landing, foam, bubbles from below, tail dive. Mended: a rising body dragged up a third too little water and left no foam. Found: the blow is an even grey curtain with a flat top; the deck view does not keep the tail in the middle."
   }
  ]
 }
