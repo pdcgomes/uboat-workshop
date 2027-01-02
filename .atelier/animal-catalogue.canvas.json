@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "The judge's second round is worked in: average mark 5.3 before, 6.0 after, on a stricter scale. Next: skin that shimmers, the fault common to most kinds.",
- "updated": "2027-01-02T20:52:19+00:00",
+ "status": "Both judge rounds are on main. Next: skin that shimmers, the fault common to most kinds.",
+ "updated": "2027-01-02T21:14:00+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -144,6 +144,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T21:14:00+00:00",
+   "text": "Landed on main: both judge rounds on the reef fish, in one straight line.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T20:52:19+00:00",
    "text": "Second round with three blind judges. 17 of 20 kinds better, best jewel damsel and sand goby at 7. Surgeonfish, snapper and coral goby had got worse; corrected, not marked again. Glassfish see-through, bottom gobies sit on the sand.",
