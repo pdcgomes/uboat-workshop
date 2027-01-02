@@ -33,7 +33,7 @@ export function moveBed(M, all, c) { const U = { uSand: F(null), uRoam: F(new TH
   f = swap(f, 'vec2 tk=vec2(0.);', 'fl*=1.+bd.w; vec2 tk=vec2(0.);');
   f = swap(f, 'fN=G+vec3(rl.x+tk.x,0.,rl.y+tk.y)', 'vec2 bl=vec2(0.); if(D<9.&&uSandK.y<.5){ float e=uSandK.y/uSandK.x; bl=(bd.x-vec2(sandAt(p+vec2(e,0.)).x,sandAt(p+vec2(0.,e)).x))/e*1.6*smoothstep(9.,5.,D); } fN=G+vec3(rl.x+tk.x+bl.x,0.,rl.y+tk.y+bl.y)');
   f = swap(f, '*smoothstep(.0,.10,loose)-.03;', '*smoothstep(.0,.10,loose)-.03-bd.x*7.*smoothstep(.0,.06,loose);'); /* sand over the rim of the rubble, and off it again */
-  v = swap(v, 'uniform vec3 uAt;', 'uniform vec3 uAt; uniform float uFade; uniform highp sampler2D uSand; uniform vec4 uSandK;');
+  v = swap(v, 'uniform vec3 uAt;', 'uniform vec3 uAt; uniform highp sampler2D uSand; uniform vec4 uSandK;');
   /* only the banks against what lies there really grow and shrink, and only what shows of them: their rim stays under the floor. The open floor is not raised: its triangles are too large to follow, and nothing that stands on it may come loose */
   v = swap(v, 'gl_Position=', `if(uFade>1.5&&uFade<2.5){ float B=lo/255., H=max(aM.w,.0022), low=H<.0232?H-(H-.001)/1.22:.005, k=clamp(1.+textureLod(uSand,vP.xz*uSandK.x+.5,0.).x/H,.2,1.6); vA.y=0.; vP.y+=max(H*B-low,0.)*(k-1.); vN=normalize(vec3(vN.x*k,vN.y,vN.z*k)); } gl_Position=`);
   M.fragmentShader = f; M.vertexShader = v; for (const k of ['uSand', 'uRoam', 'uRoam2', 'uSandK']) M.uniforms[k] = all[k] = U[k]; M.needsUpdate = true; return U; }
