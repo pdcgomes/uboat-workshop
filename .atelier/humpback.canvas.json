@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T19:53:57+00:00",
+ "updated": "2027-01-02T20:35:48+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -70,7 +70,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Displaced water adds up (nine tenths of it found in the picture). Foam is carried by the water. Left: white of a whale's fall is still a plate; speed on a phone"
+   "note": "Splash by the work of the blow: a 4 m ball throws 5 m3, was under 1. Foam is air that comes up, no stamps any more. Left: speed on a phone, other faults seen on the sea bench"
   },
   {
    "id": "half",
@@ -152,6 +152,16 @@
    "at": "2027-01-02T19:53:57+00:00",
    "decision": "The sea carries its foam",
    "why": "Foam nailed to one place looked like a texture laid on top: the water moved and the foam did not"
+  },
+  {
+   "at": "2027-01-02T20:35:48+00:00",
+   "decision": "What moves in the water is simulated; a pattern may only fill in what is finer than that, and it moves with the water",
+   "why": "Patches laid on moving water never look real: they popped up at once, in squares, and stood still while the water went on"
+  },
+  {
+   "at": "2027-01-02T20:35:48+00:00",
+   "decision": "The splash gets half the work of the blow",
+   "why": "Theory of bodies that hit water (Wagner; Scolan and Korobkin 2003). Before, a 4 m ball splashed like a pebble"
   }
  ],
  "log": [
@@ -238,6 +248,10 @@
   {
    "at": "2027-01-02T19:53:57+00:00",
    "text": "A torn sheet becomes drops and leaves no film behind. Foam gathers and spreads with the water. The broad swell that a body pushes up is shown near it too: 0.3 s after the ball hits, 8.9 of 9.7 m3 can be found, where a good third could before."
+  },
+  {
+   "at": "2027-01-02T20:35:48+00:00",
+   "text": "The window goes by how broad a body is, so a large ball has room for its crown. 4 m ball: 5.2 m3 in the air; 12 m ball: about 150. Foam comes up as bubbles from milky water. The square seen round objects was a coarse copy of the foam in the boat's trail map: taken out."
   }
  ]
 }
