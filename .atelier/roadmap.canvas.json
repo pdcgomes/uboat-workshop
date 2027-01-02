@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T08:12:59+00:00",
+ "updated": "2027-01-02T08:17:55+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4033,6 +4033,10 @@
   {
    "at": "2027-01-02T08:12:59+00:00",
    "text": "Two more films of great whites studied and timed: about two bites a second in a series; shaking at about one swing a second, growing from swing to swing, driven by the body."
+  },
+  {
+   "at": "2027-01-02T08:17:55+00:00",
+   "text": "Great white's new bite on the Animal bench: the jaw swells out as one pale muzzle, the throat folds and fills, the body drives in and swings aside. All checks green. Muscle layer in progress: every swelling caused by the movement itself."
   }
  ]
 }
