@@ -45,8 +45,12 @@ float relief(vec2 c, vec3 p, float cut){
  vec4 n=noi(vec2(p.x*2.6,c.y*.9)), n2=noi(vec2(p.x*9.,c.y*2.7+.3)); float b=smoothstep(.02,.12,p.x)*smoothstep(.9,.7,p.x); h+=b*((n.r-.5)*.0011+(n2.g-.5)*.00005);
  { float w=smoothstep(.15,.22,p.x)*smoothstep(.60,.42,p.x)*smoothstep(.70,.5,c.y); float a=p.x*88.+c.y*5.+n.g*3.2; h+=w*.00002*sin(a*6.2832)*smoothstep(.35,.65,n2.r); }
  return h; }
-// The bars: round spots in leaning columns that melt into each other. Two to five spots make a bar; they fork, break off and leave pale holes
-float bars(vec3 p, float hh){ float s=p.x, x=(s-.160)/.0132+max(s-.61,0.)/.0132*.45, acc=0.; for(int i=-1;i<=2;i++){ float k=floor(x)+float(i)-.5, a=hash(vec2(k,1.7)), b=hash(vec2(k,5.3)); for(int j=0;j<7;j++){ float g=float(j), r=hash(vec2(k,g*3.1+9.)), q=hash(vec2(k*1.7+2.,g+4.)); float y=.97-.128*g+(r-.5)*.08, w=step(.16+.24*step(.5,g)*step(g,1.5),q)*smoothstep(.22-.10*b,.36,y); vec2 d=vec2(x-k-(a-.5)*.66-(q-.5)*.34-.55*(y-.6)*smoothstep(.45,.30,s),(hh-y)); d/=vec2(.25+.15*r,.042+.030*q); acc+=w*(.72+.5*r)*exp(-dot(d,d)); } } return smoothstep(.18,1.15,acc); }
+// The bars: a pale net over a dark back. Its meshes are packed dark spots, small beside the ridge; down the flank they draw out into bars whose lower ends stay open. Behind the big fin one row of bars is left. Dark mesh +1, pale thread -1
+float bars(vec3 p, float hh, float H){ float s=p.x, t=1.-hh, top=min(H/.0235,7.), g=t*top+.25, lean=(.75*smoothstep(.50,.30,s)+.10)*(hh-.6), X=(s-.160)/.0178+max(s-.60,0.)/.0178*.25-lean;
+ vec2 q=vec2(X+(noi(vec2(s*2.1+.3,hh*.5)).g-.5)*1.1,g+(noi(vec2(s*2.9,hh*.6+.6)).r-.5)*.7), c=floor(q); float a=9., b=9.;
+ for(int j=-1;j<=1;j++) for(int i=-2;i<=2;i++){ vec2 k=c+vec2(i,j), r=vec2(hash(k+vec2(3.1,17.)),hash(k*1.7+vec2(41.,5.))), d=q-k-vec2(.5+.5*mod(k.y,2.)+(r.x-.5)*.36,.5+(r.y-.5)*.44); float l=length(d*vec2(1.,.84)); if(l<a){ b=a; a=l; } else b=min(b,l); }
+ float net=smoothstep(.0,.62,b-a), x=X+(noi(vec2(s*3.3+.7,hh*.35)).r-.5)*.8, k=floor(x), u=x-k, l=(hash(vec2(k,2.3))-.5)*.30, r=1.+(hash(vec2(k+1.,2.3))-.5)*.30, w=min(u-l,r-u), bar=smoothstep(.0,.42,w), h1=hash(vec2(k+step(.5,u),7.7)), h2=hash(vec2(k,4.1)), end=smoothstep(.34+.17*h1,.52+.17*h1,hh); bar=mix(.62,bar,end*(.55+.45*step(.16,h1)))-.16*h2; // one pale thread between two bars, none quite where it should be
+ float low=smoothstep(.20,.42,t+(noi(vec2(s*9.,.3)).b-.5)*.20+.24*smoothstep(.40,.52,s)); return mix(net*2.-1.,bar*2.-1.,low)*mix(.72,1.,low); }
 `;
 const PAINT = K => `
  vec4 Rw=row(c.x,0); float hh=clamp((p.y-Rw.y)/max(Rw.x-Rw.y,1e-4),0.,1.), head=smoothstep(.13,.07,s), ed=edgeH(clamp(s,.001,.99));
@@ -69,14 +73,14 @@ const PAINT = K => `
  { vec2 q=(p.xy-vec2(.0775,.0150))*mat2(.94,-.34,.34,.94); al*=1.-.7*G(q.y,.0006)*smoothstep(.0028,.0014,abs(q.x))*smoothstep(.5,.55,c.y); }
  { float r=eyeR(p)/${f(K.eye.r)}; vec2 q=vec2(s-${f(K.eye.s)},p.y-(${f(K.eye.y)})); al=mix(al,vec3(.34,.34,.31),smoothstep(1.20,1.12,r)*smoothstep(.35,.95,(q.x*.45-q.y*.89)/${f(K.eye.r)})); al=mix(al,vec3(.02),smoothstep(1.02,.97,r)); al*=1.-.30*smoothstep(1.9,1.1,r)*smoothstep(-.1,.8,-(q.x*.45-q.y*.89)/${f(K.eye.r)}); } // the rim of the third eyelid: a pale sickle below and behind
  { float y=v-(.60+.05*smoothstep(.2,.5,s)-.10*smoothstep(.5,.75,s)); al*=1.-.10*G(y,.0030)*smoothstep(.16,.2,s)*smoothstep(.78,.7,s)*(.6+.4*sin(s*1400.)); }
- sheen=bars(p,hh)*smoothstep(-.03,.10,hh-ed)*smoothstep(.17,.34,s)*smoothstep(.79,.755,s);`;
+ sheen=.5+.5*bars(p,hh,Rw.x-Rw.y)*smoothstep(-.03,.10,hh-ed)*smoothstep(.185,.29,s)*smoothstep(.79,.755,s);`;
 const SKIN = `
  vec3 glint=vec3(0.); float s=-P.x, sd=vT.z, near=1.-smoothstep(.0004,.0016,px); vec2 c=vT.xy, sc=skv(c); vec4 A=texture2D(uSkA,sc), M=texture2D(uSkB,sc); vec3 hide=A.rgb*A.rgb; float w=part<.5?1.:part<30.?vT.w:0.; occ=mix(1.,.35+.65*M.a,w);
  float bar=texture2D(uSkA,skv(vec2(c.x+(uVar.x-.5)*.024+sd*.0075,c.y))).a; /* the two flanks are not mirror images, and no two animals are alike */
  vec2 wp=vec2(P.x*3.1+P.z*.7+uVar.x*5.,P.y*3.1+sd*(P.z*2.3+uVar.y)); vec4 n1=texture2D(uNoise,wp*.6), n2=texture2D(uNoise,wp*5.), n3=texture2D(uNoise,vec2(P.x*70.,(P.y+P.z*sd)*44.));
  if(part<.5){ vec3 n=normalize(vR), B=normalize(cross(n,vec3(1.,0.,0.))+vec3(0.,1e-5,0.))*sd, T=cross(n,B)*sd; vec2 t=(M.xy*2.-1.)*smoothstep(.02,.06,c.x); vec3 r=normalize(n*sqrt(max(1.-dot(t,t),.05))+T*t.x+B*t.y); vec4 q=normalize(vQ); N=r+2.*cross(q.xyz,cross(q.xyz,r)+q.w*r); }
- float dark=1.-smoothstep(.18,.5,hide.r), old=smoothstep(2.6,4.7,uLen), ink=mix(.58,.24,old)*(.75+.5*uVar.y); /* the bars fade with size: bold in the young, a shadow in the old */
- { float hh=.5+.5*sin((c.y-.5)*3.14159), lo=mix(.34,.50,old); bar=mix(bar,smoothstep(.22,.95,bar),old)*smoothstep(lo,lo+.17,hh+(n1.b-.5)*.16); } /* in the old they end half way down, as melted spots */ hide*=1.-ink*bar*w*(.75+.5*n1.g); hide*=1.+(n1.r-.5)*.30*dark+(n2.g-.5)*.12; hide=mix(hide,hide*vec3(.94,1.,1.10),uVar.z*dark);
+ float dark=1.-smoothstep(.18,.5,hide.r), old=smoothstep(2.6,4.7,uLen), ink=mix(.56,.29,old)*(.8+.4*uVar.y); /* the bars fade with size: bold in the young, a shadow in the old */
+ { float hh=.5+.5*sin((c.y-.5)*3.14159), lo=mix(.30,.43,old); bar=(bar*2.-1.)*smoothstep(lo,lo+.20,hh+(n1.b-.5)*.14)*(.72+.56*n1.g)*(1.-.45*old*smoothstep(.80,.97,hh)); } /* the lower ends fade out, in the old half way down; beside the ridge the net sinks into the dark */ hide*=1.-ink*max(bar,0.)*w; hide*=1.+ink*1.15*max(-bar,0.)*w*dark; hide*=1.+(n1.r-.5)*.30*dark+(n2.g-.5)*.12; hide=mix(hide,hide*vec3(.94,1.,1.10),uVar.z*dark);
  rough=mix(.60,.74,dark)+(n3.r-.5)*.12*near;
  for(int i=0;i<3;i++){ vec4 h=fract(sin((uVar+float(i)*.37)*vec4(127.1,311.7,74.7,269.5))*4375.85); if(h.w*sd<-.0||h.w>.5&&sd<0.) continue; vec2 q=vec2(s-.14-.5*h.x,P.y-.02+.055*h.y); float a=(h.z-.5)*1.6; q=mat2(cos(a),sin(a),-sin(a),cos(a))*q; q.y+=q.x*q.x*6.*(h.y-.5); float l=.006+.018*h.w; hide=mix(hide,vec3(.30,.30,.27),.32*dark*w*line(q.y,.00022+.0005*h.x*h.x*(.4+n2.g))*smoothstep(l,l*.3,abs(q.x))*smoothstep(.3,.55,n2.r+.15)*step(.14,s)); }
  if(part<.5){ float w=smoothstep(.022,.030,s)*smoothstep(.0385,.032,s)*smoothstep(.30,.16,c.y); if(w>0.){ float q=texture2D(uNoise,vec2(P.z*3.3+uVar.y*7.,s*9.+uVar.x*3.)).r*.6+texture2D(uNoise,vec2(P.z*13.+uVar.x,s*19.)).g*.4; hide=mix(hide,vec3(.15,.14,.12),w*smoothstep(.57,.64,q)*.75); } } /* grey smudges before the mouth, never the same left and right */
