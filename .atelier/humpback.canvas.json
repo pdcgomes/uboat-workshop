@@ -1,0 +1,103 @@
+{
+ "template": "workstream",
+ "title": "Humpback",
+ "goal": "A humpback whale that moves, leaps and breathes like a real one: no stiffness, no seams between what it does, water and air where they belong.",
+ "status": "The new leap is on the bench to be judged. Everyday swimming is next.",
+ "updated": "2027-01-02T10:10:21+00:00",
+ "links": [
+  {
+   "label": "Humpback bench",
+   "href": "https://claude.ai/artifact/7onQ5SogYNvLJELqfL7Def"
+  },
+  {
+   "label": "What the film shows",
+   "path": "work/humpback/FILM.md"
+  },
+  {
+   "label": "Behaviours",
+   "path": "work/humpback/BEHAVIOURS.md"
+  }
+ ],
+ "stats": [],
+ "needsYou": [
+  {
+   "id": "leap-look",
+   "title": "Look at the new leap",
+   "detail": "Side, Front and Slant, at full and at quarter speed. Say what still looks wrong, in the chat.",
+   "unblocks": "The last touches on the leap",
+   "blocking": false
+  }
+ ],
+ "plan": [
+  {
+   "id": "leap",
+   "step": "The great leap: tail, flippers, back, landing",
+   "doneWhen": "The tail stays in the water, the flipper comes out laid along the body and swings out with the roll, the back is a full C, and nothing jolts at the hit",
+   "status": "in progress",
+   "note": "On the bench. Left: a few marks a little outside their range, listed there in red"
+  },
+  {
+   "id": "cruise",
+   "step": "Everyday swimming without a seam",
+   "doneWhen": "Five minutes watched and nothing in it can be foretold; real stillness in the glide",
+   "status": "in progress"
+  },
+  {
+   "id": "water",
+   "step": "The water of the leap",
+   "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
+   "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
+   "status": "not started",
+   "note": "Waits for the first version"
+  },
+  {
+   "id": "half",
+   "step": "Half leaps and chin slaps, and leaps in a series",
+   "doneWhen": "They come out of the same movement by wanting less",
+   "status": "not started"
+  },
+  {
+   "id": "air",
+   "step": "Air under water, then the blow",
+   "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
+   "status": "not started"
+  },
+  {
+   "id": "rest",
+   "step": "Resting, and one good look instead of many",
+   "doneWhen": "It hangs nearly still and rises without a beat; it looks once or twice in a meeting",
+   "status": "not started"
+  }
+ ],
+ "decisions": [
+  {
+   "at": "2027-01-02T09:52:49+00:00",
+   "decision": "The flipper that is seen and the flipper that carries the forces are one",
+   "why": "They stood 50 degrees apart, so the blade could not bend where the water pushed it"
+  },
+  {
+   "at": "2027-01-02T09:52:49+00:00",
+   "decision": "The tail stays under from first to last in a great leap",
+   "why": "So it is in the film of a whole leap; before, a fluke stood out of the water for over a second"
+  },
+  {
+   "at": "2027-01-02T10:10:21+00:00",
+   "decision": "The head, not the tail, makes the curve of the leap",
+   "why": "The back was bent only in the tail, under water, where nobody sees it"
+  }
+ ],
+ "log": [
+  {
+   "at": "2027-01-02T09:38:51+00:00",
+   "text": "The humpback has its own branch and its own session."
+  },
+  {
+   "at": "2027-01-02T09:40:29+00:00",
+   "text": "Bench page created with the state before this work, to compare with."
+  },
+  {
+   "at": "2027-01-02T10:10:21+00:00",
+   "text": "New leap: tail stays under, flipper comes out laid along the body and stands out bowed at the top, full C of the back, falls on back and side."
+  }
+ ]
+}
