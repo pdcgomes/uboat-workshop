@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T10:51:49+00:00",
+ "updated": "2027-01-02T11:05:15+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4146,6 +4146,10 @@
   {
    "at": "2027-01-02T10:51:49+00:00",
    "text": "The learned shark already rears and swings round after a bite about as the film shows, without having been told. New lessons from the film: glide after the bite, keep the upper jaw in while swimming, gain speed by beating faster and not wider. Training goes on with them."
+  },
+  {
+   "at": "2027-01-02T11:05:15+00:00",
+   "text": "Website: the opening film now has three shots, the waterline, the bow breaking out of a wave and water pouring off the hull, with an upright cut for phones."
   }
  ]
 }
