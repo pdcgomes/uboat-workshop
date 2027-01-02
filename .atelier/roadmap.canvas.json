@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T08:17:55+00:00",
+ "updated": "2027-01-02T08:24:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1915,6 +1915,12 @@
    "decision": "The great white gets three ways to bite: one big bite with a swing to the side; bite and tear, where the whole front body shakes, not only the head; and short bites in series.",
    "why": "Film of four different animals shows three different movements. They share one jaw and one set of muscles.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-02T08:24:45+00:00",
+   "decision": "The great white gets a real skeleton driven by muscles of limited strength, in water that pushes back: swimming first, then the bite, then the tear. Inverse kinematics only where the jaws hold on to bait. Visible muscle last, shaped by the real forces.",
+   "why": "A bite set by a clock looks right but carries no weight. Flesh simulated in full is too heavy for a phone and could bring the balloon back.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -4037,6 +4043,10 @@
   {
    "at": "2027-01-02T08:17:55+00:00",
    "text": "Great white's new bite on the Animal bench: the jaw swells out as one pale muzzle, the throat folds and fills, the body drives in and swings aside. All checks green. Muscle layer in progress: every swelling caused by the movement itself."
+  },
+  {
+   "at": "2027-01-02T08:24:45+00:00",
+   "text": "Great white's bite seen on the phone: more organic, but like a balloon or canvas. Cause measured: the throat fills and empties several times too fast, and nothing in it is hard. Solid jaw, slower water and a shark that stays on the spot in progress; muscle layer waits."
   }
  ]
 }
