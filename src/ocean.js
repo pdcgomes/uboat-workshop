@@ -63,7 +63,7 @@ export class Ocean {
     this.ping = rt(work, false); this.pong = rt(work, false);
     this.c = PATCH.map((L, i) => ({ L, i, disp: rt(THREE.HalfFloatType, true), slope: [rt(THREE.HalfFloatType, true), rt(THREE.HalfFloatType, true)] }));
     this.m = { evolve: raw(EVOLVE, { h0: { value: null }, h1: { value: null }, ab: { value: new THREE.Vector2(1, 0) }, t: { value: 0 }, L: { value: 1 }, N: { value: N } }), fft: raw(FFT, { src: { value: null }, N: { value: N }, sub: { value: 2 }, horiz: { value: true } }), pack: raw(PACK, { src: { value: null }, chop: { value: 1 } }), slope: raw(SLOPE, { disp: { value: null }, prev: { value: null }, L: { value: 1 }, dt: { value: 0 }, foamAt: { value: .5 }, keep: { value: .42 }, adv: { value: new THREE.Vector2() }, N: { value: N } }) };
-    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() }, uHd: { value: new THREE.Vector4() }, uAn: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAm: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAnC: { value: new THREE.Vector4() } }; // uAn, uAm, uAnC: what animals do to the surface, see LIFE_GLSL
+    this.uniforms = { uDisp: { value: this.c.map(c => c.disp.texture) }, uSlope: { value: this.c.map(c => c.slope[0].texture) }, uPatch: { value: new THREE.Vector3(...PATCH) }, uScroll: { value: new THREE.Vector2() }, uHd: { value: new THREE.Vector4() }, uAn: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAm: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, uAnC: { value: new THREE.Vector4() }, uAnF: { value: new THREE.Vector4() } }; // uAn, uAm, uAnC: what animals do to the surface, see LIFE_GLSL
     this.time = 40; this.flip = 0; this.swellDir = 2.75; this.run = 0; /* run: metres made good along the bow; with uScroll (the boat's place on the sea, both axes) all there is of her track */
   }
   /** Choose a sea state. The first one is there at once; later ones grow out of the sea that is running.
@@ -168,8 +168,10 @@ const LIFE_PATCH = `
 #define RIPT_DECL
 uniform sampler2D uRipT;
 #endif
-uniform vec4 uAnC;
-vec4 lifeAll(vec2 q){ if(uAnC.w<.5) return vec4(0.); vec2 t=(q-uAnC.xy)*uAnC.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec4(0.); vec2 z=vec2(textureSize(uRipT,0)); return textureLod(uRipT,(vec2(1.,z.y-uAnC.w-1.)+t*uAnC.w)/z,0.); }
+uniform vec4 uAnC, uAnF; /* uAnF: the same for the wide field, in which the waves go on when they have left the near one; its picture lies beside the near one's */
+vec4 lifeFar(vec2 q){ if(uAnF.w<.5) return vec4(0.); vec2 t=(q-uAnF.xy)*uAnF.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec4(0.); vec2 z=vec2(textureSize(uRipT,0)); return textureLod(uRipT,(vec2(uAnF.w+3.,z.y-uAnF.w-1.)+t*uAnF.w)/z,0.); }
+vec4 lifeNear(vec2 q){ if(uAnC.w<.5) return vec4(0.); vec2 t=(q-uAnC.xy)*uAnC.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec4(0.); vec2 z=vec2(textureSize(uRipT,0)); return textureLod(uRipT,(vec2(1.,z.y-uAnC.w-1.)+t*uAnC.w)/z,0.); }
+vec4 lifeAll(vec2 q){ return lifeNear(q)+lifeFar(q); }
 float lifeUp(vec2 q){ return lifeAll(q).x; }
 vec3 lifeAt(vec2 q){ return lifeAll(q).xyz; }
 #endif

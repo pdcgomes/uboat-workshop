@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T16:46:31+00:00",
+ "updated": "2027-01-02T17:36:39+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -64,7 +64,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "The sea now climbs round the trunk as it comes out. Thrown water hangs in strings and falls as rain, and froth lies where it fell. Speed on a phone not measured"
+   "note": "Lifted water glows green against the sun, and its waves run on across the sea. Towers of water gone. Phone: 30 fps, slowest 19 to 21, before this last change"
   },
   {
    "id": "half",
@@ -121,6 +121,11 @@
    "at": "2027-01-02T16:05:36+00:00",
    "decision": "Skin that comes up out of the sea drags water up with it, by its speed, for any body",
    "why": "The water beside the trunk lay flat and the splash hung in the air above it"
+  },
+  {
+   "at": "2027-01-02T17:36:39+00:00",
+   "decision": "Displaced water is lit as steep as it stands and lets the sun through",
+   "why": "Held at 23 degrees and opaque it had no weight; the green glow is what makes it read as real water"
   }
  ],
  "log": [
@@ -183,6 +188,14 @@
   {
    "at": "2027-01-02T16:46:31+00:00",
    "text": "Main brought into the humpback's branch and checked: tests, marks, bench and app. Seen once and not again: an icy curtain of water where the tail goes in; to be looked at."
+  },
+  {
+   "at": "2027-01-02T17:36:39+00:00",
+   "text": "Fault: the sea could rise in towers after a leap, because each piece of sea handed its height and speed on to the next. Fixed, with a check that runs a whole act on a stuttering phone."
+  },
+  {
+   "at": "2027-01-02T17:36:39+00:00",
+   "text": "A wide field carries the waves of a fall on for some forty metres; the near one ended after nine."
   }
  ]
 }
