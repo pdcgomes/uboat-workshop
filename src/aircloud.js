@@ -23,7 +23,7 @@ const VEIL_U = `uniform vec3 uZen, uHor, uSunCol, uExt; uniform float uSunPow;
 void main(){ vec2 u=gl_FragCoord.xy/uRes; vec4 b=textureLod(tVeil,u,0.)*.4; for(int i=0;i<4;i++) b+=.15*textureLod(tVeil,u+uVpx*vec2(i<2?1.:-1.,(i&1)==0?1.:-1.),0.); float a=1.-exp(-.55*b.x); if(a<mix(.006,uSolid,step(.001,uSolid))) discard; /* uSolid: only where it is thick does it count as a thing at a distance of its own */ float dep=b.y/b.x, z=b.z/b.x, L=b.w/b.x; gl_FragDepth=clamp(uFar*(z-uNear)/(z*(uFar-uNear)),0.,1.);
  vec3 T=exp(-uExt*dep*1.1); vec3 c=((uHor*.5+uZen*.5)*.85+uSunCol*uSunPow*.16)*(.34+.66*L)*(.66+.34*a)*T;
 #ifdef HIGH
- c=mix(c,c/max(T,vec3(.2)),.75)*2.8*(.5+.5*a); /* the sea that is laid over it takes the red out of it itself */
+ c=mix(c,c/max(T,vec3(.2)),.9)*vec3(.95,.72,.62)*(.5+.5*a); a*=.8; /* the sea that is laid over it takes the red out of it itself */
 #endif
 #ifdef LOW
  c=waterFog(c,z,vec3(0.,0.,1.),max(dep,0.));
