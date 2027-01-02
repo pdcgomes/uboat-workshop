@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T15:54:32+00:00",
+ "updated": "2027-01-02T16:05:11+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4221,6 +4221,10 @@
   {
    "at": "2027-01-02T15:54:32+00:00",
    "text": "Everything is on the main branch: great white with its learned bite and trainer, humpback with its water, the Thai reef, diver, boat air, bubble study and website. The great white now lives in the app's own source. All tests pass, every page starts, and the ground bench, which had drawn no ground since 31 December, works again. Pages on the web are unchanged."
+  },
+  {
+   "at": "2027-01-02T16:05:11+00:00",
+   "text": "Website: the submarine and the animal page hung there after the big merge, because a folder they now use was not copied. Fixed, and the site's build stops from now on when a file is missing. The reef and the experiments come from main."
   }
  ]
 }
