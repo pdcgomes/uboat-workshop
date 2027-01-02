@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "On hold until the animals are done. The hoses are finished and on the bench; the buddy on a copy of the reef is ready to be tried.",
-  "updated": "2027-01-02T19:16:53+00:00",
+  "updated": "2027-01-02T19:20:39+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -321,6 +321,12 @@
       "decision": "The gauge stays under its strap and is only tipped to be read, never drawn out",
       "why": "There is no need to pick it up; holding and angling it is enough",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T19:20:39+00:00",
+      "decision": "Work lands on main by rebase, every commit kept, no merge commits",
+      "why": "The full history stays readable in one line",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -457,6 +463,11 @@
     {
       "at": "2027-01-02T19:16:53+00:00",
       "text": "The gauge is taken and put back in a new way: the hand comes over its upper edge, tips it, lays it back and slides out. Fingers no longer go through the gauge or the hip.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T19:20:39+00:00",
+      "text": "The new way of taking the gauge is on main.",
       "who": "Workshop"
     }
   ],
