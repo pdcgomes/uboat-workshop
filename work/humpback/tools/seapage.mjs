@@ -1,0 +1,4 @@
+// The sea bench's page: what it needs, and its index.html. node work/humpback/tools/seapage.mjs OUTDIR
+import fs from 'fs'; import path from 'path'; const out = process.argv[2], seen = new Set(), q = ['src/bench/sealab.js', 'src/bench/sealab.css', ...['local_weather.png', 'shape.png', 'shape_detail.png', 'turbulence.png', 'LICENSE.txt'].map(f => 'assets/clouds/' + f)]; const scan = f => { if (seen.has(f) || !fs.existsSync(f)) return; seen.add(f); if (f.endsWith('.js')) for (const m of fs.readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) q.push(path.normalize(path.join(path.dirname(f), m[1]))); };
+while (q.length) scan(q.pop());
+for (const f of seen) { fs.mkdirSync(path.join(out, path.dirname(f)), { recursive: true }); fs.copyFileSync(f, path.join(out, f)); } fs.copyFileSync('sea.html', path.join(out, 'index.html')); console.log(seen.size + 1);

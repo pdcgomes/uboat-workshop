@@ -6,12 +6,13 @@ import { blow, drip } from '../life/spout.js';
 import { N } from './source.js';
 
 const DEEP = 60, WARM = 90, WARM_LEAP = 200, q = new THREE.Quaternion(), up = new THREE.Vector3(), nothing = () => {};
+/** A boat that is not there, for a sea without one: she lies deep and far off, stopped, and has no hull the water could meet. */
+export function noBoat() { const F = value => ({ value }), v2 = () => F(new THREE.Vector2()), v4 = () => F(new THREE.Vector4()); const none = { boat: { L: .1, beam: .1, wl: -DEEP, draught: 0, props: {} }, state: { depth: DEEP, sea: true, inside: false, speed: 0, head: 0, v: 0, mode: 'sea' }, root: new THREE.Object3D(), open: false, hull: { u: { uInv: F(new THREE.Matrix4()), uWaterY: F(0), uCaus: v4(), uCausA: F(null), uCausB: F(null), uCausS: v2(), uKOn: F(0), uKT: F(null), uKBox: v4() }, shells: {}, fittings: {}, anim: {} } }; none.root.position.set(1e5, 0, 1e5); return none; }
 export class OpenSea {
   constructor(stage, src, level = 'high') {
     this.stage = stage; this.src = src; this.sea = new SeaScene(stage.r, level, false); this.world = new THREE.Scene(); this.key = new THREE.DirectionalLight(); this.fill = new THREE.HemisphereLight(); this.detail = level;
-    // a boat that is not there: she lies deep, stopped, and has no hull the water could meet
-    const F = value => ({ value }), v2 = () => F(new THREE.Vector2()), v4 = () => F(new THREE.Vector4()); this.none = { boat: { L: .1, beam: .1, wl: -DEEP, draught: 0, props: {} }, state: { depth: DEEP, sea: true, inside: false, speed: 0, head: 0, v: 0, mode: 'sea' }, root: new THREE.Object3D(), open: false, hull: { u: { uInv: F(new THREE.Matrix4()), uWaterY: F(0), uCaus: v4(), uCausA: F(null), uCausB: F(null), uCausS: v2(), uKOn: F(0), uKT: F(null), uKBox: v4() }, shells: {}, fittings: {}, anim: {} } };
-        this.who = { all: [], age: 0, o: { still: true }, drawn: [], orders: nothing, step: nothing, swing: nothing, shift: nothing, dispose: nothing, can: () => [] }; this.none.root.position.set(1e5, 0, 1e5); this.P = new Float32Array(N * 4); this.enter();
+    this.none = noBoat();
+    this.who = { all: [], age: 0, o: { still: true }, drawn: [], orders: nothing, step: nothing, swing: nothing, shift: nothing, dispose: nothing, can: () => [] }; this.P = new Float32Array(N * 4); this.enter();
   }
   /** The animal goes into the sea as it now is. */
   enter() { const U = this.sea.water.uniforms; this.sea.boat = this.none; U.uL.value = .1; U.uHalfL.value = .05; U.uFoamBox.value.set(1e5, -25, 100, 50); this.life = this.sea.life; this.life.auto = false; this.life.visits = [this.who]; this.reset(); }
