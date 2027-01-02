@@ -1,6 +1,6 @@
 // What the diver's skin and suit look like. One shader for the whole body: it knows for every point where along arm or leg it is and so draws suit, hood, gloves or bare skin, the panels and seams, the zip, knee pads and the folds at the joints.
 // Light, water and film are the reef's own (template skin.js through look.js).
-import { KNEE, kneeUniforms } from './knee.js'; import * as THREE from '../template/vendor/three.module.min.js'; import { light } from '../template/src/seascape/skin.js'; import { HEAD } from './look.js'; import { cloth, CLOTH } from './cloth.js';
+import * as THREE from '../template/vendor/three.module.min.js'; import { light } from '../template/src/seascape/skin.js'; import { HEAD } from './look.js'; import { cloth, CLOTH } from './cloth.js';
 const F = value => ({ value });
 export const SKINS = { fair: [.80, .60, .50], light: [.72, .52, .41], olive: [.60, .43, .31], brown: [.42, .27, .18], dark: [.24, .15, .10] };
 export const HAIRS = { black: [.02, .018, .016], brown: [.11, .065, .035], blond: [.50, .38, .20], red: [.36, .13, .05], grey: [.42, .42, .42] };
@@ -24,20 +24,20 @@ vec4 garb(vec3 R, vec2 T, vec4 reg, float w){ float arm=step(.5,reg.x), leg=step
  float hood=uOn.x*body*smoothstep(COLLAR-.03-.012*w,COLLAR-.03+.012*w,R.x)*(1.-hole);
  float glove=uOn.y*arm*smoothstep(1.86-.03*w,1.86+.03*w,T.x); return vec4(suit,two,hood,glove); }`;
 export function wearMaterial(U) {
-  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...kneeUniforms(), uFlex: F(new Float32Array(8)), uCut: F(new THREE.Vector4(1.93, 1.9, .005, 0)), uOn: F(new THREE.Vector4(1, 1, 0, 1)), uHoodMm: F(.005), uBreath: F(0), uSkin: F(new THREE.Vector3(...SKINS.light)), uHair: F(new THREE.Vector3(...HAIRS.brown)), uZip: F(1), uHairLen: F(0), uCloth: F(cloth().a), uClothG: F(cloth().b), uTint: F(new THREE.Vector3(.082, .096, .118)) },
-    vertexShader: SKIN + GARB + KNEE + ` in vec4 aReg, aAng, aMore; in vec2 aT; in float aCover; uniform float uBreath; out vec3 vP, vN, vR, vT, vN0; out vec4 vReg, vAng; out vec2 vBrow; out mat3 vM;
+  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, uFlex: F(new Float32Array(8)), uCut: F(new THREE.Vector4(1.93, 1.9, .005, 0)), uOn: F(new THREE.Vector4(1, 1, 0, 1)), uHoodMm: F(.005), uBreath: F(0), uSkin: F(new THREE.Vector3(...SKINS.light)), uHair: F(new THREE.Vector3(...HAIRS.brown)), uZip: F(1), uHairLen: F(0), uCloth: F(cloth().a), uClothG: F(cloth().b), uTint: F(new THREE.Vector3(.082, .096, .118)) },
+    vertexShader: SKIN + GARB + ` in vec4 aReg, aAng, aMore; in vec2 aT; in float aCover; uniform float uBreath; out vec3 vP, vN, vR, vT, vN0; out vec4 vReg, vAng; out vec2 vBrow; out mat3 vM;
 void main(){ vec3 p=position, n=normalize(normal); vec4 g=garb(p,aT,aReg,1.); float body=(1.-step(.5,aReg.x))*(1.-step(.5,aReg.y));
  float br=body*smoothstep(-.02,.2,p.x)*(1.-smoothstep(.45,.54,p.x))*(.35+.65*smoothstep(.05,-.05,p.y));
 if(aReg.z>.5&&p.x>.66) p.z=sign(p.z)*mix(abs(p.z),min(abs(p.z),.0765),uOn.x);
  /* the hood thins to nothing at its face seal, so its edge is as clean as it is drawn */ float seal=p.y<-.035?smoothstep(1.,1.7,face(p)):1.;
  p+=n*(scalp(p,aReg)*uHairLen*(1.-g.z)+g.x*uCut.z+g.y*uCut.w+step(.01,g.z+uOn.x*step(.5,aReg.z))*uOn.x*smoothstep(COLLAR-.04,COLLAR-.02,p.x)*seal*(1.-step(.5,aReg.x))*uHoodMm+g.w*.003+step(.5,aReg.y)*smoothstep(1.78,1.82,aT.y)*.0045+br*uBreath);
- mat4 sk=boneMix(); vec4 w=sk*vec4(p,1.); vN=mat3(sk)*n; if(aReg.y>.5) kneeFlesh(w.xyz,vN,aT.y,step(position.z,0.)); vP=w.xyz; vR=position; vT=vec3(aT,aMore.y); vReg=aReg; vAng=aAng; vBrow=vec2(aMore.x,aCover); vN0=n; vM=mat3(sk); gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: HEAD + ' float atKnee=0.;' + light().replace('deep*.055,.0018,', 'deep*.055,mix(.0018,.0065,atKnee),') /* the calf's shade on the thigh: soft over more than one dot of the map, else its edge is a saw */ + GARB + CLOTH + ` uniform float uFlex[8]; uniform vec3 uSkin, uHair, uTint; uniform float uZip; in vec3 vP, vN, vR, vT, vN0; in vec4 vReg, vAng; in vec2 vBrow; in mat3 vM; out vec4 col;
+ mat4 sk=boneMix(); vec4 w=sk*vec4(p,1.); vP=w.xyz; vN=mat3(sk)*n; vR=position; vT=vec3(aT,aMore.y); vReg=aReg; vAng=aAng; vBrow=vec2(aMore.x,aCover); vN0=n; vM=mat3(sk); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: HEAD + light() + GARB + CLOTH + ` uniform float uFlex[8]; uniform vec3 uSkin, uHair, uTint; uniform float uZip; in vec3 vP, vN, vR, vT, vN0; in vec4 vReg, vAng; in vec2 vBrow; in mat3 vM; out vec4 col;
 float sq(float x){ return x*x; }
 float box(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
 /* rolls of thick foam across a limb near c: soft, a little crooked. Gives height 0 to 1 */
 float folds(float t, float c, float wide, float per, float wob){ float x=(t-c)/wide; float w=sin(t*per+wob); return exp(-x*x)*w*w; }
-void main(){ atKnee=step(.5,vReg.y)*smoothstep(.45,.25,abs(vT.y-1.)); vec3 N=normalize(vN), G=N, V=normalize(cameraPosition-vP), R=vR; float px=length(fwidth(vP))+1e-5, big=clamp((.022/px-5.)/3.,0.,1.), small=clamp((.004/px-2.)/3.,0.,1.), tiny=clamp((.0010/px-2.)/3.,0.,1.); /* what is drawn fine costs: folds only while a fold is some dots wide, seams and weave only from near (about 2 m on a phone) */
+void main(){ vec3 N=normalize(vN), G=N, V=normalize(cameraPosition-vP), R=vR; float px=length(fwidth(vP))+1e-5, big=clamp((.022/px-5.)/3.,0.,1.), small=clamp((.004/px-2.)/3.,0.,1.), tiny=clamp((.0010/px-2.)/3.,0.,1.); /* what is drawn fine costs: folds only while a fold is some dots wide, seams and weave only from near (about 2 m on a phone) */
  float tA=vT.x, tL=vT.y, aw=smoothstep(.35,.65,vReg.x), lw=smoothstep(.35,.65,vReg.y), bw=(1.-aw)*(1.-lw); int side=vT.z>.5?1:0; vec2 aA=normalize(vAng.xy+1e-4), aL=normalize(vAng.zw+1e-4);
  vec4 g=garb(R,vT.xy,vReg,.1); float boot=step(.5,vReg.y)*smoothstep(1.795,1.805,tL), rL=mix(.085,.05,clamp(tL*.5,0.,1.)), rA=.046;
  /* the shoulder seam: where the sleeve is set in */ float sh=(abs(R.z)>.10&&R.x>.30)?(tA-.05)*.26:-1.; bool onArm=sh>0., onLeg=lw>.5;

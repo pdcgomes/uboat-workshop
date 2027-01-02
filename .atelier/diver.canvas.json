@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On the bench: joints that give, and the second try at the bent knee, to be tried on the phone. Hoses in progress.",
-  "updated": "2027-01-02T10:16:23+00:00",
+  "status": "On the bench: joints that give, and the legs as they were at first. Hoses in progress.",
+  "updated": "2027-01-02T10:17:58+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -94,8 +94,9 @@
     {
       "id": "try-knee",
       "title": "Try the new knee on the phone",
-      "detail": "At rest, turn and flutter kick, from the side and from behind. Watch the fps too.",
-      "unblocks": "Keeping the new knee"
+      "detail": "Done: tried on the phone. The knee stuck out too much; the first legs are back.",
+      "unblocks": "Keeping the new knee",
+      "done": true
     }
   ],
   "plan": [
@@ -154,8 +155,8 @@
       "id": "shape",
       "step": "Muscle shape in skin and suit",
       "doneWhen": "A calf can be seen to tighten in a flutter kick, and straps still lie on the body",
-      "status": "in progress",
-      "note": "Second try at the knee is on the bench for a try"
+      "status": "not started",
+      "note": "Two tries at the knee taken back; the first legs stay"
     },
     {
       "id": "mind",
@@ -263,6 +264,12 @@
       "decision": "The new knee goes on the bench for a try",
       "why": "Seen as pictures beside the old one",
       "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:17:58+00:00",
+      "decision": "The legs stay as they were before the new knees",
+      "why": "They worked well; the new knee stuck out too much",
+      "by": "Owner"
     }
   ],
   "log": [
@@ -369,6 +376,11 @@
     {
       "at": "2027-01-02T10:16:23+00:00",
       "text": "The second try at the bent knee is on the bench.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:17:58+00:00",
+      "text": "The second try at the knee is taken back: it stuck out too much. The first legs are on the bench again.",
       "who": "Workshop"
     }
   ],
