@@ -3,8 +3,8 @@
 import { rng } from './rand.js';
 const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, sst = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 export const HEAD = .54, HALF = .325, DEEP = -.055;
-/** How a goby sits: LIFT its middle over the sand, LEAN its nose up, both a little more when it props itself up on its joined belly fins (shares of its length, radians). The tail stays down. */
-export const LIFT = [.096, .034], LEAN = [.075, .085];
+/** How a goby sits: LIFT its middle over the sand, LEAN its nose up, both a little more when it props itself up on its joined belly fins (shares of its length, radians). The tail stays down. From the outline: root of the tail .004 over the sand, chest .022, and .047 when propped up, as high as its belly fins reach. */
+export const LIFT = [.078, .018], LEAN = [.088, .045];
 /** How near one may come at a speed. c: { slow: [speed, metres], fast: [speed, metres] } */
 export const near = (c, v) => c.slow[1] + (c.fast[1] - c.slow[1]) * cl((v - c.slow[0]) / (c.fast[0] - c.slow[0]), 0, 1.3);
 export class Sentry {

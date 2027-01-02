@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "The judge's first round is worked in: 20 reef fish corrected after photographs. Next: a second round to see what is still wrong.",
- "updated": "2027-01-02T20:28:46+00:00",
+ "status": "The judge's second round is worked in: average mark 5.3 before, 6.0 after, on a stricter scale. Next: skin that shimmers, the fault common to most kinds.",
+ "updated": "2027-01-02T20:52:19+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -98,7 +98,7 @@
    "id": "improve",
    "step": "Refine with a judge",
    "status": "in progress",
-   "note": "First round done. Still open: glassfish not see-through, widths and faces seen from the front (no photographs), clownfish pupil"
+   "note": "Two rounds done. Still open: matt skin without shimmer, parrotfish mouths, belly fins, widths seen from the front (no photographs)"
   }
  ],
  "decisions": [
@@ -144,6 +144,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T20:52:19+00:00",
+   "text": "Second round with three blind judges. 17 of 20 kinds better, best jewel damsel and sand goby at 7. Surgeonfish, snapper and coral goby had got worse; corrected, not marked again. Glassfish see-through, bottom gobies sit on the sand.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T20:28:46+00:00",
    "text": "The judge compared 21 kinds with photographs, marks from 3 to 8 of 10. Corrected: dark bellies, eyes, chins, skin, seven body shapes, nine patterns. Not marked again yet.",
