@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T20:32:06+00:00",
+ "updated": "2027-01-02T20:44:52+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4326,6 +4326,10 @@
   {
    "at": "2027-01-02T20:32:06+00:00",
    "text": "Copies: all looked through. Eight folders (529 files) are marked for deletion, six files hold work to keep. A rule and a test stop new ones. Nothing is deleted yet."
+  },
+  {
+   "at": "2027-01-02T20:44:52+00:00",
+   "text": "Tiger shark's learned bite is on the Animal bench: it takes a drifting fish, and it holds on to a 60 to 140 kg slab of whale for about 13 seconds as a rule, swinging its whole body about it, then lets go. What made the difference: teeth that stay in the flesh like hooks until the jaw opens."
   }
  ]
 }
