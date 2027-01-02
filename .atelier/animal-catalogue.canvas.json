@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "The parrotfish has a close-up version in both colour forms, and the male stands in the menu by himself. Next: the same close-up for the other fish that let a diver near.",
- "updated": "2027-01-02T17:41:22+00:00",
+ "status": "Three parrotfish have a close-up: bullethead, dusky and greenbelly, males and females. Next: the same close-up for the other fish that let a diver near.",
+ "updated": "2027-01-02T17:59:35+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -16,8 +16,8 @@
  ],
  "stats": [
   {
-   "label": "Animals on the bench",
-   "value": "52"
+   "label": "Entries in the menu",
+   "value": "56"
   },
   {
    "label": "New on it",
@@ -25,7 +25,7 @@
   },
   {
    "label": "Shown as a group",
-   "value": "40"
+   "value": "42"
   }
  ],
  "needsYou": [
@@ -89,6 +89,11 @@
  ],
  "decisions": [
   {
+   "at": "2027-01-02T17:59:35+00:00",
+   "decision": "'Green belly' is taken as the greenbelly parrotfish, Scarus falcipinnis",
+   "why": "The common name fits exactly, and so does the description: bright green face and belly. It lives in the western Indian Ocean"
+  },
+  {
    "at": "2027-01-02T17:32:51+00:00",
    "decision": "The close-up grows out of the shoal's own fish, not out of the clownfish's close-up",
    "why": "Same outline, colours and movement in both, so the change from one to the other cannot be seen. And the next kinds need mostly numbers, no new drawing code"
@@ -115,6 +120,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T17:59:35+00:00",
+   "text": "Two new parrotfish, dusky and greenbelly, each male and female, with close-up. Colours after descriptions; outlines and exact tones are guesses. They are on the bench only, not in the reef.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T17:41:22+00:00",
    "text": "The colourful male parrotfish has his own place in the menu, and new colours after descriptions of males of the Indian Ocean. Colours of his fins are still a guess.",
