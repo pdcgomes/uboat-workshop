@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "Every reef fish has a close-up now, as a first pass. Next: a judge compares them with photographs, and they are refined one by one.",
- "updated": "2027-01-02T19:10:09+00:00",
+ "status": "All close-ups are on main. The judge round has begun: photographs of every species are being collected to compare with.",
+ "updated": "2027-01-02T19:39:04+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -94,7 +94,7 @@
    "id": "improve",
    "step": "Refine with a judge",
    "status": "in progress",
-   "note": "Not started. Known weak spots: mouths from the front, glassfish not glassy, blenny snout, glassfish a little darker at the swap, fright too slow in the chromis, sand goby stands a little above the sand"
+   "note": "Collecting five photographs of each species from Wikimedia Commons. Then the judge ranks what looks most wrong. Known weak spots: mouths from the front, glassfish not glassy, blenny snout, sand goby a little above the sand"
   }
  ],
  "decisions": [
@@ -140,6 +140,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T19:39:04+00:00",
+   "text": "Fright now runs through the chromis at 1.4 m/s (was .87, good from 1 on).",
+   "who": "Agent"
+  },
+  {
+   "at": "2027-01-02T19:39:04+00:00",
+   "text": "Landed on main: close-ups for every reef fish, two new parrotfish, calmer shoals. Six commits in one straight line.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T19:10:09+00:00",
    "text": "First close-up for the 17 reef fish that had none: scales, lips, gill cover, eyes, jointed fin rays. Colours before and after the swap compared for each.",
