@@ -1,4 +1,5 @@
 # Learning to bite instead of playing a bite
+**How it is done, step by step, with the commands and the lessons: [`tools/trainer/README.md`](../../tools/trainer/README.md).** This page is the reasoning it began with.
 User, 2 Jan: "I think we might need a different strategy. Almost like training a figure to walk, we'll want to train our model to bite and behave like a real shark. I'm worried that if we just attempt to perfect a single sequence it will never feel right, mostly because the bite is not just the mouth, it is how the whole shark behaves and its body responds as a unit."
 
 Agreed. It replaces hand-set movement, not the body: body, muscles and water (layer 1) must be right first, for a learner uses every fault of its world.
