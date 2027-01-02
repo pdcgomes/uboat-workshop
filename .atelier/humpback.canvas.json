@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T15:11:38+00:00",
+ "updated": "2027-01-02T15:37:49+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -162,6 +162,10 @@
   {
    "at": "2027-01-02T15:11:38+00:00",
    "text": "Open sea on the bench, with a view from the deck. One press turns it off."
+  },
+  {
+   "at": "2027-01-02T15:37:49+00:00",
+   "text": "Open sea on the bench set to the highest quality and moderate sea, as round the boat; its settings compared one by one with the boat's. Medium and light can be chosen."
   }
  ]
 }

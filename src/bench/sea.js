@@ -8,12 +8,16 @@ import { N } from './source.js';
 const DEEP = 60, WARM = 90, WARM_LEAP = 200, q = new THREE.Quaternion(), up = new THREE.Vector3(), nothing = () => {};
 export class OpenSea {
   constructor(stage, src, level = 'high') {
-    this.stage = stage; this.src = src; this.sea = new SeaScene(stage.r, level, false); this.world = new THREE.Scene(); this.key = new THREE.DirectionalLight(); this.fill = new THREE.HemisphereLight(); this.t = null; this.life = this.sea.life; this.life.auto = false;
+    this.stage = stage; this.src = src; this.sea = new SeaScene(stage.r, level, false); this.world = new THREE.Scene(); this.key = new THREE.DirectionalLight(); this.fill = new THREE.HemisphereLight(); this.detail = level;
     // a boat that is not there: she lies deep, stopped, and has no hull the water could meet
     const F = value => ({ value }), v2 = () => F(new THREE.Vector2()), v4 = () => F(new THREE.Vector4()); this.none = { boat: { L: .1, beam: .1, wl: -DEEP, draught: 0, props: {} }, state: { depth: DEEP, sea: true, inside: false, speed: 0, head: 0, v: 0, mode: 'sea' }, root: new THREE.Object3D(), open: false, hull: { u: { uInv: F(new THREE.Matrix4()), uWaterY: F(0), uCaus: v4(), uCausA: F(null), uCausB: F(null), uCausS: v2(), uKOn: F(0), uKT: F(null), uKBox: v4() }, shells: {}, fittings: {}, anim: {} } };
-    const U = this.sea.water.uniforms; this.sea.boat = this.none; U.uL.value = .1; U.uHalfL.value = .05; U.uFoamBox.value.set(1e5, -25, 100, 50);
-    this.who = { all: [], age: 0, o: { still: true }, drawn: [], orders: nothing, step: nothing, swing: nothing, shift: nothing, dispose: nothing, can: () => [] }; this.life.visits = [this.who]; this.P = new Float32Array(N * 4);
+        this.who = { all: [], age: 0, o: { still: true }, drawn: [], orders: nothing, step: nothing, swing: nothing, shift: nothing, dispose: nothing, can: () => [] }; this.P = new Float32Array(N * 4); this.enter();
   }
+  /** The animal goes into the sea as it now is. */
+  enter() { const U = this.sea.water.uniforms; this.sea.boat = this.none; U.uL.value = .1; U.uHalfL.value = .05; U.uFoamBox.value.set(1e5, -25, 100, 50); this.life = this.sea.life; this.life.auto = false; this.life.visits = [this.who]; this.reset(); }
+  /** high: all there is, and it stays so however slow the pictures come; medium, light: less of it, and less sharp where the machine cannot keep up. */
+  refine(level) { if (level === this.detail) return; this.detail = level; this.life.group.removeFromParent(); this.sea.build(level); this.sea.ready = false; this.enter(); }
+  get full() { return this.detail === 'high'; }
   get ready() { return !!this.sea.ready; }
   set(k, v) { this.sea.set(k, v); } get opts() { return this.sea.opts; }
   /** Whether this animal has a body the water can take. */
@@ -42,6 +46,6 @@ export class OpenSea {
     // the skin reads the light and the waves of this sea while the picture is made, and its own again afterwards
     const U = St.U, R = Sea.water.uniforms, keep = []; for (const k in U) if (R[k] && R[k] !== U[k] && k !== 'uNoise') { keep.push([U[k], U[k].value]); U[k].value = R[k].value; } const net = L.shared.uNet; if (U.uNet && net) { keep.push([U.uNet, U.uNet.value]); U.uNet.value = net.value; }
     const own = new Set(St.own), G = s.life.group, home = G.parent, was = G.children.map(x => x.visible); for (const x of G.children) x.visible = own.has(x) && St.show.skin !== 'off'; for (const a of St.mats) { a.blendAlpha = 1; if (a.uniforms.uSea) a.uniforms.uSea.value = 0; } for (const x of St.own) x.frustumCulled = false; /* its place is known to the shader alone */ for (const x of St.own) for (const c of x.children) if (c.isShade) c.visible = true; this.world.add(G); G.visible = true;
-    const o = { ...this.none, state: { ...this.none.state, depth: Math.max(0, -cam.position.y) } }; Sea.render(this.world, cam, o, r.domElement.width, r.domElement.height, real, true); home?.add(G); G.children.forEach((x, j) => { x.visible = was[j]; }); for (const [u, v] of keep) u.value = v; return true;
+    const o = { ...this.none, state: { ...this.none.state, depth: Math.max(0, -cam.position.y) } }; Sea.render(this.world, cam, o, r.domElement.width, r.domElement.height, real, !this.full); home?.add(G); G.children.forEach((x, j) => { x.visible = was[j]; }); for (const [u, v] of keep) u.value = v; return true;
   }
 }
