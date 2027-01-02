@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T12:33:18+00:00",
+ "updated": "2027-01-02T13:40:57+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4156,6 +4156,10 @@
   {
    "at": "2027-01-02T12:33:18+00:00",
    "text": "Great white, lower jaw: the gum no longer hangs down outside like a lip. White skin runs up to the foot of the teeth and the gum is a low roll on top of the jaw. An old fault behind it is gone too: part of the lower jaw's inside moved with the upper one. On the Animal bench. Learned bite: speed now follows the mood and every meeting ends in a bite, but the head stays raised too long afterwards; a rule for that was added and training goes on."
+  },
+  {
+   "at": "2027-01-02T13:40:57+00:00",
+   "text": "Great white, on the Animal bench: the square shoulder behind the jaw, seen from below, is gone (the throat now follows when the jaws come out), and the lower jaw is a round, fleshy roll with the teeth standing in it instead of a thin strip. Another round of bite training brought no gain: the head still stays up too long after a bite, so the cause is being looked for instead of training on."
   }
  ]
 }
