@@ -68,7 +68,7 @@ export class Body {
 
   /** The water, the weight and the joints: all forces of this moment. still: no water forces beyond the carried water (tests). */
   forces(h) {
-    const { n, R, p, v, c, fx, ext, wet, pieces, fins } = this, fwd0 = R[0], fwd1 = R[3], fwd2 = R[6]; let thrust = 0, drag = 0, pw = 0;
+    const { n, R, p, v, c, fx, ext, wet, pieces, fins } = this, fwd0 = R[0], fwd1 = R[3], fwd2 = R[6], sw = this.late && !this.ideal; let thrust = 0, drag = 0, pw = 0; if (sw) this.brake.fill(0);
     for (let i = 0; i < n; i++) { const P = pieces[i], o9 = i * 9, o6 = i * 6, o3 = i * 3, cx = c[o3], cy = c[o3 + 1], cz = c[o3 + 2];
       // how much of it is under the sea
       let wt = 1; if (this.sea) { const my = p[o3 + 1] + R[o9 + 3] * cx + R[o9 + 4] * cy + R[o9 + 5] * cz, mx = p[o3] + R[o9] * cx + R[o9 + 1] * cy + R[o9 + 2] * cz, mz = p[o3 + 2] + R[o9 + 6] * cx + R[o9 + 7] * cy + R[o9 + 8] * cz, d = this.sea(mx, mz, this.t) - my, r = P.rad || .1; wt = d >= r ? 1 : d <= -r ? 0 : .5 + .5 * Math.sin(Math.PI / 2 * d / r); } wet[i] = wt;
@@ -77,6 +77,7 @@ export class Body {
       if (!this.ideal) { const D = P.drag, Lf = P.lift, q = .5 * RHO * wt, au = Math.abs(ux);
         Fx = -q * D.ax * au * ux * (this.slick ? Math.min(1.3, Math.max(.6, Math.pow(Math.max(au, .1) / this.slick, -.2))) : 1) /* skin friction falls slowly as the pace rises (as the fifth root of it, the law for a rough-flowing skin); slick: the pace at which the piece's number was taken */; Fy = -q * (D.ay * Math.abs(uy) + Lf.y * au) * uy; Fz = -q * (D.az * Math.abs(uz) + Lf.z * au) * uz;
         Mx = -q * D.rx * Math.abs(wx) * wx; My = -q * D.ry * Math.abs(wy) * wy; Mz = -q * D.rz * Math.abs(wz) * wz;
+        if (sw) { slow(this.brake, i, cx, cy, cz, 0, 1, 0, q * (2 * D.ay * Math.abs(uy) + Lf.y * au)); slow(this.brake, i, cx, cy, cz, 0, 0, 1, q * (2 * D.az * Math.abs(uz) + Lf.z * au)); const e = i * 36; this.brake[e] += 2 * q * D.rx * Math.abs(wx); this.brake[e + 7] += 2 * q * D.ry * Math.abs(wy); this.brake[e + 14] += 2 * q * D.rz * Math.abs(wz); }
         pw += Fx * ux + Fy * uy + Fz * uz + Mx * wx + My * wy + Mz * wz; const al = (Fx * R[o9] + Fy * R[o9 + 1] + Fz * R[o9 + 2]) * fwd0 + (Fx * R[o9 + 3] + Fy * R[o9 + 4] + Fz * R[o9 + 5]) * fwd1 + (Fx * R[o9 + 6] + Fy * R[o9 + 7] + Fz * R[o9 + 8]) * fwd2; if (al > 0) thrust += al; else drag -= al; }
       // weight at the middle of the mass (a little towards the belly: keel), lift of the pushed-aside water at the middle of the form
       const W = -P.m * G * (this.weigh ?? 1), B = RHO * P.vol * G * wt * (this.weigh ?? 1), gx = R[o9 + 3], gy = R[o9 + 4], gz = R[o9 + 5], ky = cy - this.keel;
@@ -90,7 +91,7 @@ export class Body {
       const u = ux * chx + uy * chy + uz * chz, wn = ux * nx + uy * ny + uz * nz, sp2 = u * u + wn * wn, sp = Math.sqrt(sp2); let wt = wet[i]; if (this.sea && F.own) { const P = this.point(i, a[0], a[1], a[2], T3); const d = this.sea(P[0], P[2], this.t) - P[1], r = F.rad || .1; wt = d >= r ? 1 : d <= -r ? 0 : .5 + .5 * d / r; } this.finWet[j] = wt;
       if (sp < 1e-6 || this.ideal) { this.finN[j] = 0; this.finF[j * 3] = this.finF[j * 3 + 1] = this.finF[j * 3 + 2] = 0; continue; }
       const al = Math.atan2(-wn, Math.abs(u)), aa = Math.abs(al), st = F.hold ?? .3, g = aa <= st ? 0 : aa >= st + .17 ? 1 : (aa - st) / .17, sg = g * g * (3 - 2 * g), slope = 2 * Math.PI * F.ar / (F.ar + 2), sa = Math.sin(al), ca = Math.cos(al);
-      const cl0 = slope * al, cl = (1 - sg) * cl0 + sg * 1.2 * sa * ca, cd = (1 - sg) * ((F.cd0 ?? .01) + cl0 * cl0 / (Math.PI * F.ar * .9)) + sg * 1.2 * sa * sa, qA = .5 * RHO * F.area * sp2 * wt;
+      const cl0 = slope * al, cl = (1 - sg) * cl0 + sg * 1.2 * sa * ca, cd = (1 - sg) * ((F.cd0 ?? .01) + cl0 * cl0 / (Math.PI * F.ar * .9)) + sg * 1.2 * sa * sa, qA = .5 * RHO * F.area * sp2 * wt; if (sw) slow(this.brake, i, a[0], a[1], a[2], nx, ny, nz, .5 * RHO * F.area * wt * ((1 - sg) * slope * sp + sg * 2.4 * Math.abs(wn)));
       // lift stands across the flow (in the plane of chord and normal), drag along it
       const dxn = u / sp, dzn = wn / sp, su = u < 0 ? -1 : 1, L = qA * cl, Dg = qA * cd, fu = -Dg * dxn - L * su * dzn, fn = -Dg * dzn + L * Math.abs(dxn);
       let Fx = fu * chx + fn * nx, Fy = fu * chy + fn * ny, Fz = fu * chz + fn * nz; if (F.up) { /* a blade whose upper part leads and whose lower part trails throws the water a little downwards at every stroke, whichever way it goes: a share of its push lifts */ const q = F.up * Math.abs(fn); Fx += q * s[0] * -1; Fy += q * -s[1]; Fz += q * -s[2]; } this.finN[j] = fn; this.finF[j * 3] = Fx; this.finF[j * 3 + 1] = Fy; this.finF[j * 3 + 2] = Fz;
@@ -112,7 +113,7 @@ export class Body {
     const { n, par, k, axs, E, rj, v, cb, pA, IA, U, Di, u, a, arm, Ir, Iw, wet, w, q, fx } = this;
     this.kin(); this.forces(h);
     // outward: each piece's inertia (flesh and the water it carries, as far as it is wet) and what its own movement does to it
-    for (let i = 0; i < n; i++) { const o = i * 36, o6 = i * 6, wt = wet[i]; for (let j = 0; j < 36; j++) IA[o + j] = Ir[o + j] + wt * Iw[o + j]; mul6(IA, o, v, o6, T6); crf(v, o6, T6, pA, o6); for (let j = 0; j < 6; j++) pA[o6 + j] -= fx[o6 + j]; }
+    for (let i = 0; i < n; i++) { const o = i * 36, o6 = i * 6, wt = wet[i]; for (let j = 0; j < 36; j++) IA[o + j] = Ir[o + j] + wt * Iw[o + j]; if (this.late) for (let j = 0; j < 36; j++) IB[j] = IA[o + j]; mul6(IA, o, v, o6, T6); crf(v, o6, T6, pA, o6); for (let j = 0; j < 6; j++) pA[o6 + j] -= fx[o6 + j]; if (this.late) for (let j = 0; j < 36; j++) IA[o + j] = IB[j] + h * this.brake[o + j]; }
     // inward: each piece hands its inertia and its load on to its parent, as they are felt through the joint
     for (let i = n - 1; i > 0; i--) { const o = i * 36, o6 = i * 6, o3 = i * 3, o9 = i * 9, o18 = i * 18, ax = axs[i], kk = ax.length, pr = par[i];
       if (kk === 3) { for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) U[o18 + r * 3 + c] = IA[o + r * 6 + c]; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) M3[r * 3 + c] = IA[o + r * 6 + c] + (r === c ? arm[o3 + r] : 0); inv3(M3, Di, o9); for (let r = 0; r < 3; r++) T3[r] = u[o3 + r] - pA[o6 + r];
@@ -165,7 +166,10 @@ export class Link {
 export class World { constructor() { this.bodies = []; this.links = []; } step(h) { for (const b of this.bodies) b.kin(); for (const l of this.links) l.apply(); for (const b of this.bodies) b.step(h); } }
 
 // small tools ------------------------------------------------------------------------------------------------------------------
-const T6 = f64(6), T3 = f64(3), QD = f64(3), M3 = f64(9), UD = f64(18), X6 = f64(36), IX = f64(36), A6 = f64(36);
+const T6 = f64(6), T3 = f64(3), QD = f64(3), M3 = f64(9), UD = f64(18), X6 = f64(36), IB = f64(36), IX = f64(36), A6 = f64(36);
+/** The water's braking taken at the end of the step instead of its beginning (body.late): without it a light slim body with long fins is braked past standstill at every step and shakes itself to pieces. A plate at (x, y, z) that faces n feels c newtons more for each m/s. */
+function slow(D, i, x, y, z, nx, ny, nz, c) { G6[0] = y * nz - z * ny; G6[1] = z * nx - x * nz; G6[2] = x * ny - y * nx; G6[3] = nx; G6[4] = ny; G6[5] = nz; const o = i * 36; for (let r = 0; r < 6; r++) { const g = c * G6[r]; for (let s = 0; s < 6; s++) D[o + r * 6 + s] += g * G6[s]; } }
+const G6 = f64(6);
 /** Inertia about the joint of a body whose middle is at c: masses m (three, along its axes), turning inertia ic (three). */
 function inertia(I, o, c, m, ic) { const [x, y, z] = c, C = [0, -z, y, z, 0, -x, -y, x, 0], M = [m[0], m[1], m[2]];
   for (let r = 0; r < 3; r++) for (let s = 0; s < 3; s++) { let a = 0; for (let j = 0; j < 3; j++) a -= C[r * 3 + j] * M[j] * C[j * 3 + s]; I[o + r * 6 + s] = a + (r === s ? ic[r] : 0); I[o + r * 6 + 3 + s] = C[r * 3 + s] * M[s]; I[o + (3 + r) * 6 + s] = -M[r] * C[r * 3 + s]; I[o + (3 + r) * 6 + 3 + s] = r === s ? M[r] : 0; } }
