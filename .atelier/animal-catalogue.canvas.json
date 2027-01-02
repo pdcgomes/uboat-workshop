@@ -3,7 +3,7 @@
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
  "status": "All 50 animals are on the bench. Next: looking through them and saying what to improve.",
- "updated": "2027-01-02T16:53:57+00:00",
+ "updated": "2027-01-02T16:56:09+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -71,7 +71,7 @@
    "id": "page",
    "step": "Update the page and compare its files",
    "doneWhen": "The list online is the list that was tested",
-   "status": "in progress"
+   "status": "done"
   },
   {
    "id": "improve",
@@ -98,6 +98,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T16:56:09+00:00",
+   "text": "The page is updated. All 251 files online are the same as the ones that were tested.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T16:53:57+00:00",
    "text": "50 animals checked one by one in a browser at phone size: all load, all move, no errors.",
