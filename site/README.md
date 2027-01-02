@@ -30,4 +30,4 @@ Write for someone who has never heard of the project: no names of tools, tests o
 | `app/page.tsx` | The page and its other words |
 | `app/globals.css` | Colours, type and layout |
 | `public/img`, `public/film` | Pictures and loops, all rendered by the simulation |
-| `tools/` | How they were rendered: `render-boat.cjs`, `render-page.cjs`, `render-animals.cjs` and their `jobs`, then `pictures.py`, `loop.sh` and `share.cjs` |
+| `tools/` | How they were rendered: `render-boat.cjs`, `render-page.cjs`, `render-animals.cjs` and their `jobs`, then `pictures.py`, `cut.py` and `share.cjs` |

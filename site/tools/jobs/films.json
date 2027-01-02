@@ -1,3 +1,5 @@
 [
-{"n": "fc", "w": 1600, "h": 900, "js": "__float.set(true);__flyNow();", "pre": 20, "frames": 380, "step": 0.008333333333333333, "sub": 1}
+{"n": "fc", "w": 1600, "h": 900, "js": "__float.set(true);__flyNow();", "pre": 20, "frames": 380, "step": 0.008333333333333333, "sub": 1},
+{"w": 1600, "h": 900, "js": "{const C=(k,v)=>{const c=__app.cur.controls.find(c=>c.id==='b-'+k);c.set?.(v);c.on(v)};C('weather','rough');C('light','day');C('tele',3);}", "pre": 30, "settle": 14, "frames": 270, "step": 0.016666666666666666, "sub": 1, "n": "bow", "js2": "__cam.position.set(43,4.2,17);__orbit.target.set(29,.2,0);__cam.lookAt(29,.2,0);__orbit.update();"},
+{"w": 1600, "h": 900, "js": "{const C=(k,v)=>{const c=__app.cur.controls.find(c=>c.id==='b-'+k);c.set?.(v);c.on(v)};C('weather','rough');C('light','day');C('tele',3);}", "pre": 30, "settle": 14, "frames": 270, "step": 0.016666666666666666, "sub": 1, "n": "pour", "js2": "__cam.position.set(39,3.6,11);__orbit.target.set(27.5,.7,1);__cam.lookAt(27.5,.7,1);__orbit.update();"}
 ]
