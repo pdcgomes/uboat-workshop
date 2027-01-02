@@ -2,8 +2,8 @@
   "template": "workstream",
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
-  "status": "On hold until the animals are done. Only the hoses are being finished. The bench stays as it is.",
-  "updated": "2027-01-02T10:20:51+00:00",
+  "status": "On hold until the animals are done, except two things: the hoses, in progress, and a first try of the diver as a buddy on a copy of the reef, ready to be tried.",
+  "updated": "2027-01-02T10:52:14+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -97,6 +97,12 @@
       "detail": "Done: tried on the phone. The knee stuck out too much; the first legs are back.",
       "unblocks": "Keeping the new knee",
       "done": true
+    },
+    {
+      "id": "try-buddy",
+      "title": "Swim with the buddy on the reef",
+      "detail": "Swim, stop, look at him, press See him. Watch the fps with him in view and with Buddy switched off.",
+      "unblocks": "What the buddy needs next"
     }
   ],
   "plan": [
@@ -177,8 +183,8 @@
       "id": "buddy",
       "step": "A buddy on the reef",
       "doneWhen": "The diver follows the visitor round the reef, keeps clear of coral and rock, and the phone stays smooth",
-      "status": "not started",
-      "note": "The owner's idea; waits for a go-ahead"
+      "status": "in progress",
+      "note": "First try is ready on a page of its own; speed on the phone not known yet"
     }
   ],
   "decisions": [
@@ -282,6 +288,12 @@
       "at": "2027-01-02T10:20:51+00:00",
       "decision": "The diver waits until the animals are done; only the hoses are finished now",
       "why": "The diver needs close attention to detail, and there is no time for that now",
+      "by": "Owner"
+    },
+    {
+      "at": "2027-01-02T10:52:14+00:00",
+      "decision": "The diver is tried as a buddy on a copy of the reef",
+      "why": "He is mostly at one's side and out of view, so he costs little",
       "by": "Owner"
     }
   ],
@@ -399,6 +411,11 @@
     {
       "at": "2027-01-02T10:20:51+00:00",
       "text": "Work on the diver is on hold, except the hoses. Idea noted: the diver as a buddy on the reef, following the visitor.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T10:52:14+00:00",
+      "text": "The buddy swims on a copy of the reef: he keeps to the visitor's side, goes round and over coral, waits, looks over and answers a look with a sign. The live reef is not changed.",
       "who": "Workshop"
     }
   ],
