@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T08:06:55+00:00",
+ "updated": "2027-01-02T08:12:59+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1909,6 +1909,12 @@
    "decision": "Of the big animals the great white comes second, after the humpback and before the pilot whale.",
    "why": "A film of a bite and a close pass has come; it shows most of what its round needs.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-02T08:12:59+00:00",
+   "decision": "The great white gets three ways to bite: one big bite with a swing to the side; bite and tear, where the whole front body shakes, not only the head; and short bites in series.",
+   "why": "Film of four different animals shows three different movements. They share one jaw and one set of muscles.",
+   "by": "you"
   }
  ],
  "log": [
@@ -4023,6 +4029,10 @@
   {
    "at": "2027-01-02T08:06:55+00:00",
    "text": "New film studied: three slow-motion bites of a great white and a whole leap of a humpback. In progress from it: the shark's filling throat, mouth corners and gum; the humpback's water, first the white skirt on the way up, two leaning sheets at the hit and the second fountain. After the bite comes a second act, bite and tear."
+  },
+  {
+   "at": "2027-01-02T08:12:59+00:00",
+   "text": "Two more films of great whites studied and timed: about two bites a second in a series; shaking at about one swing a second, growing from swing to swing, driven by the body."
   }
  ]
 }
