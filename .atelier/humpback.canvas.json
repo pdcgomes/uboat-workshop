@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T20:35:48+00:00",
+ "updated": "2027-01-02T20:50:46+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -162,6 +162,11 @@
    "at": "2027-01-02T20:35:48+00:00",
    "decision": "The splash gets half the work of the blow",
    "why": "Theory of bodies that hit water (Wagner; Scolan and Korobkin 2003). Before, a 4 m ball splashed like a pebble"
+  },
+  {
+   "at": "2027-01-02T20:50:46+00:00",
+   "decision": "A drop keeps the speed it set out with and flies until it is in the sea itself",
+   "why": "Laid out by the speed of the moment, drops fell with up to three times gravity: the splash seemed to rewind, and went all at once when the middle of a piece was down"
   }
  ],
  "log": [
@@ -252,6 +257,10 @@
   {
    "at": "2027-01-02T20:35:48+00:00",
    "text": "The window goes by how broad a body is, so a large ball has room for its crown. 4 m ball: 5.2 m3 in the air; 12 m ball: about 150. Foam comes up as bubbles from milky water. The square seen round objects was a coarse copy of the foam in the boat's trail map: taken out."
+  },
+  {
+   "at": "2027-01-02T20:50:46+00:00",
+   "text": "Thrown water completes its path; where it comes down it takes air under, which comes up again as bubbles and foam. New check: test/fall.mjs (every drop falls with 0.7 to 1.3 times gravity, drag included; before: up to 3.2)."
   }
  ]
 }
