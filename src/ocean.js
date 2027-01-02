@@ -172,6 +172,8 @@ uniform vec4 uAnC, uAnF; /* uAnF: the same for the wide field, in which the wave
 vec4 lifeFar(vec2 q){ if(uAnF.w<.5) return vec4(0.); vec2 t=(q-uAnF.xy)*uAnF.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec4(0.); vec2 z=vec2(textureSize(uRipT,0)); return textureLod(uRipT,(vec2(uAnF.w+3.,z.y-uAnF.w-1.)+t*uAnF.w)/z,0.); }
 vec4 lifeNear(vec2 q){ if(uAnC.w<.5) return vec4(0.); vec2 t=(q-uAnC.xy)*uAnC.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec4(0.); vec2 z=vec2(textureSize(uRipT,0)); return textureLod(uRipT,(vec2(1.,z.y-uAnC.w-1.)+t*uAnC.w)/z,0.); }
 vec4 lifeAll(vec2 q){ return lifeNear(q)+lifeFar(q); }
+/* how far the foam that lies here has been carried by the water, metres (xy), and how much of it there is */
+vec3 lifeCarry(vec2 q){ if(uAnC.w<.5) return vec3(0.); vec2 t=(q-uAnC.xy)*uAnC.z; if(t.x<=0.||t.x>=1.||t.y<=0.||t.y>=1.) return vec3(0.); vec2 z=vec2(textureSize(uRipT,0)); if(z.x<3.*uAnC.w+7.) return vec3(0.); return textureLod(uRipT,(vec2(2.*uAnC.w+5.,z.y-uAnC.w-1.)+t*uAnC.w)/z,0.).xyz; }
 float lifeUp(vec2 q){ return lifeAll(q).x; }
 vec3 lifeAt(vec2 q){ return lifeAll(q).xyz; }
 #endif

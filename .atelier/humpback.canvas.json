@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
  "status": "Every movement on the list is on the bench. What is left is judging, the boil, and the view of the air from above in the main sea.",
- "updated": "2027-01-02T19:31:59+00:00",
+ "updated": "2027-01-02T19:53:57+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -70,7 +70,7 @@
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
    "status": "in progress",
-   "note": "Thrown water is clear sheet, then strands, then drops. Next: the sea near a body shows only part of the water it pushes aside; speed on a phone"
+   "note": "Displaced water adds up (nine tenths of it found in the picture). Foam is carried by the water. Left: white of a whale's fall is still a plate; speed on a phone"
   },
   {
    "id": "half",
@@ -147,6 +147,11 @@
    "at": "2027-01-02T19:31:59+00:00",
    "decision": "Thrown water stretches, and is clear until it takes in air",
    "why": "Round puffs that only swell look like smoke or snow, whatever pattern lies on them"
+  },
+  {
+   "at": "2027-01-02T19:53:57+00:00",
+   "decision": "The sea carries its foam",
+   "why": "Foam nailed to one place looked like a texture laid on top: the water moved and the foam did not"
   }
  ],
  "log": [
@@ -229,6 +234,10 @@
   {
    "at": "2027-01-02T19:31:59+00:00",
    "text": "Measured: 0.3 s after a 4 m ball hits, 18.6 m3 of it is under, but the sea close by shows only 4.8 m3 raised and 0.8 m3 in the air. The rest is missing from the picture."
+  },
+  {
+   "at": "2027-01-02T19:53:57+00:00",
+   "text": "A torn sheet becomes drops and leaves no film behind. Foam gathers and spreads with the water. The broad swell that a body pushes up is shown near it too: 0.3 s after the ball hits, 8.9 of 9.7 m3 can be found, where a good third could before."
   }
  ]
 }
