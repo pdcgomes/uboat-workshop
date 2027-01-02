@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T15:40:50+00:00",
+ "updated": "2027-01-02T15:54:32+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -2000,6 +2000,12 @@
    "at": "2027-01-02T15:39:38+00:00",
    "decision": "The great white rests here; a further refinement pass follows in the next days or weeks. Now new animals.",
    "why": "We will learn more from the other animals, and that helps the shark as well.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T15:54:32+00:00",
+   "decision": "All work goes onto the main branch, not only the finished parts.",
+   "why": "One place that always holds everything; branches are only for work of the moment.",
    "by": "The user"
   }
  ],
@@ -4211,6 +4217,10 @@
   {
    "at": "2027-01-02T15:40:50+00:00",
    "text": "Tiger shark begun, chosen by the user. A reference sheet is being measured from photographs and papers; meanwhile the shared body engine is tried on a second kind of shark."
+  },
+  {
+   "at": "2027-01-02T15:54:32+00:00",
+   "text": "Everything is on the main branch: great white with its learned bite and trainer, humpback with its water, the Thai reef, diver, boat air, bubble study and website. The great white now lives in the app's own source. All tests pass, every page starts, and the ground bench, which had drawn no ground since 31 December, works again. Pages on the web are unchanged."
   }
  ]
 }
