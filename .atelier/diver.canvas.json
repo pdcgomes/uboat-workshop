@@ -3,7 +3,7 @@
   "title": "The diver",
   "goal": "A human diver in full detail, moved by real buoyancy and trim, with kit to change, a mind and behaviours.",
   "status": "On hold until the animals are done. The hoses are finished and on the bench; the buddy on a copy of the reef is ready to be tried.",
-  "updated": "2027-01-02T11:30:28+00:00",
+  "updated": "2027-01-02T16:20:41+00:00",
   "links": [
     {
       "label": "Where it stands",
@@ -107,7 +107,14 @@
     {
       "id": "see-hoses",
       "title": "Look at the new hoses on the bench",
-      "detail": "From behind and from both sides, with wing and with jacket.",
+      "detail": "Done: the gauge's hose was bent and ran over the straps, and the leg went into the gauge. Both are put right.",
+      "unblocks": "Closing the hoses",
+      "done": true
+    },
+    {
+      "id": "see-gauge",
+      "title": "Look at the gauge and its hose again",
+      "detail": "Left side, close: hover, turn and Gauge.",
       "unblocks": "Closing the hoses"
     }
   ],
@@ -427,6 +434,11 @@
     {
       "at": "2027-01-02T11:30:28+00:00",
       "text": "Hoses finished: each starts at the first stage and lies outside wing and body, checked against skin, wing and kit as drawn. The thick hose has an elbow on the wing.",
+      "who": "Workshop"
+    },
+    {
+      "at": "2027-01-02T16:20:41+00:00",
+      "text": "The gauge's hose runs in one line under shoulder strap and belt. The gauge rests on the thigh and is lifted by it instead of going into it.",
       "who": "Workshop"
     }
   ],
