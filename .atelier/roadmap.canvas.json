@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T14:53:23+00:00",
+ "updated": "2027-01-02T14:59:15+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4180,6 +4180,10 @@
   {
    "at": "2027-01-02T14:53:23+00:00",
    "text": "Great white, two faults in the mouth found by the user and mended on the bench: the front upper teeth stuck out forwards by up to 40 degrees and now point down with their gum; the open lower jaw was a V with a kink at each corner and is now a broad U, as in the photographs. A gap one could look out through at the corner of the mouth is closed. All three are now checked by permanent tests. The bench can also play the last bite in slow motion. The heavier, slower bite is still in training."
+  },
+  {
+   "at": "2027-01-02T14:59:15+00:00",
+   "text": "Great white: the heavier learned bite is on the bench. A whole bite now takes 1.05 s instead of 0.77, and afterwards the shark glides instead of swimming straight on. 24 of 24 attacks on a fish reach it. Known faults: a curious shark still comes in too fast and a furious one too slowly, and the nose dips by some 9 degrees after a bite without a fish. Waiting for a verdict on weight and speed."
   }
  ]
 }
