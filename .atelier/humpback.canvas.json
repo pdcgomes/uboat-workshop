@@ -1,9 +1,9 @@
 {
  "template": "workstream",
  "title": "Humpback",
- "goal": "A humpback whale that moves, leaps and breathes like a real one: no stiffness, no seams between what it does, water and air where they belong.",
- "status": "The new leap is on the bench to be judged. Everyday swimming is next.",
- "updated": "2027-01-02T10:11:41+00:00",
+ "goal": "A humpback whale that moves, leaps and breathes like a real one, in a sea that answers to its real body: the same water and air physics for every animal and for the boat.",
+ "status": "New rule: water and air are one shared simulation, never made for one animal. First shared piece works in numbers; next it is drawn.",
+ "updated": "2027-01-02T10:16:06+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -43,6 +43,20 @@
    "status": "in progress"
   },
   {
+   "id": "air",
+   "step": "Air under water from the shared physics, then the blow",
+   "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
+   "status": "in progress",
+   "note": "Amount and depth now follow from the body. Checked in numbers for a log, a length of bow and the leap; not drawn yet"
+  },
+  {
+   "id": "shared",
+   "step": "One water for whale, shark and boat",
+   "detail": "Swell felt along the whole body, displaced water, splash, run-off, air and foam from the same laws. What is special to one animal today is taken out piece by piece.",
+   "doneWhen": "No animal is named in the water's own files, and a new animal needs no water work",
+   "status": "in progress"
+  },
+  {
    "id": "water",
    "step": "The water of the leap",
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
@@ -54,12 +68,6 @@
    "id": "half",
    "step": "Half leaps and chin slaps, and leaps in a series",
    "doneWhen": "They come out of the same movement by wanting less",
-   "status": "not started"
-  },
-  {
-   "id": "air",
-   "step": "Air under water, then the blow",
-   "doneWhen": "A white cloud goes down with the body, threads off the flippers, the boil a moment after the splash",
    "status": "not started"
   },
   {
@@ -84,6 +92,11 @@
    "at": "2027-01-02T10:10:21+00:00",
    "decision": "The head, not the tail, makes the curve of the leap",
    "why": "The back was bent only in the tail, under water, where nobody sees it"
+  },
+  {
+   "at": "2027-01-02T10:16:06+00:00",
+   "decision": "Water and air respond to a body's real shape and movement; nothing is made for one animal or one movement",
+   "why": "Crafting every detail per animal does not scale. What is unique to an animal is how it is built and how it moves"
   }
  ],
  "log": [
@@ -102,6 +115,10 @@
   {
    "at": "2027-01-02T10:11:41+00:00",
    "text": "First version of the leap's water joined to the new leap: white skirt on the way up, sheets at the hit, second fountain."
+  },
+  {
+   "at": "2027-01-02T10:16:06+00:00",
+   "text": "Shared law for what a body does where it meets the sea, tested on a falling log, a length of bow in a swell and the whale's leap. The leap's air is no longer set by hand."
   }
  ]
 }

@@ -1,0 +1,22 @@
+// The water before it reaches the sea: a steady stream is drawn from formulas in the vertex shader (view.js); single drops live here. Each has one life, from the lip to the sea,
+// and where it lands it tells the sea (ring) and the air (bubbles). Kinds: 0 hanging at the lip, 1 falling, 2 thrown up by what falls in.
+import { dice } from './air.js';
+import { G, impact } from './nature.js';
+const TAU = Math.PI * 2;
+export class Drops {
+  constructor(n = 520) { this.n = n; this.p = new Float32Array(n * 4); this.v = new Float32Array(n * 4); this.kind = new Int8Array(n).fill(-1); this.i = 0; this.R = dice(11); this.hits = []; this.hang = [-.31, -.12, .07, .26].map((x, k) => ({ x, t: 0, T: .5 + k * .37, d: 0 })); this.due = this.thrown = 0; }
+  put(kind, x, y, z, vx, vy, vz, d) { for (let k = 0; k < this.n; k++) { const i = this.i = (this.i + 1) % this.n; if (this.kind[i] >= 0) continue; this.kind[i] = kind; this.p.set([x, y, z, d], i * 4); this.v.set([vx, vy, vz, this.R()], i * 4); return i; } return -1; }
+  /** lip: height of the lip over the mean level; foot: [x, z] where the stream meets the sea; level(x, z): the sea there; air, s: the air and the stream that feeds it. */
+  step(dt, { lip, foot, level, air, s, width }) {
+    const R = this.R, q = s.now, drip = q > 0 && q < 4e-6 || q <= 0 && this.wet > .02; this.wet = q > 0 ? 1 : Math.max(0, (this.wet || 0) * Math.exp(-dt / 6)); this.hits.length = 0;
+    // drips: a drop grows at the lip until its weight tears it off (4 to 6 mm), at its own pace at each place; after the stream has stopped they come slower and slower
+    const each = Math.max(q, 2.2e-7 * this.wet) / this.hang.length; for (const h of this.hang) { if (drip) { h.d = Math.cbrt(h.d ** 3 + each * dt * 6 / Math.PI * (.4 + 1.2 * ((h.x * 7.3 + 9) % 1))); if (h.d > (h.T = h.T > .004 && h.T < .0065 ? h.T : .0042 + .0018 * R())) { this.put(1, h.x * width, lip - .004, .012, (R() - .5) * .03, -.05, .02 + .04 * R(), h.d); if (R() < .5) this.put(1, h.x * width, lip + .006, .012, 0, 0, .03, h.d * .35); h.d = .0015; h.T = 0; h.x = Math.max(-.45, Math.min(.45, h.x + (R() - .5) * .03)); } } else h.d *= Math.exp(-dt * 3); }
+    // a stream that has torn: single drops beside and between its strings, from the place where it tears
+    if (q >= 4e-6) { const I = impact(s.fall, q, s.v0), torn = I.torn, d = Math.min(.007, Math.max(.0025, 1.9 * I.d)); if (torn > .02 || s.fall > .5) { const rate = Math.min(260, .25 * torn * q / (.52 * d ** 3)) + 26 * Math.min(1, s.fall / 2) * Math.sqrt(q * 1000); this.due += rate * dt; while (this.due > 1) { this.due--; const from = Math.min(.9, Math.max(.25, I.L / Math.max(s.fall, .01))) + .1 * R(), y = lip - from * s.fall, t = (Math.sqrt(s.v0 ** 2 * .0 + 2 * G * from * s.fall)) / G, a = R() * TAU, u = .12 + .25 * R(); this.put(1, foot[0] + Math.cos(a) * I.d * .6, y, foot[1] * Math.sqrt(from) + Math.sin(a) * I.d * .6, Math.cos(a) * u, -G * t, s.v0 * .9 + Math.sin(a) * u, d * (.35 + .8 * R() * R())); } }
+      // what the foot throws up: low and wide, more with speed
+      const th = Math.min(700, 95 * Math.max(0, I.v - 1.2) ** 1.5 * Math.sqrt(q * 1000)) * (s.pulse || 1); this.thrown += th * dt; while (this.thrown > 1) { this.thrown--; const a = R() * TAU, u = (.16 + .30 * R() * R() + .1 * R()) * I.v * (.5 + .5 * R()), c = Math.cos(a), b = Math.sin(a), r = I.d * .6 + .01; this.put(2, foot[0] + c * r, level(foot[0], foot[1]) + .004, foot[1] + b * r, c * u * .6, u * (.6 + 1.5 * R() * R()), b * u * .6, (.0018 + .0052 * R() ** 2.5)); } }
+    for (let i = 0; i < this.n; i++) { if (this.kind[i] < 0) continue; const a = i * 4, p = this.p, v = this.v, d = p[a + 3]; v[a + 1] -= G * dt; const sp = Math.hypot(v[a], v[a + 1], v[a + 2]), k = Math.exp(-dt * .33 * 1.2 * sp / (1000 * d) * .75 * 1.3); v[a] *= k; v[a + 1] *= k; v[a + 2] *= k; for (let n = 0; n < 3; n++) p[a + n] += v[a + n] * dt; if (p[a + 2] < .01) { p[a + 2] = .01; v[a + 2] = Math.abs(v[a + 2]) * .2; }
+      if (v[a + 1] < 0 && p[a + 1] < level(p[a], p[a + 2])) { const big = this.kind[i] === 1; if (this.hits.length < 24) this.hits.push([p[a], p[a + 2], d, sp]); if (big) { air.drop(p[a], p[a + 2], d, sp, s); if (d > .0035 && sp > 1.5) { const n = R() * 4 | 0; for (let j = 0; j < n; j++) { const e = R() * TAU, u = .25 + .5 * R(); this.put(2, p[a] + .006 * Math.cos(e), p[a + 1] + .004, p[a + 2] + .006 * Math.sin(e), Math.cos(e) * u * .6, .4 + u, Math.sin(e) * u * .6, .0008 + .0014 * R()); } } } this.kind[i] = -1; p[a + 3] = 0; } }
+    return this.hits;
+  }
+}
