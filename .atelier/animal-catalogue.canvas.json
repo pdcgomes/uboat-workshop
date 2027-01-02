@@ -1,0 +1,113 @@
+{
+ "template": "workstream",
+ "title": "Animal catalogue",
+ "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
+ "status": "All 50 animals are on the bench. Next: looking through them and saying what to improve.",
+ "updated": "2027-01-02T16:56:09+00:00",
+ "links": [
+  {
+   "label": "Animal bench",
+   "href": "https://claude.ai/artifact/Edam9kdsJjejX2ddDZ43N2"
+  },
+  {
+   "label": "List of every animal",
+   "path": "docs/animals.md"
+  }
+ ],
+ "stats": [
+  {
+   "label": "Animals on the bench",
+   "value": "50"
+  },
+  {
+   "label": "New on it",
+   "value": "31"
+  },
+  {
+   "label": "Shown as a group",
+   "value": "40"
+  }
+ ],
+ "needsYou": [
+  {
+   "id": "look",
+   "title": "Go through the animals and say what to improve",
+   "detail": "Most in need to my eye: sand goby, moon wrasse, parrotfish, and the brittle star, which has arms but no body.",
+   "unblocks": "The order of improvements",
+   "blocking": false
+  }
+ ],
+ "plan": [
+  {
+   "id": "list",
+   "step": "List every animal in the project",
+   "doneWhen": "Name, place, newest copy, alone or group for each",
+   "status": "done"
+  },
+  {
+   "id": "bridge",
+   "step": "Bring the reef's animals onto the bench with the reef's own code",
+   "doneWhen": "Nothing copied, and an animal's files load only when it is chosen",
+   "status": "done"
+  },
+  {
+   "id": "alone",
+   "step": "Each one alone",
+   "doneWhen": "Loads, moves, no errors, one picture each at phone size",
+   "status": "done"
+  },
+  {
+   "id": "group",
+   "step": "Shoals and groups",
+   "doneWhen": "A choice of Alone or Shoal wherever the kind lives so",
+   "status": "done"
+  },
+  {
+   "id": "menu",
+   "step": "A menu in eight parts",
+   "status": "done"
+  },
+  {
+   "id": "page",
+   "step": "Update the page and compare its files",
+   "doneWhen": "The list online is the list that was tested",
+   "status": "done"
+  },
+  {
+   "id": "improve",
+   "step": "Improve the animals",
+   "status": "not started",
+   "note": "Waits for your choice"
+  }
+ ],
+ "decisions": [
+  {
+   "at": "2027-01-02T16:53:57+00:00",
+   "decision": "The bench's own stage stays as it is; reef animals and groups get rooms of their own beside it",
+   "why": "Two other lines of work are changing that stage. So nothing of theirs is touched"
+  },
+  {
+   "at": "2027-01-02T16:53:57+00:00",
+   "decision": "Giant moray and ray from the reef, honeycomb moray from the reef bench page",
+   "why": "Those are the newest of six, four and three copies. Four files of the honeycomb existed only on the page and are now saved"
+  },
+  {
+   "at": "2027-01-02T16:53:57+00:00",
+   "decision": "The small ones do not notice how near you look",
+   "why": "In the reef they hide from you. On the bench you could then never see them close. A button brings a diver near"
+  }
+ ],
+ "log": [
+  {
+   "at": "2027-01-02T16:56:09+00:00",
+   "text": "The page is updated. All 251 files online are the same as the ones that were tested.",
+   "who": "Agent"
+  },
+  {
+   "at": "2027-01-02T16:53:57+00:00",
+   "text": "50 animals checked one by one in a browser at phone size: all load, all move, no errors.",
+   "who": "Agent"
+  }
+ ],
+ "measurements": []
+}

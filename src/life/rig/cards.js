@@ -52,4 +52,36 @@ export const CARDS = {
     skin: { cf: .0034, form: 2.6, cross: 1.0 }, // friction [law: .074 Re^-.2 at Re 5e6], form drag on top [est, raised from 1.25 so that the tail sweeps as wide as measured; it costs about half a metre a second at the top; friction falls with pace as its fifth root (tree.js, slick)], drag across a round body [est]
     steer: { flex: 2.6, /* flex: how much further than its swimming range the spine bends sideways for a sharp turn [own estimate: a whole body in a C of about 120 degrees; the ranges of the spine on this card are those of swimming] */ climb: 20, glideAt: 6, bank: 22, radius: 3, bend: .45, arch: 8, neck: 5.5 /* how fast the muscles of the neck come in, 1/s [est: film, the head needs about a third of the bite to go up] */ }, // steepest climb it wishes; gliding when it wants down steeper than this [sheet 6: nearly every descent]; bank in its tightest usual turn [sheet 6: 10 to 30], that turn's radius in lengths [sheet 6: 1.5 to 6]; how much of the joints' range a turn may take [est]; degrees the trunk arches to tip itself [est, sheet 6: whole trunk 15]
   },
+  // The tiger shark. Its sheet: research/animals/sheets/tiger.md. Movement is the weak part: pace is measured (four tagged adults), beat, sweep and muscle are estimates.
+  tigerShark: {
+    len: 3.8, // m [sheet: adults 3.5 to 4.7]
+    density: 1031, // kg/m3 [est, found with this body]: it sinks slowly when it stops (Nakamura 2011, from an extract); at 1040 the fins cannot carry it at its measured pace: it sinks, nose up
+    keel: .005, // [est]: a deep belly and a large liver high up
+    late: true, // the braking of fins and body is taken at the end of each step (tree.js)
+    outline: [[0, .001, .0035, 0], [.012, .0168, .0418, .0028], [.027, .0227, .0502, .0045], [.058, .0412, .0563, -.0012], [.1, .0582, .0622, -.0042], [.16, .07, .067, -.001], [.2, .0755, .069, .001], [.27, .0807, .0703, .0032], [.3, .0827, .0704, .0042], [.38, .0825, .0669, .0042], [.46, .0725, .0576, .0019], [.54, .0554, .044, -.0002], [.62, .0384, .0301, -.0019], [.7, .0262, .0196, -.0022], [.77, .0187, .0151, .0002], [.83, .0178, .012, .010]], // [form, fromform.js]: 457 kg at 3.8 m; the mean of catches is 370, full females weigh up to half as much again
+    // all [est]: stiff in front, more supple than the great white from the back fin on
+    spine: [
+      { name: 'skull', at: 0 },
+      { name: 'gills', at: .14, side: 7, up: 4, twist: 3, firm: 4, lift: 25 },
+      { name: 'chest', at: .24, side: 4.5, up: 3, twist: 3, firm: 2 },
+      { name: 'fore', at: .34, side: 5, up: 3, twist: 3, firm: 1 },
+      { name: 'mid', at: .44, side: 6, up: 3, twist: 3, firm: .9 },
+      { name: 'loin', at: .53, side: 8.5, up: 3, twist: 4, firm: .6 },
+      { name: 'hind', at: .61, side: 9.5, up: 3, twist: 4, firm: .45 },
+      { name: 'root', at: .69, side: 11, up: 2.5, twist: 4, firm: .35 },
+      { name: 'stalk', at: .74, side: 12, up: 2, twist: 4, firm: .28, firmUp: 1.5 },
+      { name: 'blade', at: .80, side: 28, up: 2, twist: 6, firm: .15, blade: true },
+    ],
+    blade: { span: .213, area: .0140, thick: .05, at: .4, hold: .45, give: 24, curl: .042 /* how far the lobe's tip trails, lengths [est from three photographs: its last third is turned far out of the plane] */, up: .12 }, // span, area [form and sheet 4, +-15 %]; give, up [est]: the long upper lobe lifts more than in the great white
+    fins: {
+      breast: { at: .236, out: .0622, low: -.0435, span: .145, area: .0080, down: 28, feather: 15, flap: 20, cd0: .012 }, // [form; area with the foot]
+      back: { at: .376, up: .106, span: .0867, area: .0061, cd0: .012 }, // [form]
+      belly: { at: .554, out: .0412, low: -.038, span: .036, area: .0017, down: 46 }, // [form]
+      keel: { at: .73, span: .036, area: .0012 }, // [est]: a low fold, a third of the great white's
+    },
+    beat: { hz: .29, v: .7, law: [2.4, 0], hzMax: 2.4, k: .9, wave: [.003, .13] }, // pace [sheet 6: .5 to .9 m/s]; law: a stride of .6 of its length [est]; the rest [est], set so that the sweep comes out as on the sheet: .12 at the root of the tail, .19 at its tip (the snout swings wider than wanted, .08 against .04)
+    muscle: { stress: 180e3, share: .46, lever: .5, tendon: true, keel: [.66, .80], steady: .08, rise: .08, tire: 30, rest: 400, strung: .7, reach: 1.25 }, // [est]; tendon: without it the thin stalk cannot turn the long tail and it cruises at half its pace
+    skin: { cf: .0036, form: 3.0, cross: 1.0 }, // [law and est, as the great white]
+    steer: { flex: 3.2, climb: 15, glideAt: 30, bank: 18, radius: 2, bend: .55, arch: 12, neck: 4 }, // climb [sheet 6: 5 to 14 degrees]; it glides far more rarely than the great white; the rest [est]
+  },
 };

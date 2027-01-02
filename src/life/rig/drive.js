@@ -104,7 +104,7 @@ export class Swim {
     const b = this.body, n = this.n, K = this.K; for (let i = 0; i < n; i++) { const x = i * 3; this.BP[x] = b.p[x]; this.BP[x + 1] = b.p[x + 1]; this.BP[x + 2] = b.p[x + 2]; for (let k = 0; k < 4; k++) this.BQ[i * 4 + k] = this.qw[i * 4 + k]; this.ang[i] = b.ang[x + 2] * DEG; this.angL[i] = b.ang[x + 1] * DEG; this.angT[i] = b.ang[x] * DEG; this.rate[i] = b.w[x + 1] * DEG; this.torque[i] = b.tq[x + 1]; this.load[i] = b.load[x + 1]; this.wetB[i] = b.wet[i]; }
     // fins as the skin takes them: lift or drop, twist, sweep, bend of the tip under its load
     const F = this.F, fm = .5 * RHO * K.fins.breast.area * this.len * this.len * K.beat.v ** 2; for (let sd = 0; sd < 2; sd++) { const j = sd ? this.fl : this.fr, o = sd * 4; F[o] = -.02; F[o + 1] = b.feather[j]; F[o + 2] = 0; F[o + 3] = .16 + .08 * clamp(b.finN[j] / fm, -1, 1); F[8 + o] = 0; F[9 + o] = .4 * this.dc; F[10 + o] = 0; F[11 + o] = .1; }
-    if (this.ib > 0) { const x = this.ib * 3; this.T[0] = 0; this.T[1] = clamp(b.ang[x + 1] / (K.spine[this.ib].side * RAD), -1, 1) * .018; }
+    if (this.ib > 0) { const x = this.ib * 3; this.T[0] = 0; this.T[1] = clamp(b.ang[x + 1] / (K.spine[this.ib].side * RAD), -1, 1) * (K.blade.curl ?? .018); }
   }
   /** Fills a frame of the bench with the same fields as the other animals give, and the skeleton's own under f.rig. */
   frame(f) { f.P.set(this.P); f.Q.set(this.Qj); f.F.set(this.F); f.T.set(this.T); f.x = this.com[0]; f.y = this.com[1]; f.z = this.com[2]; f.yaw = this.yaw; f.pitch = this.pitch; f.roll = this.roll; f.v = this.v; f.phase = this.psi; f.amp = this.R; f.air = 0; f.breath = 0; f.mode = this.mode; f.cut = 0; f.dry = 0; f.com = this.com.slice(); f.vcom = this.vcom.slice();
