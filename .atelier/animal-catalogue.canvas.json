@@ -2,8 +2,8 @@
  "template": "workstream",
  "title": "Animal catalogue",
  "goal": "Every animal of the project on one bench: each alone and, where it lives so, as a shoal or group, so that improvements can be directed from there.",
- "status": "All 50 animals are on the bench. Next: looking through them and saying what to improve.",
- "updated": "2027-01-02T16:56:09+00:00",
+ "status": "The parrotfish has a close-up version. The chromis shoal faces the current and hangs higher. Next: the same close-up for the other fish that let a diver near.",
+ "updated": "2027-01-02T17:32:51+00:00",
  "links": [
   {
    "label": "Animal bench",
@@ -34,6 +34,13 @@
    "title": "Go through the animals and say what to improve",
    "detail": "Most in need to my eye: sand goby, moon wrasse, parrotfish, and the brittle star, which has arms but no body.",
    "unblocks": "The order of improvements",
+   "blocking": false
+  },
+  {
+   "id": "phone",
+   "title": "Look at the parrotfish up close on the phone",
+   "detail": "Choose Bullethead parrotfish and zoom in. Say whether it stays smooth and what looks wrong.",
+   "unblocks": "The same close-up for grouper, butterflyfish, surgeonfish and the others",
    "blocking": false
   }
  ],
@@ -76,11 +83,21 @@
   {
    "id": "improve",
    "step": "Improve the animals",
-   "status": "not started",
-   "note": "Waits for your choice"
+   "status": "in progress",
+   "note": "Parrotfish close-up and chromis movement are in. Waits for a look on the phone: does it run smoothly, and are the looks right?"
   }
  ],
  "decisions": [
+  {
+   "at": "2027-01-02T17:32:51+00:00",
+   "decision": "The close-up grows out of the shoal's own fish, not out of the clownfish's close-up",
+   "why": "Same outline, colours and movement in both, so the change from one to the other cannot be seen. And the next kinds need mostly numbers, no new drawing code"
+  },
+  {
+   "at": "2027-01-02T17:32:51+00:00",
+   "decision": "The bench now has the current of the reef, 9 cm a second",
+   "why": "In still water the shoals had nothing to face, so they never lined up. That was most of the chromis fault"
+  },
   {
    "at": "2027-01-02T16:53:57+00:00",
    "decision": "The bench's own stage stays as it is; reef animals and groups get rooms of their own beside it",
@@ -98,6 +115,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2027-01-02T17:32:51+00:00",
+   "text": "Parrotfish close-up in both colour forms, for the nearest three at most, from about one metre on. In a slow swim-up the picture changes no more during the swap than before it.",
+   "who": "Agent"
+  },
+  {
+   "at": "2027-01-02T17:32:51+00:00",
+   "text": "Chromis: height over the coral from .23 to .48 m, line-up .8 to .9. Glassfish and anthias pulled closer together, anthias higher over the ledge. All in their good ranges when calm.",
+   "who": "Agent"
+  },
   {
    "at": "2027-01-02T16:56:09+00:00",
    "text": "The page is updated. All 251 files online are the same as the ones that were tested.",
