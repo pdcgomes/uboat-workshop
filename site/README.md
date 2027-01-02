@@ -8,9 +8,11 @@ A single page that introduces Undersea, its aim and its roadmap. Next.js, plain 
 
 The simulation is copied from the repository root into `public/sim` before each build (`scripts/copy-sim.mjs`), so "Explore the sea" always opens the version on the same branch.
 
-## The reef and the benches
+## The reef and the experiments
 
-These come from branches that are not on `main` yet. `benches.json` names the exact commit of each, so the site never changes by surprise. To publish a newer version, push that branch, put the new commit in `benches.json` and build. Once one is merged, its entry can point at a commit on `main`.
+These come from the commit named in `benches.json`, so that work in progress cannot break them. To show a newer version, put a newer commit from `main` there and open each page once before you push.
+
+The build follows every page's scripts and imports, and stops when a file is missing. If it does, add the folder to the list in `scripts/copy-sim.mjs` (the submarine) or to `parts` in `benches.json` (the rest).
 
 ## On Vercel
 
