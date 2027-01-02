@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T00:09:10+00:00",
+ "updated": "2027-01-02T07:35:21+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4015,6 +4015,10 @@
   {
    "at": "2027-01-02T00:09:10+00:00",
    "text": "Humpback's leap on the Animal bench: soft landing on its side, and one long flipper stands out in the air as in photographs; about one whale in three lays it back. Two new checks watch over it. Next: splash, run-off and air."
+  },
+  {
+   "at": "2027-01-02T07:35:21+00:00",
+   "text": "Great white's bite, next round in progress after a first look on the phone: the upper jaw has to swell out as one muzzle of pale flesh instead of sliding like dentures, the open mouth has to be round and framed by gum, the gum has to stay bare longer, and the bite needs weight."
   }
  ]
 }
