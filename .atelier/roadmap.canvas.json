@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T15:21:14+00:00",
+ "updated": "2027-01-02T15:39:38+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -265,7 +265,7 @@
       {
        "title": "Great white learns to snap, catch, hold and tear",
        "state": "doing",
-       "note": "body and a clean border for the learner first; then training in very many tries, each one different"
+       "note": "snap and bite are learned; checkpoint on 2 January. Next pass: moods, nose level after the bite, then the tear"
       }
      ]
     },
@@ -274,8 +274,8 @@
      "items": [
       {
        "title": "Great white: bite in two movements, slow pass, light and air",
-       "state": "doing",
-       "note": "second after the humpback; then the pilot whale"
+       "state": "todo",
+       "note": "resting at a checkpoint since 2 January, good for now; another pass in the next days or weeks with what the other animals teach us"
       },
       {
        "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves",
@@ -1990,6 +1990,12 @@
    "decision": "The lower jaw gets broader as it opens; the shut mouth stays as it is.",
    "why": "The user liked the shut mouth. In a real shark the jaw is as broad when it is shut, so this is a makeshift: if it ever shows, the shut mouth is rebuilt broader.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-02T15:39:38+00:00",
+   "decision": "The great white rests here; a further refinement pass follows in the next days or weeks. Now new animals.",
+   "why": "We will learn more from the other animals, and that helps the shark as well.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -4188,6 +4194,10 @@
   {
    "at": "2027-01-02T15:21:14+00:00",
    "text": "Great white: the black line between lip and gum, seen by the user, is gone; the lip now goes over into the gum as in the photographs. Found on the way: tiny black dots on the skin, a known phone fault whose guard had never been run on the animals (119 places, now guarded on the bench; the app itself gets it at the next merge), and glitter on the floor of the mouth."
+  },
+  {
+   "at": "2027-01-02T15:39:38+00:00",
+   "text": "Great white: checkpoint. The user finds it quite good now. State, trainer, tools, tests and the list of what is still open are saved in the repository. Next: new animals."
   }
  ]
 }
