@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T08:24:45+00:00",
+ "updated": "2027-01-02T08:26:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -4047,6 +4047,10 @@
   {
    "at": "2027-01-02T08:24:45+00:00",
    "text": "Great white's bite seen on the phone: more organic, but like a balloon or canvas. Cause measured: the throat fills and empties several times too fast, and nothing in it is hard. Solid jaw, slower water and a shark that stays on the spot in progress; muscle layer waits."
+  },
+  {
+   "at": "2027-01-02T08:26:00+00:00",
+   "text": "Great white's skeleton with muscles in progress. First step: swimming, measured and shown beside today's movement."
   }
  ]
 }
