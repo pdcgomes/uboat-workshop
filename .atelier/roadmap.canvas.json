@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T20:12:11+00:00",
+ "updated": "2027-01-02T20:32:06+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -393,6 +393,26 @@
        "title": "Even heavier storms: long proper swell, massive waves, waves that really break",
        "state": "todo",
        "note": "for later; goes beyond the storm seas of 7 to 9 m that are there"
+      }
+     ]
+    },
+    {
+     "name": "Code in order",
+     "items": [
+      {
+       "title": "Rule and test: one copy of everything",
+       "state": "done",
+       "note": "CLAUDE.md, test/copies.mjs"
+      },
+      {
+       "title": "Old copies judged, eight folders marked for deletion",
+       "state": "done",
+       "note": "docs/copies.md"
+      },
+      {
+       "title": "Refactoring: copies out, diver onto the real files, every file into its folder",
+       "state": "todo",
+       "note": "in the week of 4 January, when it is quiet; other sessions pause while the files move"
       }
      ]
     }
@@ -2041,6 +2061,12 @@
    "at": "2027-01-02T20:12:11+00:00",
    "decision": "The prey for holding on is a broad slab of whale, taken by its edge, with the water it drags along.",
    "why": "A thin bar of the same weight twirled in the mouth like a baton. Real weight and breadth make the whole body work.",
+   "by": "you"
+  },
+  {
+   "at": "2027-01-02T20:32:06+00:00",
+   "decision": "Every file stands in the repository once. Work happens on a branch, not in a copied folder.",
+   "why": "612 of 1,777 files were copies, and the same name led to up to six files.",
    "by": "you"
   }
  ],
@@ -4296,6 +4322,10 @@
   {
    "at": "2027-01-02T20:12:11+00:00",
    "text": "Tiger shark's learned bite: it takes a drifting fish in 93 of 100 unseen tries. Three faults in the model of the bite were found and mended: a light bait was shot out of the mouth, the rows of teeth were lines instead of arches, and a 100 kg slab was as thin as a bar and twirled. It now practises holding on to a broad, heavy slab."
+  },
+  {
+   "at": "2027-01-02T20:32:06+00:00",
+   "text": "Copies: all looked through. Eight folders (529 files) are marked for deletion, six files hold work to keep. A rule and a test stop new ones. Nothing is deleted yet."
   }
  ]
 }
