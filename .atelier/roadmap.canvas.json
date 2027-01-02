@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T09:27:29+00:00",
+ "updated": "2027-01-02T09:31:00+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1954,6 +1954,18 @@
    "decision": "The bite is not authored but learned: a small network asks the shark's muscles, trained in very many different tries in our own physics. First trial: snap to a point and take a drifting bait. It stays only if it is clearly better than a hand-made controller on the same body.",
    "why": "A bite is the whole shark acting as one body. One perfected sequence will never feel right.",
    "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:31:00+00:00",
+   "decision": "Hunts show blood.",
+   "why": "It belongs to what really happens.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:31:00+00:00",
+   "decision": "Different kinds of animals can be in the water at the same time. Today only one kind visits at a time.",
+   "why": "Without it there can be no hunt.",
+   "by": "you"
   }
  ],
  "log": [
