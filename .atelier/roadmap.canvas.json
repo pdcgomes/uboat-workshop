@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T10:51:49+00:00",
+ "updated": "2027-01-02T12:33:18+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1971,6 +1971,12 @@
    "at": "2027-01-02T10:51:49+00:00",
    "decision": "The great white is built from the footage and photographs we have; no bought model for now.",
    "why": "Asked whether to look for a sculpted head.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T12:33:18+00:00",
+   "decision": "No more work on the bait fish or its button until the bite itself is trained.",
+   "why": "The fish is only there to train against.",
    "by": "The user"
   }
  ],
@@ -4146,6 +4152,10 @@
   {
    "at": "2027-01-02T10:51:49+00:00",
    "text": "The learned shark already rears and swings round after a bite about as the film shows, without having been told. New lessons from the film: glide after the bite, keep the upper jaw in while swimming, gain speed by beating faster and not wider. Training goes on with them."
+  },
+  {
+   "at": "2027-01-02T12:33:18+00:00",
+   "text": "Great white, lower jaw: the gum no longer hangs down outside like a lip. White skin runs up to the foot of the teeth and the gum is a low roll on top of the jaw. An old fault behind it is gone too: part of the lower jaw's inside moved with the upper one. On the Animal bench. Learned bite: speed now follows the mood and every meeting ends in a bite, but the head stays raised too long afterwards; a rule for that was added and training goes on."
   }
  ]
 }
