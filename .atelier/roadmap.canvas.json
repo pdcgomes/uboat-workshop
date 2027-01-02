@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T08:26:00+00:00",
+ "updated": "2027-01-02T09:02:45+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -256,6 +256,11 @@
        "title": "Swimming corrected: whales, dolphins, porpoise",
        "state": "doing",
        "note": "pilot whale, dolphin and porpoise passed on measurements; humpback nearly; sperm and fin whale to come"
+      },
+      {
+       "title": "One framework for all large animals: body, jaw, flesh, will, two bodies, water",
+       "state": "doing",
+       "note": "humpback and great white first; the blue shark then has to come from numbers alone"
       }
      ]
     },
@@ -675,6 +680,11 @@
        "title": "Hunting and fleeing: shoals that draw together, open round a hunter, split and close again",
        "state": "todo",
        "note": "First on the reef, with one jack and a few hundred fish. Hunters choose, strike, often miss and come back."
+      },
+      {
+       "title": "Great white attacks a large fish, later a seal",
+       "state": "todo",
+       "note": "Both are living bodies with weight and a will of their own. Tuna first; it often gets away."
       },
       {
        "title": "Giant bait ball in the open ocean: tens of thousands of fish, dolphins, tuna, sharks and birds hunting",
@@ -1920,6 +1930,12 @@
    "at": "2027-01-02T08:24:45+00:00",
    "decision": "The great white gets a real skeleton driven by muscles of limited strength, in water that pushes back: swimming first, then the bite, then the tear. Inverse kinematics only where the jaws hold on to bait. Visible muscle last, shaped by the real forces.",
    "why": "A bite set by a clock looks right but carries no weight. Flesh simulated in full is too heavy for a phone and could bring the balloon back.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:02:45+00:00",
+   "decision": "One shared framework for all large animals. A new species is a card of numbers with sources, plus a small file for what only it can do.",
+   "why": "What is learned on one animal should reach all. Parts are shared once a second animal needs them, not before.",
    "by": "The user"
   }
  ],
@@ -4051,6 +4067,10 @@
   {
    "at": "2027-01-02T08:26:00+00:00",
    "text": "Great white's skeleton with muscles in progress. First step: swimming, measured and shown beside today's movement."
+  },
+  {
+   "at": "2027-01-02T09:02:45+00:00",
+   "text": "New week of work started. In progress: great white's skeleton, a more solid bite, the humpback's water."
   }
  ]
 }
