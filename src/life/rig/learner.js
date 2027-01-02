@@ -1,6 +1,6 @@
 // A small learner: from what the animal feels to what it asks of its muscles. Plain JavaScript, no node in it: the same file runs in the page.
 //   const N = new Net(weights), orders = new Float32Array(8); each 1/30 s: N.act(E.feel(), E.n, will, orders); E.ask(orders); E.step(4); at a new meeting N.forget().
-// will: { pace (m/s it likes to go when calm), eager (-1 calm .. 1 hunts), patience (-1 lets it go after a miss .. 1 comes round again) }: the character, given from the card or the situation, never learned.
+// will: { fine (see sense), pace (m/s it likes to go when calm), eager (-1 calm .. 1 hunts), patience (-1 lets it go after a miss .. 1 comes round again) }: the character, given from the card or the situation, never learned.
 // One hidden layer and four numbers of memory of its own (two quick, two slow).
 // Left and right are the same animal: every answer is the mean of the answer to what it feels and the mirrored answer to the mirrored feeling. So it cannot have a handed trick,
 // and every try teaches both sides. Upright feelings are `even`, sideways ones `odd` (they change sign in a mirror).
@@ -26,7 +26,7 @@ export function sense(f, n, w, x) {
   x[k++] = 3 * f[6]; x[k++] = 7 * f[7]; x[k++] = 7 * f[8]; x[k++] = 3 * f[9]; x[k++] = 3 * f[10]; x[k++] = 3 * f[11]; x[k++] = 2.5 * f[12]; x[k++] = f[13]; x[k++] = 2 * f[14]; x[k++] = Math.exp(-10 * Math.max(0, f[15]));
   x[k++] = 2 * f[16]; for (let b = 0; b < 3; b++) { let s = 0, c = 0; for (let i = Math.round(b * q); i < Math.round((b + 1) * q); i++) { s += f[16 + i]; c++; } x[k++] = 3.5 * s / c; }
   x[k++] = f[j]; x[k++] = f[j + 1]; x[k++] = f[j + 2]; x[k++] = f[j + 3]; x[k++] = (f[j + 4] + f[j + 5]) / 2; x[k++] = (f[j + 4] - f[j + 5]) / 2;
-  const a = f[t], u = f[t + 1], r = f[t + 2], d = Math.atanh(clamp(f[t + 3], 0, .9999)) /* lengths */, near = Math.exp(-d / .4), at = Math.exp(-d / .08);
+  const a = f[t], u = f[t + 1], r = f[t + 2], d = Math.atanh(clamp(f[t + 3], 0, .9999)) /* lengths */, near = Math.exp(-d / .4), at = Math.exp(-d / (w.fine || .08)) /* fine: about the size of the mouth, for a kind whose mouth is not the great white's */;
   x[k++] = a; x[k++] = u; x[k++] = r; x[k++] = Math.tanh(5 * u); x[k++] = Math.tanh(5 * r); x[k++] = clamp(3 * (a * f[12] + u * f[13] + r * f[14]), -1.5, 1.5); x[k++] = .6 * Math.log(d + .05); x[k++] = near; x[k++] = at; x[k++] = near * u; x[k++] = near * r;
   x[k++] = -3 * f[t + 4]; x[k++] = 4 * f[t + 5]; x[k++] = 4 * f[t + 6]; x[k++] = f[t + 7];
   x[k++] = f[m]; x[k++] = .5 * f[m + 1]; x[k++] = f[m + 2]; x[k++] = f[m + 3]; x[k++] = f[m + 4]; x[k++] = f[m + 5];
