@@ -5,7 +5,7 @@
 //   hold: each row holds the prey at the place where it went in, by a short spring, with no more force than `grip` times its own pressing; beyond that the flesh slides through the teeth.
 //   bitten through: flesh pressed by a row resists with k times the depth; where the closing muscle is stronger than that all the way, the rows meet and the mouthful is cut out.
 //   tear: the prey's flesh bears `strength` newtons at a bite; pulled harder for long enough a piece of `piece` kg comes away in the mouth and the prey is free.
-//   ram: the head cannot pass through the prey: a round head against a round prey, pressed apart.
+//   ram: the head cannot pass through the prey: a line of rounds from the tip of the snout back to the gills (nose: [x, y, radius] on the head) against a round bar, pressed apart where they are deepest in each other.
 import { Body, RHO } from './tree.js';
 
 /** A lump of flesh as a body of one piece: a bait, or a stand-in for a fish until it has a card of its own. o: mass kg, r (half thickness) m, len m, strength N, piece kg. */
@@ -14,9 +14,9 @@ export function lump(o = {}) { const m = o.mass ?? 30, len = o.len ?? .8, r = o.
   b.r = r; b.len = len; b.strength = o.strength ?? 3000; b.pieceKg = o.piece ?? Math.min(.4 * m, 12); b.whole = m; b.left = 1; return b; }
 
 export class Teeth {
-  /** a: the biter. up: [piece, x, y, z, x2, y2, z2]: the upper row of teeth as a line on that piece, from the front teeth to the last ones near the corner of the mouth; low: the same on the lower jaw; head: [piece, x, y, z, radius], what of the head cannot pass through the prey.
+  /** a: the biter. up: [piece, x, y, z, x2, y2, z2]: the upper row of teeth as a line on that piece, from the front teeth to the last ones near the corner of the mouth; low: the same on the lower jaw; head: [piece, x, y, z, radius], what of the head cannot pass through the prey, if there is no nose.
    *  o: grip, k (N/m of flesh pressed in), hold (N/m), tough (s it bears its strength before it tears), brake (N s/m). */
-  constructor(a, up, low, head, o = {}) { Object.assign(this, { a, up, low, head, grip: 2.5, k: 3e4, hold: 3e4, tough: .25, brake: 600, back: .3 }, o); this.row = [up, low].map(at => ({ at, F: [0, 0, 0], B: [0, 0, 0], X: [0, 0, 0], V: [0, 0, 0], J: [0, 0, 0], VJ: [0, 0, 0], an: [0, 0, 0], aj: [0, 0, 0], in: false, N: 0, f: 0, pen: 0 })); this.U = this.row[0].F; this.C = [0, 0, 0]; this.VC = [0, 0, 0]; this.A = [0, 0, 0]; this.VA = [0, 0, 0]; this.H = [0, 0, 0]; this.VH = [0, 0, 0]; this.reset(); }
+  constructor(a, up, low, head, o = {}) { Object.assign(this, { a, up, low, head, grip: 2.5, k: 3e4, hold: 3e4, tough: .25, deep: .35, brake: 600, back: .3 }, o); this.row = [up, low].map(at => ({ at, F: [0, 0, 0], B: [0, 0, 0], X: [0, 0, 0], V: [0, 0, 0], J: [0, 0, 0], VJ: [0, 0, 0], an: [0, 0, 0], aj: [0, 0, 0], in: false, N: 0, f: 0, pen: 0 })); this.U = this.row[0].F; this.C = [0, 0, 0]; this.VC = [0, 0, 0]; this.A = [0, 0, 0]; this.VA = [0, 0, 0]; this.H = [0, 0, 0]; this.VH = [0, 0, 0]; this.N0 = [0, 0, 0]; this.N1 = [0, 0, 0]; this.VN = [0, 0, 0]; this.VB = [0, 0, 0]; this.nose ||= [[head[1], head[2], head[4]], [head[1] - 1e-3, head[2], head[4]]]; this.reset(); }
   reset() { for (const r of this.row) { r.in = false; r.N = r.f = r.pen = 0; } this.held = false; this.N = 0; this.pull = 0; this.between = 0; this.gap = 0; this.dist = 9; this.wear = 0; this.bitten = 0; this.free = 0; this.ram = 0; this.work = 0; this.through = 0; this.top = 0; }
   /** b: the prey (its first piece is what can be bitten). Call when both bodies know where they are (kin), before both are stepped; h: the step. */
   apply(b, h) {
@@ -41,11 +41,14 @@ export class Teeth {
     const U = this.row[0].F, Lw = this.row[1].F; this.gap = Math.hypot(U[0] - Lw[0], U[1] - Lw[1], U[2] - Lw[2]); this.dist = Math.hypot(C[0] - (U[0] + Lw[0]) / 2, C[1] - (U[1] + Lw[1]) / 2, C[2] - (U[2] + Lw[2]) / 2);
     this.N = Nsum / 2; this.between = pens; this.held = both === 2; this.pull = Math.hypot(fx0, fy0, fz0); /* what the prey is dragged by: the two rows' holds together */
     // bitten through: the two rows have met inside the prey (the closing muscle was stronger than the flesh between them): what was between them comes away
-    if (both === 2 && this.gap < .25 * r && b.left > 0) { this.through1 = true; this.tear(b); }
+    if (both === 2 && this.gap < .25 * r && b.left > 0 && pens / 2 / r > this.deep /* rows that only slid off its edge cut nothing */) { this.through1 = true; this.tear(b); }
     // tear: pulled beyond what the flesh bears, for long enough, a piece comes away
     if (this.pull > b.strength && both) { this.wear += h * (this.pull / b.strength - 1) / this.tough; if (this.wear >= 1 && b.left > 0) this.tear(b); } else this.wear = Math.max(0, this.wear - h);
     // ram: the head cannot pass through the prey
-    { a.point(this.head[0], this.head[1], this.head[2], this.head[3], H, VH); const hx = C[0] - H[0], hy = C[1] - H[1], hz = C[2] - H[2], hd = Math.hypot(hx, hy, hz), over = this.head[4] + r - hd; this.ram = 0; if (over > 0 && hd > 1e-6) { const ux = hx / hd, uy = hy / hd, uz = hz / hd, rate = (VC[0] - VH[0]) * ux + (VC[1] - VH[1]) * uy + (VC[2] - VH[2]) * uz, F = Math.max(0, (rate > 0 ? this.back : 1) * this.k * over - this.brake * rate); b.push(0, C[0], C[1], C[2], F * ux, F * uy, F * uz); a.push(this.head[0], H[0], H[1], H[2], -F * ux, -F * uy, -F * uz); this.ram = F; pw += F * rate; } }
+    { let deep = 0, px = 0, py = 0, pz = 0, ux = 0, uy = 0, uz = 0, cx = 0, cy = 0, cz = 0; this.ram = 0; const Q = this.nose, half = Math.max(0, b.len / 2 - r), hp = this.head[0];
+      for (let i = 0; i < Q.length - 1; i++) { const q0 = Q[i], q1 = Q[i + 1]; let w = .5, t = 0; for (let n = 0; n < 4; n++) { /* the nearest places of two lines, found in turn */ a.point(hp, q0[0] + w * (q1[0] - q0[0]), q0[1] + w * (q1[1] - q0[1]), 0, H, VH); t = Math.min(half, Math.max(-half, (H[0] - p[0]) * R[0] + (H[1] - p[1]) * R[3] + (H[2] - p[2]) * R[6])); b.point(0, t, 0, 0, A, VA); a.point(hp, q0[0], q0[1], 0, this.N0, VH); a.point(hp, q1[0], q1[1], 0, this.N1, VH); const N0 = this.N0, N1 = this.N1, sx = N1[0] - N0[0], sy = N1[1] - N0[1], sz = N1[2] - N0[2]; w = Math.min(1, Math.max(0, ((A[0] - N0[0]) * sx + (A[1] - N0[1]) * sy + (A[2] - N0[2]) * sz) / (sx * sx + sy * sy + sz * sz))); }
+        a.point(hp, q0[0] + w * (q1[0] - q0[0]), q0[1] + w * (q1[1] - q0[1]), 0, H, VH); const hx = A[0] - H[0], hy = A[1] - H[1], hz = A[2] - H[2], hd = Math.hypot(hx, hy, hz), over = q0[2] + w * (q1[2] - q0[2]) + r - hd; if (over > deep && hd > 1e-6) { deep = over; ux = hx / hd; uy = hy / hd; uz = hz / hd; px = H[0]; py = H[1]; pz = H[2]; cx = A[0]; cy = A[1]; cz = A[2]; this.VN[0] = VH[0]; this.VN[1] = VH[1]; this.VN[2] = VH[2]; this.VB[0] = VA[0]; this.VB[1] = VA[1]; this.VB[2] = VA[2]; } }
+      if (deep > 0) { const rate = (this.VB[0] - this.VN[0]) * ux + (this.VB[1] - this.VN[1]) * uy + (this.VB[2] - this.VN[2]) * uz, F = Math.max(0, (rate > 0 ? this.back : 1) * this.k * deep - this.brake * rate); b.push(0, cx, cy, cz, F * ux, F * uy, F * uz); a.push(hp, px, py, pz, -F * ux, -F * uy, -F * uz); this.ram = F; pw += F * rate; } }
     // the books of the mouth: the work all these forces do on both bodies together. Springs take and give back less; brakes and slips only take. So this sum may never rise above nought
     this.work += pw * h; this.through += Math.abs(pw) * h; if (this.work > this.top) this.top = this.work;
   }

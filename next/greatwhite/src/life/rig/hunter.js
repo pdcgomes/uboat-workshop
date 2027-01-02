@@ -1,0 +1,39 @@
+// A shark that has learned to bite. It swims by its own steering until it notices something; from there on a small learner (learner.js, learnt.js) asks the muscles, thirty times a second, until the bite is over.
+// Nothing here is a pose or a clock: what is seen is what the body makes of the orders, with its weight and the water (drive.js), and what its teeth meet (grip.js). No two meetings are alike.
+import { Hunt } from './border.js';
+import { Net } from './learner.js';
+import { lump } from './grip.js';
+import THETA from './learnt.js';
+
+const RAD = Math.PI / 180, clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+export class Hunter {
+  /** name: a card. o: seed, len (m), depth (m), theta (other weights, for trying out). */
+  constructor(name, o = {}) {
+    let s = (o.seed ?? 5) * 7919 | 0; this.r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const E = this.E = new Hunt({ card: name, seed: o.seed, len: o.len, depth: o.depth ?? 12 }); this.S = E.S; this.S.asks = null; this.N = new Net(o.theta || THETA); this.orders = new Float32Array(8); this.len = E.S.len; this.depth = o.depth ?? 12; this.t = 0; this.k = 0; this.on = false; this.next = 5; this.prey = false; this.mood = 0; this.met = 0; this.last = null; this.away();
+  }
+  get wish() { return this.S.wish; }
+  get body() { return this.S.body; }
+  away() { const p = this.E.prey; p.pos[1] = 1000; p.v0.fill(0); p.kin(); this.prey = false; }
+  /** Something lies ahead of it: near or far, to a side, higher or lower; and it is in a mood for it. */
+  meet(o = {}) {
+    const { E, S, r, len: L } = this, mood = this.mood = o.mood ?? r(), pm = r() < .5 ? -1 : 1, d = o.d ?? (1.4 + 1.4 * r() + (mood > .4 ? 3 * r() : 0)), far = d > 2, side = o.side ?? pm * r() * (far ? 30 : 55) * RAD, high = o.high ?? (r() * 2 - 1) * (far ? 12 : 20) * RAD;
+    const k = .22 + .14 * r(), R = k * .082 * L, l = R * (8 + 5 * r()), m = 1030 * Math.PI * R * R * l, p = E.prey = lump({ mass: m, r: R, len: l, strength: 900 + 1400 * r(), piece: Math.min(.3 * m, 3 + 9 * r()) }), T = E.teeth;
+    for (const q of T.row) q.in = false; T.held = false; T.bitten = 0;
+    const b = S.body, M = b.point(0, E.aim[0], E.aim[1], 0), yaw = Math.atan2(-S.vcom[2], S.vcom[0]) + side, c = Math.cos(high) * d * L, g = (r() - .5) * 3; p.pos[0] = M[0] + Math.cos(yaw) * c; p.pos[1] = Math.min(-.8, M[1] + Math.sin(high) * d * L); p.pos[2] = M[2] - Math.sin(yaw) * c; p.q[0] = 0; p.q[1] = Math.sin(g / 2); p.q[2] = 0; p.q[3] = Math.cos(g / 2); p.v0.fill(0); p.v0[3] = (r() - .5) * .5; p.v0[5] = (r() - .5) * .5; p.kin();
+    this.prey = true; this.on = true; this.since = this.t; this.shut = 0; this.reached = 0; this.wide = 0; this.size = { r: R, len: l }; this.N.forget(); S.asks = E.asks; this.will = { pace: 1.1, eager: mood, patience: 1 }; this.met++; this.k = 0; this.top = 0;
+  }
+  /** What it comes to: the bite is over some seconds after the jaws met, or it gives up; then it steers itself again. */
+  step(dt) {
+    const { E, S } = this, n = Math.max(1, Math.round(dt * 120)); if (!this.on && this.t > this.next) this.meet();
+    for (let i = 0; i < n; i++) {
+      if (this.on && this.k++ % 4 === 0) { const f = E.feel(), j = 16 + S.n - 1 + 6, d = Math.atanh(Math.min(.999999, f[j + 3])); this.N.act(f, S.n, this.will, this.orders); E.ask(this.orders); this.top = Math.max(this.top, S.v);
+        if (d < .08) { this.reached ||= this.t; this.wide = Math.max(this.wide, S.jaw); } if (this.reached && !this.shut && S.jaw < .2 && !E.teeth.held && this.t - this.reached > .1) this.shut = this.t;
+        if (this.shut ? this.t - this.shut > 2.6 : this.reached ? this.t - this.reached > 9 : this.t - this.since > 15) { this.last = { mood: this.mood, came: this.reached - this.since, top: this.top, open: this.wide, kg: E.teeth.bitten, reached: !!this.reached }; this.on = false; S.asks = null; this.next = this.t + 5 + 5 * this.r(); } }
+      E.step(1); this.t += 1 / 120; }
+    if (this.prey && !this.on && this.t > this.next - .2) this.away(); // what is left of it is gone before the next
+    S.body.kin(); S.lay(S.P1, S.Q1); S.P.set(S.P1); S.Qj.set(S.Q1); S.out();
+  }
+  frame(f) { const S = this.S; S.frame(f); f.raw.bite = [S.upper, Math.max(0, S.lift), S.upper, clamp(S.jaw, 0, 1), S.gorge, 0, 0, 0, 0, 0, 0]; f.mode = this.on ? this.shut ? 'after the bite' : this.reached ? 'bites' : this.mood < .33 ? 'curious' : this.mood < .67 ? 'intent' : 'furious' : ''; const p = this.E.prey; (f.bait ||= new Float32Array(11)).set([p.pos[0], p.pos[1], p.pos[2], p.q[0], p.q[1], p.q[2], p.q[3], this.size?.r || 0, this.size?.len || 0, p.left, this.prey ? 1 : 0]); }
+  marks(F, dt, act) { return this.S.marks(F, dt, act); }
+}

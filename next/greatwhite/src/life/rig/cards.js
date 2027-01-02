@@ -34,7 +34,7 @@ export const CARDS = {
     // gape: widest opening [est from the films: the mouth stands open to about a right angle between the jaws, the lower jaw doing 55 of it];
     // close: moment of the closing muscle at 4.8 m, Nm [hunt sheet: bite 4.8 kN at the front teeth, 9.4 kN at the back, scaled from a model; times the jaw's length .5 m]; open: the opening muscle's share of that [est];
     // rise: seconds for the jaw muscle to come in [est]; teeth: where the front teeth meet, along the jaw from the hinge; grip: holding force of the teeth as a multiple of the squeeze [est: serrated, hooked teeth]
-    jaw: { hinge: [.125, -.045], len: .105, wide: .10, thick: .03, mass: .2, gape: 55, close: 2400, open: .2, rise: .05, teeth: .85, grip: 2.5 },
+    jaw: { hinge: [.125, -.045], len: .105, wide: .10, thick: .03, mass: .2, gape: 55, close: 2400, open: .2, rise: .08, quick: 190 /* deg/s it shuts at with nothing between the teeth: a whole bite takes .75 to 1.7 s (Tricas and McCosker 1984), in film the shutting is about half of it */, teeth: .85, grip: 2.5 },
     // beat [sheet 6]: speed = 1.96 x beats + .28 (m/s, per second), .38 a second at 1.03 m/s; k: waves along the body [today's movement, est]; wave: half the sweep the muscles ask for at s, a0 + a3 s^3 [est, set so that the sweep that comes out meets sheet 6]
     // hzMax: the fastest beat [own estimate; hunt sheet: 2.5 a second at 6.5 m/s; with 3.3 it passed 7 m/s]
     beat: { hz: .38, v: 1.03, law: [1.96, .28], hzMax: 3.0, k: .92, wave: [.004, .10] },

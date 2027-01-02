@@ -4,6 +4,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { Rig, KINDS as RIGS } from '../life/rig/rig.js';
 import { Swim, CARDS } from '../life/rig/drive.js';
+import { Hunter } from '../life/rig/hunter.js';
 import { Company, PACK } from '../life/remora.js';
 import { BIRD_ACTS, birdIn, driveBird, readBird, slide, FAR } from './bird.js';
 
@@ -21,6 +22,7 @@ const ACTS = {
   glide: { label: 'Glide', say: 'Strokes for five seconds, then a rest of five.', fam: 'whale shark' },
   turn: { label: 'Turn', say: 'A wide turn to the left, straight, then to the right.', fam: 'whale shark little' },
   snap: { label: 'Snap', say: 'Out of a calm cruise, a turn or a glide it snaps round to one side and drives on hard, then lets itself run out. Each one is different.', only: 'greatWhite' },
+  learnt: { label: 'Bite, learned', say: 'Nobody wrote this bite. It swims along, notices a tuna somewhere ahead and takes it its own way, as it has learned to with its own weight and muscles. Its mood differs each time, from curious to furious.', only: 'greatWhite' },
   dive: { label: 'Go down, come up', say: 'Down for fifteen seconds, then up again, under water.', fam: 'whale shark' },
   free: { label: 'By itself', say: 'It goes where it likes, as in the main scene.', fam: 'whale shark fish little' },
   company: { label: 'With company', say: 'Remoras hold on to its skin and now and then change their place; pilot fish keep station round it. It turns left, then right.', only: 'greatWhite blueShark scallopedHammerhead smoothHammerhead' },
@@ -48,19 +50,19 @@ export class Source {
   /** Whether this kind has a skeleton of its own, and what it can do with it. */
   static family(name) { return FAMILY[name]; }
   /** What only the new skeleton can do (true), or only the movement of the main scene (false); null: both. */
-  static needs(act) { return act === 'snap' ? true : act === 'bite' || act === 'bitefree' || act === 'gape' ? false : null; }
+  static needs(act) { return act === 'snap' || act === 'learnt' ? true : act === 'bite' || act === 'bitefree' || act === 'gape' ? false : null; }
   static rigged(name) { return !!RIGS[name] || !!CARDS[name]; }
   static kinds(SPECIES) { return Object.keys(FAMILY).filter(k => SPECIES[k]).map(k => ({ key: k, label: ONE[k] || SPECIES[k].label, fam: FAMILY[k] })); }
   /** Takes away what is there and lets one animal in. o: seed, act, speed (m/s, where the kind allows it). */
   start(name, o = {}) {
-    if (name !== this.name) for (const f of this.ring) f.raw = f.rope = f.G = f.rig = f.U = f.W = null; /* nothing of another kind is left behind */ this.life.clear(); this.company?.dispose(); this.company = null; const fam = this.fam = FAMILY[name], act = this.act = o.act || (fam === 'jelly' ? 'pulse' : fam === 'bird' ? 'mix' : 'cruise'), seed = this.seed = o.seed ?? 5; this.name = name; this.n = 0; this.t = 0; this.way = 0; this.span = 0; this.run = this.moved = 0; this.asked = null; this.after = o.after ?? 2; this.speed = o.speed || 0;
+    if (name !== this.name) for (const f of this.ring) f.bait = f.raw = f.rope = f.G = f.rig = f.U = f.W = null; /* nothing of another kind is left behind */ this.life.clear(); this.company?.dispose(); this.company = null; const fam = this.fam = FAMILY[name], act = this.act = o.act || (fam === 'jelly' ? 'pulse' : fam === 'bird' ? 'mix' : 'cruise'), seed = this.seed = o.seed ?? 5; this.name = name; this.n = 0; this.t = 0; this.way = 0; this.span = 0; this.run = this.moved = 0; this.asked = null; this.after = o.after ?? 2; this.speed = o.speed || 0;
     this.life.hull.h = fam === 'bird' ? -12 : .05; if (fam === 'bird') return this.startBird(o); /* no boat to fly over either */
     const free = !ACTS[act] || act === 'free' || act === 'breathe', top = !ACTS[act] || act === 'breathe'; this.top = top; this.free = free; this.eye.position.set(0, top ? 4 : fam === 'jelly' ? -3 : -9, fam === 'jelly' ? 6 : 26); /* a jellyfish grows its arms and threads only for an eye that is near */ this.eye.lookAt(0, top ? 0 : fam === 'jelly' ? -3 : -9, 0); this.eye.updateMatrixWorld(); this.tick(0); // the surroundings are known before it is let in
     const p = { seed, company: false, count: 1, stay: 1e6, near: true, soon: true, blows: act === 'breathe' ? 1e6 : 40, stayUp: act === 'breathe' }; if (!free || fam === 'jelly') { p.still = true; p.depth = this.depth = fam === 'jelly' ? 3 : fam === 'fish' ? 5 : 12; }
     this.visit = this.life.summon(name, p); this.o = this.visit.o; this.S = this.visit.all[0]; this.B = this.S.body || null; this.v0 = this.S.v0 || this.B?.v || 0; this.fins = null; this.ropes = null; this.tk = 1; this.yw = this.ys = undefined;
     if (fam === 'fish') { const V = this.visit; this.len = V.L[0]; this.at0 = new THREE.Vector3(); this.last = [V.P[0], V.P[1], V.P[2]]; if (free) this.o.still = false; } else if (fam === 'jelly') { this.a = this.visit.jel[0]; this.len = this.a.R * 2; this.pos = this.a.pos.clone(); } else { this.len = this.B.len; this.mat = this.S.mesh.material; this.uF = this.S.F.length; }
     if (act === 'company') this.company = new Company(this.life, this.S, { seed });
-    this.rig = null; this.rigDeed = false; this.rigOn = !!o.rig && (!!RIGS[name] && fam === 'whale' || !!CARDS[name]); if (this.rigOn) { /* the animal of today only lends its skin; it is held still, and the skeleton moves in it. A kind with a card (cards.js) swims on the shared body engine */ this.rig = CARDS[name] ? new Swim(name, { seed, len: this.B.len, at: [0, -this.depth, 0] }) : new Rig(name, { seed, len: this.B.len, at: [0, top ? -.6 * this.B.len : -this.depth, 0] }); this.B.P.fill(0); this.v0 = this.rig.wish.speed; if (this.speed) this.rig.wish.speed = this.speed; for (let i = 0; i < 8 * 60; i++) { this.t = i * STEP; this.drive(STEP); this.rig.step(STEP); } this.t = 0; }
+    this.rig = null; this.rigDeed = false; this.rigOn = !!o.rig && (!!RIGS[name] && fam === 'whale' || !!CARDS[name]); if (this.rigOn) { /* the animal of today only lends its skin; it is held still, and the skeleton moves in it. A kind with a card (cards.js) swims on the shared body engine */ this.rig = act === 'learnt' ? new Hunter(name, { seed, len: this.B.len, depth: this.depth }) : CARDS[name] ? new Swim(name, { seed, len: this.B.len, at: [0, -this.depth, 0] }) : new Rig(name, { seed, len: this.B.len, at: [0, top ? -.6 * this.B.len : -this.depth, 0] }); this.B.P.fill(0); this.v0 = this.rig.wish.speed; if (this.speed) this.rig.wish.speed = this.speed; for (let i = 0; i < (act === 'learnt' ? 2 : 8) * 60; i++) { this.t = i * STEP; this.drive(STEP); this.rig.step(STEP); } this.t = 0; }
     this.meta = { name, fam, act, rig: this.rigOn, len: this.len, vertical: fam === 'whale', limit: null, step: STEP, pack: PACK, company: this.company?.all.map(o => ({ name: o.name, len: o.len })) || null }; return this;
   }
   /** A bird over a level sea in a fresh wind. Whatever watches it is far above, for it turns away from an eye that is near. */
@@ -87,7 +89,7 @@ export class Source {
   /** The wishes that make it do what was asked, set before each step. */
   drive(dt) {
     if (this.fam === 'bird') { if (this.visit.age > 380) this.visit.age -= 200; return driveBird(this, dt); }
-    if (this.rig) { const W = this.rig.wish, L = this.len, t = this.t, a = this.act; W.act = a === 'arch' ? 'flukes' : a; W.speed = this.speed || this.v0; W.turn = 0; W.depth = this.top ? .6 * L : this.depth; if (a === 'turn') { const p = t % 32, side = p < 12 ? 1 : p > 16 && p < 28 ? -1 : 0; W.turn = side * W.speed / (3 * L); } if (a === 'dive') W.depth = this.depth + (t % 36 > 2 && t % 36 < 17 ? 1.2 * L + 9 : 0); if (a === 'snap') this.snap(t, W, L); return; }
+    if (this.rig) { const W = this.rig.wish, L = this.len, t = this.t, a = this.act; W.act = a === 'arch' ? 'flukes' : a; W.speed = this.speed || this.v0; W.turn = 0; W.depth = this.top ? .6 * L : this.depth; if (a === 'turn') { const p = t % 32, side = p < 12 ? 1 : p > 16 && p < 28 ? -1 : 0; W.turn = side * W.speed / (3 * L); } if (a === 'dive') W.depth = this.depth + (t % 36 > 2 && t % 36 < 17 ? 1.2 * L + 9 : 0); if (a === 'snap') this.snap(t, W, L); if (a === 'learnt') W.act = 'cruise'; return; }
     if (!this.life.visits.includes(this.visit) || !this.visit.all.length) { /* it has gone its way: another of its kind comes, its time runs on */ const t = this.t, n = this.n; this.start(this.name, { seed: this.seed, act: this.act, speed: this.speed }); this.t = t; this.n = n; this.after = t + 2; this.fresh = true; }
     const V = this.visit, S = this.S, B = this.B, t = this.t, act = this.act, fam = this.fam; if (V.age > 380) { V.age -= 200; } // a visit ends by itself after seven minutes: not here
     if (fam === 'jelly') { this.a.idle = act === 'drift'; this.a.rest = 9; return; }
@@ -132,7 +134,7 @@ export class Source {
   get count() { return Math.min(this.n, KEEP); }
   frame(i) { const c = this.count; return this.ring[(this.n - c + clamp(i | 0, 0, c - 1)) % KEEP]; }
   /** A moment between two frames, for slow motion. */
-  between(x, o) { const i = Math.floor(x), t = x - i, a = this.frame(i), b = this.frame(i + 1); if (t < 1e-3 || a === b) return a; o.t = lerp(a.t, b.t, t); if (!a.C) o.C = null; if (!a.U) o.U = o.W = null; for (const k of ['P', 'F', 'T', 'G', 'rope', 'C', 'U', 'W']) if (a[k] && b[k]) { if (o[k]?.length !== a[k].length) o[k] = new Float32Array(a[k].length); const A = a[k], C = b[k], D = o[k]; for (let j = 0; j < A.length; j++) D[j] = A[j] + (C[j] - A[j]) * t; }
+  between(x, o) { const i = Math.floor(x), t = x - i, a = this.frame(i), b = this.frame(i + 1); if (t < 1e-3 || a === b) return a; o.t = lerp(a.t, b.t, t); if (!a.C) o.C = null; if (!a.bait) o.bait = null; if (!a.U) o.U = o.W = null; for (const k of ['P', 'F', 'T', 'G', 'rope', 'C', 'U', 'W', 'bait']) if (a[k] && b[k]) { if (o[k]?.length !== a[k].length) o[k] = new Float32Array(a[k].length); const A = a[k], C = b[k], D = o[k]; for (let j = 0; j < A.length; j++) D[j] = A[j] + (C[j] - A[j]) * t; }
     for (let j = 0; j < N; j++) { const k = j * 4, A = a.Q, C = b.Q, s = A[k] * C[k] + A[k + 1] * C[k + 1] + A[k + 2] * C[k + 2] + A[k + 3] * C[k + 3] < 0 ? -1 : 1; let l = 0; for (let i = 0; i < 4; i++) { const x = o.Q[k + i] = A[k + i] + (C[k + i] * s - A[k + i]) * t; l += x * x; } l = Math.sqrt(l) || 1; for (let i = 0; i < 4; i++) o.Q[k + i] /= l; }
     for (const k of ['x', 'y', 'z', 'pitch', 'roll', 'v', 'amp']) o[k] = lerp(a[k], b[k], t); o.yaw = a.yaw + Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)) * t; o.phase = a.phase + Math.atan2(Math.sin(b.phase - a.phase), Math.cos(b.phase - a.phase)) * t; o.air = a.air; o.breath = a.breath; o.mode = a.mode; o.sig = a.sig; const r = a.raw, s = b.raw; if (r) { o.raw = { ...r }; for (const k of ['P', 'W', 'pos', 'q', 'axis', 'bite', 'cam']) if (r[k] && s[k]) o.raw[k] = r[k].map((x, i) => lerp(x, s[k][i], t)); for (const k of ['Q', 'B', 'H', 'A', 'c', 'lag', 'turn', 'hard', 'age', 'fresh', 'jaw']) if (r[k] != null) o.raw[k] = lerp(r[k], s[k], t); if (r.F != null) o.raw.F = o.phase; } return o; }
 }
