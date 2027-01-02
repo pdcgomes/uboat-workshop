@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T09:12:17+00:00",
+ "updated": "2027-01-02T09:16:05+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1936,6 +1936,12 @@
    "at": "2027-01-02T09:02:45+00:00",
    "decision": "One shared framework for all large animals. A new species is a card of numbers with sources, plus a small file for what only it can do.",
    "why": "What is learned on one animal should reach all. Parts are shared once a second animal needs them, not before.",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T09:16:05+00:00",
+   "decision": "Animals have no separate modes of movement. One body and one rhythm; the will only changes what it wants and how badly. A small steady muscle for cruising, a large fast one for the snap.",
+   "why": "A shark that cruises gently and snaps in an instant must not show a seam, and must not announce it. The same goes for whales between surface, glide and dive.",
    "by": "The user"
   }
  ],
