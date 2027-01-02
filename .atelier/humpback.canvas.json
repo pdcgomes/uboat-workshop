@@ -3,7 +3,7 @@
  "title": "Humpback",
  "goal": "A humpback whale that moves, leaps and breathes like a real one: no stiffness, no seams between what it does, water and air where they belong.",
  "status": "The new leap is on the bench to be judged. Everyday swimming is next.",
- "updated": "2027-01-02T10:10:21+00:00",
+ "updated": "2027-01-02T10:11:41+00:00",
  "links": [
   {
    "label": "Humpback bench",
@@ -23,7 +23,7 @@
   {
    "id": "leap-look",
    "title": "Look at the new leap",
-   "detail": "Side, Front and Slant, at full and at quarter speed. Say what still looks wrong, in the chat.",
+   "detail": "Side, Front and Slant, at full and at quarter speed. Say what still looks wrong, and whether it stutters at the splash, in the chat.",
    "unblocks": "The last touches on the leap",
    "blocking": false
   }
@@ -47,8 +47,8 @@
    "step": "The water of the leap",
    "detail": "White skirt on the way up, two leaning sheets, second fountain, green glow. A first version is being made next door.",
    "doneWhen": "It stands beside the film, at 3 ms usually and 5 ms at most on a phone",
-   "status": "not started",
-   "note": "Waits for the first version"
+   "status": "in progress",
+   "note": "First version on the bench. Weak still: fountain too round on top, hard-edged white on the surface. Speed on a phone not measured yet"
   },
   {
    "id": "half",
@@ -98,6 +98,10 @@
   {
    "at": "2027-01-02T10:10:21+00:00",
    "text": "New leap: tail stays under, flipper comes out laid along the body and stands out bowed at the top, full C of the back, falls on back and side."
+  },
+  {
+   "at": "2027-01-02T10:11:41+00:00",
+   "text": "First version of the leap's water joined to the new leap: white skirt on the way up, sheets at the hit, second fountain."
   }
  ]
 }
