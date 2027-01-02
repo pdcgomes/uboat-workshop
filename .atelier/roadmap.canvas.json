@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T10:13:12+00:00",
+ "updated": "2027-01-02T10:51:49+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -1966,6 +1966,12 @@
    "decision": "Different kinds of animals can be in the water at the same time. Today only one kind visits at a time.",
    "why": "Without it there can be no hunt.",
    "by": "you"
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "decision": "The great white is built from the footage and photographs we have; no bought model for now.",
+   "why": "Asked whether to look for a sculpted head.",
+   "by": "The user"
   }
  ],
  "log": [
@@ -4132,6 +4138,14 @@
   {
    "at": "2027-01-02T10:13:12+00:00",
    "text": "Great white, the mouth again: the gum is now a thin pink skin over the jaw, a band of fine uneven folds fans out under the nostrils, the throat is pale instead of black, and the hole in the palate is closed. On the Animal bench. Training to steer and bite is in progress; after eleven minutes it beats the hand-made rules at reaching a point, but still creeps and holds its mouth open too long."
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "text": "Great white measured from film: our shark driven through a real bite and set beside it, seen by the same camera. The movement matches well; the mouth did not. Corrected: in a bite both jaws now hang down from the skull, turn forward and spread at the corners, the teeth are a fifth smaller, the half-open mouth is dark and warm. On the Animal bench."
+  },
+  {
+   "at": "2027-01-02T10:51:49+00:00",
+   "text": "The learned shark already rears and swings round after a bite about as the film shows, without having been told. New lessons from the film: glide after the bite, keep the upper jaw in while swimming, gain speed by beating faster and not wider. Training goes on with them."
   }
  ]
 }
