@@ -2,7 +2,7 @@
  "template": "studio",
  "title": "Undersea roadmap",
  "summary": "Four boats, a simulated sea with storms, turning, clouds, sound and 17 kinds of animals are in the public version. Now every animal is being made again, and has to pass three reviewers.",
- "updated": "2027-01-02T20:56:01+00:00",
+ "updated": "2027-01-02T21:17:21+00:00",
  "links": [
   {
    "label": "Play the public version",
@@ -265,7 +265,7 @@
       {
        "title": "Great white learns to snap, catch, hold and tear",
        "state": "doing",
-       "note": "snap and bite are learned; checkpoint on 2 January. Next pass: moods, nose level after the bite, then the tear"
+       "note": "snap and bite are learned. In progress: on a slab of whale it takes hold, shakes its head and the front of its body from side to side and tears a mouthful off; the swings are still too few and too small"
       }
      ]
     },
@@ -281,6 +281,16 @@
        "title": "Tiger shark: first new animal on the shared framework",
        "state": "doing",
        "note": "measure it from photographs and papers; then body and skin that swim on the new skeleton; then mouth and bite, learned on from the great white"
+      },
+      {
+       "title": "Cape fur seal: body, swimming with its front flippers, play, escape",
+       "state": "doing",
+       "note": "own session since 2 January; on the same training method as the sharks"
+      },
+      {
+       "title": "The hunt: great white and seal, sometimes caught and sometimes not",
+       "state": "todo",
+       "note": "the shark practises first against a simple stand-in with a seal's measured speed and turns, then against the real one; later several seals and more than one shark"
       },
       {
        "title": "Light on skin for all: bright backs, darker bellies, moving light from the waves",
@@ -2073,6 +2083,12 @@
    "at": "2027-01-02T20:56:01+00:00",
    "decision": "The way the sharks learned their bite (a body with real weight and muscles, aims taken from film, photographs and papers, then training) is to be tried on other large animals",
    "why": "It gave the tiger shark and the great white movement nobody wrote, different each time; and what one shark learned partly carries over to new prey",
+   "by": "The user"
+  },
+  {
+   "at": "2027-01-02T21:17:21+00:00",
+   "decision": "Next big goal: a Cape fur seal, trained like the sharks, and hunts between it and the great white with realistic outcomes; one of each to begin with",
+   "why": "It is the great white's best documented prey, and as quick and playful as the shark is heavy",
    "by": "The user"
   }
  ],
@@ -4340,6 +4356,10 @@
   {
    "at": "2027-01-02T20:56:01+00:00",
    "text": "The great white has the slab of whale on the bench too. Without having practised it, it took hold in 19 of 25 tries and held for about 10 seconds as a rule, but it does not shake or tear yet. Next: teach it that."
+  },
+  {
+   "at": "2027-01-02T21:17:21+00:00",
+   "text": "How we train animals is written down as a guide with the order of work, the commands and every trick they found (tools/trainer/README.md). The seal has a session of its own. The great white's shake works: it takes hold, swings and tears 7 to 21 kg off in about half of its meetings."
   }
  ]
 }
